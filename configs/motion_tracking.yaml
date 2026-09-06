@@ -1,0 +1,35 @@
+# Cấu hình Bám vết và Đo đạc Vận tốc Vật thể lạ trong Chai Đứng Yên
+video:
+  input_path: "data/raw/video/IMG_0685.MOV"
+  output_video_path: "experiments/results/videos/IMG_0685_motion_tracked.mp4"
+  fps: 30
+  resize_dim: [640, 640]
+
+background_subtraction:
+  method: "MOG2"
+  history: 500
+  var_threshold: 25
+  detect_shadows: false
+  morph_kernel_size: 5
+
+optical_flow:
+  algorithm: "Farneback"
+  pyr_scale: 0.5
+  levels: 3
+  winsize: 15
+  iterations: 3
+  poly_n: 5
+  poly_sigma: 1.2
+  flags: 0
+
+tracking:
+  min_contour_area: 40
+  max_contour_area: 5000
+  trail_length: 60
+  kalman_filter: true
+  metric_scale: 0.05          # Hệ số chuyển đổi pixel -> mm (tùy thuộc khoảng cách camera)
+
+output:
+  csv_trajectory_path: "experiments/results/metrics/foreign_object_motion_trajectory.csv"
+  summary_metrics_path: "experiments/results/metrics/video_motion_summary.csv"
+  plots_dir: "experiments/results/plots"

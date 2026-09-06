@@ -1,0 +1,24 @@
+# Cấu hình Thí nghiệm Baseline Image Anomaly Detection (ResNet-50 + k-NN Memory Bank)
+model:
+  backbone: "resnet50"
+  pretrained: true
+  feature_layer: "layer3"     # Tầng trích xuất đặc trưng sâu
+  pooling: "adaptive_avg_pool2d"
+  feature_dim: 1024
+
+dataset:
+  raw_dir: "data/raw"
+  image_size: [224, 224]
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  batch_size: 32
+  num_workers: 4
+
+memory_bank:
+  k_neighbors: 5
+  distance_metric: "euclidean" # or "cosine"
+  subsample_rate: 1.0          # Tỉ lệ mẫu lưu trong memory bank
+
+output:
+  metrics_dir: "experiments/results/metrics"
+  plots_dir: "experiments/results/plots"

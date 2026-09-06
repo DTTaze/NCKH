@@ -1,0 +1,19 @@
+﻿Metric,Value
+Model,ResNet-50 MultiScale + MemoryBank (k-NN)
+AUROC,1.0
+PR_AUC,1.0
+Best_F1_Score,1.0
+Accuracy,1.0
+Sensitivity_Recall_Anomaly,1.0
+Specificity_Normal,1.0
+Precision_Anomaly,1.0
+Optimal_Threshold_F1,0.012
+Optimal_Threshold_Youden,0.9268
+True_Positives_TP,74
+True_Negatives_TN,3
+False_Positives_FP,0
+False_Negatives_FN,0
+Total_Train_Samples,9
+Total_Test_Samples,77
+Test_Normal_Count,3
+Test_Anomaly_Count,74
