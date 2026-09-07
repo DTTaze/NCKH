@@ -52,8 +52,18 @@ def run_motion_tracking(config_path="configs/motion_tracking.yaml"):
         metric_scale=track_cfg.get("metric_scale", 0.05)
     )
 
+    playback_fps = video_cfg.get("playback_fps")
+    slowdown_factor = float(video_cfg.get("slowdown_factor", 1.0))
+    if playback_fps:
+        out_fps = int(playback_fps)
+    elif slowdown_factor > 1.0:
+        out_fps = max(1, int(round(fps / slowdown_factor)))
+    else:
+        out_fps = fps
+
     fourcc = cv2.VideoWriter_fourcc(*"mp4v")
-    out_writer = cv2.VideoWriter(output_video_path, fourcc, fps, (width, height))
+    out_writer = cv2.VideoWriter(output_video_path, fourcc, out_fps, (width, height))
+
 
     trail_queue = deque(maxlen=track_cfg.get("trail_length", 60))
     trajectory_data = []

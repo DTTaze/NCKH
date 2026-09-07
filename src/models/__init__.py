@@ -2,8 +2,16 @@
 Mô-đun chứa các kiến trúc mô hình AI/CV phát hiện vật thể lạ trong chai nước.
 """
 
-from .baseline_resnet import ResNetMemoryBank
-from .motion_tracker import BottleMotionTracker
-from .spatio_temporal_vad import SpatioTemporalVAD
+try:
+    from .baseline_resnet import ResNetMemoryBank
+    from .spatio_temporal_vad import SpatioTemporalVAD
+except ImportError:
+    ResNetMemoryBank = None
+    SpatioTemporalVAD = None
 
-__all__ = ["ResNetMemoryBank", "BottleMotionTracker", "SpatioTemporalVAD"]
+from .motion_tracker import BottleMotionTracker
+from .frame_diff import FrameDifferenceDetector
+
+__all__ = ["ResNetMemoryBank", "BottleMotionTracker", "SpatioTemporalVAD", "FrameDifferenceDetector"]
+
+
