@@ -1,7 +1,7 @@
 # Cấu hình Bám vết và Đo đạc Vận tốc Vật thể lạ trong Chai Đứng Yên
 video:
-  input_path: "data/raw/video/IMG_0685.MOV"
-  output_video_path: "experiments/results/videos/IMG_0685_motion_tracked.mp4"
+  input_path: "data/raw/video/anomaly/single_paper/IMG_0740.MOV"
+  output_video_path: "experiments/results/videos/IMG_0740_motion_tracked.mp4"
   fps: 30
   resize_dim: [640, 640]
 
