@@ -10,8 +10,7 @@ except ImportError:
     SpatioTemporalVAD = None
 
 from .motion_tracker import BottleMotionTracker
-from .frame_diff import FrameDifferenceDetector
+from .frame_diff import FrameDifferenceDetector, OpticalFlowMotionAnomalyDetector
 
-__all__ = ["ResNetMemoryBank", "BottleMotionTracker", "SpatioTemporalVAD", "FrameDifferenceDetector"]
-
+__all__ = ["ResNetMemoryBank", "BottleMotionTracker", "SpatioTemporalVAD", "FrameDifferenceDetector", "OpticalFlowMotionAnomalyDetector"]
 

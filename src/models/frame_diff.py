@@ -247,3 +247,105 @@ class FrameDifferenceDetector:
     def reset(self):
         """Khởi tạo lại trạng thái của detector."""
         self.prev_gray = None
+
+
+class OpticalFlowMotionAnomalyDetector:
+    """Create a motion anomaly map from optical-flow residuals.
+
+    Pipeline: optical flow -> magnitude ``F_t`` ->
+    ``R_t = |F_t - F_normal|`` -> motion anomaly map.
+    """
+
+    def __init__(
+        self,
+        pyr_scale: float = 0.5,
+        levels: int = 3,
+        winsize: int = 15,
+        iterations: int = 3,
+        poly_n: int = 5,
+        poly_sigma: float = 1.2,
+        flags: int = 0,
+        anomaly_threshold: float = 1.0,
+        blur_ksize: int = 3,
+    ):
+        self.flow_params = {
+            "pyr_scale": pyr_scale, "levels": levels, "winsize": winsize,
+            "iterations": iterations, "poly_n": poly_n,
+            "poly_sigma": poly_sigma, "flags": flags,
+        }
+        self.anomaly_threshold = anomaly_threshold
+        self.blur_ksize = blur_ksize
+        self.normal_flow_magnitude: Optional[np.ndarray] = None
+        self.prev_gray: Optional[np.ndarray] = None
+
+    def preprocess_frame(self, frame: np.ndarray) -> np.ndarray:
+        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY) if frame.ndim == 3 else frame.copy()
+        if self.blur_ksize > 1 and self.blur_ksize % 2 == 1:
+            gray = cv2.GaussianBlur(gray, (self.blur_ksize, self.blur_ksize), 0)
+        return gray
+
+    def compute_flow_magnitude(self, frame_curr: np.ndarray, frame_prev: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+        """Return dense flow ``(dx, dy)`` and its magnitude map ``F_t``."""
+        curr_gray = self.preprocess_frame(frame_curr)
+        prev_gray = self.preprocess_frame(frame_prev)
+        if curr_gray.shape != prev_gray.shape:
+            raise ValueError("frame_curr and frame_prev must have the same spatial shape")
+        flow = cv2.calcOpticalFlowFarneback(prev_gray, curr_gray, None, **self.flow_params)
+        return flow, cv2.magnitude(flow[..., 0], flow[..., 1]).astype(np.float32)
+
+    def fit_normal_flow(self, normal_frame_pairs: List[Tuple[np.ndarray, np.ndarray]]) -> np.ndarray:
+        """Learn ``F_normal`` as the pixel-wise median magnitude from normal video."""
+        if not normal_frame_pairs:
+            raise ValueError("normal_frame_pairs must contain at least one frame pair")
+        magnitudes = [self.compute_flow_magnitude(curr, prev)[1] for curr, prev in normal_frame_pairs]
+        if any(item.shape != magnitudes[0].shape for item in magnitudes):
+            raise ValueError("all normal frame pairs must have the same spatial shape")
+        self.normal_flow_magnitude = np.median(np.stack(magnitudes), axis=0).astype(np.float32)
+        return self.normal_flow_magnitude.copy()
+
+    def set_normal_flow_magnitude(self, normal_flow_magnitude: np.ndarray) -> None:
+        """Set an externally computed, per-pixel ``F_normal`` template."""
+        if normal_flow_magnitude.ndim != 2:
+            raise ValueError("normal_flow_magnitude must be a 2-D magnitude map")
+        self.normal_flow_magnitude = normal_flow_magnitude.astype(np.float32, copy=True)
+
+    def process_pair(self, frame_curr: np.ndarray, frame_prev: np.ndarray, normal_flow_magnitude: Optional[np.ndarray] = None) -> Dict[str, Any]:
+        """Compute residual ``R_t = |F_t - F_normal|`` and its anomaly map."""
+        flow, flow_magnitude = self.compute_flow_magnitude(frame_curr, frame_prev)
+        reference = normal_flow_magnitude if normal_flow_magnitude is not None else self.normal_flow_magnitude
+        if reference is None:
+            reference = np.zeros_like(flow_magnitude)
+        if reference.shape != flow_magnitude.shape:
+            raise ValueError("normal_flow_magnitude shape must match the input frame shape")
+        reference = reference.astype(np.float32, copy=False)
+        motion_residual = np.abs(flow_magnitude - reference)
+        motion_anomaly_mask = (motion_residual >= self.anomaly_threshold).astype(np.uint8) * 255
+        motion_anomaly_map = cv2.normalize(motion_residual, None, 0, 255, cv2.NORM_MINMAX, dtype=cv2.CV_8U)
+        return {
+            "flow": flow,
+            "flow_magnitude": flow_magnitude,
+            "normal_flow_magnitude": reference.copy(),
+            "motion_residual": motion_residual,
+            "motion_anomaly_map": motion_anomaly_map,
+            "motion_anomaly_mask": motion_anomaly_mask,
+            "metrics": {
+                "mean_flow_magnitude": float(np.mean(flow_magnitude)),
+                "mean_motion_residual": float(np.mean(motion_residual)),
+                "max_motion_residual": float(np.max(motion_residual)),
+                "anomaly_pixel_count": int(np.count_nonzero(motion_anomaly_mask)),
+            },
+        }
+
+    def process_frame(self, frame: np.ndarray) -> Optional[Dict[str, Any]]:
+        """Streaming counterpart of :meth:`process_pair`."""
+        gray = self.preprocess_frame(frame)
+        if self.prev_gray is None:
+            self.prev_gray = gray
+            return None
+        result = self.process_pair(frame, self.prev_gray)
+        self.prev_gray = gray
+        return result
+
+    def reset(self) -> None:
+        """Clear the streaming state while retaining the normal-flow template."""
+        self.prev_gray = None
