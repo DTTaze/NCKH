@@ -31,6 +31,18 @@ def find_crop_config_for_video(
     category_name = video_path.parent.name
     crop_root = Path(crop_root)
 
+    if not crop_root.exists():
+        for candidate in [
+            Path.cwd() / crop_root,
+            Path.cwd().parent / crop_root,
+            Path(__file__).resolve().parent.parent.parent / crop_root,
+            video_path.parent.parent.parent / "data" / "crop_regions",
+            video_path.parent.parent / "data" / "crop_regions",
+        ]:
+            if candidate.exists():
+                crop_root = candidate
+                break
+
     # 1. Kiểm tra thư mục cùng tên category trước (ví dụ data/crop_regions/shadow_bubble/crop_regions.json)
     category_crop_file = crop_root / category_name / "crop_regions.json"
     if category_crop_file.exists():
@@ -127,6 +139,7 @@ def crop_registered_frame(
 def read_registered_frames(
     video_path: Union[str, Path],
     crop_config_path: Optional[Union[str, Path]] = None,
+    crop_root: Union[str, Path] = "data/crop_regions",
     max_frames: int = 0,
     target_size: Optional[Tuple[int, int]] = (360, 720),
     start_frame: int = 0,
@@ -138,6 +151,7 @@ def read_registered_frames(
     Args:
         video_path: Đường dẫn video
         crop_config_path: Đường dẫn cụ thể tới crop_regions.json (nếu có)
+        crop_root: Thư mục chứa cấu hình crop_regions
         max_frames: Số lượng frame tối đa cần lấy (0 = toàn bộ video)
         target_size: (width, height) chuẩn hóa không gian
         start_frame: Frame bắt đầu đọc (bỏ qua frame rung lắc ban đầu)
@@ -147,7 +161,7 @@ def read_registered_frames(
         (frames, metadata): Danh sách các frame np.ndarray và metadata video.
     """
     video_path = Path(video_path)
-    roi = load_crop_region(video_path, crop_config_path=crop_config_path)
+    roi = load_crop_region(video_path, crop_config_path=crop_config_path, crop_root=crop_root)
 
     cap = cv2.VideoCapture(str(video_path))
     if not cap.isOpened():

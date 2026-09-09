@@ -90,6 +90,7 @@ def run_evaluation(
         try:
             frames, roi_info = read_registered_frames(
                 video_path=video_path,
+                crop_root=crop_root,
                 max_frames=max_frames,
                 start_frame=15,
                 frame_step=frame_step,
