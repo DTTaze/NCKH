@@ -5,8 +5,12 @@ Dataset classes cho mô hình phát hiện bất thường ảnh tĩnh và video
 import os
 import glob
 import cv2
-import torch
-from torch.utils.data import Dataset
+try:
+    import torch
+    from torch.utils.data import Dataset
+except ImportError:
+    torch = None
+    Dataset = object
 from PIL import Image
 
 class WaterBottleDataset(Dataset):

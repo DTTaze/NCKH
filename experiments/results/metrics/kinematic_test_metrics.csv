@@ -1,0 +1,18 @@
+video_id,file_name,case_id,lighting,object_type,ground_truth,y_true,y_pred,pred_label,score,cand_x,cand_y,cand_w,cand_h,confirmed_tracks,rejected_bubbles,rejected_glares
+VID_CASE_1_005,IMG_0713.MOV,case_1,ambient,"plastic, nylon, black_sphere",anomaly,1,1,ABNORMAL,0.92,134,260,19,11,13,40,3
+VID_CASE_1_006,IMG_0715.MOV,case_1,ambient,"plastic, nylon, black_sphere",anomaly,1,1,ABNORMAL,0.92,138,598,20,16,33,105,12
+VID_CASE_1_007,IMG_0716.MOV,case_1,ambient,"plastic, nylon, black_sphere",anomaly,1,1,ABNORMAL,0.98,71,264,19,9,9,17,4
+VID_CASE_1_008,IMG_0717.MOV,case_1,ambient,"plastic, nylon, black_sphere",anomaly,1,1,ABNORMAL,0.99,258,121,16,16,12,47,5
+VID_CASE_1_009,IMG_0719.MOV,case_1,ambient,"plastic, nylon, black_sphere",anomaly,1,1,ABNORMAL,0.86,138,413,24,11,19,24,15
+VID_CASE_1_010,IMG_0720.MOV,case_1,ambient,"plastic, nylon, black_sphere",anomaly,1,1,ABNORMAL,0.9,189,138,21,11,12,20,1
+VID_CASE_2_012,IMG_0724.MOV,case_2,ambient,"paper, glass, sphere",anomaly,1,1,ABNORMAL,0.99,204,400,32,28,15,18,0
+VID_CASE_2_013,IMG_0725.MOV,case_2,ambient,"paper, glass, sphere",anomaly,1,1,ABNORMAL,0.85,97,162,42,14,11,10,0
+VID_CASE_3_1_018,IMG_0732.MOV,case_3_1,backlight,none,normal,0,0,NORMAL,0.05,0,0,0,0,0,0,0
+VID_CASE_3_2_021,IMG_0735.MOV,case_3_2,reflection,none,normal,0,0,NORMAL,0.05,0,0,0,0,0,0,0
+VID_CASE_4_024,IMG_0738.MOV,case_4,ambient,shadow_bubble,normal,0,1,ABNORMAL,0.83,143,256,14,9,29,154,0
+VID_CASE_5_1_027,IMG_0742.MOV,case_5_1,ambient,paper,anomaly,1,1,ABNORMAL,0.85,253,603,89,88,57,74,0
+VID_CASE_5_1_028,IMG_0743.MOV,case_5_1,ambient,paper,anomaly,1,1,ABNORMAL,0.88,46,109,26,15,14,58,7
+VID_CASE_5_1_029,IMG_0744.MOV,case_5_1,ambient,paper,anomaly,1,1,ABNORMAL,0.83,18,72,76,56,13,24,0
+VID_CASE_5_2_032,IMG_0752.MOV,case_5_2,ambient,plastic,anomaly,1,1,ABNORMAL,0.84,112,595,30,12,3,4,0
+VID_CASE_5_2_033,IMG_0755.MOV,case_5_2,ambient,plastic,anomaly,1,1,ABNORMAL,0.81,97,72,38,4,6,13,0
+VID_CASE_5_2_034,IMG_0757.MOV,case_5_2,ambient,plastic,anomaly,1,1,ABNORMAL,0.9,100,471,12,7,2,3,0

@@ -36,6 +36,7 @@ data/raw/video/
 experiments/checkpoints/*.pth
 experiments/checkpoints/*.pt
 experiments/checkpoints/*.onnx
+dataset/
 
 # IDE & OS
 .vscode/

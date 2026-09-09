@@ -1,0 +1,54 @@
+{
+  "pipeline_config": {
+    "target_size": [
+      360,
+      720
+    ],
+    "anomaly_threshold": 2.858,
+    "residual_mode": "magnitude",
+    "ignore_top_ratio": 0.08,
+    "ignore_border_ratio": 0.05,
+    "max_frames_analyzed": 90,
+    "baseline_stats": {
+      "mean": 0.3193908929824829,
+      "std": 0.8462285399436951,
+      "p95": 1.8142367601394653,
+      "p99": 4.016700744628906,
+      "recommended_threshold": 2.858
+    }
+  },
+  "normal_video_evaluation": {
+    "video_path": "data/raw/video/normal/shadow_bubble/IMG_0736.MOV",
+    "video_tag": "normal",
+    "total_frames_analyzed": 89,
+    "peak_motion_residual": 57.22507858276367,
+    "mean_motion_residual": 0.253036517440603,
+    "mean_snr": 11.414713531344296,
+    "max_snr": 35.89517042238647,
+    "total_anomaly_frames": 89,
+    "anomaly_frame_ratio": 1.0,
+    "best_frame_index": 25,
+    "preview_image": "experiments\\results\\optical_flow_anomaly\\normal_IMG_0736_best_frame_25.png",
+    "output_video": "experiments\\results\\optical_flow_anomaly\\normal_IMG_0736_anomaly_vis.mp4"
+  },
+  "anomaly_video_evaluation": {
+    "video_path": "data/raw/video/anomaly/single_paper/IMG_0740.MOV",
+    "video_tag": "anomaly",
+    "total_frames_analyzed": 89,
+    "peak_motion_residual": 55.25114059448242,
+    "mean_motion_residual": 1.87171187494578,
+    "mean_snr": 13.879699545115635,
+    "max_snr": 40.71715947826035,
+    "total_anomaly_frames": 89,
+    "anomaly_frame_ratio": 1.0,
+    "best_frame_index": 67,
+    "preview_image": "experiments\\results\\optical_flow_anomaly\\anomaly_IMG_0740_best_frame_67.png",
+    "output_video": "experiments\\results\\optical_flow_anomaly\\anomaly_IMG_0740_anomaly_vis.mp4"
+  },
+  "separation_metrics": {
+    "peak_residual_ratio (anomaly / normal)": 0.966,
+    "mean_snr_difference": 2.465,
+    "anomaly_frame_ratio_anomaly": 1.0,
+    "anomaly_frame_ratio_normal": 1.0
+  }
+}

@@ -11,6 +11,14 @@ except ImportError:
 
 from .motion_tracker import BottleMotionTracker
 from .frame_diff import FrameDifferenceDetector, OpticalFlowMotionAnomalyDetector
+from .optical_flow import OpticalFlowAnomalyDetector
 
-__all__ = ["ResNetMemoryBank", "BottleMotionTracker", "SpatioTemporalVAD", "FrameDifferenceDetector", "OpticalFlowMotionAnomalyDetector"]
+__all__ = [
+    "ResNetMemoryBank",
+    "BottleMotionTracker",
+    "SpatioTemporalVAD",
+    "FrameDifferenceDetector",
+    "OpticalFlowMotionAnomalyDetector",
+    "OpticalFlowAnomalyDetector",
+]
 

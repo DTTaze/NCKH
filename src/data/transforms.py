@@ -2,7 +2,10 @@
 Định nghĩa các phép biến đổi hình ảnh và video augmentation chuẩn hóa.
 """
 
-import torchvision.transforms as T
+try:
+    import torchvision.transforms as T
+except ImportError:
+    T = None
 
 def get_image_transforms(image_size=(224, 224), is_training=False):
     """
