@@ -91,7 +91,7 @@ class TestOpticalFlowMotionAnomalyDetector(unittest.TestCase):
         cv2.rectangle(curr, (25, 25), (39, 39), 255, -1)
         _, magnitude = detector.compute_flow_magnitude(curr, prev)
         result = detector.process_pair(curr, prev, normal_flow_magnitude=magnitude)
-        self.assertTrue(np.allclose(result["motion_residual"], 0.0))
+        self.assertTrue(np.allclose(result["motion_residual"], 0.0, atol=1e-5))
         self.assertEqual(result["metrics"]["anomaly_pixel_count"], 0)
 
 

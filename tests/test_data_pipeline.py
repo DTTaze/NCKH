@@ -2,7 +2,6 @@
 Unit test kiểm thử module dữ liệu và kiến trúc mô hình NCKH.
 """
 
-import os
 import unittest
 
 try:

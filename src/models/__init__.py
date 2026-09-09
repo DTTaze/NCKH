@@ -12,6 +12,7 @@ except ImportError:
 from .motion_tracker import BottleMotionTracker
 from .frame_diff import FrameDifferenceDetector, OpticalFlowMotionAnomalyDetector
 from .optical_flow import OpticalFlowAnomalyDetector
+from .kinematic_detector import KinematicOpticalFlowDetector, CandidateBlob, MotionTrack
 
 __all__ = [
     "ResNetMemoryBank",
@@ -20,5 +21,8 @@ __all__ = [
     "FrameDifferenceDetector",
     "OpticalFlowMotionAnomalyDetector",
     "OpticalFlowAnomalyDetector",
+    "KinematicOpticalFlowDetector",
+    "CandidateBlob",
+    "MotionTrack",
 ]
 

@@ -3,7 +3,6 @@ Pipeline đánh giá mô hình phân loại dị vật (Accuracy, Precision, Rec
 """
 
 import os
-import yaml
 import argparse
 import pandas as pd
 from src.utils.metrics import compute_classification_metrics, compute_auc_score

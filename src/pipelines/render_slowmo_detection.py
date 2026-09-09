@@ -11,7 +11,7 @@ Tính năng:
 import argparse
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple, Any
+from typing import Dict, List, Tuple, Any
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -23,10 +23,9 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 import cv2
-import numpy as np
 
 from src.data.crop_loader import read_registered_frames
-from src.models.kinematic_detector import KinematicOpticalFlowDetector, CandidateBlob, MotionTrack
+from src.models.kinematic_detector import KinematicOpticalFlowDetector, CandidateBlob
 
 
 def render_annotated_slowmo(

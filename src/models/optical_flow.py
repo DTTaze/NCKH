@@ -13,7 +13,7 @@ Pipeline khoa học:
 5. Motion anomaly map & Anomaly Mask
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Dict, List, Optional, Tuple
 import cv2
 import numpy as np
 

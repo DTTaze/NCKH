@@ -9,10 +9,8 @@ Thực thi trên tập kiểm thử (Test Split) hoặc Validation Split:
 """
 
 import argparse
-import os
 import sys
 from pathlib import Path
-from typing import Dict, List
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -24,7 +22,6 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-import numpy as np
 import pandas as pd
 from sklearn.metrics import (
     accuracy_score,

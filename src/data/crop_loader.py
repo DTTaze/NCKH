@@ -6,9 +6,8 @@ cắt vùng chai nước và căn chỉnh (registration) về kích thước chu
 """
 
 import json
-import os
 from pathlib import Path
-from typing import Dict, Generator, List, Optional, Tuple, Union, Any
+from typing import Any, Dict, List, Optional, Tuple, Union
 import cv2
 import numpy as np
 

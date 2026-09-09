@@ -7,9 +7,6 @@ import yaml
 import argparse
 import torch
 import torch.nn as nn
-from torch.utils.data import DataLoader
-from src.data.dataset import VideoClipDataset
-from src.data.transforms import get_video_transforms
 from src.models.spatio_temporal_vad import SpatioTemporalVAD
 from src.utils.logger import setup_logger
 
