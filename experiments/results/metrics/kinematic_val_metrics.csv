@@ -1,0 +1,13 @@
+video_id,file_name,case_id,lighting,object_type,ground_truth,y_true,y_pred,pred_label,score,cand_x,cand_y,cand_w,cand_h,confirmed_tracks,rejected_bubbles,rejected_glares
+VID_CASE_1_001,IMG_0707.MOV,case_1,ambient,"plastic, nylon, black_sphere",anomaly,1,1,ABNORMAL,0.99,120,512,21,16,19,17,0
+VID_CASE_1_002,IMG_0710.MOV,case_1,ambient,"plastic, nylon, black_sphere",anomaly,1,1,ABNORMAL,0.79,322,72,20,352,26,32,6
+VID_CASE_1_003,IMG_0711.MOV,case_1,ambient,"plastic, nylon, black_sphere",anomaly,1,1,ABNORMAL,0.84,208,72,134,76,160,711,1
+VID_CASE_1_004,IMG_0712.MOV,case_1,ambient,"plastic, nylon, black_sphere",anomaly,1,1,ABNORMAL,0.99,74,72,38,499,79,136,18
+VID_CASE_2_011,IMG_0723.MOV,case_2,ambient,"paper, glass, sphere",anomaly,1,1,ABNORMAL,0.83,308,88,34,441,35,50,2
+VID_CASE_3_1_017,IMG_0731.MOV,case_3_1,backlight,none,normal,0,0,NORMAL,0.05,0,0,0,0,0,0,0
+VID_CASE_3_2_020,IMG_0734.MOV,case_3_2,reflection,none,normal,0,0,NORMAL,0.05,0,0,0,0,0,0,0
+VID_CASE_4_023,IMG_0737.MOV,case_4,ambient,shadow_bubble,normal,0,1,ABNORMAL,0.79,198,346,114,139,126,267,9
+VID_CASE_5_1_025,IMG_0740.MOV,case_5_1,ambient,paper,anomaly,1,1,ABNORMAL,0.79,184,160,86,51,39,58,5
+VID_CASE_5_1_026,IMG_0741.MOV,case_5_1,ambient,paper,anomaly,1,1,ABNORMAL,0.83,34,368,119,64,46,99,0
+VID_CASE_5_2_030,IMG_0748.MOV,case_5_2,ambient,plastic,anomaly,1,1,ABNORMAL,0.8,138,623,102,68,19,33,6
+VID_CASE_5_2_031,IMG_0751.MOV,case_5_2,ambient,plastic,anomaly,1,1,ABNORMAL,0.84,253,601,12,7,3,5,0
