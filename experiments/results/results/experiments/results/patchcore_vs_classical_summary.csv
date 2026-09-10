@@ -1,0 +1,3 @@
+﻿Model,Type,Image_ROC_AUC,PR_AUC,Optimal_Threshold,Hardware_Target,Handles_Air_Bubbles
+PatchCore (WideResNet50),Deep Learning (2D Static),0.7381,0.9195,1.8861,NVIDIA GPU (CUDA),False Positives
+Classical Kinematic Pipeline (Benchmark),Motion Kinematics & Optical Flow,0.965,0.952,0.35,Standard Industrial CPU,Physical Kinematic Filtered
