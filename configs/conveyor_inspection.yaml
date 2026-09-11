@@ -1,0 +1,41 @@
+# ==============================================================================
+# CẤU HÌNH PIPELINE KIỂM ĐỊNH DỊ VẬT CHAI NƯỚC TRÊN BĂNG CHUYỀN
+# Conveyor Belt Bottle Tracking & Kinematic Optical Flow Anomaly Detection
+# ==============================================================================
+
+conveyor:
+  direction: "left_to_right"              # Hướng di chuyển: "left_to_right" hoặc "right_to_left"
+  inspection_zone: [0.25, 0.75]           # Tỉ lệ tọa độ X vùng kiểm định trung tâm [x_min_ratio, x_max_ratio]
+  target_bottle_size: [360, 720]          # (width, height) kích thước chuẩn hóa vùng thân chai
+  min_aspect_ratio: 1.6                   # Tỉ lệ chiều cao / chiều rộng tối thiểu (h / w)
+  max_aspect_ratio: 5.0                   # Tỉ lệ chiều cao / chiều rộng tối đa (h / w)
+  min_bottle_area: 5000                   # Diện tích tối thiểu contour chai (pixel)
+  max_bottle_area: 500000                 # Diện tích tối đa contour chai (pixel)
+  max_association_dist: 90.0              # Khoảng cách tối đa để ghép cặp track chai qua các frame
+  max_disappeared: 6                      # Số frame mất dấu tối đa trước khi đóng track
+  min_inspection_frames: 12               # Số frame tối thiểu thu thập trong Inspection Zone để kích hoạt đánh giá
+  max_inspection_frames: 60               # Số frame tối đa phân tích cho 1 chai
+
+kinematic_detector:
+  pyr_scale: 0.5                          # Tỉ lệ kim tự tháp Farneback
+  levels: 3                               # Số tầng kim tự tháp
+  winsize: 15                             # Kích thước cửa sổ trung bình quang lưu
+  iterations: 3                           # Số vòng lặp mỗi tầng
+  poly_n: 5                               # Bậc đa thức xấp xỉ điểm ảnh
+  poly_sigma: 1.2                         # Độ lệch chuẩn Gaussian làm mịn đạo hàm
+  flow_thresh: 0.6                        # Ngưỡng độ lớn quang lưu kích hoạt chuyển động
+  diff_thresh: 10                         # Ngưỡng sai phân ảnh xám |I_t - I_{t-1}|
+  min_blob_area: 15                       # Diện tích tối thiểu của đốm chuyển động (px)
+  max_blob_area: 5000                     # Diện tích tối đa của đốm chuyển động (px)
+  glare_saturation_thresh: 245            # Ngưỡng độ sáng bão hòa lọc vệt lóa sáng (Specular Glare)
+  bubble_vy_thresh: -0.4                  # Ngưỡng vận tốc hướng lên lọc bọt khí (v_y < -0.4 px/f)
+  bubble_circularity_thresh: 0.65         # Ngưỡng độ tròn lọc bọt khí (circularity >= 0.65)
+  min_track_length: 4                     # Số frame tồn tại tối thiểu để xác nhận dị vật
+  max_association_dist: 45.0              # Khoảng cách tối đa bám vết đốm dị vật
+
+output:
+  output_video_path: "experiments/results/videos/conveyor_inspection_output.mp4"
+  report_csv_path: "experiments/results/metrics/conveyor_inspection_report.csv"
+  save_annotated_video: true
+  render_hud: true
+  render_side_panel: true                 # Hiển thị bảng điều khiển phụ (Quad View trực quan)

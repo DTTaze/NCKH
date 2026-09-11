@@ -74,6 +74,11 @@ NCKH/
 ### 3️⃣ Video Anomaly Detection Không - Thời gian (Notebook 04)
 - Áp dụng kiến trúc mạng tích chập 3 chiều **$R(2+1)D-18$** kết hợp Spatial và Temporal Convolutions để phân tích chuỗi chuyển động dị vật liên tục trong video.
 
+### 4️⃣ Kiểm định Dị vật trên Băng chuyền Di chuyển Liên tục (Notebook 05 & Pipeline)
+- **Conveyor Bottle Tracker**: Bắt và bám vết vị trí các chai nước không nhãn mác trên băng chuyền đang chuyển động bằng phân tích năng lượng gradient Sobel-X dọc và sai phân thời gian.
+- **Motion Stabilization & Spatial Registration**: Cắt ROI vùng thân chai và đưa về hệ quy chiếu đồng hành chuẩn hóa ($360 \times 720$), triệt tiêu hoàn toàn vận tốc toàn cục của băng tải ($v_{\text{bottle}} \approx 0$).
+- **Kinematic Optical Flow & Spatio-Temporal Analysis**: Phân tích quang lưu Farneback, bộ lọc bọt khí động học ($v_y < 0$), bộ lọc lóa sáng (Specular Glare) và Centroid Trajectory Tracking để phán quyết `PASSED` (Đạt) hay `DEFECTIVE` (Loại bỏ).
+
 ---
 
 ## 🚀 4. Hướng dẫn Cài đặt & Sử dụng
@@ -89,7 +94,11 @@ pip install -r requirements.txt
 ```
 
 ### Chạy Thực thi Dòng lệnh (CLI Execution)
-- **Bám vết và phân tích động học video dị vật:**
+- **Kiểm định dị vật trên băng chuyền di chuyển liên tục:**
+  ```bash
+  python -m src.pipelines.conveyor_inspection_pipeline --simulate --output experiments/results/videos/conveyor_inspection_demo.mp4
+  ```
+- **Bám vết và phân tích động học video dị vật (Chai đứng yên):**
   ```bash
   python -m src.pipelines.track_motion --config configs/motion_tracking.yaml
   ```
