@@ -1,0 +1,125 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{setspace}
+
+\geometry{top=1.7cm,bottom=1.8cm,left=1.6cm,right=1.6cm,columnsep=0.7cm}
+\setlength{\parindent}{0.45cm}
+\setlength{\parskip}{0pt}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\bfseries\large}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\bfseries\normalsize}{\thesubsection.}{0.5em}{}
+
+\title{\textbf{FOREIGN OBJECT DETECTION IN BOTTLED WATER\\USING COMPUTER VISION}}
+\author{Hoang Thien Bao, Le Trung Kien, Dang Thanh Tai\\
+\small Faculty of Information Technology, Posts and Telecommunications Institute of Technology\\
+\small Email: n23dccn073@student.ptithcm.edu.vn}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The detection of small foreign objects in bottled water is an important problem in product quality control. This study develops an experimental computer vision pipeline that uses a camera to record the motion of objects inside a transparent bottle after rotational motion is applied to the liquid. In the current setup, the bottle is rotated at approximately 3 revolutions per second in order to lift foreign objects from the bottom region and keep them suspended within the observable area of the bottle. A clean, plain white background is placed behind the bottle to reduce visual noise and improve object contrast. The current algorithm is able to distinguish between two main categories: air bubbles and foreign objects, based on visual and motion-related characteristics. Preliminary observations indicate that the proposed approach can detect small moving objects in bottled water. However, a quantitative accuracy evaluation has not yet been conducted. Performance metrics such as accuracy, precision, recall, and F1-score will be added after the labeled dataset and evaluation procedure are completed.
+\end{abstract}
+
+\noindent\textbf{Keywords:} computer vision, foreign object detection, bottled water, air bubbles, image processing, motion detection.
+
+\section{Introduction}
+During the production and bottling of drinking water, foreign materials such as plastic fragments, paper pieces, fibers, small residues, or other particles may accidentally appear in the product. Manual inspection strongly depends on the human operator and is difficult to maintain consistently over long periods of time, especially when the foreign objects are very small or have a color similar to the surrounding liquid.
+
+Computer vision provides a possible solution for automatically analyzing images or videos to identify abnormal objects inside transparent bottles. However, one major difficulty is the presence of air bubbles after the bottle is shaken or rotated. Small bubbles move inside the liquid and can easily be mistaken for foreign objects if the system relies only on motion detection.
+
+A related study by Li et al. proposed a machine vision system for detecting impurities in transparent bottled liquids by combining shape characteristics, frame-difference information, and machine learning to distinguish impurities from bubbles and stains. The overall organization of that paper was also used as a reference for the presentation structure of this report.
+
+\section{Experimental Setup}
+\subsection{System Arrangement}
+The current experimental system consists of a transparent water bottle, a fixed camera, and a plain white background. The background is kept clean and visually uniform in order to minimize unnecessary details in the observation region. A simple background improves object separation and makes motion analysis more stable.
+
+The camera is positioned in front of the bottle and remains fixed during recording. The main observation area focuses on the bottle body, where suspended foreign objects are expected to appear after rotational motion is applied. During data collection, the camera position, camera-to-bottle distance, and lighting conditions are kept as consistent as possible to reduce variation between samples.
+
+\subsection{Generating Motion Inside the Bottle}
+Before the detection stage, the bottle is rotated at approximately 3 revolutions per second. The purpose of this operation is to generate fluid motion that lifts foreign objects that may have settled at the bottom or remained in less visible regions of the bottle. As a result, these objects become suspended within the central observation area.
+
+After the rotation stage, the bottle is stabilized while the camera continues recording the motion of objects inside the water. During this period, foreign objects and air bubbles may coexist in the same scene. Therefore, the algorithm must perform an additional classification step instead of treating every moving region as a foreign object.
+
+\section{Detection Method}
+\subsection{Pre-processing and Region of Interest}
+The recorded video is first restricted to a region of interest covering the main body of the bottle. Areas that may introduce noise, such as the bottle edge, neck, or strongly reflective regions, can be excluded or reduced during processing. The selected frames are then analyzed to locate regions that change over time.
+
+\subsection{Moving Object Detection}
+The main idea is to detect objects that continue moving inside the bottle after the bottle has been stabilized. Small foreign objects may remain in motion for a certain period because of the residual flow of water. The algorithm compares consecutive frames, or frames separated by a predefined temporal interval, to identify candidate moving regions.
+
+After moving regions are detected, relevant features are extracted from each candidate. These features may include area, shape, circularity, and motion trajectory. The extracted information is then used in the classification stage.
+
+\subsection{Distinguishing Air Bubbles from Foreign Objects}
+An important requirement of the system is to avoid classifying air bubbles as foreign objects. The current version of the algorithm is already able to distinguish between these two categories. The classification is based on a combination of shape-related and motion-related characteristics observed across multiple frames.
+
+Air bubbles are often more circular and may exhibit motion patterns that differ from those of irregular foreign materials. In contrast, objects such as plastic fragments, paper pieces, fibers, or small residues usually have more irregular boundaries or maintain different geometric characteristics while moving. Combining multiple features helps reduce false detections caused only by small size or low contrast.
+
+\section{Preliminary Results}
+Based on the current experimental videos, the system is able to detect moving regions inside the bottle and perform an initial separation between air bubbles and foreign objects. This is an important preliminary result because bubbles are one of the most common sources of interference after the bottle rotation stage.
+
+At the current stage, the study mainly focuses on building the data collection process, defining the observation region, and developing the detection algorithm. The existing experiments are primarily qualitative. The detected results are visually inspected to verify whether the marked regions correspond to actual foreign objects or bubbles.
+
+\begin{table}[H]
+\centering
+\caption{Current implementation status}
+\begin{tabular}{p{0.48\columnwidth} p{0.40\columnwidth}}
+\toprule
+\textbf{Task} & \textbf{Status} \\
+\midrule
+Camera and white-background setup & Completed \\
+Bottle rotation at approximately 3 rev/s & Completed \\
+Moving-region detection & Completed \\
+Bubble and foreign-object separation & Initial implementation completed \\
+Quantitative accuracy evaluation & Not yet conducted \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Planned Accuracy Evaluation}
+A formal accuracy evaluation has not yet been performed. In the next stage, the dataset will be labeled at the video or object level to create reliable ground-truth data for evaluation.
+
+The planned evaluation metrics include:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+    \item \textbf{Accuracy}: the proportion of correct predictions among all evaluated samples;
+    \item \textbf{Precision}: the reliability of a prediction when the system classifies an object as a foreign object;
+    \item \textbf{Recall}: the ability of the system to detect actual foreign objects present in the video;
+    \item \textbf{F1-score}: a balanced measure combining precision and recall;
+    \item the false-positive rate for bubbles and the miss rate for foreign objects.
+\end{itemize}
+
+The performance may also be evaluated separately for different object types, such as plastic fragments, paper pieces, thin fibers, transparent objects, or very small particles. This evaluation can help identify the cases in which the algorithm remains unstable.
+
+\section{Current Limitations}
+The current system still depends on relatively stable recording conditions. Light reflections on the bottle surface, the bottle edge, the bottle neck, or extremely small objects may reduce detection quality. In addition, the current number of experimental samples is not yet large enough to make a reliable conclusion about the accuracy and generalization ability of the algorithm.
+
+Another limitation involves transparent objects or materials with low contrast relative to the surrounding water. These cases require additional data and may also require a stronger use of temporal motion information to improve detection reliability.
+
+\section{Conclusion}
+This study has developed an initial experimental procedure for detecting foreign objects in bottled water using computer vision. The bottle is rotated at approximately 3 revolutions per second to keep foreign objects suspended within the observable region. A fixed camera and a clean white background are used to provide more stable imaging conditions. The current algorithm is able to detect moving objects and distinguish air bubbles from foreign objects at an initial stage.
+
+In future work, the dataset will be expanded and labeled systematically, followed by quantitative evaluation using accuracy, precision, recall, and F1-score. Difficult cases, including very small objects, transparent objects, and objects close to the bottle boundary, will also be evaluated separately in order to identify the limitations of the system and further improve the algorithm.
+
+\begin{thebibliography}{9}
+\bibitem{li2018}
+X. Li, T. Qiao, Y. Pang, H. Zhang, and G. Yan,
+``A new machine vision real-time detection system for liquid impurities based on dynamic morphological characteristic analysis and machine learning,''
+\textit{Measurement}, vol. 124, pp. 130--137, 2018.
+\end{thebibliography}
+
+\end{document}
