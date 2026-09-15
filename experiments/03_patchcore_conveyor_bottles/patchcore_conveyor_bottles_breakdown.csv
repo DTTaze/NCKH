@@ -1,0 +1,7 @@
+Loại Dị Vật / Đối Tượng,Số Mẫu,Điểm Dị Thường TB,Số Mẫu Nhận Diện Đúng,Tỷ Lệ Nhận Diện (%),Tiêu Chí
+normal,1,2.064 ± nan,1,100.0%,Tỷ lệ Nhận diện Đúng Normal (Specificity)
+paper,2,2.861 ± 0.050,2,100.0%,Tỷ lệ Phát hiện Dị vật (Recall)
+plastic_piece,2,3.338 ± 0.122,2,100.0%,Tỷ lệ Phát hiện Dị vật (Recall)
+same_color_plastic_piece,1,2.963 ± nan,1,100.0%,Tỷ lệ Phát hiện Dị vật (Recall)
+thread,2,2.587 ± 0.005,2,100.0%,Tỷ lệ Phát hiện Dị vật (Recall)
+thread_and_paper,2,2.990 ± 0.174,2,100.0%,Tỷ lệ Phát hiện Dị vật (Recall)
