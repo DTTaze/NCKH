@@ -28,16 +28,15 @@ wheels/
 */.ipynb_checkpoints/*
 
 # Dữ liệu dung lượng lớn (Dataset files & weights)
-data/raw/*.zip
-data/raw/*.MOV
-data/raw/*.mp4
-data/raw/picture/
-data/raw/video/
+*.MOV
+*.mp4
+data/conveyor_belt/raw/
+data/stationary_swirl/raw/*.MOV
+data/stationary_swirl/splits/
+dataset
 experiments/checkpoints/*.pth
 experiments/checkpoints/*.pt
 experiments/checkpoints/*.onnx
-dataset/
-data/conveyor belt
 
 # IDE & OS
 .vscode/

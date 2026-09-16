@@ -254,6 +254,14 @@ def batch_process(
 
 if __name__ == "__main__":
     base_dir = r"d:/PARA Method/Project/NCKH"
-    data_root = os.path.join(base_dir, "data/conveyor belt")
-    output_dir = os.path.join(base_dir, "data/processed/conveyor belt")
+    # Ưu tiên cấu trúc chuẩn data/conveyor_belt/raw, fallback sang các đường dẫn khác
+    candidate_data_roots = [
+        os.path.join(base_dir, "data/conveyor_belt/raw"),
+        os.path.join(base_dir, "data/raw/conveyor_belt"),
+        os.path.join(base_dir, "data/conveyor_belt"),
+        os.path.join(base_dir, "data/conveyor-belt"),
+        os.path.join(base_dir, "data/conveyor belt"),
+    ]
+    data_root = next((p for p in candidate_data_roots if os.path.exists(p)), candidate_data_roots[0])
+    output_dir = os.path.join(base_dir, "data/conveyor_belt/processed")
     batch_process(data_root, output_dir=output_dir, output_size=512, use_outer_circle=True)

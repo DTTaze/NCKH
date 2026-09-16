@@ -30,9 +30,9 @@ if hasattr(sys.stderr, "reconfigure"):
 
 
 def create_dataset_splits(
-    metadata_path: str = "data/raw/video/metadata.csv",
-    output_dir: str = "dataset",
-    raw_video_dir: str = "data/raw/video",
+    metadata_path: str = "data/stationary_swirl/raw/metadata.csv",
+    output_dir: str = "data/stationary_swirl/splits",
+    raw_video_dir: str = "data/stationary_swirl/raw",
     use_hardlink: bool = True,
 ) -> pd.DataFrame:
     metadata_path = Path(metadata_path)
@@ -40,7 +40,20 @@ def create_dataset_splits(
     raw_video_dir = Path(raw_video_dir)
 
     if not metadata_path.exists():
-        raise FileNotFoundError(f"Không tìm thấy metadata tại {metadata_path}")
+        for cand_meta in [
+            Path("data/raw/video/metadata.csv"),
+            Path("data/stationary_swirl/raw/metadata.csv"),
+        ]:
+            if cand_meta.exists():
+                metadata_path = cand_meta
+                break
+        if not metadata_path.exists():
+            raise FileNotFoundError(f"Không tìm thấy metadata tại {metadata_path}")
+
+    if not raw_video_dir.exists():
+        cand_raw = Path("data/raw/video")
+        if cand_raw.exists():
+            raw_video_dir = cand_raw
 
     df = pd.read_csv(metadata_path)
 
@@ -136,11 +149,18 @@ def create_dataset_splits(
     metadata_out_path = output_dir / "split_metadata.csv"
     df.to_csv(metadata_out_path, index=False, encoding="utf-8")
 
+    # Lưu bản sao tập trung trong data/annotations/
+    annotations_split_path = Path("data/annotations/split_metadata.csv")
+    if annotations_split_path.parent.exists():
+        df.to_csv(annotations_split_path, index=False, encoding="utf-8")
+
     print("=== HOÀN TẤT PHÂN CHIA TẬP DỮ LIỆU ===")
     print(f"Tổng số videos: {len(df)}")
     print("Thống kê số lượng file theo split và nhãn:")
     print(pd.crosstab(df["split"], df["folder_label"], margins=True))
     print(f"\nMetadata đã lưu tại: {metadata_out_path}")
+    if annotations_split_path.exists():
+        print(f"Metadata tập trung tại: {annotations_split_path}")
 
     return df
 

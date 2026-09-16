@@ -389,13 +389,13 @@ def main():
     parser.add_argument(
         "--normal_video",
         type=str,
-        default="data/raw/video/normal/clean_backlight/IMG_0728.MOV",
+        default="data/stationary_swirl/raw/normal/clean_backlight/IMG_0728.MOV",
         help="Đường dẫn video chai chuẩn (Normal)",
     )
     parser.add_argument(
         "--anomaly_video",
         type=str,
-        default="data/raw/video/anomaly/single_plastic/IMG_0748.MOV",
+        default="data/stationary_swirl/raw/anomaly/single_plastic/IMG_0748.MOV",
         help="Đường dẫn video chai có dị vật (Anomaly)",
     )
     parser.add_argument("--threshold", type=int, default=15, help="Ngưỡng nhị phân hóa diff")

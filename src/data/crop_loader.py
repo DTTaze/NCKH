@@ -14,14 +14,14 @@ import numpy as np
 
 def find_crop_config_for_video(
     video_path: Union[str, Path],
-    crop_root: Union[str, Path] = "data/crop_regions"
+    crop_root: Union[str, Path] = "data/stationary_swirl/annotations/crop_regions"
 ) -> Tuple[Optional[Path], Optional[Dict[str, Any]]]:
     """
     Tự động tìm kiếm file crop_regions.json phù hợp với video_path.
     
     Args:
-        video_path: Đường dẫn tới video (ví dụ: data/raw/video/normal/shadow_bubble/IMG_0736.MOV)
-        crop_root: Thư mục chứa các cấu hình crop (mặc định data/crop_regions)
+        video_path: Đường dẫn tới video (ví dụ: data/stationary_swirl/raw/normal/shadow_bubble/IMG_0736.MOV)
+        crop_root: Thư mục chứa các cấu hình crop (mặc định data/stationary_swirl/annotations/crop_regions)
 
     Returns:
         Tuple (path_to_json, roi_dict) nếu tìm thấy, ngược lại (None, None).
@@ -33,11 +33,15 @@ def find_crop_config_for_video(
 
     if not crop_root.exists():
         for candidate in [
+            Path(crop_root),
             Path.cwd() / crop_root,
             Path.cwd().parent / crop_root,
             Path(__file__).resolve().parent.parent.parent / crop_root,
-            video_path.parent.parent.parent / "data" / "crop_regions",
-            video_path.parent.parent / "data" / "crop_regions",
+            Path("data/stationary_swirl/annotations/crop_regions"),
+            video_path.parent.parent.parent / "annotations" / "crop_regions",
+            video_path.parent.parent / "annotations" / "crop_regions",
+            Path("data/annotations/crop_regions"),
+            Path("data/crop_regions"),
         ]:
             if candidate.exists():
                 crop_root = candidate
@@ -71,7 +75,7 @@ def find_crop_config_for_video(
 def load_crop_region(
     video_path: Union[str, Path],
     crop_config_path: Optional[Union[str, Path]] = None,
-    crop_root: Union[str, Path] = "data/crop_regions"
+    crop_root: Union[str, Path] = "data/stationary_swirl/annotations/crop_regions"
 ) -> Dict[str, Any]:
     """
     Nạp ROI dict cho video cụ thể.
@@ -139,7 +143,7 @@ def crop_registered_frame(
 def read_registered_frames(
     video_path: Union[str, Path],
     crop_config_path: Optional[Union[str, Path]] = None,
-    crop_root: Union[str, Path] = "data/crop_regions",
+    crop_root: Union[str, Path] = "data/stationary_swirl/annotations/crop_regions",
     max_frames: int = 0,
     target_size: Optional[Tuple[int, int]] = (360, 720),
     start_frame: int = 0,

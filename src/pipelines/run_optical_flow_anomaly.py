@@ -217,12 +217,12 @@ def main():
     )
     parser.add_argument(
         "--normal-video",
-        default="data/raw/video/normal/shadow_bubble/IMG_0736.MOV",
+        default="data/stationary_swirl/raw/normal/shadow_bubble/IMG_0736.MOV",
         help="Đường dẫn video bình thường để học template F_normal",
     )
     parser.add_argument(
         "--anomaly-video",
-        default="data/raw/video/anomaly/single_paper/IMG_0740.MOV",
+        default="data/stationary_swirl/raw/anomaly/single_paper/IMG_0740.MOV",
         help="Đường dẫn video chứa dị vật để kiểm tra",
     )
     parser.add_argument(

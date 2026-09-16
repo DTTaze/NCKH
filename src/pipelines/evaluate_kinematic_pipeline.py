@@ -38,15 +38,19 @@ from src.models.kinematic_detector import KinematicOpticalFlowDetector
 
 def run_evaluation(
     split: str = "test",
-    split_metadata_path: str = "dataset/split_metadata.csv",
-    crop_root: str = "data/crop_regions",
+    split_metadata_path: str = "data/stationary_swirl/splits/split_metadata.csv",
+    crop_root: str = "data/stationary_swirl/annotations/crop_regions",
     max_frames: int = 150,
     frame_step: int = 2,
     output_csv: str = "experiments/results/metrics/kinematic_test_metrics.csv",
 ):
     metadata_path = Path(split_metadata_path)
     if not metadata_path.exists():
-        raise FileNotFoundError(f"Không tìm thấy metadata tại {metadata_path}")
+        fallback_path = Path("dataset/split_metadata.csv")
+        if fallback_path.exists():
+            metadata_path = fallback_path
+        else:
+            raise FileNotFoundError(f"Không tìm thấy metadata tại {metadata_path}")
 
     df = pd.read_csv(metadata_path)
     split_df = df[df["split"] == split].copy().reset_index(drop=True)
