@@ -52,7 +52,7 @@ def put_header(
 ) -> np.ndarray:
     """Thêm thanh tiêu đề hiển thị tên bước pipeline."""
     out = image.copy()
-    h, w = out.shape[:2]
+    _, w = out.shape[:2]
     bar_h = 32
     # Vẽ nền banner mờ phía trên
     overlay = out.copy()
@@ -127,7 +127,7 @@ def run_pipeline_on_video(
 ) -> Dict[str, Any]:
     """Chạy toàn bộ pipeline trên một video."""
     print(f"\n[Pipeline] Đang nạp Registered frames cho {video_tag}: {video_path}")
-    frames, meta = read_registered_frames(
+    frames, _ = read_registered_frames(
         video_path=video_path,
         crop_config_path=crop_config_path,
         max_frames=max_frames,
@@ -137,13 +137,11 @@ def run_pipeline_on_video(
 
     video_writer = None
     output_video_path = output_dir / f"{video_tag}_{Path(video_path).stem}_anomaly_vis.mp4"
-    quad_shape = None
 
     frame_metrics: List[Dict[str, Any]] = []
     max_residual_val = -1.0
     best_quad = None
     best_frame_idx = -1
-    best_result = None
 
     for idx in range(1, len(frames)):
         curr = frames[idx]
@@ -169,7 +167,6 @@ def run_pipeline_on_video(
             max_residual_val = m["max_motion_residual"]
             best_quad = quad
             best_frame_idx = idx
-            best_result = res
 
         if save_video:
             if video_writer is None:
@@ -316,7 +313,7 @@ def main():
 
     # Bước 2: Nạp video bình thường để học F_normal
     print("\n[Bước 1/4] Nạp video bình thường và học mẫu chuẩn F_normal...")
-    normal_frames, normal_meta = read_registered_frames(
+    normal_frames, _ = read_registered_frames(
         video_path=args.normal_video,
         crop_config_path=args.normal_crop_json,
         max_frames=args.max_frames,

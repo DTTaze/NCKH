@@ -3,7 +3,6 @@ Mô hình Deep Learning Video Anomaly Detection (Spatio-Temporal VAD).
 Sử dụng kiến trúc 3D ResNet / R(2+1)D trích xuất đặc trưng không-thời gian từ clip video.
 """
 
-import torch
 import torch.nn as nn
 import torchvision.models.video as video_models
 

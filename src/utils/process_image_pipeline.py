@@ -1,6 +1,7 @@
+import os
+from typing import Optional
 import cv2
 import numpy as np
-import os
 from scipy.ndimage import uniform_filter1d
 
 
@@ -92,7 +93,7 @@ def detect_bottle_outer_circle(
     Returns:
         (cx, cy, radius) in **original** image coordinates.
     """
-    h, w = img.shape[:2]
+    _, w = img.shape[:2]
     cx, cy = detect_bottle_center(img, detection_scale)
     # The full red halo outer radius is ~39.7% of image width (1700px on 4284px width)
     radius = int(round(w * 0.397))
@@ -196,7 +197,7 @@ def process_image(
 
 def batch_process(
     data_root: str,
-    output_dir: str = None,
+    output_dir: Optional[str] = None,
     output_size: int = 512,
     detection_scale: float = 0.15,
     use_outer_circle: bool = True,

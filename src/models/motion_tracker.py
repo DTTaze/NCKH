@@ -45,7 +45,7 @@ class BottleMotionTracker:
                 pyr_scale=0.5, levels=3, winsize=15,
                 iterations=3, poly_n=5, poly_sigma=1.2, flags=0
             )
-            mag, ang = cv2.cartToPolar(flow[..., 0], flow[..., 1])
+            mag, _ = cv2.cartToPolar(flow[..., 0], flow[..., 1])
             speed_flow = np.mean(mag)
 
         self.prev_gray = gray

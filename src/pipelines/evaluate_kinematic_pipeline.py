@@ -79,7 +79,7 @@ def run_evaluation(
     y_pred = []
     scores = []
 
-    for idx, row in split_df.iterrows():
+    for _, row in split_df.iterrows():
         video_filename = row["file_name"]
         ground_truth_label = row["label"]  # 'normal' hoặc 'anomaly'
         case_id = row["case_id"]
@@ -92,7 +92,7 @@ def run_evaluation(
 
         # Đọc chuỗi frames đã đăng ký không gian qua crop_regions
         try:
-            frames, roi_info = read_registered_frames(
+            frames, _ = read_registered_frames(
                 video_path=video_path,
                 crop_root=crop_root,
                 max_frames=max_frames,

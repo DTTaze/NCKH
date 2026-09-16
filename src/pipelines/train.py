@@ -5,13 +5,25 @@ Pipeline huấn luyện mô hình Spatio-Temporal Video Anomaly Detection (3D-CN
 import os
 import yaml
 import argparse
-import torch
-import torch.nn as nn
-from src.models.spatio_temporal_vad import SpatioTemporalVAD
+
+try:
+    import torch
+    import torch.nn as nn
+    from src.models.spatio_temporal_vad import SpatioTemporalVAD
+    TORCH_AVAILABLE = True
+except ImportError:
+    torch = None
+    nn = None
+    SpatioTemporalVAD = None
+    TORCH_AVAILABLE = False
+
 from src.utils.logger import setup_logger
 
 def train_model(config_path="configs/sota_vad_config.yaml"):
     logger = setup_logger(name="TrainVAD")
+    if not TORCH_AVAILABLE:
+        logger.error("PyTorch chưa được cài đặt trong môi trường hiện tại. Vui lòng cài đặt 'torch' và 'torchvision' để huấn luyện.")
+        return
     with open(config_path, "r", encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
 
@@ -27,8 +39,8 @@ def train_model(config_path="configs/sota_vad_config.yaml"):
         pretrained=model_cfg.get("pretrained", True)
     ).to(device)
 
-    criterion = nn.CrossEntropyLoss()
-    optimizer = torch.optim.AdamW(model.parameters(), lr=train_cfg.get("learning_rate", 1e-4))
+    _criterion = nn.CrossEntropyLoss()
+    _optimizer = torch.optim.AdamW(model.parameters(), lr=train_cfg.get("learning_rate", 1e-4))
 
     save_dir = cfg.get("checkpoints", {}).get("save_dir", "experiments/checkpoints")
     os.makedirs(save_dir, exist_ok=True)

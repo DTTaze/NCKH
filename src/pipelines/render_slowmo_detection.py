@@ -11,7 +11,7 @@ Tính năng:
 import argparse
 import sys
 from pathlib import Path
-from typing import Dict, List, Tuple, Any
+from typing import Any, Dict, List
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -47,7 +47,7 @@ def render_annotated_slowmo(
     print(f"         Đích xuất: {output_path}")
 
     # Đọc frames đã registered
-    frames, meta = read_registered_frames(
+    frames, _ = read_registered_frames(
         video_path=video_path,
         max_frames=max_frames,
         start_frame=15,
@@ -76,7 +76,6 @@ def render_annotated_slowmo(
     decision = detector.process_video_frames(frames)
     final_pred = decision["prediction"]
     final_score = decision["score"]
-    best_cand = decision["candidate"]
 
     print(f"         Kết quả: {final_pred} (Score: {final_score:.2f})")
 
@@ -88,9 +87,6 @@ def render_annotated_slowmo(
     out_writer = cv2.VideoWriter(str(output_path), fourcc, slowmo_fps, (w, h))
 
     prev_gray = detector.preprocess_frame(frames[0])
-
-    # Lưu trữ các vết quỹ đạo lịch sử để vẽ trail mượt mà
-    active_trails: Dict[int, List[Tuple[int, int]]] = {}
 
     for i in range(total_frames):
         orig_frame = frames[i].copy()

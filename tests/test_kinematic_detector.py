@@ -27,7 +27,7 @@ class TestKinematicOpticalFlowDetector(unittest.TestCase):
         frame = np.ones((100, 100, 3), dtype=np.uint8) * 128
         curr_gray = self.detector.preprocess_frame(frame)
         prev_gray = curr_gray.copy()
-        candidates, diff, mag, mask = self.detector.extract_candidates(curr_gray, prev_gray)
+        candidates, _, _, mask = self.detector.extract_candidates(curr_gray, prev_gray)
         self.assertEqual(len(candidates), 0)
         self.assertEqual(int(np.sum(mask)), 0)
 
@@ -67,7 +67,7 @@ class TestKinematicOpticalFlowDetector(unittest.TestCase):
         cv2.circle(prev, (60, 65), 6, 220, -1)
         cv2.circle(curr, (60, 55), 6, 220, -1)
 
-        candidates, diff, mag, mask = detector.extract_candidates(curr, prev)
+        candidates, _, _, _ = detector.extract_candidates(curr, prev)
         # Các ứng viên phát hiện nếu là bọt khí sẽ được phân loại BUBBLE
         for cand in candidates:
             if cand.tag == "BUBBLE":

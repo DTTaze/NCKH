@@ -9,9 +9,8 @@ Kiểm tra 5 bước:
 """
 
 import unittest
-import cv2
 import numpy as np
-from src.models.frame_diff import FrameDifferenceDetector, OpticalFlowMotionAnomalyDetector
+from src.models.frame_diff import FrameDifferenceDetector
 
 
 class TestFrameDifferenceDetector(unittest.TestCase):
@@ -73,26 +72,6 @@ class TestFrameDifferenceDetector(unittest.TestCase):
         res1 = self.detector.process_frame(f1)
         self.assertIsNotNone(res1)
         self.assertGreaterEqual(len(res1["candidates"]), 1)
-
-
-class TestOpticalFlowMotionAnomalyDetector(unittest.TestCase):
-    def test_static_frames_have_zero_motion_residual(self):
-        detector = OpticalFlowMotionAnomalyDetector(anomaly_threshold=0.1, blur_ksize=0)
-        frame = np.zeros((64, 64, 3), dtype=np.uint8)
-        result = detector.process_pair(frame, frame)
-        self.assertTrue(np.allclose(result["flow_magnitude"], 0.0))
-        self.assertTrue(np.allclose(result["motion_residual"], 0.0))
-        self.assertEqual(result["metrics"]["anomaly_pixel_count"], 0)
-
-    def test_normal_template_is_subtracted_from_flow_magnitude(self):
-        detector = OpticalFlowMotionAnomalyDetector(anomaly_threshold=0.01, blur_ksize=0)
-        prev = np.zeros((80, 80), dtype=np.uint8)
-        curr = prev.copy()
-        cv2.rectangle(curr, (25, 25), (39, 39), 255, -1)
-        _, magnitude = detector.compute_flow_magnitude(curr, prev)
-        result = detector.process_pair(curr, prev, normal_flow_magnitude=magnitude)
-        self.assertTrue(np.allclose(result["motion_residual"], 0.0, atol=1e-5))
-        self.assertEqual(result["metrics"]["anomaly_pixel_count"], 0)
 
 
 if __name__ == "__main__":

@@ -9,11 +9,9 @@ import tempfile
 import unittest
 from pathlib import Path
 import numpy as np
-import cv2
 
 from src.data.conveyor_simulator import ConveyorSimulator
 from src.models.conveyor_tracker import BottleInspectionStatus, ConveyorBottleTracker
-from src.models.kinematic_detector import KinematicOpticalFlowDetector
 from src.pipelines.conveyor_inspection_pipeline import run_conveyor_inspection_pipeline
 
 

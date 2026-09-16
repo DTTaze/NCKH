@@ -10,7 +10,7 @@ except ImportError:
     SpatioTemporalVAD = None
 
 from .motion_tracker import BottleMotionTracker
-from .frame_diff import FrameDifferenceDetector, OpticalFlowMotionAnomalyDetector
+from .frame_diff import FrameDifferenceDetector
 from .optical_flow import OpticalFlowAnomalyDetector
 from .kinematic_detector import KinematicOpticalFlowDetector, CandidateBlob, MotionTrack
 
@@ -19,10 +19,8 @@ __all__ = [
     "BottleMotionTracker",
     "SpatioTemporalVAD",
     "FrameDifferenceDetector",
-    "OpticalFlowMotionAnomalyDetector",
     "OpticalFlowAnomalyDetector",
     "KinematicOpticalFlowDetector",
     "CandidateBlob",
     "MotionTrack",
 ]
-

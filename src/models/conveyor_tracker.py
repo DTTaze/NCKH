@@ -273,7 +273,7 @@ class ConveyorBottleTracker:
         """
         Cập nhật trạng thái bám vết của các chai trên băng chuyền trong frame hiện tại.
         """
-        h_frame, w_frame = frame.shape[:2]
+        _, w_frame = frame.shape[:2]
         x_zone_start, x_zone_end = self.get_inspection_zone_pixels(w_frame)
 
         if detected_boxes is None:

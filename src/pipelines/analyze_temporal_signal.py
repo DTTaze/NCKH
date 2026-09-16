@@ -325,7 +325,7 @@ def plot_temporal_comparison(
     cand_anom = [r["candidate_count"] for r in anom_records]
     snr_anom = [r["snr"] for r in anom_records]
 
-    fig, axes = plt.subplots(3, 1, figsize=(10, 10), sharex=False, dpi=300)
+    _, axes = plt.subplots(3, 1, figsize=(10, 10), sharex=False, dpi=300)
     plt.subplots_adjust(hspace=0.35)
 
     # Đồ thị 1: Cường độ tín hiệu sai phân thời gian (Temporal Difference Intensity)

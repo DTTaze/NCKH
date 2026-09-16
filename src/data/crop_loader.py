@@ -92,7 +92,7 @@ def load_crop_region(
         if "x" in data and "y" in data:
             return data
 
-    json_file, roi = find_crop_config_for_video(video_path, crop_root=crop_root)
+    _, roi = find_crop_config_for_video(video_path, crop_root=crop_root)
     if roi is not None:
         return roi
 

@@ -5,7 +5,7 @@ Dùng để kiểm thử, đánh giá và minh họa quy trình kiểm định t
 
 import sys
 from pathlib import Path
-from typing import Generator, List, Optional, Tuple, Union
+from typing import List, Optional, Tuple, Union
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -92,7 +92,6 @@ class ConveyorSimulator:
         cap_h = int(bh * 0.08)
         neck_h = int(bh * 0.12)
         neck_w = int(bw * 0.35)
-        body_h = int(bh * 0.72)
         neck_x = (bw - neck_w) // 2
 
         # 1. Vẽ nắp chai (màu xanh dương đặc trưng của nắp chai nước khoáng)

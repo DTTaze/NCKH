@@ -44,3 +44,5 @@ experiments/checkpoints/*.onnx
 .DS_Store
 Thumbs.db
 *.log
+
+.paper/

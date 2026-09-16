@@ -11,7 +11,6 @@ def render_hud_frame(frame, box, centroid, speed_mm_s, frame_idx, trail=None):
     Vẽ bounding box huỳnh quang, vệt chuyển động và bảng điều khiển HUD lên frame.
     """
     canvas = frame.copy()
-    h, w = canvas.shape[:2]
 
     # Vẽ trail
     if trail and len(trail) > 1:
@@ -45,7 +44,7 @@ def plot_trajectory_and_speed(df_trajectory, save_path=None):
     """
     Vẽ biểu đồ phân tích chuyển động chất lượng cao 300 DPI phục vụ bài báo/báo cáo NCKH.
     """
-    fig, axes = plt.subplots(1, 2, figsize=(12, 5), dpi=300)
+    _, axes = plt.subplots(1, 2, figsize=(12, 5), dpi=300)
 
     # Đồ thị 1: Quỹ đạo 2D (X vs Y)
     valid = df_trajectory.dropna(subset=['centroid_x', 'centroid_y'])
