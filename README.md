@@ -32,13 +32,16 @@ NCKH/
 │   ├── report/                  # Báo cáo tổng kết đề tài, bài báo khoa học
 │   └── presentation/            # Slide thuyết trình bảo vệ trước hội đồng
 │
-├── experiments/                 # Quản lý kết quả thực nghiệm
+├── experiments/                 # Quản lý kết quả thực nghiệm chuẩn NCKH
 │   ├── checkpoints/             # Trọng số mô hình đã huấn luyện (.pth, .onnx)
-│   ├── logs/                    # Log huấn luyện & TensorBoard
-│   └── results/                 # Kết quả định lượng & minh họa
-│       ├── metrics/             # Bảng số liệu CSV (baseline_metrics.csv, etc.)
-│       ├── plots/               # Đồ thị quỹ đạo, phân bố vận tốc (300 DPI)
-│       └── videos/              # Video kết quả bám vết có bounding box & HUD
+│   ├── logs/                    # Log huấn luyện & kiểm thử
+│   ├── README.md                # Nhật ký thực nghiệm & Bảng đối sánh Paper
+│   └── results/                 # Kết quả định lượng & trực quan hóa
+│       ├── metrics/             # Bảng số liệu CSV định lượng (Baseline, Kinematics, PatchCore)
+│       ├── plots/               # Đồ thị, ma trận nhầm lẫn chuẩn xuất bản (300 DPI)
+│       ├── kinematics/          # Phân tích Động học & Quang thông (Optical Flow, Temporal Signal)
+│       ├── patchcore/           # Deep Learning Anomaly Detection (Chai tĩnh & Băng chuyền)
+│       └── videos/              # Video demo bám vết & slow-motion inspection
 │
 ├── notebooks/                   # Chuỗi Jupyter Notebooks nghiên cứu
 │   ├── 02_baseline_image_anomaly_detection.ipynb # Mô hình Baseline phân loại ảnh tĩnh
@@ -104,7 +107,7 @@ pip install -r requirements.txt
   ```
 - **Đánh giá kết quả mô hình:**
   ```bash
-  python -m src.pipelines.evaluate --metrics_csv experiments/results/metrics/baseline_metrics.csv
+  python -m src.pipelines.evaluate --metrics_csv experiments/results/metrics/patchcore/baseline_metrics.csv
   ```
 - **Chạy kiểm thử Unit Test:**
   ```bash

@@ -30,6 +30,6 @@ tracking:
   metric_scale: 0.05          # Hệ số chuyển đổi pixel -> mm (tùy thuộc khoảng cách camera)
 
 output:
-  csv_trajectory_path: "experiments/results/metrics/foreign_object_motion_trajectory.csv"
-  summary_metrics_path: "experiments/results/metrics/video_motion_summary.csv"
+  csv_trajectory_path: "experiments/results/metrics/kinematics/foreign_object_motion_trajectory.csv"
+  summary_metrics_path: "experiments/results/metrics/kinematics/video_motion_summary.csv"
   plots_dir: "experiments/results/plots"

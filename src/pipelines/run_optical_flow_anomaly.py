@@ -237,7 +237,7 @@ def main():
     )
     parser.add_argument(
         "--output-dir",
-        default="experiments/results/optical_flow_anomaly",
+        default="experiments/results/kinematics/optical_flow",
         help="Thư mục xuất ảnh và video kết quả",
     )
     parser.add_argument(

@@ -35,7 +35,7 @@ kinematic_detector:
 
 output:
   output_video_path: "experiments/results/videos/conveyor_inspection_output.mp4"
-  report_csv_path: "experiments/results/metrics/conveyor_inspection_report.csv"
+  report_csv_path: "experiments/results/metrics/system/conveyor_inspection_report.csv"
   save_annotated_video: true
   render_hud: true
   render_side_panel: true                 # Hiển thị bảng điều khiển phụ (Quad View trực quan)

@@ -8,7 +8,7 @@ import pandas as pd
 from src.utils.metrics import compute_classification_metrics, compute_auc_score
 from src.utils.logger import setup_logger
 
-def evaluate_model(metrics_csv_path="experiments/results/metrics/baseline_metrics.csv"):
+def evaluate_model(metrics_csv_path="experiments/results/metrics/patchcore/baseline_metrics.csv"):
     logger = setup_logger(name="Evaluation")
     
     if not os.path.exists(metrics_csv_path):
@@ -28,6 +28,6 @@ def evaluate_model(metrics_csv_path="experiments/results/metrics/baseline_metric
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--metrics_csv", type=str, default="experiments/results/metrics/baseline_metrics.csv")
+    parser.add_argument("--metrics_csv", type=str, default="experiments/results/metrics/patchcore/baseline_metrics.csv")
     args = parser.parse_args()
     evaluate_model(args.metrics_csv)

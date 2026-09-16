@@ -64,7 +64,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Preview optical-flow motion anomaly maps")
     parser.add_argument("--normal-video", required=True)
     parser.add_argument("--anomaly-video", required=True)
-    parser.add_argument("--output-dir", default="experiments/results/motion_anomaly_preview")
+    parser.add_argument("--output-dir", default="experiments/results/kinematics/motion_preview")
     parser.add_argument("--frames", type=int, default=45)
     parser.add_argument("--resize-width", type=int, default=640)
     parser.add_argument("--threshold", type=float, default=1.0)

@@ -241,7 +241,7 @@ def run_conveyor_inspection_pipeline(
         "output_video_path", "experiments/results/videos/conveyor_inspection_output.mp4"
     )
     report_csv_path = report_csv_path or out_cfg.get(
-        "report_csv_path", "experiments/results/metrics/conveyor_inspection_report.csv"
+        "report_csv_path", "experiments/results/metrics/system/conveyor_inspection_report.csv"
     )
 
     # 2. Khởi tạo ConveyorBottleTracker & KinematicOpticalFlowDetector

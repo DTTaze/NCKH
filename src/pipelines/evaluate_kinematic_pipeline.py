@@ -42,7 +42,7 @@ def run_evaluation(
     crop_root: str = "data/stationary_swirl/annotations/crop_regions",
     max_frames: int = 150,
     frame_step: int = 2,
-    output_csv: str = "experiments/results/metrics/kinematic_test_metrics.csv",
+    output_csv: str = "experiments/results/metrics/kinematics/kinematic_test_metrics.csv",
 ):
     metadata_path = Path(split_metadata_path)
     if not metadata_path.exists():
@@ -205,7 +205,7 @@ if __name__ == "__main__":
     parser.add_argument("--split", type=str, default="test", choices=["test", "val", "train"])
     parser.add_argument("--max_frames", type=int, default=150)
     parser.add_argument("--frame_step", type=int, default=2)
-    parser.add_argument("--output_csv", type=str, default="experiments/results/metrics/kinematic_test_metrics.csv")
+    parser.add_argument("--output_csv", type=str, default="experiments/results/metrics/kinematics/kinematic_test_metrics.csv")
     args = parser.parse_args()
 
     run_evaluation(

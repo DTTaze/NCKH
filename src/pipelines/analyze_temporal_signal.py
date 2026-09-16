@@ -418,7 +418,7 @@ def main():
     parser.add_argument(
         "--output_dir",
         type=str,
-        default="experiments/results/temporal_signal",
+        default="experiments/results/kinematics/temporal_signal",
         help="Thư mục xuất kết quả",
     )
     args = parser.parse_args()
