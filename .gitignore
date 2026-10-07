@@ -33,7 +33,9 @@ wheels/
 data/conveyor_belt/raw/
 data/stationary_swirl/raw/*.MOV
 data/stationary_swirl/splits/
-dataset
+dataset/
+**/dataset/
+data/nckh_bottle_bottom_dataset/dataset/
 experiments/checkpoints/*.pth
 experiments/checkpoints/*.pt
 experiments/checkpoints/*.onnx

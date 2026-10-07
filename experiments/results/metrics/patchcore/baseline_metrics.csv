@@ -1,2 +1,0 @@
-﻿Model,AUROC,PR_AUC,Best_F1_Score,Accuracy,Sensitivity_Recall_Anomaly,Specificity_Normal,Precision_Anomaly,Optimal_Threshold_F1,Optimal_Threshold_Youden,True_Positives_TP,True_Negatives_TN,False_Positives_FP,False_Negatives_FN,Total_Train_Samples,Total_Test_Samples,Test_Normal_Count,Test_Anomaly_Count
-ResNet-50 MultiScale + MemoryBank (k-NN),1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.012,0.9268,74,3,0,0,9,77,3,74

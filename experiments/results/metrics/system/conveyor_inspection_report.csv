@@ -1,3 +1,0 @@
-bottle_id,first_frame,last_frame,inspection_frames_count,prediction,anomaly_score,defect_bbox_x,defect_bbox_y,defect_bbox_w,defect_bbox_h,confirmed_tracks,rejected_bubbles,rejected_glares
-1,0,100,60,ABNORMAL,0.99,72,72,90,97,20,22,4
-2,60,170,60,ABNORMAL,0.99,70,72,93,97,35,40,13

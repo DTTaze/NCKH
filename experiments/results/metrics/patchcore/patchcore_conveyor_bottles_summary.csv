@@ -1,2 +1,0 @@
-Model_Name,Task,Pretrained_Dataset,Input_Format,ROI_Extraction,Augmentation_Applied,ROC_AUC,PR_AUC,Optimal_Threshold,Accuracy,Precision,Recall,F1_Score,Inference_Speed_FPS
-PatchCore (WideResNet-50-2 Backbone),Conveyor Belt Bottle Bottom Anomaly Detection,ImageNet-1K,"Direct .HEIC Photos (Pure Bottom Disk, No Halo)",Adaptive Inner Bottom Circle (detect_bottle_bottom_circle),"360-deg Rotation, Flips, ColorJitter, Affine, Blur",1.0,1.0,2.5839,1.0,1.0,1.0,1.0,17.79
