@@ -1,0 +1,134 @@
+{
+  "run_id": "phase2_run_02",
+  "primary_pooling": "max",
+  "CV_Reference": {
+    "schema_version": "2.0",
+    "model_name": "CV_Reference",
+    "target_frame_quantile": 0.99,
+    "frame_threshold": 22.258195877075195,
+    "bottle_threshold": 22.504383087158203,
+    "pixel_threshold": 9.784177780151367,
+    "bottle_aggregation": "max",
+    "total_calibration_frames": 425,
+    "inspectable_frames": 425,
+    "uninspectable_frames": 0,
+    "calibration_videos_count": 4,
+    "calibration_bottles_count": 4,
+    "empirical_exceed_count": 4,
+    "empirical_exceed_rate": 0.009411764705882352,
+    "frame_score_min": 4.384189605712891,
+    "frame_score_median": 11.46634292602539,
+    "frame_score_max": 22.595439910888672,
+    "bottle_score_median": 18.53011703491211,
+    "bottle_score_max": 22.595439910888672,
+    "observation_windows": [
+      {
+        "video_id": "2ced4a26fac6",
+        "bottle_id": 1,
+        "frame_count": 133,
+        "start_timestamp_ms": 0.0,
+        "end_timestamp_ms": 2201.67,
+        "duration_ms": 2201.67,
+        "score": 19.560232162475586
+      },
+      {
+        "video_id": "2d3a6f2ad2b8",
+        "bottle_id": 1,
+        "frame_count": 64,
+        "start_timestamp_ms": 283.33,
+        "end_timestamp_ms": 1335.0,
+        "duration_ms": 1051.67,
+        "score": 15.738117218017578
+      },
+      {
+        "video_id": "6987d15a3587",
+        "bottle_id": 1,
+        "frame_count": 110,
+        "start_timestamp_ms": 0.0,
+        "end_timestamp_ms": 1818.33,
+        "duration_ms": 1818.33,
+        "score": 22.595439910888672
+      },
+      {
+        "video_id": "95dd46ceffc3",
+        "bottle_id": 1,
+        "frame_count": 118,
+        "start_timestamp_ms": 0.0,
+        "end_timestamp_ms": 1951.67,
+        "duration_ms": 1951.67,
+        "score": 17.5
+      }
+    ],
+    "provenance_hashes": {
+      "full_config_hash": "d10b6036a9b52bfb210a47a01239fb5e8f8e2baf8fef6f32433424d1c3bc5436",
+      "manifest_hash": "8feaab91cf5a0f5d04d4ec37df47adc62c74ab1dde3edf779a8f2c8c54cd9330",
+      "splits_hash": "259d6f6fbb9e87cfa759ae5c1c5cd31b101d42d51af0448fcceb603b01d467b6"
+    },
+    "warning": "Calibration performed on 4 normal validation videos. Small group sample size cannot guarantee strict 1% false reject bounds on unobserved distributions."
+  },
+  "PaDiM": {
+    "schema_version": "2.0",
+    "model_name": "PaDiM",
+    "target_frame_quantile": 0.99,
+    "frame_threshold": 19.430360794067383,
+    "bottle_threshold": 20.827951431274414,
+    "pixel_threshold": 11.194111824035645,
+    "bottle_aggregation": "max",
+    "total_calibration_frames": 425,
+    "inspectable_frames": 425,
+    "uninspectable_frames": 0,
+    "calibration_videos_count": 4,
+    "calibration_bottles_count": 4,
+    "empirical_exceed_count": 5,
+    "empirical_exceed_rate": 0.011764705882352941,
+    "frame_score_min": 8.221841812133789,
+    "frame_score_median": 11.613027572631836,
+    "frame_score_max": 20.9121150970459,
+    "bottle_score_median": 16.47471809387207,
+    "bottle_score_max": 20.9121150970459,
+    "observation_windows": [
+      {
+        "video_id": "2ced4a26fac6",
+        "bottle_id": 1,
+        "frame_count": 133,
+        "start_timestamp_ms": 0.0,
+        "end_timestamp_ms": 2201.67,
+        "duration_ms": 2201.67,
+        "score": 14.842754364013672
+      },
+      {
+        "video_id": "2d3a6f2ad2b8",
+        "bottle_id": 1,
+        "frame_count": 64,
+        "start_timestamp_ms": 283.33,
+        "end_timestamp_ms": 1335.0,
+        "duration_ms": 1051.67,
+        "score": 13.930310249328613
+      },
+      {
+        "video_id": "6987d15a3587",
+        "bottle_id": 1,
+        "frame_count": 110,
+        "start_timestamp_ms": 0.0,
+        "end_timestamp_ms": 1818.33,
+        "duration_ms": 1818.33,
+        "score": 20.9121150970459
+      },
+      {
+        "video_id": "95dd46ceffc3",
+        "bottle_id": 1,
+        "frame_count": 118,
+        "start_timestamp_ms": 0.0,
+        "end_timestamp_ms": 1951.67,
+        "duration_ms": 1951.67,
+        "score": 18.10668182373047
+      }
+    ],
+    "provenance_hashes": {
+      "full_config_hash": "d10b6036a9b52bfb210a47a01239fb5e8f8e2baf8fef6f32433424d1c3bc5436",
+      "manifest_hash": "8feaab91cf5a0f5d04d4ec37df47adc62c74ab1dde3edf779a8f2c8c54cd9330",
+      "splits_hash": "259d6f6fbb9e87cfa759ae5c1c5cd31b101d42d51af0448fcceb603b01d467b6"
+    },
+    "warning": "Calibration performed on 4 normal validation videos. Small group sample size cannot guarantee strict 1% false reject bounds on unobserved distributions."
+  }
+}

@@ -1,0 +1,7530 @@
+{
+  "video": "plastic_piece/IMG_0810.MOV",
+  "resolution": [
+    3840,
+    2160
+  ],
+  "fps": 59.93401759530792,
+  "total_frames": 545,
+  "skipped_initial_seconds": 2.0,
+  "skipped_initial_frames": 120,
+  "detected_frames": 400,
+  "relative_liquid_margins": {
+    "top_ratio": 0.3327,
+    "bottom_ratio": 0.0,
+    "left_ratio": 0.0246,
+    "right_ratio": 0.0292
+  },
+  "frames": [
+    {
+      "frame_id": 0,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 1,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 2,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 3,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 4,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 5,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 6,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 7,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 8,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 9,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 10,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 11,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 12,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 13,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 14,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 15,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 16,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 17,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 18,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 19,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 20,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 21,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 22,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 23,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 24,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 25,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 26,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 27,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 28,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 29,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 30,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 31,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 32,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 33,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 34,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 35,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 36,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 37,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 38,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 39,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 40,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 41,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 42,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 43,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 44,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 45,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 46,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 47,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 48,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 49,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 50,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 51,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 52,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 53,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 54,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 55,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 56,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 57,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 58,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 59,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 60,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 61,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 62,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 63,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 64,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 65,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 66,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 67,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 68,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 69,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 70,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 71,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 72,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 73,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 74,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 75,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 76,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 77,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 78,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 79,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 80,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 81,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 82,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 83,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 84,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 85,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 86,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 87,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 88,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 89,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 90,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 91,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 92,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 93,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 94,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 95,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 96,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 97,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 98,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 99,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 100,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 101,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 102,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 103,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 104,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 105,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 106,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 107,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 108,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 109,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 110,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 111,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 112,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 113,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 114,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 115,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 116,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 117,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 118,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 119,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null,
+      "skipped": true,
+      "note": "skipped_initial_second"
+    },
+    {
+      "frame_id": 120,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3189,
+        352,
+        3840,
+        1852
+      ],
+      "liquid_bbox": [
+        3205,
+        851,
+        3821,
+        1852
+      ]
+    },
+    {
+      "frame_id": 121,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3182,
+        352,
+        3840,
+        1852
+      ],
+      "liquid_bbox": [
+        3198,
+        851,
+        3821,
+        1852
+      ]
+    },
+    {
+      "frame_id": 122,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3177,
+        352,
+        3840,
+        1852
+      ],
+      "liquid_bbox": [
+        3193,
+        851,
+        3820,
+        1852
+      ]
+    },
+    {
+      "frame_id": 123,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3170,
+        352,
+        3839,
+        1852
+      ],
+      "liquid_bbox": [
+        3186,
+        851,
+        3819,
+        1852
+      ]
+    },
+    {
+      "frame_id": 124,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3164,
+        352,
+        3835,
+        1852
+      ],
+      "liquid_bbox": [
+        3181,
+        851,
+        3816,
+        1852
+      ]
+    },
+    {
+      "frame_id": 125,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3157,
+        352,
+        3831,
+        1852
+      ],
+      "liquid_bbox": [
+        3174,
+        851,
+        3812,
+        1852
+      ]
+    },
+    {
+      "frame_id": 126,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3150,
+        352,
+        3824,
+        1852
+      ],
+      "liquid_bbox": [
+        3167,
+        851,
+        3805,
+        1852
+      ]
+    },
+    {
+      "frame_id": 127,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3144,
+        352,
+        3819,
+        1852
+      ],
+      "liquid_bbox": [
+        3161,
+        851,
+        3800,
+        1852
+      ]
+    },
+    {
+      "frame_id": 128,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3138,
+        352,
+        3813,
+        1852
+      ],
+      "liquid_bbox": [
+        3155,
+        851,
+        3794,
+        1852
+      ]
+    },
+    {
+      "frame_id": 129,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3131,
+        352,
+        3807,
+        1852
+      ],
+      "liquid_bbox": [
+        3148,
+        851,
+        3788,
+        1852
+      ]
+    },
+    {
+      "frame_id": 130,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3125,
+        352,
+        3801,
+        1852
+      ],
+      "liquid_bbox": [
+        3142,
+        851,
+        3782,
+        1852
+      ]
+    },
+    {
+      "frame_id": 131,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3119,
+        352,
+        3796,
+        1852
+      ],
+      "liquid_bbox": [
+        3136,
+        851,
+        3777,
+        1852
+      ]
+    },
+    {
+      "frame_id": 132,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3114,
+        352,
+        3790,
+        1852
+      ],
+      "liquid_bbox": [
+        3131,
+        851,
+        3771,
+        1852
+      ]
+    },
+    {
+      "frame_id": 133,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3108,
+        352,
+        3785,
+        1852
+      ],
+      "liquid_bbox": [
+        3125,
+        851,
+        3766,
+        1852
+      ]
+    },
+    {
+      "frame_id": 134,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3101,
+        352,
+        3778,
+        1852
+      ],
+      "liquid_bbox": [
+        3118,
+        851,
+        3759,
+        1852
+      ]
+    },
+    {
+      "frame_id": 135,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3095,
+        352,
+        3771,
+        1852
+      ],
+      "liquid_bbox": [
+        3112,
+        851,
+        3752,
+        1852
+      ]
+    },
+    {
+      "frame_id": 136,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3088,
+        352,
+        3764,
+        1852
+      ],
+      "liquid_bbox": [
+        3105,
+        851,
+        3745,
+        1852
+      ]
+    },
+    {
+      "frame_id": 137,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3082,
+        352,
+        3757,
+        1852
+      ],
+      "liquid_bbox": [
+        3099,
+        851,
+        3738,
+        1852
+      ]
+    },
+    {
+      "frame_id": 138,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3076,
+        352,
+        3752,
+        1852
+      ],
+      "liquid_bbox": [
+        3093,
+        851,
+        3733,
+        1852
+      ]
+    },
+    {
+      "frame_id": 139,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3070,
+        352,
+        3745,
+        1852
+      ],
+      "liquid_bbox": [
+        3087,
+        851,
+        3726,
+        1852
+      ]
+    },
+    {
+      "frame_id": 140,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3064,
+        352,
+        3739,
+        1852
+      ],
+      "liquid_bbox": [
+        3081,
+        851,
+        3720,
+        1852
+      ]
+    },
+    {
+      "frame_id": 141,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3059,
+        352,
+        3735,
+        1852
+      ],
+      "liquid_bbox": [
+        3076,
+        851,
+        3716,
+        1852
+      ]
+    },
+    {
+      "frame_id": 142,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3054,
+        352,
+        3729,
+        1852
+      ],
+      "liquid_bbox": [
+        3071,
+        851,
+        3710,
+        1852
+      ]
+    },
+    {
+      "frame_id": 143,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3048,
+        352,
+        3723,
+        1852
+      ],
+      "liquid_bbox": [
+        3065,
+        851,
+        3704,
+        1852
+      ]
+    },
+    {
+      "frame_id": 144,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3042,
+        352,
+        3718,
+        1852
+      ],
+      "liquid_bbox": [
+        3059,
+        851,
+        3699,
+        1852
+      ]
+    },
+    {
+      "frame_id": 145,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3037,
+        352,
+        3713,
+        1852
+      ],
+      "liquid_bbox": [
+        3054,
+        851,
+        3694,
+        1852
+      ]
+    },
+    {
+      "frame_id": 146,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3031,
+        352,
+        3707,
+        1852
+      ],
+      "liquid_bbox": [
+        3048,
+        851,
+        3688,
+        1852
+      ]
+    },
+    {
+      "frame_id": 147,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3025,
+        352,
+        3701,
+        1852
+      ],
+      "liquid_bbox": [
+        3042,
+        851,
+        3682,
+        1852
+      ]
+    },
+    {
+      "frame_id": 148,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3019,
+        352,
+        3695,
+        1852
+      ],
+      "liquid_bbox": [
+        3036,
+        851,
+        3676,
+        1852
+      ]
+    },
+    {
+      "frame_id": 149,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3013,
+        352,
+        3689,
+        1852
+      ],
+      "liquid_bbox": [
+        3030,
+        851,
+        3670,
+        1852
+      ]
+    },
+    {
+      "frame_id": 150,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3008,
+        352,
+        3683,
+        1852
+      ],
+      "liquid_bbox": [
+        3025,
+        851,
+        3664,
+        1852
+      ]
+    },
+    {
+      "frame_id": 151,
+      "has_bottle": true,
+      "bottle_bbox": [
+        3002,
+        352,
+        3678,
+        1852
+      ],
+      "liquid_bbox": [
+        3019,
+        851,
+        3659,
+        1852
+      ]
+    },
+    {
+      "frame_id": 152,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2995,
+        352,
+        3671,
+        1852
+      ],
+      "liquid_bbox": [
+        3012,
+        851,
+        3652,
+        1852
+      ]
+    },
+    {
+      "frame_id": 153,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2990,
+        352,
+        3666,
+        1852
+      ],
+      "liquid_bbox": [
+        3007,
+        851,
+        3647,
+        1852
+      ]
+    },
+    {
+      "frame_id": 154,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2984,
+        352,
+        3660,
+        1852
+      ],
+      "liquid_bbox": [
+        3001,
+        851,
+        3641,
+        1852
+      ]
+    },
+    {
+      "frame_id": 155,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2979,
+        352,
+        3654,
+        1852
+      ],
+      "liquid_bbox": [
+        2996,
+        851,
+        3635,
+        1852
+      ]
+    },
+    {
+      "frame_id": 156,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2973,
+        352,
+        3648,
+        1852
+      ],
+      "liquid_bbox": [
+        2990,
+        851,
+        3629,
+        1852
+      ]
+    },
+    {
+      "frame_id": 157,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2967,
+        352,
+        3642,
+        1852
+      ],
+      "liquid_bbox": [
+        2984,
+        851,
+        3623,
+        1852
+      ]
+    },
+    {
+      "frame_id": 158,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2961,
+        352,
+        3636,
+        1852
+      ],
+      "liquid_bbox": [
+        2978,
+        851,
+        3617,
+        1852
+      ]
+    },
+    {
+      "frame_id": 159,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2954,
+        352,
+        3630,
+        1852
+      ],
+      "liquid_bbox": [
+        2971,
+        851,
+        3611,
+        1852
+      ]
+    },
+    {
+      "frame_id": 160,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2948,
+        352,
+        3623,
+        1852
+      ],
+      "liquid_bbox": [
+        2965,
+        851,
+        3604,
+        1852
+      ]
+    },
+    {
+      "frame_id": 161,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2942,
+        352,
+        3617,
+        1852
+      ],
+      "liquid_bbox": [
+        2959,
+        851,
+        3598,
+        1852
+      ]
+    },
+    {
+      "frame_id": 162,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2935,
+        352,
+        3610,
+        1852
+      ],
+      "liquid_bbox": [
+        2952,
+        851,
+        3591,
+        1852
+      ]
+    },
+    {
+      "frame_id": 163,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2928,
+        352,
+        3603,
+        1852
+      ],
+      "liquid_bbox": [
+        2945,
+        851,
+        3584,
+        1852
+      ]
+    },
+    {
+      "frame_id": 164,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2922,
+        352,
+        3597,
+        1852
+      ],
+      "liquid_bbox": [
+        2939,
+        851,
+        3578,
+        1852
+      ]
+    },
+    {
+      "frame_id": 165,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2915,
+        352,
+        3590,
+        1852
+      ],
+      "liquid_bbox": [
+        2932,
+        851,
+        3571,
+        1852
+      ]
+    },
+    {
+      "frame_id": 166,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2908,
+        352,
+        3584,
+        1852
+      ],
+      "liquid_bbox": [
+        2925,
+        851,
+        3565,
+        1852
+      ]
+    },
+    {
+      "frame_id": 167,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2901,
+        352,
+        3576,
+        1852
+      ],
+      "liquid_bbox": [
+        2918,
+        851,
+        3557,
+        1852
+      ]
+    },
+    {
+      "frame_id": 168,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2893,
+        352,
+        3568,
+        1852
+      ],
+      "liquid_bbox": [
+        2910,
+        851,
+        3549,
+        1852
+      ]
+    },
+    {
+      "frame_id": 169,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2887,
+        352,
+        3562,
+        1852
+      ],
+      "liquid_bbox": [
+        2904,
+        851,
+        3543,
+        1852
+      ]
+    },
+    {
+      "frame_id": 170,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2880,
+        352,
+        3555,
+        1852
+      ],
+      "liquid_bbox": [
+        2897,
+        851,
+        3536,
+        1852
+      ]
+    },
+    {
+      "frame_id": 171,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2874,
+        352,
+        3548,
+        1852
+      ],
+      "liquid_bbox": [
+        2891,
+        851,
+        3529,
+        1852
+      ]
+    },
+    {
+      "frame_id": 172,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2867,
+        352,
+        3541,
+        1852
+      ],
+      "liquid_bbox": [
+        2884,
+        851,
+        3522,
+        1852
+      ]
+    },
+    {
+      "frame_id": 173,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2860,
+        352,
+        3534,
+        1852
+      ],
+      "liquid_bbox": [
+        2877,
+        851,
+        3515,
+        1852
+      ]
+    },
+    {
+      "frame_id": 174,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2852,
+        352,
+        3526,
+        1852
+      ],
+      "liquid_bbox": [
+        2869,
+        851,
+        3507,
+        1852
+      ]
+    },
+    {
+      "frame_id": 175,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2844,
+        352,
+        3517,
+        1852
+      ],
+      "liquid_bbox": [
+        2861,
+        851,
+        3498,
+        1852
+      ]
+    },
+    {
+      "frame_id": 176,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2836,
+        352,
+        3510,
+        1852
+      ],
+      "liquid_bbox": [
+        2853,
+        851,
+        3491,
+        1852
+      ]
+    },
+    {
+      "frame_id": 177,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2827,
+        352,
+        3501,
+        1852
+      ],
+      "liquid_bbox": [
+        2844,
+        851,
+        3482,
+        1852
+      ]
+    },
+    {
+      "frame_id": 178,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2818,
+        352,
+        3492,
+        1852
+      ],
+      "liquid_bbox": [
+        2835,
+        851,
+        3473,
+        1852
+      ]
+    },
+    {
+      "frame_id": 179,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2810,
+        352,
+        3483,
+        1852
+      ],
+      "liquid_bbox": [
+        2827,
+        851,
+        3464,
+        1852
+      ]
+    },
+    {
+      "frame_id": 180,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2801,
+        352,
+        3474,
+        1852
+      ],
+      "liquid_bbox": [
+        2818,
+        851,
+        3455,
+        1852
+      ]
+    },
+    {
+      "frame_id": 181,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2792,
+        352,
+        3466,
+        1852
+      ],
+      "liquid_bbox": [
+        2809,
+        851,
+        3447,
+        1852
+      ]
+    },
+    {
+      "frame_id": 182,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2784,
+        352,
+        3458,
+        1852
+      ],
+      "liquid_bbox": [
+        2801,
+        851,
+        3439,
+        1852
+      ]
+    },
+    {
+      "frame_id": 183,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2775,
+        352,
+        3449,
+        1852
+      ],
+      "liquid_bbox": [
+        2792,
+        851,
+        3430,
+        1852
+      ]
+    },
+    {
+      "frame_id": 184,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2767,
+        352,
+        3440,
+        1852
+      ],
+      "liquid_bbox": [
+        2784,
+        851,
+        3421,
+        1852
+      ]
+    },
+    {
+      "frame_id": 185,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2759,
+        352,
+        3432,
+        1852
+      ],
+      "liquid_bbox": [
+        2776,
+        851,
+        3413,
+        1852
+      ]
+    },
+    {
+      "frame_id": 186,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2751,
+        352,
+        3424,
+        1852
+      ],
+      "liquid_bbox": [
+        2768,
+        851,
+        3405,
+        1852
+      ]
+    },
+    {
+      "frame_id": 187,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2743,
+        352,
+        3415,
+        1852
+      ],
+      "liquid_bbox": [
+        2760,
+        851,
+        3396,
+        1852
+      ]
+    },
+    {
+      "frame_id": 188,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2736,
+        352,
+        3408,
+        1852
+      ],
+      "liquid_bbox": [
+        2753,
+        851,
+        3389,
+        1852
+      ]
+    },
+    {
+      "frame_id": 189,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2728,
+        352,
+        3400,
+        1852
+      ],
+      "liquid_bbox": [
+        2745,
+        851,
+        3381,
+        1852
+      ]
+    },
+    {
+      "frame_id": 190,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2721,
+        352,
+        3392,
+        1852
+      ],
+      "liquid_bbox": [
+        2738,
+        851,
+        3373,
+        1852
+      ]
+    },
+    {
+      "frame_id": 191,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2714,
+        352,
+        3385,
+        1852
+      ],
+      "liquid_bbox": [
+        2731,
+        851,
+        3366,
+        1852
+      ]
+    },
+    {
+      "frame_id": 192,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2706,
+        352,
+        3378,
+        1852
+      ],
+      "liquid_bbox": [
+        2723,
+        851,
+        3359,
+        1852
+      ]
+    },
+    {
+      "frame_id": 193,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2699,
+        352,
+        3371,
+        1852
+      ],
+      "liquid_bbox": [
+        2716,
+        851,
+        3352,
+        1852
+      ]
+    },
+    {
+      "frame_id": 194,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2693,
+        352,
+        3364,
+        1852
+      ],
+      "liquid_bbox": [
+        2710,
+        851,
+        3345,
+        1852
+      ]
+    },
+    {
+      "frame_id": 195,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2687,
+        352,
+        3358,
+        1852
+      ],
+      "liquid_bbox": [
+        2704,
+        851,
+        3339,
+        1852
+      ]
+    },
+    {
+      "frame_id": 196,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2682,
+        352,
+        3352,
+        1852
+      ],
+      "liquid_bbox": [
+        2698,
+        851,
+        3332,
+        1852
+      ]
+    },
+    {
+      "frame_id": 197,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2676,
+        352,
+        3346,
+        1852
+      ],
+      "liquid_bbox": [
+        2692,
+        851,
+        3326,
+        1852
+      ]
+    },
+    {
+      "frame_id": 198,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2671,
+        352,
+        3341,
+        1852
+      ],
+      "liquid_bbox": [
+        2687,
+        851,
+        3321,
+        1852
+      ]
+    },
+    {
+      "frame_id": 199,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2666,
+        352,
+        3336,
+        1852
+      ],
+      "liquid_bbox": [
+        2682,
+        851,
+        3316,
+        1852
+      ]
+    },
+    {
+      "frame_id": 200,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2661,
+        352,
+        3331,
+        1852
+      ],
+      "liquid_bbox": [
+        2677,
+        851,
+        3311,
+        1852
+      ]
+    },
+    {
+      "frame_id": 201,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2656,
+        352,
+        3326,
+        1852
+      ],
+      "liquid_bbox": [
+        2672,
+        851,
+        3306,
+        1852
+      ]
+    },
+    {
+      "frame_id": 202,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2651,
+        352,
+        3321,
+        1852
+      ],
+      "liquid_bbox": [
+        2667,
+        851,
+        3301,
+        1852
+      ]
+    },
+    {
+      "frame_id": 203,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2646,
+        352,
+        3316,
+        1852
+      ],
+      "liquid_bbox": [
+        2662,
+        851,
+        3296,
+        1852
+      ]
+    },
+    {
+      "frame_id": 204,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2642,
+        352,
+        3312,
+        1852
+      ],
+      "liquid_bbox": [
+        2658,
+        851,
+        3292,
+        1852
+      ]
+    },
+    {
+      "frame_id": 205,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2638,
+        352,
+        3308,
+        1852
+      ],
+      "liquid_bbox": [
+        2654,
+        851,
+        3288,
+        1852
+      ]
+    },
+    {
+      "frame_id": 206,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2634,
+        352,
+        3304,
+        1852
+      ],
+      "liquid_bbox": [
+        2650,
+        851,
+        3284,
+        1852
+      ]
+    },
+    {
+      "frame_id": 207,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2630,
+        352,
+        3300,
+        1852
+      ],
+      "liquid_bbox": [
+        2646,
+        851,
+        3280,
+        1852
+      ]
+    },
+    {
+      "frame_id": 208,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2626,
+        352,
+        3296,
+        1852
+      ],
+      "liquid_bbox": [
+        2642,
+        851,
+        3276,
+        1852
+      ]
+    },
+    {
+      "frame_id": 209,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2622,
+        352,
+        3291,
+        1852
+      ],
+      "liquid_bbox": [
+        2638,
+        851,
+        3271,
+        1852
+      ]
+    },
+    {
+      "frame_id": 210,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2617,
+        352,
+        3286,
+        1852
+      ],
+      "liquid_bbox": [
+        2633,
+        851,
+        3266,
+        1852
+      ]
+    },
+    {
+      "frame_id": 211,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2613,
+        352,
+        3282,
+        1852
+      ],
+      "liquid_bbox": [
+        2629,
+        851,
+        3262,
+        1852
+      ]
+    },
+    {
+      "frame_id": 212,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2609,
+        352,
+        3278,
+        1852
+      ],
+      "liquid_bbox": [
+        2625,
+        851,
+        3258,
+        1852
+      ]
+    },
+    {
+      "frame_id": 213,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2605,
+        352,
+        3274,
+        1852
+      ],
+      "liquid_bbox": [
+        2621,
+        851,
+        3254,
+        1852
+      ]
+    },
+    {
+      "frame_id": 214,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2601,
+        352,
+        3271,
+        1852
+      ],
+      "liquid_bbox": [
+        2617,
+        851,
+        3251,
+        1852
+      ]
+    },
+    {
+      "frame_id": 215,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2596,
+        352,
+        3266,
+        1852
+      ],
+      "liquid_bbox": [
+        2612,
+        851,
+        3246,
+        1852
+      ]
+    },
+    {
+      "frame_id": 216,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2590,
+        352,
+        3259,
+        1852
+      ],
+      "liquid_bbox": [
+        2606,
+        851,
+        3239,
+        1852
+      ]
+    },
+    {
+      "frame_id": 217,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2584,
+        352,
+        3253,
+        1852
+      ],
+      "liquid_bbox": [
+        2600,
+        851,
+        3233,
+        1852
+      ]
+    },
+    {
+      "frame_id": 218,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2578,
+        352,
+        3247,
+        1852
+      ],
+      "liquid_bbox": [
+        2594,
+        851,
+        3227,
+        1852
+      ]
+    },
+    {
+      "frame_id": 219,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2571,
+        352,
+        3240,
+        1852
+      ],
+      "liquid_bbox": [
+        2587,
+        851,
+        3220,
+        1852
+      ]
+    },
+    {
+      "frame_id": 220,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2563,
+        352,
+        3231,
+        1852
+      ],
+      "liquid_bbox": [
+        2579,
+        851,
+        3211,
+        1852
+      ]
+    },
+    {
+      "frame_id": 221,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2557,
+        352,
+        3225,
+        1852
+      ],
+      "liquid_bbox": [
+        2573,
+        851,
+        3205,
+        1852
+      ]
+    },
+    {
+      "frame_id": 222,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2549,
+        352,
+        3217,
+        1852
+      ],
+      "liquid_bbox": [
+        2565,
+        851,
+        3197,
+        1852
+      ]
+    },
+    {
+      "frame_id": 223,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2542,
+        352,
+        3210,
+        1852
+      ],
+      "liquid_bbox": [
+        2558,
+        851,
+        3190,
+        1852
+      ]
+    },
+    {
+      "frame_id": 224,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2534,
+        352,
+        3201,
+        1852
+      ],
+      "liquid_bbox": [
+        2550,
+        851,
+        3181,
+        1852
+      ]
+    },
+    {
+      "frame_id": 225,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2526,
+        352,
+        3194,
+        1852
+      ],
+      "liquid_bbox": [
+        2542,
+        851,
+        3174,
+        1852
+      ]
+    },
+    {
+      "frame_id": 226,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2517,
+        352,
+        3184,
+        1852
+      ],
+      "liquid_bbox": [
+        2533,
+        851,
+        3164,
+        1852
+      ]
+    },
+    {
+      "frame_id": 227,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2509,
+        352,
+        3176,
+        1852
+      ],
+      "liquid_bbox": [
+        2525,
+        851,
+        3156,
+        1852
+      ]
+    },
+    {
+      "frame_id": 228,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2501,
+        352,
+        3167,
+        1852
+      ],
+      "liquid_bbox": [
+        2517,
+        851,
+        3147,
+        1852
+      ]
+    },
+    {
+      "frame_id": 229,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2494,
+        352,
+        3160,
+        1852
+      ],
+      "liquid_bbox": [
+        2510,
+        851,
+        3140,
+        1852
+      ]
+    },
+    {
+      "frame_id": 230,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2486,
+        352,
+        3152,
+        1852
+      ],
+      "liquid_bbox": [
+        2502,
+        851,
+        3132,
+        1852
+      ]
+    },
+    {
+      "frame_id": 231,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2478,
+        352,
+        3144,
+        1852
+      ],
+      "liquid_bbox": [
+        2494,
+        851,
+        3124,
+        1852
+      ]
+    },
+    {
+      "frame_id": 232,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2471,
+        352,
+        3137,
+        1852
+      ],
+      "liquid_bbox": [
+        2487,
+        851,
+        3117,
+        1852
+      ]
+    },
+    {
+      "frame_id": 233,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2463,
+        352,
+        3128,
+        1852
+      ],
+      "liquid_bbox": [
+        2479,
+        851,
+        3108,
+        1852
+      ]
+    },
+    {
+      "frame_id": 234,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2456,
+        352,
+        3121,
+        1852
+      ],
+      "liquid_bbox": [
+        2472,
+        851,
+        3101,
+        1852
+      ]
+    },
+    {
+      "frame_id": 235,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2449,
+        352,
+        3114,
+        1852
+      ],
+      "liquid_bbox": [
+        2465,
+        851,
+        3094,
+        1852
+      ]
+    },
+    {
+      "frame_id": 236,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2442,
+        352,
+        3106,
+        1852
+      ],
+      "liquid_bbox": [
+        2458,
+        851,
+        3086,
+        1852
+      ]
+    },
+    {
+      "frame_id": 237,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2436,
+        352,
+        3100,
+        1852
+      ],
+      "liquid_bbox": [
+        2452,
+        851,
+        3080,
+        1852
+      ]
+    },
+    {
+      "frame_id": 238,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2429,
+        352,
+        3093,
+        1852
+      ],
+      "liquid_bbox": [
+        2445,
+        851,
+        3073,
+        1852
+      ]
+    },
+    {
+      "frame_id": 239,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2422,
+        352,
+        3086,
+        1852
+      ],
+      "liquid_bbox": [
+        2438,
+        851,
+        3066,
+        1852
+      ]
+    },
+    {
+      "frame_id": 240,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2415,
+        352,
+        3079,
+        1852
+      ],
+      "liquid_bbox": [
+        2431,
+        851,
+        3059,
+        1852
+      ]
+    },
+    {
+      "frame_id": 241,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2408,
+        352,
+        3072,
+        1852
+      ],
+      "liquid_bbox": [
+        2424,
+        851,
+        3052,
+        1852
+      ]
+    },
+    {
+      "frame_id": 242,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2402,
+        352,
+        3066,
+        1852
+      ],
+      "liquid_bbox": [
+        2418,
+        851,
+        3046,
+        1852
+      ]
+    },
+    {
+      "frame_id": 243,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2396,
+        352,
+        3060,
+        1852
+      ],
+      "liquid_bbox": [
+        2412,
+        851,
+        3040,
+        1852
+      ]
+    },
+    {
+      "frame_id": 244,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2390,
+        352,
+        3054,
+        1852
+      ],
+      "liquid_bbox": [
+        2406,
+        851,
+        3034,
+        1852
+      ]
+    },
+    {
+      "frame_id": 245,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2384,
+        352,
+        3047,
+        1852
+      ],
+      "liquid_bbox": [
+        2400,
+        851,
+        3027,
+        1852
+      ]
+    },
+    {
+      "frame_id": 246,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2378,
+        352,
+        3041,
+        1852
+      ],
+      "liquid_bbox": [
+        2394,
+        851,
+        3021,
+        1852
+      ]
+    },
+    {
+      "frame_id": 247,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2373,
+        352,
+        3036,
+        1852
+      ],
+      "liquid_bbox": [
+        2389,
+        851,
+        3016,
+        1852
+      ]
+    },
+    {
+      "frame_id": 248,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2367,
+        352,
+        3029,
+        1852
+      ],
+      "liquid_bbox": [
+        2383,
+        851,
+        3009,
+        1852
+      ]
+    },
+    {
+      "frame_id": 249,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2361,
+        352,
+        3023,
+        1852
+      ],
+      "liquid_bbox": [
+        2377,
+        851,
+        3003,
+        1852
+      ]
+    },
+    {
+      "frame_id": 250,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2355,
+        352,
+        3017,
+        1852
+      ],
+      "liquid_bbox": [
+        2371,
+        851,
+        2997,
+        1852
+      ]
+    },
+    {
+      "frame_id": 251,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2349,
+        352,
+        3010,
+        1852
+      ],
+      "liquid_bbox": [
+        2365,
+        851,
+        2990,
+        1852
+      ]
+    },
+    {
+      "frame_id": 252,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2342,
+        352,
+        3004,
+        1852
+      ],
+      "liquid_bbox": [
+        2358,
+        851,
+        2984,
+        1852
+      ]
+    },
+    {
+      "frame_id": 253,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2336,
+        352,
+        2998,
+        1852
+      ],
+      "liquid_bbox": [
+        2352,
+        851,
+        2978,
+        1852
+      ]
+    },
+    {
+      "frame_id": 254,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2330,
+        352,
+        2992,
+        1852
+      ],
+      "liquid_bbox": [
+        2346,
+        851,
+        2972,
+        1852
+      ]
+    },
+    {
+      "frame_id": 255,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2323,
+        352,
+        2984,
+        1852
+      ],
+      "liquid_bbox": [
+        2339,
+        851,
+        2964,
+        1852
+      ]
+    },
+    {
+      "frame_id": 256,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2317,
+        352,
+        2978,
+        1852
+      ],
+      "liquid_bbox": [
+        2333,
+        851,
+        2958,
+        1852
+      ]
+    },
+    {
+      "frame_id": 257,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2310,
+        352,
+        2971,
+        1852
+      ],
+      "liquid_bbox": [
+        2326,
+        851,
+        2951,
+        1852
+      ]
+    },
+    {
+      "frame_id": 258,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2302,
+        352,
+        2963,
+        1852
+      ],
+      "liquid_bbox": [
+        2318,
+        851,
+        2943,
+        1852
+      ]
+    },
+    {
+      "frame_id": 259,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2295,
+        352,
+        2955,
+        1852
+      ],
+      "liquid_bbox": [
+        2311,
+        851,
+        2935,
+        1852
+      ]
+    },
+    {
+      "frame_id": 260,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2287,
+        352,
+        2947,
+        1852
+      ],
+      "liquid_bbox": [
+        2303,
+        851,
+        2927,
+        1852
+      ]
+    },
+    {
+      "frame_id": 261,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2279,
+        352,
+        2939,
+        1852
+      ],
+      "liquid_bbox": [
+        2295,
+        851,
+        2919,
+        1852
+      ]
+    },
+    {
+      "frame_id": 262,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2272,
+        352,
+        2930,
+        1852
+      ],
+      "liquid_bbox": [
+        2288,
+        851,
+        2911,
+        1852
+      ]
+    },
+    {
+      "frame_id": 263,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2264,
+        352,
+        2923,
+        1852
+      ],
+      "liquid_bbox": [
+        2280,
+        851,
+        2904,
+        1852
+      ]
+    },
+    {
+      "frame_id": 264,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2258,
+        352,
+        2915,
+        1852
+      ],
+      "liquid_bbox": [
+        2274,
+        851,
+        2896,
+        1852
+      ]
+    },
+    {
+      "frame_id": 265,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2251,
+        352,
+        2907,
+        1852
+      ],
+      "liquid_bbox": [
+        2267,
+        851,
+        2888,
+        1852
+      ]
+    },
+    {
+      "frame_id": 266,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2244,
+        352,
+        2899,
+        1852
+      ],
+      "liquid_bbox": [
+        2260,
+        851,
+        2880,
+        1852
+      ]
+    },
+    {
+      "frame_id": 267,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2236,
+        352,
+        2891,
+        1852
+      ],
+      "liquid_bbox": [
+        2252,
+        851,
+        2872,
+        1852
+      ]
+    },
+    {
+      "frame_id": 268,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2228,
+        352,
+        2883,
+        1852
+      ],
+      "liquid_bbox": [
+        2244,
+        851,
+        2864,
+        1852
+      ]
+    },
+    {
+      "frame_id": 269,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2219,
+        352,
+        2873,
+        1852
+      ],
+      "liquid_bbox": [
+        2235,
+        851,
+        2854,
+        1852
+      ]
+    },
+    {
+      "frame_id": 270,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2211,
+        352,
+        2865,
+        1852
+      ],
+      "liquid_bbox": [
+        2227,
+        851,
+        2846,
+        1852
+      ]
+    },
+    {
+      "frame_id": 271,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2204,
+        352,
+        2857,
+        1852
+      ],
+      "liquid_bbox": [
+        2220,
+        851,
+        2838,
+        1852
+      ]
+    },
+    {
+      "frame_id": 272,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2196,
+        352,
+        2850,
+        1852
+      ],
+      "liquid_bbox": [
+        2212,
+        851,
+        2831,
+        1852
+      ]
+    },
+    {
+      "frame_id": 273,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2189,
+        352,
+        2843,
+        1852
+      ],
+      "liquid_bbox": [
+        2205,
+        851,
+        2824,
+        1852
+      ]
+    },
+    {
+      "frame_id": 274,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2182,
+        352,
+        2835,
+        1852
+      ],
+      "liquid_bbox": [
+        2198,
+        851,
+        2816,
+        1852
+      ]
+    },
+    {
+      "frame_id": 275,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2175,
+        352,
+        2828,
+        1852
+      ],
+      "liquid_bbox": [
+        2191,
+        851,
+        2809,
+        1852
+      ]
+    },
+    {
+      "frame_id": 276,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2169,
+        352,
+        2822,
+        1852
+      ],
+      "liquid_bbox": [
+        2185,
+        851,
+        2803,
+        1852
+      ]
+    },
+    {
+      "frame_id": 277,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2162,
+        352,
+        2815,
+        1852
+      ],
+      "liquid_bbox": [
+        2178,
+        851,
+        2796,
+        1852
+      ]
+    },
+    {
+      "frame_id": 278,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2156,
+        352,
+        2808,
+        1852
+      ],
+      "liquid_bbox": [
+        2172,
+        851,
+        2789,
+        1852
+      ]
+    },
+    {
+      "frame_id": 279,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2150,
+        352,
+        2802,
+        1852
+      ],
+      "liquid_bbox": [
+        2166,
+        851,
+        2783,
+        1852
+      ]
+    },
+    {
+      "frame_id": 280,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2145,
+        352,
+        2797,
+        1852
+      ],
+      "liquid_bbox": [
+        2161,
+        851,
+        2778,
+        1852
+      ]
+    },
+    {
+      "frame_id": 281,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2140,
+        352,
+        2792,
+        1852
+      ],
+      "liquid_bbox": [
+        2156,
+        851,
+        2773,
+        1852
+      ]
+    },
+    {
+      "frame_id": 282,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2135,
+        352,
+        2787,
+        1852
+      ],
+      "liquid_bbox": [
+        2151,
+        851,
+        2768,
+        1852
+      ]
+    },
+    {
+      "frame_id": 283,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2130,
+        352,
+        2782,
+        1852
+      ],
+      "liquid_bbox": [
+        2146,
+        851,
+        2763,
+        1852
+      ]
+    },
+    {
+      "frame_id": 284,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2126,
+        352,
+        2777,
+        1852
+      ],
+      "liquid_bbox": [
+        2142,
+        851,
+        2758,
+        1852
+      ]
+    },
+    {
+      "frame_id": 285,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2121,
+        352,
+        2773,
+        1852
+      ],
+      "liquid_bbox": [
+        2137,
+        851,
+        2754,
+        1852
+      ]
+    },
+    {
+      "frame_id": 286,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2117,
+        352,
+        2769,
+        1852
+      ],
+      "liquid_bbox": [
+        2133,
+        851,
+        2750,
+        1852
+      ]
+    },
+    {
+      "frame_id": 287,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2112,
+        352,
+        2763,
+        1852
+      ],
+      "liquid_bbox": [
+        2128,
+        851,
+        2744,
+        1852
+      ]
+    },
+    {
+      "frame_id": 288,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2107,
+        352,
+        2758,
+        1852
+      ],
+      "liquid_bbox": [
+        2123,
+        851,
+        2739,
+        1852
+      ]
+    },
+    {
+      "frame_id": 289,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2103,
+        352,
+        2755,
+        1852
+      ],
+      "liquid_bbox": [
+        2119,
+        851,
+        2736,
+        1852
+      ]
+    },
+    {
+      "frame_id": 290,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2098,
+        352,
+        2749,
+        1852
+      ],
+      "liquid_bbox": [
+        2114,
+        851,
+        2730,
+        1852
+      ]
+    },
+    {
+      "frame_id": 291,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2093,
+        352,
+        2744,
+        1852
+      ],
+      "liquid_bbox": [
+        2109,
+        851,
+        2725,
+        1852
+      ]
+    },
+    {
+      "frame_id": 292,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2089,
+        352,
+        2739,
+        1852
+      ],
+      "liquid_bbox": [
+        2105,
+        851,
+        2720,
+        1852
+      ]
+    },
+    {
+      "frame_id": 293,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2083,
+        352,
+        2733,
+        1852
+      ],
+      "liquid_bbox": [
+        2099,
+        851,
+        2714,
+        1852
+      ]
+    },
+    {
+      "frame_id": 294,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2078,
+        352,
+        2728,
+        1852
+      ],
+      "liquid_bbox": [
+        2094,
+        851,
+        2709,
+        1852
+      ]
+    },
+    {
+      "frame_id": 295,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2072,
+        352,
+        2722,
+        1852
+      ],
+      "liquid_bbox": [
+        2088,
+        851,
+        2703,
+        1852
+      ]
+    },
+    {
+      "frame_id": 296,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2067,
+        352,
+        2717,
+        1852
+      ],
+      "liquid_bbox": [
+        2083,
+        851,
+        2698,
+        1852
+      ]
+    },
+    {
+      "frame_id": 297,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2061,
+        352,
+        2711,
+        1852
+      ],
+      "liquid_bbox": [
+        2077,
+        851,
+        2692,
+        1852
+      ]
+    },
+    {
+      "frame_id": 298,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2054,
+        352,
+        2704,
+        1852
+      ],
+      "liquid_bbox": [
+        2070,
+        851,
+        2685,
+        1852
+      ]
+    },
+    {
+      "frame_id": 299,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2047,
+        352,
+        2697,
+        1852
+      ],
+      "liquid_bbox": [
+        2063,
+        851,
+        2678,
+        1852
+      ]
+    },
+    {
+      "frame_id": 300,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2040,
+        352,
+        2690,
+        1852
+      ],
+      "liquid_bbox": [
+        2056,
+        851,
+        2671,
+        1852
+      ]
+    },
+    {
+      "frame_id": 301,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2032,
+        352,
+        2682,
+        1852
+      ],
+      "liquid_bbox": [
+        2048,
+        851,
+        2663,
+        1852
+      ]
+    },
+    {
+      "frame_id": 302,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2025,
+        352,
+        2675,
+        1852
+      ],
+      "liquid_bbox": [
+        2041,
+        851,
+        2656,
+        1852
+      ]
+    },
+    {
+      "frame_id": 303,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2018,
+        352,
+        2667,
+        1852
+      ],
+      "liquid_bbox": [
+        2034,
+        851,
+        2648,
+        1852
+      ]
+    },
+    {
+      "frame_id": 304,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2011,
+        352,
+        2661,
+        1852
+      ],
+      "liquid_bbox": [
+        2027,
+        851,
+        2642,
+        1852
+      ]
+    },
+    {
+      "frame_id": 305,
+      "has_bottle": true,
+      "bottle_bbox": [
+        2004,
+        352,
+        2654,
+        1852
+      ],
+      "liquid_bbox": [
+        2020,
+        851,
+        2635,
+        1852
+      ]
+    },
+    {
+      "frame_id": 306,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1996,
+        352,
+        2646,
+        1852
+      ],
+      "liquid_bbox": [
+        2012,
+        851,
+        2627,
+        1852
+      ]
+    },
+    {
+      "frame_id": 307,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1989,
+        352,
+        2638,
+        1852
+      ],
+      "liquid_bbox": [
+        2005,
+        851,
+        2619,
+        1852
+      ]
+    },
+    {
+      "frame_id": 308,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1982,
+        352,
+        2631,
+        1852
+      ],
+      "liquid_bbox": [
+        1998,
+        851,
+        2612,
+        1852
+      ]
+    },
+    {
+      "frame_id": 309,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1974,
+        352,
+        2622,
+        1852
+      ],
+      "liquid_bbox": [
+        1990,
+        851,
+        2603,
+        1852
+      ]
+    },
+    {
+      "frame_id": 310,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1967,
+        352,
+        2615,
+        1852
+      ],
+      "liquid_bbox": [
+        1983,
+        851,
+        2596,
+        1852
+      ]
+    },
+    {
+      "frame_id": 311,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1960,
+        352,
+        2608,
+        1852
+      ],
+      "liquid_bbox": [
+        1976,
+        851,
+        2589,
+        1852
+      ]
+    },
+    {
+      "frame_id": 312,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1955,
+        352,
+        2603,
+        1852
+      ],
+      "liquid_bbox": [
+        1971,
+        851,
+        2584,
+        1852
+      ]
+    },
+    {
+      "frame_id": 313,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1949,
+        352,
+        2597,
+        1852
+      ],
+      "liquid_bbox": [
+        1965,
+        851,
+        2578,
+        1852
+      ]
+    },
+    {
+      "frame_id": 314,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1943,
+        352,
+        2590,
+        1852
+      ],
+      "liquid_bbox": [
+        1959,
+        851,
+        2571,
+        1852
+      ]
+    },
+    {
+      "frame_id": 315,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1936,
+        352,
+        2584,
+        1852
+      ],
+      "liquid_bbox": [
+        1952,
+        851,
+        2565,
+        1852
+      ]
+    },
+    {
+      "frame_id": 316,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1931,
+        352,
+        2578,
+        1852
+      ],
+      "liquid_bbox": [
+        1947,
+        851,
+        2559,
+        1852
+      ]
+    },
+    {
+      "frame_id": 317,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1925,
+        352,
+        2572,
+        1852
+      ],
+      "liquid_bbox": [
+        1941,
+        851,
+        2553,
+        1852
+      ]
+    },
+    {
+      "frame_id": 318,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1919,
+        352,
+        2567,
+        1852
+      ],
+      "liquid_bbox": [
+        1935,
+        851,
+        2548,
+        1852
+      ]
+    },
+    {
+      "frame_id": 319,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1914,
+        352,
+        2562,
+        1852
+      ],
+      "liquid_bbox": [
+        1930,
+        851,
+        2543,
+        1852
+      ]
+    },
+    {
+      "frame_id": 320,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1909,
+        352,
+        2556,
+        1852
+      ],
+      "liquid_bbox": [
+        1925,
+        851,
+        2537,
+        1852
+      ]
+    },
+    {
+      "frame_id": 321,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1904,
+        352,
+        2551,
+        1852
+      ],
+      "liquid_bbox": [
+        1920,
+        851,
+        2532,
+        1852
+      ]
+    },
+    {
+      "frame_id": 322,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1900,
+        352,
+        2546,
+        1852
+      ],
+      "liquid_bbox": [
+        1916,
+        851,
+        2527,
+        1852
+      ]
+    },
+    {
+      "frame_id": 323,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1896,
+        352,
+        2543,
+        1852
+      ],
+      "liquid_bbox": [
+        1912,
+        851,
+        2524,
+        1852
+      ]
+    },
+    {
+      "frame_id": 324,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1892,
+        352,
+        2539,
+        1852
+      ],
+      "liquid_bbox": [
+        1908,
+        851,
+        2520,
+        1852
+      ]
+    },
+    {
+      "frame_id": 325,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1888,
+        352,
+        2536,
+        1852
+      ],
+      "liquid_bbox": [
+        1904,
+        851,
+        2517,
+        1852
+      ]
+    },
+    {
+      "frame_id": 326,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1884,
+        352,
+        2531,
+        1852
+      ],
+      "liquid_bbox": [
+        1900,
+        851,
+        2512,
+        1852
+      ]
+    },
+    {
+      "frame_id": 327,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1880,
+        352,
+        2527,
+        1852
+      ],
+      "liquid_bbox": [
+        1896,
+        851,
+        2508,
+        1852
+      ]
+    },
+    {
+      "frame_id": 328,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1875,
+        352,
+        2522,
+        1852
+      ],
+      "liquid_bbox": [
+        1891,
+        851,
+        2503,
+        1852
+      ]
+    },
+    {
+      "frame_id": 329,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1870,
+        352,
+        2517,
+        1852
+      ],
+      "liquid_bbox": [
+        1886,
+        851,
+        2498,
+        1852
+      ]
+    },
+    {
+      "frame_id": 330,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1866,
+        352,
+        2513,
+        1852
+      ],
+      "liquid_bbox": [
+        1882,
+        851,
+        2494,
+        1852
+      ]
+    },
+    {
+      "frame_id": 331,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1861,
+        352,
+        2508,
+        1852
+      ],
+      "liquid_bbox": [
+        1877,
+        851,
+        2489,
+        1852
+      ]
+    },
+    {
+      "frame_id": 332,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1856,
+        352,
+        2503,
+        1852
+      ],
+      "liquid_bbox": [
+        1872,
+        851,
+        2484,
+        1852
+      ]
+    },
+    {
+      "frame_id": 333,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1850,
+        352,
+        2497,
+        1852
+      ],
+      "liquid_bbox": [
+        1866,
+        851,
+        2478,
+        1852
+      ]
+    },
+    {
+      "frame_id": 334,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1843,
+        352,
+        2490,
+        1852
+      ],
+      "liquid_bbox": [
+        1859,
+        851,
+        2471,
+        1852
+      ]
+    },
+    {
+      "frame_id": 335,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1835,
+        352,
+        2482,
+        1852
+      ],
+      "liquid_bbox": [
+        1851,
+        851,
+        2463,
+        1852
+      ]
+    },
+    {
+      "frame_id": 336,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1827,
+        352,
+        2473,
+        1852
+      ],
+      "liquid_bbox": [
+        1843,
+        851,
+        2454,
+        1852
+      ]
+    },
+    {
+      "frame_id": 337,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1818,
+        352,
+        2464,
+        1852
+      ],
+      "liquid_bbox": [
+        1834,
+        851,
+        2445,
+        1852
+      ]
+    },
+    {
+      "frame_id": 338,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1809,
+        352,
+        2455,
+        1852
+      ],
+      "liquid_bbox": [
+        1825,
+        851,
+        2436,
+        1852
+      ]
+    },
+    {
+      "frame_id": 339,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1800,
+        352,
+        2446,
+        1852
+      ],
+      "liquid_bbox": [
+        1816,
+        851,
+        2427,
+        1852
+      ]
+    },
+    {
+      "frame_id": 340,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1790,
+        352,
+        2436,
+        1852
+      ],
+      "liquid_bbox": [
+        1806,
+        851,
+        2417,
+        1852
+      ]
+    },
+    {
+      "frame_id": 341,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1780,
+        352,
+        2426,
+        1852
+      ],
+      "liquid_bbox": [
+        1796,
+        851,
+        2407,
+        1852
+      ]
+    },
+    {
+      "frame_id": 342,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1771,
+        352,
+        2417,
+        1852
+      ],
+      "liquid_bbox": [
+        1787,
+        851,
+        2398,
+        1852
+      ]
+    },
+    {
+      "frame_id": 343,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1762,
+        352,
+        2408,
+        1852
+      ],
+      "liquid_bbox": [
+        1778,
+        851,
+        2389,
+        1852
+      ]
+    },
+    {
+      "frame_id": 344,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1753,
+        352,
+        2399,
+        1852
+      ],
+      "liquid_bbox": [
+        1769,
+        851,
+        2380,
+        1852
+      ]
+    },
+    {
+      "frame_id": 345,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1743,
+        352,
+        2389,
+        1852
+      ],
+      "liquid_bbox": [
+        1759,
+        851,
+        2370,
+        1852
+      ]
+    },
+    {
+      "frame_id": 346,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1734,
+        352,
+        2379,
+        1852
+      ],
+      "liquid_bbox": [
+        1750,
+        851,
+        2360,
+        1852
+      ]
+    },
+    {
+      "frame_id": 347,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1725,
+        352,
+        2371,
+        1852
+      ],
+      "liquid_bbox": [
+        1741,
+        851,
+        2352,
+        1852
+      ]
+    },
+    {
+      "frame_id": 348,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1716,
+        352,
+        2362,
+        1852
+      ],
+      "liquid_bbox": [
+        1732,
+        851,
+        2343,
+        1852
+      ]
+    },
+    {
+      "frame_id": 349,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1708,
+        352,
+        2354,
+        1852
+      ],
+      "liquid_bbox": [
+        1724,
+        851,
+        2335,
+        1852
+      ]
+    },
+    {
+      "frame_id": 350,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1700,
+        352,
+        2346,
+        1852
+      ],
+      "liquid_bbox": [
+        1716,
+        851,
+        2327,
+        1852
+      ]
+    },
+    {
+      "frame_id": 351,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1692,
+        352,
+        2338,
+        1852
+      ],
+      "liquid_bbox": [
+        1708,
+        851,
+        2319,
+        1852
+      ]
+    },
+    {
+      "frame_id": 352,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1685,
+        352,
+        2331,
+        1852
+      ],
+      "liquid_bbox": [
+        1701,
+        851,
+        2312,
+        1852
+      ]
+    },
+    {
+      "frame_id": 353,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1678,
+        352,
+        2324,
+        1852
+      ],
+      "liquid_bbox": [
+        1694,
+        851,
+        2305,
+        1852
+      ]
+    },
+    {
+      "frame_id": 354,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1670,
+        352,
+        2316,
+        1852
+      ],
+      "liquid_bbox": [
+        1686,
+        851,
+        2297,
+        1852
+      ]
+    },
+    {
+      "frame_id": 355,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1662,
+        352,
+        2308,
+        1852
+      ],
+      "liquid_bbox": [
+        1678,
+        851,
+        2289,
+        1852
+      ]
+    },
+    {
+      "frame_id": 356,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1655,
+        352,
+        2300,
+        1852
+      ],
+      "liquid_bbox": [
+        1671,
+        851,
+        2281,
+        1852
+      ]
+    },
+    {
+      "frame_id": 357,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1648,
+        352,
+        2293,
+        1852
+      ],
+      "liquid_bbox": [
+        1664,
+        851,
+        2274,
+        1852
+      ]
+    },
+    {
+      "frame_id": 358,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1640,
+        352,
+        2285,
+        1852
+      ],
+      "liquid_bbox": [
+        1656,
+        851,
+        2266,
+        1852
+      ]
+    },
+    {
+      "frame_id": 359,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1632,
+        352,
+        2277,
+        1852
+      ],
+      "liquid_bbox": [
+        1648,
+        851,
+        2258,
+        1852
+      ]
+    },
+    {
+      "frame_id": 360,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1623,
+        352,
+        2268,
+        1852
+      ],
+      "liquid_bbox": [
+        1639,
+        851,
+        2249,
+        1852
+      ]
+    },
+    {
+      "frame_id": 361,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1615,
+        352,
+        2261,
+        1852
+      ],
+      "liquid_bbox": [
+        1631,
+        851,
+        2242,
+        1852
+      ]
+    },
+    {
+      "frame_id": 362,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1606,
+        352,
+        2252,
+        1852
+      ],
+      "liquid_bbox": [
+        1622,
+        851,
+        2233,
+        1852
+      ]
+    },
+    {
+      "frame_id": 363,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1598,
+        352,
+        2244,
+        1852
+      ],
+      "liquid_bbox": [
+        1614,
+        851,
+        2225,
+        1852
+      ]
+    },
+    {
+      "frame_id": 364,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1589,
+        352,
+        2235,
+        1852
+      ],
+      "liquid_bbox": [
+        1605,
+        851,
+        2216,
+        1852
+      ]
+    },
+    {
+      "frame_id": 365,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1580,
+        352,
+        2226,
+        1852
+      ],
+      "liquid_bbox": [
+        1596,
+        851,
+        2207,
+        1852
+      ]
+    },
+    {
+      "frame_id": 366,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1572,
+        352,
+        2218,
+        1852
+      ],
+      "liquid_bbox": [
+        1588,
+        851,
+        2199,
+        1852
+      ]
+    },
+    {
+      "frame_id": 367,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1563,
+        352,
+        2209,
+        1852
+      ],
+      "liquid_bbox": [
+        1579,
+        851,
+        2190,
+        1852
+      ]
+    },
+    {
+      "frame_id": 368,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1554,
+        352,
+        2200,
+        1852
+      ],
+      "liquid_bbox": [
+        1570,
+        851,
+        2181,
+        1852
+      ]
+    },
+    {
+      "frame_id": 369,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1545,
+        352,
+        2192,
+        1852
+      ],
+      "liquid_bbox": [
+        1561,
+        851,
+        2173,
+        1852
+      ]
+    },
+    {
+      "frame_id": 370,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1536,
+        352,
+        2183,
+        1852
+      ],
+      "liquid_bbox": [
+        1552,
+        851,
+        2164,
+        1852
+      ]
+    },
+    {
+      "frame_id": 371,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1528,
+        352,
+        2175,
+        1852
+      ],
+      "liquid_bbox": [
+        1544,
+        851,
+        2156,
+        1852
+      ]
+    },
+    {
+      "frame_id": 372,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1519,
+        352,
+        2166,
+        1852
+      ],
+      "liquid_bbox": [
+        1535,
+        851,
+        2147,
+        1852
+      ]
+    },
+    {
+      "frame_id": 373,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1511,
+        352,
+        2158,
+        1852
+      ],
+      "liquid_bbox": [
+        1527,
+        851,
+        2139,
+        1852
+      ]
+    },
+    {
+      "frame_id": 374,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1502,
+        352,
+        2149,
+        1852
+      ],
+      "liquid_bbox": [
+        1518,
+        851,
+        2130,
+        1852
+      ]
+    },
+    {
+      "frame_id": 375,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1493,
+        352,
+        2140,
+        1852
+      ],
+      "liquid_bbox": [
+        1509,
+        851,
+        2121,
+        1852
+      ]
+    },
+    {
+      "frame_id": 376,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1484,
+        352,
+        2132,
+        1852
+      ],
+      "liquid_bbox": [
+        1500,
+        851,
+        2113,
+        1852
+      ]
+    },
+    {
+      "frame_id": 377,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1476,
+        352,
+        2123,
+        1852
+      ],
+      "liquid_bbox": [
+        1492,
+        851,
+        2104,
+        1852
+      ]
+    },
+    {
+      "frame_id": 378,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1469,
+        352,
+        2116,
+        1852
+      ],
+      "liquid_bbox": [
+        1485,
+        851,
+        2097,
+        1852
+      ]
+    },
+    {
+      "frame_id": 379,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1461,
+        352,
+        2109,
+        1852
+      ],
+      "liquid_bbox": [
+        1477,
+        851,
+        2090,
+        1852
+      ]
+    },
+    {
+      "frame_id": 380,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1453,
+        352,
+        2101,
+        1852
+      ],
+      "liquid_bbox": [
+        1469,
+        851,
+        2082,
+        1852
+      ]
+    },
+    {
+      "frame_id": 381,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1445,
+        352,
+        2093,
+        1852
+      ],
+      "liquid_bbox": [
+        1461,
+        851,
+        2074,
+        1852
+      ]
+    },
+    {
+      "frame_id": 382,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1437,
+        352,
+        2085,
+        1852
+      ],
+      "liquid_bbox": [
+        1453,
+        851,
+        2066,
+        1852
+      ]
+    },
+    {
+      "frame_id": 383,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1428,
+        352,
+        2076,
+        1852
+      ],
+      "liquid_bbox": [
+        1444,
+        851,
+        2057,
+        1852
+      ]
+    },
+    {
+      "frame_id": 384,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1420,
+        352,
+        2068,
+        1852
+      ],
+      "liquid_bbox": [
+        1436,
+        851,
+        2049,
+        1852
+      ]
+    },
+    {
+      "frame_id": 385,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1411,
+        352,
+        2060,
+        1852
+      ],
+      "liquid_bbox": [
+        1427,
+        851,
+        2041,
+        1852
+      ]
+    },
+    {
+      "frame_id": 386,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1402,
+        352,
+        2050,
+        1852
+      ],
+      "liquid_bbox": [
+        1418,
+        851,
+        2031,
+        1852
+      ]
+    },
+    {
+      "frame_id": 387,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1393,
+        352,
+        2041,
+        1852
+      ],
+      "liquid_bbox": [
+        1409,
+        851,
+        2022,
+        1852
+      ]
+    },
+    {
+      "frame_id": 388,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1384,
+        352,
+        2033,
+        1852
+      ],
+      "liquid_bbox": [
+        1400,
+        851,
+        2014,
+        1852
+      ]
+    },
+    {
+      "frame_id": 389,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1374,
+        352,
+        2023,
+        1852
+      ],
+      "liquid_bbox": [
+        1390,
+        851,
+        2004,
+        1852
+      ]
+    },
+    {
+      "frame_id": 390,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1364,
+        352,
+        2014,
+        1852
+      ],
+      "liquid_bbox": [
+        1380,
+        851,
+        1995,
+        1852
+      ]
+    },
+    {
+      "frame_id": 391,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1354,
+        352,
+        2004,
+        1852
+      ],
+      "liquid_bbox": [
+        1370,
+        851,
+        1985,
+        1852
+      ]
+    },
+    {
+      "frame_id": 392,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1344,
+        352,
+        1994,
+        1852
+      ],
+      "liquid_bbox": [
+        1360,
+        851,
+        1975,
+        1852
+      ]
+    },
+    {
+      "frame_id": 393,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1334,
+        352,
+        1985,
+        1852
+      ],
+      "liquid_bbox": [
+        1350,
+        851,
+        1966,
+        1852
+      ]
+    },
+    {
+      "frame_id": 394,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1325,
+        352,
+        1975,
+        1852
+      ],
+      "liquid_bbox": [
+        1341,
+        851,
+        1956,
+        1852
+      ]
+    },
+    {
+      "frame_id": 395,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1315,
+        352,
+        1966,
+        1852
+      ],
+      "liquid_bbox": [
+        1331,
+        851,
+        1947,
+        1852
+      ]
+    },
+    {
+      "frame_id": 396,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1306,
+        352,
+        1957,
+        1852
+      ],
+      "liquid_bbox": [
+        1322,
+        851,
+        1938,
+        1852
+      ]
+    },
+    {
+      "frame_id": 397,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1296,
+        352,
+        1947,
+        1852
+      ],
+      "liquid_bbox": [
+        1312,
+        851,
+        1928,
+        1852
+      ]
+    },
+    {
+      "frame_id": 398,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1287,
+        352,
+        1938,
+        1852
+      ],
+      "liquid_bbox": [
+        1303,
+        851,
+        1919,
+        1852
+      ]
+    },
+    {
+      "frame_id": 399,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1277,
+        352,
+        1929,
+        1852
+      ],
+      "liquid_bbox": [
+        1293,
+        851,
+        1910,
+        1852
+      ]
+    },
+    {
+      "frame_id": 400,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1269,
+        352,
+        1922,
+        1852
+      ],
+      "liquid_bbox": [
+        1285,
+        851,
+        1903,
+        1852
+      ]
+    },
+    {
+      "frame_id": 401,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1260,
+        352,
+        1913,
+        1852
+      ],
+      "liquid_bbox": [
+        1276,
+        851,
+        1894,
+        1852
+      ]
+    },
+    {
+      "frame_id": 402,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1252,
+        352,
+        1904,
+        1852
+      ],
+      "liquid_bbox": [
+        1268,
+        851,
+        1885,
+        1852
+      ]
+    },
+    {
+      "frame_id": 403,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1243,
+        352,
+        1896,
+        1852
+      ],
+      "liquid_bbox": [
+        1259,
+        851,
+        1877,
+        1852
+      ]
+    },
+    {
+      "frame_id": 404,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1235,
+        352,
+        1888,
+        1852
+      ],
+      "liquid_bbox": [
+        1251,
+        851,
+        1869,
+        1852
+      ]
+    },
+    {
+      "frame_id": 405,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1227,
+        352,
+        1880,
+        1852
+      ],
+      "liquid_bbox": [
+        1243,
+        851,
+        1861,
+        1852
+      ]
+    },
+    {
+      "frame_id": 406,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1219,
+        352,
+        1872,
+        1852
+      ],
+      "liquid_bbox": [
+        1235,
+        851,
+        1853,
+        1852
+      ]
+    },
+    {
+      "frame_id": 407,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1211,
+        352,
+        1865,
+        1852
+      ],
+      "liquid_bbox": [
+        1227,
+        851,
+        1846,
+        1852
+      ]
+    },
+    {
+      "frame_id": 408,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1203,
+        352,
+        1857,
+        1852
+      ],
+      "liquid_bbox": [
+        1219,
+        851,
+        1838,
+        1852
+      ]
+    },
+    {
+      "frame_id": 409,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1195,
+        352,
+        1849,
+        1852
+      ],
+      "liquid_bbox": [
+        1211,
+        851,
+        1830,
+        1852
+      ]
+    },
+    {
+      "frame_id": 410,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1187,
+        352,
+        1841,
+        1852
+      ],
+      "liquid_bbox": [
+        1203,
+        851,
+        1822,
+        1852
+      ]
+    },
+    {
+      "frame_id": 411,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1179,
+        352,
+        1833,
+        1852
+      ],
+      "liquid_bbox": [
+        1195,
+        851,
+        1814,
+        1852
+      ]
+    },
+    {
+      "frame_id": 412,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1170,
+        352,
+        1826,
+        1852
+      ],
+      "liquid_bbox": [
+        1186,
+        851,
+        1807,
+        1852
+      ]
+    },
+    {
+      "frame_id": 413,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1162,
+        352,
+        1819,
+        1852
+      ],
+      "liquid_bbox": [
+        1178,
+        851,
+        1800,
+        1852
+      ]
+    },
+    {
+      "frame_id": 414,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1153,
+        352,
+        1812,
+        1852
+      ],
+      "liquid_bbox": [
+        1169,
+        851,
+        1793,
+        1852
+      ]
+    },
+    {
+      "frame_id": 415,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1144,
+        352,
+        1803,
+        1852
+      ],
+      "liquid_bbox": [
+        1160,
+        851,
+        1784,
+        1852
+      ]
+    },
+    {
+      "frame_id": 416,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1135,
+        352,
+        1795,
+        1852
+      ],
+      "liquid_bbox": [
+        1151,
+        851,
+        1775,
+        1852
+      ]
+    },
+    {
+      "frame_id": 417,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1126,
+        352,
+        1787,
+        1852
+      ],
+      "liquid_bbox": [
+        1142,
+        851,
+        1767,
+        1852
+      ]
+    },
+    {
+      "frame_id": 418,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1118,
+        352,
+        1779,
+        1852
+      ],
+      "liquid_bbox": [
+        1134,
+        851,
+        1759,
+        1852
+      ]
+    },
+    {
+      "frame_id": 419,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1109,
+        352,
+        1771,
+        1852
+      ],
+      "liquid_bbox": [
+        1125,
+        851,
+        1751,
+        1852
+      ]
+    },
+    {
+      "frame_id": 420,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1100,
+        352,
+        1762,
+        1852
+      ],
+      "liquid_bbox": [
+        1116,
+        851,
+        1742,
+        1852
+      ]
+    },
+    {
+      "frame_id": 421,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1092,
+        352,
+        1754,
+        1852
+      ],
+      "liquid_bbox": [
+        1108,
+        851,
+        1734,
+        1852
+      ]
+    },
+    {
+      "frame_id": 422,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1083,
+        352,
+        1745,
+        1852
+      ],
+      "liquid_bbox": [
+        1099,
+        851,
+        1725,
+        1852
+      ]
+    },
+    {
+      "frame_id": 423,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1073,
+        352,
+        1736,
+        1852
+      ],
+      "liquid_bbox": [
+        1089,
+        851,
+        1716,
+        1852
+      ]
+    },
+    {
+      "frame_id": 424,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1064,
+        352,
+        1727,
+        1852
+      ],
+      "liquid_bbox": [
+        1080,
+        851,
+        1707,
+        1852
+      ]
+    },
+    {
+      "frame_id": 425,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1055,
+        352,
+        1718,
+        1852
+      ],
+      "liquid_bbox": [
+        1071,
+        851,
+        1698,
+        1852
+      ]
+    },
+    {
+      "frame_id": 426,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1046,
+        352,
+        1710,
+        1852
+      ],
+      "liquid_bbox": [
+        1062,
+        851,
+        1690,
+        1852
+      ]
+    },
+    {
+      "frame_id": 427,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1038,
+        352,
+        1702,
+        1852
+      ],
+      "liquid_bbox": [
+        1054,
+        851,
+        1682,
+        1852
+      ]
+    },
+    {
+      "frame_id": 428,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1030,
+        352,
+        1694,
+        1852
+      ],
+      "liquid_bbox": [
+        1046,
+        851,
+        1674,
+        1852
+      ]
+    },
+    {
+      "frame_id": 429,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1022,
+        352,
+        1687,
+        1852
+      ],
+      "liquid_bbox": [
+        1038,
+        851,
+        1667,
+        1852
+      ]
+    },
+    {
+      "frame_id": 430,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1015,
+        352,
+        1679,
+        1852
+      ],
+      "liquid_bbox": [
+        1031,
+        851,
+        1659,
+        1852
+      ]
+    },
+    {
+      "frame_id": 431,
+      "has_bottle": true,
+      "bottle_bbox": [
+        1008,
+        352,
+        1672,
+        1852
+      ],
+      "liquid_bbox": [
+        1024,
+        851,
+        1652,
+        1852
+      ]
+    },
+    {
+      "frame_id": 432,
+      "has_bottle": true,
+      "bottle_bbox": [
+        999,
+        352,
+        1664,
+        1852
+      ],
+      "liquid_bbox": [
+        1015,
+        851,
+        1644,
+        1852
+      ]
+    },
+    {
+      "frame_id": 433,
+      "has_bottle": true,
+      "bottle_bbox": [
+        991,
+        352,
+        1656,
+        1852
+      ],
+      "liquid_bbox": [
+        1007,
+        851,
+        1636,
+        1852
+      ]
+    },
+    {
+      "frame_id": 434,
+      "has_bottle": true,
+      "bottle_bbox": [
+        982,
+        352,
+        1648,
+        1852
+      ],
+      "liquid_bbox": [
+        998,
+        851,
+        1628,
+        1852
+      ]
+    },
+    {
+      "frame_id": 435,
+      "has_bottle": true,
+      "bottle_bbox": [
+        973,
+        352,
+        1639,
+        1852
+      ],
+      "liquid_bbox": [
+        989,
+        851,
+        1619,
+        1852
+      ]
+    },
+    {
+      "frame_id": 436,
+      "has_bottle": true,
+      "bottle_bbox": [
+        964,
+        352,
+        1631,
+        1852
+      ],
+      "liquid_bbox": [
+        980,
+        851,
+        1611,
+        1852
+      ]
+    },
+    {
+      "frame_id": 437,
+      "has_bottle": true,
+      "bottle_bbox": [
+        956,
+        352,
+        1623,
+        1852
+      ],
+      "liquid_bbox": [
+        972,
+        851,
+        1603,
+        1852
+      ]
+    },
+    {
+      "frame_id": 438,
+      "has_bottle": true,
+      "bottle_bbox": [
+        947,
+        352,
+        1614,
+        1852
+      ],
+      "liquid_bbox": [
+        963,
+        851,
+        1594,
+        1852
+      ]
+    },
+    {
+      "frame_id": 439,
+      "has_bottle": true,
+      "bottle_bbox": [
+        937,
+        352,
+        1604,
+        1852
+      ],
+      "liquid_bbox": [
+        953,
+        851,
+        1584,
+        1852
+      ]
+    },
+    {
+      "frame_id": 440,
+      "has_bottle": true,
+      "bottle_bbox": [
+        927,
+        352,
+        1595,
+        1852
+      ],
+      "liquid_bbox": [
+        943,
+        851,
+        1575,
+        1852
+      ]
+    },
+    {
+      "frame_id": 441,
+      "has_bottle": true,
+      "bottle_bbox": [
+        916,
+        352,
+        1585,
+        1852
+      ],
+      "liquid_bbox": [
+        932,
+        851,
+        1565,
+        1852
+      ]
+    },
+    {
+      "frame_id": 442,
+      "has_bottle": true,
+      "bottle_bbox": [
+        905,
+        352,
+        1574,
+        1852
+      ],
+      "liquid_bbox": [
+        921,
+        851,
+        1554,
+        1852
+      ]
+    },
+    {
+      "frame_id": 443,
+      "has_bottle": true,
+      "bottle_bbox": [
+        893,
+        352,
+        1563,
+        1852
+      ],
+      "liquid_bbox": [
+        909,
+        851,
+        1543,
+        1852
+      ]
+    },
+    {
+      "frame_id": 444,
+      "has_bottle": true,
+      "bottle_bbox": [
+        882,
+        352,
+        1553,
+        1852
+      ],
+      "liquid_bbox": [
+        899,
+        851,
+        1534,
+        1852
+      ]
+    },
+    {
+      "frame_id": 445,
+      "has_bottle": true,
+      "bottle_bbox": [
+        870,
+        352,
+        1541,
+        1852
+      ],
+      "liquid_bbox": [
+        887,
+        851,
+        1522,
+        1852
+      ]
+    },
+    {
+      "frame_id": 446,
+      "has_bottle": true,
+      "bottle_bbox": [
+        858,
+        352,
+        1530,
+        1852
+      ],
+      "liquid_bbox": [
+        875,
+        851,
+        1511,
+        1852
+      ]
+    },
+    {
+      "frame_id": 447,
+      "has_bottle": true,
+      "bottle_bbox": [
+        847,
+        352,
+        1519,
+        1852
+      ],
+      "liquid_bbox": [
+        864,
+        851,
+        1500,
+        1852
+      ]
+    },
+    {
+      "frame_id": 448,
+      "has_bottle": true,
+      "bottle_bbox": [
+        836,
+        352,
+        1508,
+        1852
+      ],
+      "liquid_bbox": [
+        853,
+        851,
+        1489,
+        1852
+      ]
+    },
+    {
+      "frame_id": 449,
+      "has_bottle": true,
+      "bottle_bbox": [
+        825,
+        352,
+        1498,
+        1852
+      ],
+      "liquid_bbox": [
+        842,
+        851,
+        1479,
+        1852
+      ]
+    },
+    {
+      "frame_id": 450,
+      "has_bottle": true,
+      "bottle_bbox": [
+        813,
+        352,
+        1487,
+        1852
+      ],
+      "liquid_bbox": [
+        830,
+        851,
+        1468,
+        1852
+      ]
+    },
+    {
+      "frame_id": 451,
+      "has_bottle": true,
+      "bottle_bbox": [
+        802,
+        352,
+        1476,
+        1852
+      ],
+      "liquid_bbox": [
+        819,
+        851,
+        1457,
+        1852
+      ]
+    },
+    {
+      "frame_id": 452,
+      "has_bottle": true,
+      "bottle_bbox": [
+        790,
+        352,
+        1465,
+        1852
+      ],
+      "liquid_bbox": [
+        807,
+        851,
+        1446,
+        1852
+      ]
+    },
+    {
+      "frame_id": 453,
+      "has_bottle": true,
+      "bottle_bbox": [
+        778,
+        352,
+        1453,
+        1852
+      ],
+      "liquid_bbox": [
+        795,
+        851,
+        1434,
+        1852
+      ]
+    },
+    {
+      "frame_id": 454,
+      "has_bottle": true,
+      "bottle_bbox": [
+        766,
+        352,
+        1441,
+        1852
+      ],
+      "liquid_bbox": [
+        783,
+        851,
+        1422,
+        1852
+      ]
+    },
+    {
+      "frame_id": 455,
+      "has_bottle": true,
+      "bottle_bbox": [
+        754,
+        352,
+        1430,
+        1852
+      ],
+      "liquid_bbox": [
+        771,
+        851,
+        1411,
+        1852
+      ]
+    },
+    {
+      "frame_id": 456,
+      "has_bottle": true,
+      "bottle_bbox": [
+        741,
+        352,
+        1417,
+        1852
+      ],
+      "liquid_bbox": [
+        758,
+        851,
+        1398,
+        1852
+      ]
+    },
+    {
+      "frame_id": 457,
+      "has_bottle": true,
+      "bottle_bbox": [
+        729,
+        352,
+        1406,
+        1852
+      ],
+      "liquid_bbox": [
+        746,
+        851,
+        1387,
+        1852
+      ]
+    },
+    {
+      "frame_id": 458,
+      "has_bottle": true,
+      "bottle_bbox": [
+        717,
+        352,
+        1394,
+        1852
+      ],
+      "liquid_bbox": [
+        734,
+        851,
+        1375,
+        1852
+      ]
+    },
+    {
+      "frame_id": 459,
+      "has_bottle": true,
+      "bottle_bbox": [
+        705,
+        352,
+        1383,
+        1852
+      ],
+      "liquid_bbox": [
+        722,
+        851,
+        1364,
+        1852
+      ]
+    },
+    {
+      "frame_id": 460,
+      "has_bottle": true,
+      "bottle_bbox": [
+        692,
+        352,
+        1370,
+        1852
+      ],
+      "liquid_bbox": [
+        709,
+        851,
+        1351,
+        1852
+      ]
+    },
+    {
+      "frame_id": 461,
+      "has_bottle": true,
+      "bottle_bbox": [
+        680,
+        352,
+        1359,
+        1852
+      ],
+      "liquid_bbox": [
+        697,
+        851,
+        1339,
+        1852
+      ]
+    },
+    {
+      "frame_id": 462,
+      "has_bottle": true,
+      "bottle_bbox": [
+        667,
+        352,
+        1346,
+        1852
+      ],
+      "liquid_bbox": [
+        684,
+        851,
+        1326,
+        1852
+      ]
+    },
+    {
+      "frame_id": 463,
+      "has_bottle": true,
+      "bottle_bbox": [
+        655,
+        352,
+        1334,
+        1852
+      ],
+      "liquid_bbox": [
+        672,
+        851,
+        1314,
+        1852
+      ]
+    },
+    {
+      "frame_id": 464,
+      "has_bottle": true,
+      "bottle_bbox": [
+        643,
+        352,
+        1323,
+        1852
+      ],
+      "liquid_bbox": [
+        660,
+        851,
+        1303,
+        1852
+      ]
+    },
+    {
+      "frame_id": 465,
+      "has_bottle": true,
+      "bottle_bbox": [
+        632,
+        352,
+        1312,
+        1852
+      ],
+      "liquid_bbox": [
+        649,
+        851,
+        1292,
+        1852
+      ]
+    },
+    {
+      "frame_id": 466,
+      "has_bottle": true,
+      "bottle_bbox": [
+        620,
+        352,
+        1301,
+        1852
+      ],
+      "liquid_bbox": [
+        637,
+        851,
+        1281,
+        1852
+      ]
+    },
+    {
+      "frame_id": 467,
+      "has_bottle": true,
+      "bottle_bbox": [
+        609,
+        352,
+        1290,
+        1852
+      ],
+      "liquid_bbox": [
+        626,
+        851,
+        1270,
+        1852
+      ]
+    },
+    {
+      "frame_id": 468,
+      "has_bottle": true,
+      "bottle_bbox": [
+        597,
+        352,
+        1279,
+        1852
+      ],
+      "liquid_bbox": [
+        614,
+        851,
+        1259,
+        1852
+      ]
+    },
+    {
+      "frame_id": 469,
+      "has_bottle": true,
+      "bottle_bbox": [
+        586,
+        352,
+        1268,
+        1852
+      ],
+      "liquid_bbox": [
+        603,
+        851,
+        1248,
+        1852
+      ]
+    },
+    {
+      "frame_id": 470,
+      "has_bottle": true,
+      "bottle_bbox": [
+        575,
+        352,
+        1257,
+        1852
+      ],
+      "liquid_bbox": [
+        592,
+        851,
+        1237,
+        1852
+      ]
+    },
+    {
+      "frame_id": 471,
+      "has_bottle": true,
+      "bottle_bbox": [
+        564,
+        352,
+        1246,
+        1852
+      ],
+      "liquid_bbox": [
+        581,
+        851,
+        1226,
+        1852
+      ]
+    },
+    {
+      "frame_id": 472,
+      "has_bottle": true,
+      "bottle_bbox": [
+        553,
+        352,
+        1236,
+        1852
+      ],
+      "liquid_bbox": [
+        570,
+        851,
+        1216,
+        1852
+      ]
+    },
+    {
+      "frame_id": 473,
+      "has_bottle": true,
+      "bottle_bbox": [
+        543,
+        352,
+        1226,
+        1852
+      ],
+      "liquid_bbox": [
+        560,
+        851,
+        1206,
+        1852
+      ]
+    },
+    {
+      "frame_id": 474,
+      "has_bottle": true,
+      "bottle_bbox": [
+        533,
+        352,
+        1216,
+        1852
+      ],
+      "liquid_bbox": [
+        550,
+        851,
+        1196,
+        1852
+      ]
+    },
+    {
+      "frame_id": 475,
+      "has_bottle": true,
+      "bottle_bbox": [
+        523,
+        352,
+        1207,
+        1852
+      ],
+      "liquid_bbox": [
+        540,
+        851,
+        1187,
+        1852
+      ]
+    },
+    {
+      "frame_id": 476,
+      "has_bottle": true,
+      "bottle_bbox": [
+        513,
+        352,
+        1197,
+        1852
+      ],
+      "liquid_bbox": [
+        530,
+        851,
+        1177,
+        1852
+      ]
+    },
+    {
+      "frame_id": 477,
+      "has_bottle": true,
+      "bottle_bbox": [
+        504,
+        352,
+        1189,
+        1852
+      ],
+      "liquid_bbox": [
+        521,
+        851,
+        1169,
+        1852
+      ]
+    },
+    {
+      "frame_id": 478,
+      "has_bottle": true,
+      "bottle_bbox": [
+        495,
+        352,
+        1180,
+        1852
+      ],
+      "liquid_bbox": [
+        512,
+        851,
+        1160,
+        1852
+      ]
+    },
+    {
+      "frame_id": 479,
+      "has_bottle": true,
+      "bottle_bbox": [
+        487,
+        352,
+        1173,
+        1852
+      ],
+      "liquid_bbox": [
+        504,
+        851,
+        1153,
+        1852
+      ]
+    },
+    {
+      "frame_id": 480,
+      "has_bottle": true,
+      "bottle_bbox": [
+        479,
+        352,
+        1165,
+        1852
+      ],
+      "liquid_bbox": [
+        496,
+        851,
+        1145,
+        1852
+      ]
+    },
+    {
+      "frame_id": 481,
+      "has_bottle": true,
+      "bottle_bbox": [
+        472,
+        352,
+        1158,
+        1852
+      ],
+      "liquid_bbox": [
+        489,
+        851,
+        1138,
+        1852
+      ]
+    },
+    {
+      "frame_id": 482,
+      "has_bottle": true,
+      "bottle_bbox": [
+        464,
+        352,
+        1151,
+        1852
+      ],
+      "liquid_bbox": [
+        481,
+        851,
+        1131,
+        1852
+      ]
+    },
+    {
+      "frame_id": 483,
+      "has_bottle": true,
+      "bottle_bbox": [
+        457,
+        352,
+        1143,
+        1852
+      ],
+      "liquid_bbox": [
+        474,
+        851,
+        1123,
+        1852
+      ]
+    },
+    {
+      "frame_id": 484,
+      "has_bottle": true,
+      "bottle_bbox": [
+        450,
+        352,
+        1137,
+        1852
+      ],
+      "liquid_bbox": [
+        467,
+        851,
+        1117,
+        1852
+      ]
+    },
+    {
+      "frame_id": 485,
+      "has_bottle": true,
+      "bottle_bbox": [
+        445,
+        352,
+        1132,
+        1852
+      ],
+      "liquid_bbox": [
+        462,
+        851,
+        1112,
+        1852
+      ]
+    },
+    {
+      "frame_id": 486,
+      "has_bottle": true,
+      "bottle_bbox": [
+        440,
+        352,
+        1128,
+        1852
+      ],
+      "liquid_bbox": [
+        457,
+        851,
+        1108,
+        1852
+      ]
+    },
+    {
+      "frame_id": 487,
+      "has_bottle": true,
+      "bottle_bbox": [
+        435,
+        352,
+        1123,
+        1852
+      ],
+      "liquid_bbox": [
+        452,
+        851,
+        1103,
+        1852
+      ]
+    },
+    {
+      "frame_id": 488,
+      "has_bottle": true,
+      "bottle_bbox": [
+        432,
+        352,
+        1119,
+        1852
+      ],
+      "liquid_bbox": [
+        449,
+        851,
+        1099,
+        1852
+      ]
+    },
+    {
+      "frame_id": 489,
+      "has_bottle": true,
+      "bottle_bbox": [
+        429,
+        352,
+        1116,
+        1852
+      ],
+      "liquid_bbox": [
+        446,
+        851,
+        1096,
+        1852
+      ]
+    },
+    {
+      "frame_id": 490,
+      "has_bottle": true,
+      "bottle_bbox": [
+        424,
+        352,
+        1111,
+        1852
+      ],
+      "liquid_bbox": [
+        441,
+        851,
+        1091,
+        1852
+      ]
+    },
+    {
+      "frame_id": 491,
+      "has_bottle": true,
+      "bottle_bbox": [
+        419,
+        352,
+        1106,
+        1852
+      ],
+      "liquid_bbox": [
+        436,
+        851,
+        1086,
+        1852
+      ]
+    },
+    {
+      "frame_id": 492,
+      "has_bottle": true,
+      "bottle_bbox": [
+        414,
+        352,
+        1101,
+        1852
+      ],
+      "liquid_bbox": [
+        431,
+        851,
+        1081,
+        1852
+      ]
+    },
+    {
+      "frame_id": 493,
+      "has_bottle": true,
+      "bottle_bbox": [
+        408,
+        352,
+        1095,
+        1852
+      ],
+      "liquid_bbox": [
+        425,
+        851,
+        1075,
+        1852
+      ]
+    },
+    {
+      "frame_id": 494,
+      "has_bottle": true,
+      "bottle_bbox": [
+        403,
+        352,
+        1091,
+        1852
+      ],
+      "liquid_bbox": [
+        420,
+        851,
+        1071,
+        1852
+      ]
+    },
+    {
+      "frame_id": 495,
+      "has_bottle": true,
+      "bottle_bbox": [
+        399,
+        352,
+        1087,
+        1852
+      ],
+      "liquid_bbox": [
+        416,
+        851,
+        1067,
+        1852
+      ]
+    },
+    {
+      "frame_id": 496,
+      "has_bottle": true,
+      "bottle_bbox": [
+        395,
+        352,
+        1083,
+        1852
+      ],
+      "liquid_bbox": [
+        412,
+        851,
+        1063,
+        1852
+      ]
+    },
+    {
+      "frame_id": 497,
+      "has_bottle": true,
+      "bottle_bbox": [
+        391,
+        352,
+        1080,
+        1852
+      ],
+      "liquid_bbox": [
+        408,
+        851,
+        1060,
+        1852
+      ]
+    },
+    {
+      "frame_id": 498,
+      "has_bottle": true,
+      "bottle_bbox": [
+        387,
+        352,
+        1076,
+        1852
+      ],
+      "liquid_bbox": [
+        404,
+        851,
+        1056,
+        1852
+      ]
+    },
+    {
+      "frame_id": 499,
+      "has_bottle": true,
+      "bottle_bbox": [
+        383,
+        352,
+        1072,
+        1852
+      ],
+      "liquid_bbox": [
+        400,
+        851,
+        1052,
+        1852
+      ]
+    },
+    {
+      "frame_id": 500,
+      "has_bottle": true,
+      "bottle_bbox": [
+        380,
+        352,
+        1069,
+        1852
+      ],
+      "liquid_bbox": [
+        397,
+        851,
+        1049,
+        1852
+      ]
+    },
+    {
+      "frame_id": 501,
+      "has_bottle": true,
+      "bottle_bbox": [
+        378,
+        352,
+        1066,
+        1852
+      ],
+      "liquid_bbox": [
+        395,
+        851,
+        1046,
+        1852
+      ]
+    },
+    {
+      "frame_id": 502,
+      "has_bottle": true,
+      "bottle_bbox": [
+        377,
+        352,
+        1066,
+        1852
+      ],
+      "liquid_bbox": [
+        394,
+        851,
+        1046,
+        1852
+      ]
+    },
+    {
+      "frame_id": 503,
+      "has_bottle": true,
+      "bottle_bbox": [
+        376,
+        352,
+        1065,
+        1852
+      ],
+      "liquid_bbox": [
+        393,
+        851,
+        1045,
+        1852
+      ]
+    },
+    {
+      "frame_id": 504,
+      "has_bottle": true,
+      "bottle_bbox": [
+        376,
+        352,
+        1065,
+        1852
+      ],
+      "liquid_bbox": [
+        393,
+        851,
+        1045,
+        1852
+      ]
+    },
+    {
+      "frame_id": 505,
+      "has_bottle": true,
+      "bottle_bbox": [
+        376,
+        352,
+        1065,
+        1852
+      ],
+      "liquid_bbox": [
+        393,
+        851,
+        1045,
+        1852
+      ]
+    },
+    {
+      "frame_id": 506,
+      "has_bottle": true,
+      "bottle_bbox": [
+        375,
+        364,
+        1064,
+        1648
+      ],
+      "liquid_bbox": [
+        392,
+        791,
+        1044,
+        1648
+      ]
+    },
+    {
+      "frame_id": 507,
+      "has_bottle": true,
+      "bottle_bbox": [
+        375,
+        367,
+        1064,
+        1584
+      ],
+      "liquid_bbox": [
+        392,
+        772,
+        1044,
+        1584
+      ]
+    },
+    {
+      "frame_id": 508,
+      "has_bottle": true,
+      "bottle_bbox": [
+        375,
+        367,
+        1064,
+        1584
+      ],
+      "liquid_bbox": [
+        392,
+        772,
+        1044,
+        1584
+      ]
+    },
+    {
+      "frame_id": 509,
+      "has_bottle": true,
+      "bottle_bbox": [
+        376,
+        370,
+        1065,
+        1531
+      ],
+      "liquid_bbox": [
+        393,
+        756,
+        1045,
+        1531
+      ]
+    },
+    {
+      "frame_id": 510,
+      "has_bottle": true,
+      "bottle_bbox": [
+        377,
+        365,
+        1038,
+        1632
+      ],
+      "liquid_bbox": [
+        393,
+        787,
+        1018,
+        1632
+      ]
+    },
+    {
+      "frame_id": 511,
+      "has_bottle": true,
+      "bottle_bbox": [
+        377,
+        371,
+        1035,
+        1525
+      ],
+      "liquid_bbox": [
+        393,
+        755,
+        1016,
+        1525
+      ]
+    },
+    {
+      "frame_id": 512,
+      "has_bottle": true,
+      "bottle_bbox": [
+        377,
+        371,
+        1035,
+        1525
+      ],
+      "liquid_bbox": [
+        393,
+        755,
+        1016,
+        1525
+      ]
+    },
+    {
+      "frame_id": 513,
+      "has_bottle": true,
+      "bottle_bbox": [
+        377,
+        371,
+        1035,
+        1525
+      ],
+      "liquid_bbox": [
+        393,
+        755,
+        1016,
+        1525
+      ]
+    },
+    {
+      "frame_id": 514,
+      "has_bottle": true,
+      "bottle_bbox": [
+        377,
+        371,
+        1035,
+        1525
+      ],
+      "liquid_bbox": [
+        393,
+        755,
+        1016,
+        1525
+      ]
+    },
+    {
+      "frame_id": 515,
+      "has_bottle": true,
+      "bottle_bbox": [
+        377,
+        371,
+        1035,
+        1525
+      ],
+      "liquid_bbox": [
+        393,
+        755,
+        1016,
+        1525
+      ]
+    },
+    {
+      "frame_id": 516,
+      "has_bottle": true,
+      "bottle_bbox": [
+        377,
+        371,
+        1035,
+        1525
+      ],
+      "liquid_bbox": [
+        393,
+        755,
+        1016,
+        1525
+      ]
+    },
+    {
+      "frame_id": 517,
+      "has_bottle": true,
+      "bottle_bbox": [
+        377,
+        371,
+        1035,
+        1525
+      ],
+      "liquid_bbox": [
+        393,
+        755,
+        1016,
+        1525
+      ]
+    },
+    {
+      "frame_id": 518,
+      "has_bottle": true,
+      "bottle_bbox": [
+        377,
+        371,
+        1035,
+        1525
+      ],
+      "liquid_bbox": [
+        393,
+        755,
+        1016,
+        1525
+      ]
+    },
+    {
+      "frame_id": 519,
+      "has_bottle": true,
+      "bottle_bbox": [
+        377,
+        371,
+        1035,
+        1525
+      ],
+      "liquid_bbox": [
+        393,
+        755,
+        1016,
+        1525
+      ]
+    },
+    {
+      "frame_id": 520,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 521,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 522,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 523,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 524,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 525,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 526,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 527,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 528,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 529,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 530,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 531,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 532,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 533,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 534,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 535,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 536,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 537,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 538,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 539,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 540,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 541,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 542,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 543,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    },
+    {
+      "frame_id": 544,
+      "has_bottle": false,
+      "bottle_bbox": null,
+      "liquid_bbox": null
+    }
+  ]
+}

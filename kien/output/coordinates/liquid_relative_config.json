@@ -1,0 +1,149 @@
+{
+    "normal/IMG_0858.mov": {
+        "relative": {
+            "rel_x": 0.0331,
+            "rel_y": 0.3693,
+            "rel_w": 0.9077,
+            "rel_h": 0.5507
+        },
+        "margins": {
+            "top_ratio": 0.3693,
+            "bottom_ratio": 0.08,
+            "left_ratio": 0.0331,
+            "right_ratio": 0.0592
+        },
+        "sample_frame": 60,
+        "sample_bottle_box": [
+            2667,
+            352,
+            574,
+            1500
+        ]
+    },
+    "thread/IMG_0819.MOV": {
+        "relative": {
+            "rel_x": 0.0268,
+            "rel_y": 0.3787,
+            "rel_w": 0.9046,
+            "rel_h": 0.572
+        },
+        "margins": {
+            "top_ratio": 0.3787,
+            "bottom_ratio": 0.0493,
+            "left_ratio": 0.0268,
+            "right_ratio": 0.0686
+        },
+        "sample_frame": 60,
+        "sample_bottle_box": [
+            2987,
+            352,
+            671,
+            1500
+        ]
+    },
+    "thread_and_paper/IMG_0825.MOV": {
+        "relative": {
+            "rel_x": 0.0249,
+            "rel_y": 0.334,
+            "rel_w": 0.9005,
+            "rel_h": 0.666
+        },
+        "margins": {
+            "top_ratio": 0.334,
+            "bottom_ratio": 0.0,
+            "left_ratio": 0.0249,
+            "right_ratio": 0.0747
+        },
+        "sample_frame": 60,
+        "sample_bottle_box": [
+            2850,
+            352,
+            643,
+            1500
+        ]
+    },
+    "plastic_piece/IMG_0810.MOV": {
+        "relative": {
+            "rel_x": 0.0246,
+            "rel_y": 0.3327,
+            "rel_w": 0.9462,
+            "rel_h": 0.6673
+        },
+        "margins": {
+            "top_ratio": 0.3327,
+            "bottom_ratio": 0.0,
+            "left_ratio": 0.0246,
+            "right_ratio": 0.0292
+        },
+        "sample_frame": 120,
+        "sample_bottle_box": [
+            3189,
+            352,
+            651,
+            1500
+        ]
+    },
+    "same_color_plastic_piece/IMG_0829.MOV": {
+        "relative": {
+            "rel_x": 0.023,
+            "rel_y": 0.4093,
+            "rel_w": 0.9754,
+            "rel_h": 0.5707
+        },
+        "margins": {
+            "top_ratio": 0.4093,
+            "bottom_ratio": 0.02,
+            "left_ratio": 0.023,
+            "right_ratio": 0.0016
+        },
+        "sample_frame": 120,
+        "sample_bottle_box": [
+            3230,
+            352,
+            610,
+            1500
+        ]
+    },
+    "paper/IMG_0833.MOV": {
+        "relative": {
+            "rel_x": 0.0339,
+            "rel_y": 0.3873,
+            "rel_w": 0.9081,
+            "rel_h": 0.6127
+        },
+        "margins": {
+            "top_ratio": 0.3873,
+            "bottom_ratio": 0.0,
+            "left_ratio": 0.0339,
+            "right_ratio": 0.0581
+        },
+        "sample_frame": 180,
+        "sample_bottle_box": [
+            3205,
+            352,
+            620,
+            1500
+        ]
+    },
+    "plastic_piece/IMG_0809.MOV": {
+        "relative": {
+            "rel_x": 0.0269,
+            "rel_y": 0.3473,
+            "rel_w": 0.8939,
+            "rel_h": 0.6527
+        },
+        "margins": {
+            "top_ratio": 0.3473,
+            "bottom_ratio": 0.0,
+            "left_ratio": 0.0269,
+            "right_ratio": 0.0792
+        },
+        "sample_frame": 240,
+        "sample_bottle_box": [
+            2932,
+            352,
+            707,
+            1500
+        ]
+    }
+}

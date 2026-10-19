@@ -39,6 +39,22 @@ data/nckh_bottle_bottom_dataset/dataset/
 experiments/checkpoints/*.pth
 experiments/checkpoints/*.pt
 experiments/checkpoints/*.onnx
+# Dataset nguồn và các ROI dùng làm dataset. Giữ ảnh kết quả ở output/.
+/data/
+/kien/data/
+dataset/
+canonical_liquid_roi/
+/conveyor-belt.zip
+
+# Video nguồn và video kết quả ở mọi thư mục.
+*.[mM][oO][vV]
+*.[mM][pP]4
+*.[aA][vV][iI]
+*.[mM][kK][vV]
+*.[wW][eE][bB][mM]
+
+# Ảnh và báo cáo có thể được đưa lên Git; checkpoint PyTorch để tại máy.
+*.pt
 
 # IDE & OS
 .vscode/

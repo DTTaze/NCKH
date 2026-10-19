@@ -1,0 +1,1072 @@
+{
+  "config_hash": "9726f901e4b1fc16b3766696021ce00ad8598c6b5600b1e096aaaea353155404",
+  "total_videos": 52,
+  "total_accepted_frames": 6934,
+  "total_physical_rois_phase1": 2713,
+  "category_summary": {
+    "PET+nhiều dị vật": {
+      "videos": 5,
+      "accepted_frames": 711,
+      "physical_rois_on_disk": 0
+    },
+    "bình thường": {
+      "videos": 20,
+      "accepted_frames": 2713,
+      "physical_rois_on_disk": 2713
+    },
+    "nhỏ đỏ": {
+      "videos": 8,
+      "accepted_frames": 1052,
+      "physical_rois_on_disk": 0
+    },
+    "thành chai": {
+      "videos": 11,
+      "accepted_frames": 1639,
+      "physical_rois_on_disk": 0
+    },
+    "vật thể đen": {
+      "videos": 8,
+      "accepted_frames": 819,
+      "physical_rois_on_disk": 0
+    }
+  },
+  "videos": [
+    {
+      "video_relpath": "bình thường/IMG_0937.MOV",
+      "video_id": "6b12bf2c7854",
+      "category": "bình thường",
+      "stem_safe": "IMG_0937_6b12bf2c",
+      "frames_total": 231,
+      "accepted_frames": 211,
+      "physical_rois_on_disk": 211,
+      "has_artifacts": true,
+      "sample_shape": [
+        512,
+        256,
+        3
+      ],
+      "sample_dtype": "uint8",
+      "alignment_error_median": 1.2624491424499524,
+      "unaligned_error_median": 1.2240381260290285,
+      "rejection_reasons": {
+        "outside_inspection_zone": 20,
+        "tracking_unavailable": 20,
+        "bottle_clipped": 8
+      }
+    },
+    {
+      "video_relpath": "bình thường/IMG_0938.MOV",
+      "video_id": "a83a72ba7a9a",
+      "category": "bình thường",
+      "stem_safe": "IMG_0938_a83a72ba",
+      "frames_total": 265,
+      "accepted_frames": 158,
+      "physical_rois_on_disk": 158,
+      "has_artifacts": true,
+      "sample_shape": [
+        512,
+        256,
+        3
+      ],
+      "sample_dtype": "uint8",
+      "alignment_error_median": 1.056765756007542,
+      "unaligned_error_median": 1.026813753120219,
+      "rejection_reasons": {
+        "segmentation_failed": 26,
+        "tracking_unavailable": 107,
+        "bottle_clipped": 43,
+        "outside_inspection_zone": 81
+      }
+    },
+    {
+      "video_relpath": "bình thường/IMG_0939.MOV",
+      "video_id": "8c3e6ddef0dd",
+      "category": "bình thường",
+      "stem_safe": "IMG_0939_8c3e6dde",
+      "frames_total": 162,
+      "accepted_frames": 134,
+      "physical_rois_on_disk": 134,
+      "has_artifacts": true,
+      "sample_shape": [
+        512,
+        256,
+        3
+      ],
+      "sample_dtype": "uint8",
+      "alignment_error_median": 1.0313534725912603,
+      "unaligned_error_median": 1.0069083922658708,
+      "rejection_reasons": {
+        "outside_inspection_zone": 22,
+        "tracking_unavailable": 28,
+        "bottle_clipped": 16,
+        "segmentation_failed": 6
+      }
+    },
+    {
+      "video_relpath": "bình thường/IMG_0940.MOV",
+      "video_id": "3a2f4be7567c",
+      "category": "bình thường",
+      "stem_safe": "IMG_0940_3a2f4be7",
+      "frames_total": 271,
+      "accepted_frames": 189,
+      "physical_rois_on_disk": 189,
+      "has_artifacts": true,
+      "sample_shape": [
+        512,
+        256,
+        3
+      ],
+      "sample_dtype": "uint8",
+      "alignment_error_median": 1.6692756849278167,
+      "unaligned_error_median": 1.6753924788661472,
+      "rejection_reasons": {
+        "bottle_clipped": 14,
+        "outside_inspection_zone": 82,
+        "tracking_unavailable": 82
+      }
+    },
+    {
+      "video_relpath": "bình thường/IMG_0941.MOV",
+      "video_id": "32cc687e27f9",
+      "category": "bình thường",
+      "stem_safe": "IMG_0941_32cc687e",
+      "frames_total": 247,
+      "accepted_frames": 247,
+      "physical_rois_on_disk": 247,
+      "has_artifacts": true,
+      "sample_shape": [
+        512,
+        256,
+        3
+      ],
+      "sample_dtype": "uint8",
+      "alignment_error_median": 3.557942993948666,
+      "unaligned_error_median": 3.7626505249515687,
+      "rejection_reasons": {}
+    },
+    {
+      "video_relpath": "bình thường/IMG_0942.MOV",
+      "video_id": "3212c5fa04b0",
+      "category": "bình thường",
+      "stem_safe": "IMG_0942_3212c5fa",
+      "frames_total": 144,
+      "accepted_frames": 111,
+      "physical_rois_on_disk": 111,
+      "has_artifacts": true,
+      "sample_shape": [
+        512,
+        256,
+        3
+      ],
+      "sample_dtype": "uint8",
+      "alignment_error_median": 1.3998978912534068,
+      "unaligned_error_median": 1.3976187717780182,
+      "rejection_reasons": {
+        "outside_inspection_zone": 19,
+        "tracking_unavailable": 33,
+        "bottle_clipped": 12,
+        "segmentation_failed": 14
+      }
+    },
+    {
+      "video_relpath": "bình thường/IMG_0943.MOV",
+      "video_id": "75f4be1cbfee",
+      "category": "bình thường",
+      "stem_safe": "IMG_0943_75f4be1c",
+      "frames_total": 103,
+      "accepted_frames": 74,
+      "physical_rois_on_disk": 74,
+      "has_artifacts": true,
+      "sample_shape": [
+        512,
+        256,
+        3
+      ],
+      "sample_dtype": "uint8",
+      "alignment_error_median": 1.3942002989536622,
+      "unaligned_error_median": 1.2820996978851964,
+      "rejection_reasons": {
+        "outside_inspection_zone": 14,
+        "tracking_unavailable": 29,
+        "bottle_clipped": 9,
+        "segmentation_failed": 15
+      }
+    },
+    {
+      "video_relpath": "bình thường/IMG_0944.MOV",
+      "video_id": "22c6e469a255",
+      "category": "bình thường",
+      "stem_safe": "IMG_0944_22c6e469",
+      "frames_total": 224,
+      "accepted_frames": 170,
+      "physical_rois_on_disk": 170,
+      "has_artifacts": true,
+      "sample_shape": [
+        512,
+        256,
+        3
+      ],
+      "sample_dtype": "uint8",
+      "alignment_error_median": 1.3448647139752359,
+      "unaligned_error_median": 1.3214513302533057,
+      "rejection_reasons": {
+        "outside_inspection_zone": 54,
+        "tracking_unavailable": 54,
+        "bottle_clipped": 37
+      }
+    },
+    {
+      "video_relpath": "bình thường/IMG_0945.MOV",
+      "video_id": "32723ef4e487",
+      "category": "bình thường",
+      "stem_safe": "IMG_0945_32723ef4",
+      "frames_total": 108,
+      "accepted_frames": 78,
+      "physical_rois_on_disk": 78,
+      "has_artifacts": true,
+      "sample_shape": [
+        512,
+        256,
+        3
+      ],
+      "sample_dtype": "uint8",
+      "alignment_error_median": 1.0783162405030648,
+      "unaligned_error_median": 0.9869715186754706,
+      "rejection_reasons": {
+        "outside_inspection_zone": 30,
+        "tracking_unavailable": 30,
+        "bottle_clipped": 22
+      }
+    },
+    {
+      "video_relpath": "bình thường/IMG_0946.MOV",
+      "video_id": "2d3a6f2ad2b8",
+      "category": "bình thường",
+      "stem_safe": "IMG_0946_2d3a6f2a",
+      "frames_total": 81,
+      "accepted_frames": 64,
+      "physical_rois_on_disk": 64,
+      "has_artifacts": true,
+      "sample_shape": [
+        512,
+        256,
+        3
+      ],
+      "sample_dtype": "uint8",
+      "alignment_error_median": 1.1688345630365293,
+      "unaligned_error_median": 1.1114852603137477,
+      "rejection_reasons": {
+        "bottle_clipped": 4,
+        "outside_inspection_zone": 17,
+        "tracking_unavailable": 17
+      }
+    },
+    {
+      "video_relpath": "bình thường/IMG_0947.MOV",
+      "video_id": "436d4917e59b",
+      "category": "bình thường",
+      "stem_safe": "IMG_0947_436d4917",
+      "frames_total": 212,
+      "accepted_frames": 143,
+      "physical_rois_on_disk": 143,
+      "has_artifacts": true,
+      "sample_shape": [
+        512,
+        256,
+        3
+      ],
+      "sample_dtype": "uint8",
+      "alignment_error_median": 1.1223722453764369,
+      "unaligned_error_median": 1.0831191896101249,
+      "rejection_reasons": {
+        "bottle_clipped": 32,
+        "outside_inspection_zone": 69,
+        "tracking_unavailable": 69
+      }
+    },
+    {
+      "video_relpath": "bình thường/IMG_0948.MOV",
+      "video_id": "2ced4a26fac6",
+      "category": "bình thường",
+      "stem_safe": "IMG_0948_2ced4a26",
+      "frames_total": 139,
+      "accepted_frames": 133,
+      "physical_rois_on_disk": 133,
+      "has_artifacts": true,
+      "sample_shape": [
+        512,
+        256,
+        3
+      ],
+      "sample_dtype": "uint8",
+      "alignment_error_median": 2.5871968803136007,
+      "unaligned_error_median": 2.7021751900971362,
+      "rejection_reasons": {
+        "outside_inspection_zone": 6,
+        "tracking_unavailable": 6
+      }
+    },
+    {
+      "video_relpath": "bình thường/IMG_0949.MOV",
+      "video_id": "8243bc7c03b6",
+      "category": "bình thường",
+      "stem_safe": "IMG_0949_8243bc7c",
+      "frames_total": 163,
+      "accepted_frames": 125,
+      "physical_rois_on_disk": 125,
+      "has_artifacts": true,
+      "sample_shape": [
+        512,
+        256,
+        3
+      ],
+      "sample_dtype": "uint8",
+      "alignment_error_median": 1.9457878475336292,
+      "unaligned_error_median": 1.9875276319715178,
+      "rejection_reasons": {
+        "outside_inspection_zone": 38,
+        "tracking_unavailable": 38
+      }
+    },
+    {
+      "video_relpath": "bình thường/IMG_0952.MOV",
+      "video_id": "68364807c431",
+      "category": "bình thường",
+      "stem_safe": "IMG_0952_68364807",
+      "frames_total": 185,
+      "accepted_frames": 166,
+      "physical_rois_on_disk": 166,
+      "has_artifacts": true,
+      "sample_shape": [
+        512,
+        256,
+        3
+      ],
+      "sample_dtype": "uint8",
+      "alignment_error_median": 1.0979970508724501,
+      "unaligned_error_median": 1.0376207422470767,
+      "rejection_reasons": {
+        "outside_inspection_zone": 19,
+        "tracking_unavailable": 19
+      }
+    },
+    {
+      "video_relpath": "bình thường/IMG_0953.MOV",
+      "video_id": "51f0b8521b4e",
+      "category": "bình thường",
+      "stem_safe": "IMG_0953_51f0b852",
+      "frames_total": 173,
+      "accepted_frames": 141,
+      "physical_rois_on_disk": 141,
+      "has_artifacts": true,
+      "sample_shape": [
+        512,
+        256,
+        3
+      ],
+      "sample_dtype": "uint8",
+      "alignment_error_median": 1.152503466583705,
+      "unaligned_error_median": 1.0967523979126128,
+      "rejection_reasons": {
+        "bottle_clipped": 24,
+        "outside_inspection_zone": 32,
+        "tracking_unavailable": 32
+      }
+    },
+    {
+      "video_relpath": "bình thường/IMG_0954.MOV",
+      "video_id": "fd8e6bc37c6d",
+      "category": "bình thường",
+      "stem_safe": "IMG_0954_fd8e6bc3",
+      "frames_total": 161,
+      "accepted_frames": 117,
+      "physical_rois_on_disk": 117,
+      "has_artifacts": true,
+      "sample_shape": [
+        512,
+        256,
+        3
+      ],
+      "sample_dtype": "uint8",
+      "alignment_error_median": 1.1842836032559312,
+      "unaligned_error_median": 1.0841096348620418,
+      "rejection_reasons": {
+        "outside_inspection_zone": 44,
+        "tracking_unavailable": 44
+      }
+    },
+    {
+      "video_relpath": "bình thường/IMG_0955.MOV",
+      "video_id": "cd58e53de4cf",
+      "category": "bình thường",
+      "stem_safe": "IMG_0955_cd58e53d",
+      "frames_total": 145,
+      "accepted_frames": 96,
+      "physical_rois_on_disk": 96,
+      "has_artifacts": true,
+      "sample_shape": [
+        512,
+        256,
+        3
+      ],
+      "sample_dtype": "uint8",
+      "alignment_error_median": 1.135372073492964,
+      "unaligned_error_median": 1.0718164122528429,
+      "rejection_reasons": {
+        "outside_inspection_zone": 49,
+        "tracking_unavailable": 49,
+        "bottle_clipped": 37
+      }
+    },
+    {
+      "video_relpath": "bình thường/IMG_0956.MOV",
+      "video_id": "6987d15a3587",
+      "category": "bình thường",
+      "stem_safe": "IMG_0956_6987d15a",
+      "frames_total": 124,
+      "accepted_frames": 110,
+      "physical_rois_on_disk": 110,
+      "has_artifacts": true,
+      "sample_shape": [
+        512,
+        256,
+        3
+      ],
+      "sample_dtype": "uint8",
+      "alignment_error_median": 1.2034151329243354,
+      "unaligned_error_median": 1.1277175570966627,
+      "rejection_reasons": {
+        "outside_inspection_zone": 14,
+        "tracking_unavailable": 14
+      }
+    },
+    {
+      "video_relpath": "bình thường/IMG_0957.MOV",
+      "video_id": "320fda65525d",
+      "category": "bình thường",
+      "stem_safe": "IMG_0957_320fda65",
+      "frames_total": 174,
+      "accepted_frames": 128,
+      "physical_rois_on_disk": 128,
+      "has_artifacts": true,
+      "sample_shape": [
+        512,
+        256,
+        3
+      ],
+      "sample_dtype": "uint8",
+      "alignment_error_median": 1.3833296234089483,
+      "unaligned_error_median": 1.338088795966056,
+      "rejection_reasons": {
+        "outside_inspection_zone": 46,
+        "tracking_unavailable": 46,
+        "bottle_clipped": 31
+      }
+    },
+    {
+      "video_relpath": "bình thường/IMG_0958.MOV",
+      "video_id": "95dd46ceffc3",
+      "category": "bình thường",
+      "stem_safe": "IMG_0958_95dd46ce",
+      "frames_total": 151,
+      "accepted_frames": 118,
+      "physical_rois_on_disk": 118,
+      "has_artifacts": true,
+      "sample_shape": [
+        512,
+        256,
+        3
+      ],
+      "sample_dtype": "uint8",
+      "alignment_error_median": 2.6935598593696017,
+      "unaligned_error_median": 2.765965684476505,
+      "rejection_reasons": {
+        "outside_inspection_zone": 33,
+        "tracking_unavailable": 33,
+        "bottle_clipped": 12
+      }
+    },
+    {
+      "video_relpath": "nhỏ đỏ/IMG_0968.MOV",
+      "video_id": "04f87ef66c6c",
+      "category": "nhỏ đỏ",
+      "stem_safe": "IMG_0968_04f87ef6",
+      "frames_total": 153,
+      "accepted_frames": 129,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.7275294888722474,
+      "unaligned_error_median": 1.7248644149588874,
+      "rejection_reasons": {
+        "outside_inspection_zone": 24,
+        "tracking_unavailable": 24
+      }
+    },
+    {
+      "video_relpath": "nhỏ đỏ/IMG_0969.MOV",
+      "video_id": "a0cd6fa79cbe",
+      "category": "nhỏ đỏ",
+      "stem_safe": "IMG_0969_a0cd6fa7",
+      "frames_total": 173,
+      "accepted_frames": 138,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.598950843578474,
+      "unaligned_error_median": 1.601627654002659,
+      "rejection_reasons": {
+        "outside_inspection_zone": 35,
+        "tracking_unavailable": 35,
+        "bottle_clipped": 9
+      }
+    },
+    {
+      "video_relpath": "nhỏ đỏ/IMG_0970.MOV",
+      "video_id": "a162416ba0c0",
+      "category": "nhỏ đỏ",
+      "stem_safe": "IMG_0970_a162416b",
+      "frames_total": 145,
+      "accepted_frames": 145,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.3553621513818848,
+      "unaligned_error_median": 1.305420761515649,
+      "rejection_reasons": {}
+    },
+    {
+      "video_relpath": "nhỏ đỏ/IMG_0971.MOV",
+      "video_id": "9eccfe60e6ab",
+      "category": "nhỏ đỏ",
+      "stem_safe": "IMG_0971_9eccfe60",
+      "frames_total": 212,
+      "accepted_frames": 203,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.7241643261510733,
+      "unaligned_error_median": 1.716081980402951,
+      "rejection_reasons": {
+        "outside_inspection_zone": 9,
+        "tracking_unavailable": 9
+      }
+    },
+    {
+      "video_relpath": "nhỏ đỏ/IMG_0973.MOV",
+      "video_id": "1ba2c4057717",
+      "category": "nhỏ đỏ",
+      "stem_safe": "IMG_0973_1ba2c405",
+      "frames_total": 106,
+      "accepted_frames": 76,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.6627516098983435,
+      "unaligned_error_median": 1.6755866527547618,
+      "rejection_reasons": {
+        "outside_inspection_zone": 30,
+        "tracking_unavailable": 30
+      }
+    },
+    {
+      "video_relpath": "nhỏ đỏ/IMG_0974.MOV",
+      "video_id": "2797f7a2010d",
+      "category": "nhỏ đỏ",
+      "stem_safe": "IMG_0974_2797f7a2",
+      "frames_total": 91,
+      "accepted_frames": 61,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.3442854780299314,
+      "unaligned_error_median": 1.2968411416143955,
+      "rejection_reasons": {
+        "outside_inspection_zone": 24,
+        "tracking_unavailable": 30,
+        "bottle_clipped": 15,
+        "segmentation_failed": 6
+      }
+    },
+    {
+      "video_relpath": "nhỏ đỏ/IMG_0975.MOV",
+      "video_id": "56404e4e1c70",
+      "category": "nhỏ đỏ",
+      "stem_safe": "IMG_0975_56404e4e",
+      "frames_total": 142,
+      "accepted_frames": 119,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.5712360146045423,
+      "unaligned_error_median": 1.5442651207834268,
+      "rejection_reasons": {
+        "outside_inspection_zone": 23,
+        "tracking_unavailable": 23
+      }
+    },
+    {
+      "video_relpath": "nhỏ đỏ/IMG_0976.MOV",
+      "video_id": "7fa33e32cc80",
+      "category": "nhỏ đỏ",
+      "stem_safe": "IMG_0976_7fa33e32",
+      "frames_total": 211,
+      "accepted_frames": 181,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.8526935401334164,
+      "unaligned_error_median": 1.894868371490095,
+      "rejection_reasons": {
+        "outside_inspection_zone": 30,
+        "tracking_unavailable": 30
+      }
+    },
+    {
+      "video_relpath": "PET+nhiều dị vật/IMG_0984.MOV",
+      "video_id": "750911cd211b",
+      "category": "PET+nhiều dị vật",
+      "stem_safe": "IMG_0984_750911cd",
+      "frames_total": 165,
+      "accepted_frames": 165,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.493510841392669,
+      "unaligned_error_median": 1.5074348280364944,
+      "rejection_reasons": {}
+    },
+    {
+      "video_relpath": "PET+nhiều dị vật/IMG_0985.MOV",
+      "video_id": "4ff714cbb0a0",
+      "category": "PET+nhiều dị vật",
+      "stem_safe": "IMG_0985_4ff714cb",
+      "frames_total": 223,
+      "accepted_frames": 208,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.8440720821101801,
+      "unaligned_error_median": 1.9504684283493676,
+      "rejection_reasons": {
+        "outside_inspection_zone": 15,
+        "tracking_unavailable": 15
+      }
+    },
+    {
+      "video_relpath": "PET+nhiều dị vật/IMG_0986.MOV",
+      "video_id": "8185492e5d7f",
+      "category": "PET+nhiều dị vật",
+      "stem_safe": "IMG_0986_8185492e",
+      "frames_total": 131,
+      "accepted_frames": 114,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.2375683739433119,
+      "unaligned_error_median": 1.2476733461893184,
+      "rejection_reasons": {
+        "outside_inspection_zone": 17,
+        "tracking_unavailable": 17
+      }
+    },
+    {
+      "video_relpath": "PET+nhiều dị vật/IMG_0987.MOV",
+      "video_id": "4d27f89058a6",
+      "category": "PET+nhiều dị vật",
+      "stem_safe": "IMG_0987_4d27f890",
+      "frames_total": 170,
+      "accepted_frames": 170,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.1893912349593667,
+      "unaligned_error_median": 1.2059600704638873,
+      "rejection_reasons": {}
+    },
+    {
+      "video_relpath": "PET+nhiều dị vật/IMG_0988.MOV",
+      "video_id": "756c30a90327",
+      "category": "PET+nhiều dị vật",
+      "stem_safe": "IMG_0988_756c30a9",
+      "frames_total": 95,
+      "accepted_frames": 54,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.3311177740968276,
+      "unaligned_error_median": 1.4060960143044265,
+      "rejection_reasons": {
+        "outside_inspection_zone": 41,
+        "tracking_unavailable": 41,
+        "bottle_clipped": 7
+      }
+    },
+    {
+      "video_relpath": "thành chai/IMG_0989.MOV",
+      "video_id": "c1598cd6b2bc",
+      "category": "thành chai",
+      "stem_safe": "IMG_0989_c1598cd6",
+      "frames_total": 187,
+      "accepted_frames": 176,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.1349137474865065,
+      "unaligned_error_median": 1.1579570363875493,
+      "rejection_reasons": {
+        "outside_inspection_zone": 11,
+        "tracking_unavailable": 11
+      }
+    },
+    {
+      "video_relpath": "thành chai/IMG_0990.MOV",
+      "video_id": "288450008cc4",
+      "category": "thành chai",
+      "stem_safe": "IMG_0990_28845000",
+      "frames_total": 191,
+      "accepted_frames": 165,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.1334150270651564,
+      "unaligned_error_median": 1.1444575427090529,
+      "rejection_reasons": {
+        "outside_inspection_zone": 25,
+        "tracking_unavailable": 26,
+        "bottle_clipped": 17,
+        "segmentation_failed": 1
+      }
+    },
+    {
+      "video_relpath": "thành chai/IMG_0991.MOV",
+      "video_id": "a1fec5d175a3",
+      "category": "thành chai",
+      "stem_safe": "IMG_0991_a1fec5d1",
+      "frames_total": 214,
+      "accepted_frames": 184,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.0935909421418926,
+      "unaligned_error_median": 1.0729138138074874,
+      "rejection_reasons": {
+        "bottle_clipped": 20,
+        "outside_inspection_zone": 30,
+        "tracking_unavailable": 30
+      }
+    },
+    {
+      "video_relpath": "thành chai/IMG_0992.MOV",
+      "video_id": "dd6b218872c0",
+      "category": "thành chai",
+      "stem_safe": "IMG_0992_dd6b2188",
+      "frames_total": 158,
+      "accepted_frames": 158,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.1509315338349015,
+      "unaligned_error_median": 1.1597418651916107,
+      "rejection_reasons": {}
+    },
+    {
+      "video_relpath": "thành chai/IMG_0993.MOV",
+      "video_id": "3642a1868bd3",
+      "category": "thành chai",
+      "stem_safe": "IMG_0993_3642a186",
+      "frames_total": 196,
+      "accepted_frames": 138,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.300971886210061,
+      "unaligned_error_median": 1.3033698363705553,
+      "rejection_reasons": {
+        "bottle_clipped": 7,
+        "outside_inspection_zone": 58,
+        "tracking_unavailable": 58
+      }
+    },
+    {
+      "video_relpath": "thành chai/IMG_0994.MOV",
+      "video_id": "322ea8165063",
+      "category": "thành chai",
+      "stem_safe": "IMG_0994_322ea816",
+      "frames_total": 164,
+      "accepted_frames": 134,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.2180295689943201,
+      "unaligned_error_median": 1.2201678930459114,
+      "rejection_reasons": {
+        "outside_inspection_zone": 30,
+        "tracking_unavailable": 30,
+        "bottle_clipped": 15
+      }
+    },
+    {
+      "video_relpath": "thành chai/IMG_0995.MOV",
+      "video_id": "8e310e96151a",
+      "category": "thành chai",
+      "stem_safe": "IMG_0995_8e310e96",
+      "frames_total": 184,
+      "accepted_frames": 131,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 2.154788135684173,
+      "unaligned_error_median": 2.2228519731718968,
+      "rejection_reasons": {
+        "outside_inspection_zone": 53,
+        "tracking_unavailable": 53,
+        "bottle_clipped": 7
+      }
+    },
+    {
+      "video_relpath": "thành chai/IMG_0996.MOV",
+      "video_id": "bb3c6f01367c",
+      "category": "thành chai",
+      "stem_safe": "IMG_0996_bb3c6f01",
+      "frames_total": 151,
+      "accepted_frames": 126,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.6679789759928567,
+      "unaligned_error_median": 1.7265174530349061,
+      "rejection_reasons": {
+        "outside_inspection_zone": 25,
+        "tracking_unavailable": 25
+      }
+    },
+    {
+      "video_relpath": "thành chai/IMG_0997.MOV",
+      "video_id": "66d112b340a7",
+      "category": "thành chai",
+      "stem_safe": "IMG_0997_66d112b3",
+      "frames_total": 160,
+      "accepted_frames": 160,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.589668752373908,
+      "unaligned_error_median": 1.6487416951882423,
+      "rejection_reasons": {}
+    },
+    {
+      "video_relpath": "thành chai/IMG_0998.MOV",
+      "video_id": "5d6937645c12",
+      "category": "thành chai",
+      "stem_safe": "IMG_0998_5d693764",
+      "frames_total": 254,
+      "accepted_frames": 189,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.096095393020244,
+      "unaligned_error_median": 1.1095060020707246,
+      "rejection_reasons": {
+        "outside_inspection_zone": 65,
+        "tracking_unavailable": 65,
+        "bottle_clipped": 38
+      }
+    },
+    {
+      "video_relpath": "thành chai/IMG_0999.MOV",
+      "video_id": "bc132ea142ac",
+      "category": "thành chai",
+      "stem_safe": "IMG_0999_bc132ea1",
+      "frames_total": 135,
+      "accepted_frames": 78,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.1743846389541415,
+      "unaligned_error_median": 1.2219097144938387,
+      "rejection_reasons": {
+        "outside_inspection_zone": 57,
+        "tracking_unavailable": 57,
+        "bottle_clipped": 10
+      }
+    },
+    {
+      "video_relpath": "vật thể đen/IMG_0960.MOV",
+      "video_id": "928a33321e8e",
+      "category": "vật thể đen",
+      "stem_safe": "IMG_0960_928a3332",
+      "frames_total": 249,
+      "accepted_frames": 200,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 2.5102258507866826,
+      "unaligned_error_median": 2.6402913322466834,
+      "rejection_reasons": {
+        "outside_inspection_zone": 49,
+        "tracking_unavailable": 49
+      }
+    },
+    {
+      "video_relpath": "vật thể đen/IMG_0961.MOV",
+      "video_id": "e07789a65976",
+      "category": "vật thể đen",
+      "stem_safe": "IMG_0961_e07789a6",
+      "frames_total": 112,
+      "accepted_frames": 61,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 2.8730487859596776,
+      "unaligned_error_median": 3.001882447778461,
+      "rejection_reasons": {
+        "outside_inspection_zone": 51,
+        "tracking_unavailable": 51
+      }
+    },
+    {
+      "video_relpath": "vật thể đen/IMG_0962.MOV",
+      "video_id": "b444f8418809",
+      "category": "vật thể đen",
+      "stem_safe": "IMG_0962_b444f841",
+      "frames_total": 145,
+      "accepted_frames": 101,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 2.2758016472371265,
+      "unaligned_error_median": 2.2838482119248793,
+      "rejection_reasons": {
+        "outside_inspection_zone": 44,
+        "tracking_unavailable": 44,
+        "bottle_clipped": 36
+      }
+    },
+    {
+      "video_relpath": "vật thể đen/IMG_0963.MOV",
+      "video_id": "4cf6baba7915",
+      "category": "vật thể đen",
+      "stem_safe": "IMG_0963_4cf6baba",
+      "frames_total": 136,
+      "accepted_frames": 98,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 2.2257505541003426,
+      "unaligned_error_median": 2.233067849581611,
+      "rejection_reasons": {
+        "outside_inspection_zone": 38,
+        "tracking_unavailable": 38,
+        "bottle_clipped": 25
+      }
+    },
+    {
+      "video_relpath": "vật thể đen/IMG_0964.MOV",
+      "video_id": "f22aa52e6797",
+      "category": "vật thể đen",
+      "stem_safe": "IMG_0964_f22aa52e",
+      "frames_total": 120,
+      "accepted_frames": 49,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 2.5747299762511684,
+      "unaligned_error_median": 2.6013738476381008,
+      "rejection_reasons": {
+        "outside_inspection_zone": 71,
+        "tracking_unavailable": 71,
+        "bottle_clipped": 59
+      }
+    },
+    {
+      "video_relpath": "vật thể đen/IMG_0965.MOV",
+      "video_id": "c61d19971bd7",
+      "category": "vật thể đen",
+      "stem_safe": "IMG_0965_c61d1997",
+      "frames_total": 155,
+      "accepted_frames": 123,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 2.931125930032258,
+      "unaligned_error_median": 3.0964113292487276,
+      "rejection_reasons": {
+        "outside_inspection_zone": 32,
+        "tracking_unavailable": 32,
+        "bottle_clipped": 14
+      }
+    },
+    {
+      "video_relpath": "vật thể đen/IMG_0966.MOV",
+      "video_id": "5f23e8b86e3c",
+      "category": "vật thể đen",
+      "stem_safe": "IMG_0966_5f23e8b8",
+      "frames_total": 92,
+      "accepted_frames": 47,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 1.419381266802639,
+      "unaligned_error_median": 1.412015144309749,
+      "rejection_reasons": {
+        "outside_inspection_zone": 35,
+        "tracking_unavailable": 45,
+        "bottle_clipped": 24,
+        "segmentation_failed": 10
+      }
+    },
+    {
+      "video_relpath": "vật thể đen/IMG_0967.MOV",
+      "video_id": "2d6a2008c3d1",
+      "category": "vật thể đen",
+      "stem_safe": "IMG_0967_2d6a2008",
+      "frames_total": 140,
+      "accepted_frames": 140,
+      "physical_rois_on_disk": 0,
+      "has_artifacts": false,
+      "sample_shape": null,
+      "sample_dtype": null,
+      "alignment_error_median": 2.537520375103133,
+      "unaligned_error_median": 2.608015482622369,
+      "rejection_reasons": {}
+    }
+  ],
+  "audit_observations": [
+    "Normal videos (bình thường) have 2713 canonical frames and artifacts on disk in Phase 1 output.",
+    "Abnormal videos have frame JSONL reports from Phase 1, but canonical ROI PNGs were not written to disk in Phase 1 (require Milestone A2 export).",
+    "Alignment error vs raw unaligned: Phase 1 stabilized centers and orientation; residual deviations are logged for all videos.",
+    "Water color constraint: Current preprocessing utilizes color/backlight segmentation tuned for amber/colored liquid bottles."
+  ]
+}

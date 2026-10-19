@@ -1,0 +1,16 @@
+{
+  "positive_frames": 2101,
+  "videos": 31,
+  "frames_by_category": {
+    "PET+nhiều dị vật": 227,
+    "nhỏ đỏ": 419,
+    "thành chai": 1081,
+    "vật thể đen": 374
+  },
+  "frames_by_split": {
+    "test_anomaly": 1020,
+    "unlabeled_review": 1081
+  },
+  "frames_without_candidate_boxes": 0,
+  "output_dir": "D:\\Documents\\Documents\\ABKTTeam\\NCKH\\NCKH\\kien\\output\\phase2_baselines\\phase2_run_02\\padim_detected_frames"
+}

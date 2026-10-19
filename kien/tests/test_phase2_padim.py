@@ -1,0 +1,66 @@
+"""
+Tests for MaskAwarePaDiM fit, save, load, tolerance check, and mask awareness.
+"""
+
+from pathlib import Path
+import numpy as np
+import pytest
+import torch
+
+from src.phase2.padim_adapter import MaskAwarePaDiM
+
+
+def test_padim_fit_save_load_tolerance(tmp_path: Path):
+    # Use smaller input size (128, 64) and small d_dim (20) for fast unit testing
+    img_size = (128, 64)
+    d_dim = 20
+    n_samples = 4
+
+    images = []
+    masks = []
+    h, w = 128, 64
+    mask = np.zeros((h, w), dtype=np.uint8)
+    mask[20:108, 10:54] = 255
+
+    for _ in range(n_samples):
+        img = np.random.randint(50, 150, (h, w, 3), dtype=np.uint8)
+        img[mask == 0] = 0
+        images.append(img)
+        masks.append(mask)
+
+    model = MaskAwarePaDiM(
+        d_dim=d_dim,
+        img_size=img_size,
+        device="cpu",
+        random_seed=42,
+        epsilon=0.05,
+    )
+
+    meta = model.fit(images, masks, batch_size=2)
+    assert meta["d_dim"] == d_dim
+    assert meta["supported_patches"] > 0
+
+    # Save to disk
+    save_path = tmp_path / "padim_test.pt"
+    model.save(save_path)
+    assert save_path.is_file()
+
+    # Predict before saving
+    pred_orig = model.predict(images[0], masks[0])
+
+    # Reload model
+    reloaded = MaskAwarePaDiM(
+        d_dim=d_dim,
+        img_size=img_size,
+        device="cpu",
+        random_seed=42,
+    )
+    reloaded.load(save_path)
+    pred_reloaded = reloaded.predict(images[0], masks[0])
+
+    # Test numerical tolerance (< 1e-4)
+    max_diff = float(np.max(np.abs(pred_orig["anomaly_map"] - pred_reloaded["anomaly_map"])))
+    assert max_diff < 1e-4, f"Tolerance exceeded: {max_diff}"
+
+    # Verify zero outside inspectable mask
+    assert np.all(pred_orig["anomaly_map"][pred_orig["inspectable_mask"] == 0] == 0.0)
