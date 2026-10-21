@@ -10,7 +10,7 @@ Tập dữ liệu phục vụ nghiên cứu và kiểm định chất lượng �
 ## 📁 Cấu trúc Thư mục (Directory Structure)
 
 ```text
-nckh_bottle_bottom_dataset/
+bottle_bottom_inspection/
 ├── yolo_segmentation/                    # Dữ liệu phân đoạn đĩa đáy chai (Roboflow COCO)
 │   ├── _annotations.coco.json            # Tọa độ polygon nhãn đĩa đáy chai (đã đồng bộ tên mới)
 │   └── yolo_seg_001.jpg -> yolo_seg_015.jpg # 15 ảnh mẫu dùng huấn luyện YOLOv8-seg
