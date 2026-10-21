@@ -42,6 +42,7 @@ experiments/checkpoints/*.onnx
 # Dataset nguồn và các ROI dùng làm dataset. Giữ ảnh kết quả ở output/.
 /data/
 /kien/data/
+/kien/output/
 /kien/annotations/_cache
 dataset/
 canonical_liquid_roi/

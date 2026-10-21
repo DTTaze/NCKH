@@ -1,3 +1,0 @@
-Model,Threshold,Recall (Anomaly),False Reject (Normal),Precision,F1-Score,AUROC,AUPR,TP,FP,FN,TN,Uninspectable Rate
-CV_Reference,22.504383087158203,28.6%,25.0%,85.7%,0.429,0.494,0.837,6,1,15,3,0.0%
-PaDiM,20.827951431274414,100.0%,0.0%,100.0%,1.000,1.000,1.000,21,0,0,4,0.0%
