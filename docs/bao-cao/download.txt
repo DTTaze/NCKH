@@ -1,0 +1,841 @@
+7.4s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.4s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.4s 3 0.00s - to python to disable frozen modules.
+7.4s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.0s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.0s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.0s 7 0.00s - to python to disable frozen modules.
+8.0s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+11.8s 9 [?25l     [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/47.0 kB[0m [31m?[0m eta [36m-:--:--[0m[2K     [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m47.0/47.0 kB[0m [31m1.4 MB/s[0m eta [36m0:00:00[0m
+12.5s 10 [?25h[?25l   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/1.4 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [91m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[90m╺[0m[90m━━━━━━━━━━[0m [32m1.0/1.4 MB[0m [31m31.5 MB/s[0m eta [36m0:00:01[0m[2K   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m1.4/1.4 MB[0m [31m24.4 MB/s[0m eta [36m0:00:00[0m
+12.5s 11 [?25h[?25l   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/97.6 kB[0m [31m?[0m eta [36m-:--:--[0m[2K   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m97.6/97.6 kB[0m [31m4.9 MB/s[0m eta [36m0:00:00[0m
+15.6s 12 [?25hNote: you may need to restart the kernel to use updated packages.
+33.0s 13 Creating new Ultralytics Settings v0.0.8 file ✅
+33.0s 14 View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'
+33.0s 15 Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings.
+33.7s 16 ✅ Thiết bị tính toán (Device): cuda
+33.7s 17 GPU Model      : Tesla T4
+33.7s 18 VRAM khả dụng  : 14.56 GB
+34.3s 19 
+34.3s 20 📂 [CẤU HÌNH ĐƯỜNG DẪN DỮ LIỆU NCKH - BÀI TOÁN MẶT NƯỚC]
+34.3s 21 ├─ Gốc Dataset (DATASET_ROOT)              : /kaggle/input/datasets/dangthtai/nghien-cuu-khoa-hoc-dataset/data/conveyor_belt_inspection
+34.3s 22 ├─ Thư mục Gán Nhãn COCO Mặt Nước          : /kaggle/input/datasets/dangthtai/nghien-cuu-khoa-hoc-dataset/data/conveyor_belt_inspection/water_surface_segmentation
+34.3s 23 ├─ Tệp Nhãn COCO JSON                      : /kaggle/input/datasets/dangthtai/nghien-cuu-khoa-hoc-dataset/data/conveyor_belt_inspection/water_surface_segmentation/_annotations.coco.json
+34.3s 24 ├─ Thư mục Ảnh Góc Nghiêng (Angled View)   : /kaggle/input/datasets/dangthtai/nghien-cuu-khoa-hoc-dataset/data/conveyor_belt_inspection/angled_view
+34.3s 25 ├─ Thư mục Xem Ảnh Cắt Mặt Nước            : /kaggle/working/patchcore_water_surface_results/inspected_water_surface_crops
+34.3s 26 └─ Thư mục Phân Loại 2 Nhóm (Output)       : /kaggle/working/patchcore_water_surface_results/classification_predictions
+34.3s 27 ├─ normal/                            : /kaggle/working/patchcore_water_surface_results/classification_predictions/normal
+34.3s 28 └─ foreign_object/                    : /kaggle/working/patchcore_water_surface_results/classification_predictions/foreign_object
+34.5s 29 📊 Tổng số ảnh Segmentation Mặt Nước: 10 (Toàn bộ 10 ảnh dùng train)
+38.2s 30 ✓ Đã chuyển đổi thành công sang YOLOv8-seg tại: /kaggle/working/patchcore_water_surface_results/water_surface_seg_yolo
+38.2s 31 ✓ File cấu hình dataset: /kaggle/working/patchcore_water_surface_results/water_surface_seg_yolo/water_surface_data.yaml
+38.4s 32 🚀 Bắt đầu huấn luyện YOLOv8n-seg trên dữ liệu mặt nước băng chuyền (80 epochs)...
+38.9s 33 [KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8n-seg.pt to 'yolov8n-seg.pt': 11% ━─────────── 800.0KB/6.7MB 7.7MB/s 0.1s<0.8s[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8n-seg.pt to 'yolov8n-seg.pt': 32% ━━━╸──────── 2.2/6.7MB 14.3MB/s 0.2s<0.3s[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8n-seg.pt to 'yolov8n-seg.pt': 67% ━━━━━━━━──── 4.5/6.7MB 23.0MB/s 0.3s<0.1s[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8n-seg.pt to 'yolov8n-seg.pt': 100% ━━━━━━━━━━━━ 6.7MB 18.3MB/s 0.4s
+39.4s 34 Ultralytics 8.4.183 🚀 Python-3.13.15 torch-2.11.0+cu128 CUDA:0 (Tesla T4, 14912MiB)
+39.4s 35 [34m[1mengine/trainer: [0magnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=4, bgr=0.0, box=7.5, cache=False, cfg=None, channels_last=None, classes=None, close_mosaic=10, cls=0.5, cls_pw=0.0, cls_remap=True, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/patchcore_water_surface_results/water_surface_seg_yolo/water_surface_data.yaml, degrees=10.0, deterministic=True, device=0, dfl=1.5, dgrad=0.5, dis=6.0, distill_model=None, dlam=1.0, dlog=1.0, dnn=False, dropout=0.0, dynamic=False, embed=None, epochs=80, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, hsv_h=0.015, hsv_s=0.2, hsv_v=0.2, imgsz=640, iou=0.7, kobj=1.0, line_width=None, lr0=0.01, lrf=0.01, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n-seg.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=water_surface_seg, nbs=64, nms=None, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=100, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/patchcore_water_surface_results/yolo_train, quantize=None, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/patchcore_water_surface_results/yolo_train/water_surface_seg, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=0, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=segment, time=None, tracker=tracktrack.yaml, translate=0.04, val=True, verbose=False, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.0, warmup_momentum=0.8, weight_decay=0.0005, workers=8, workspace=None
+44.2s 36 [KDownloading https://ultralytics.com/assets/Arial.ttf to '/root/.config/Ultralytics/Arial.ttf': 100% ━━━━━━━━━━━━ 755.1KB 7.9MB/s 0.1s
+44.2s 37 Overriding model.yaml nc=80 with nc=1
+44.2s 38 
+44.2s 39 from  n    params  module                                       arguments
+44.3s 40 0                  -1  1       464  ultralytics.nn.modules.conv.Conv             [3, 16, 3, 2]
+44.3s 41 1                  -1  1      4672  ultralytics.nn.modules.conv.Conv             [16, 32, 3, 2]
+44.3s 42 2                  -1  1      7360  ultralytics.nn.modules.block.C2f             [32, 32, 1, True]
+44.3s 43 3                  -1  1     18560  ultralytics.nn.modules.conv.Conv             [32, 64, 3, 2]
+44.3s 44 4                  -1  2     49664  ultralytics.nn.modules.block.C2f             [64, 64, 2, True]
+44.3s 45 5                  -1  1     73984  ultralytics.nn.modules.conv.Conv             [64, 128, 3, 2]
+44.3s 46 6                  -1  2    197632  ultralytics.nn.modules.block.C2f             [128, 128, 2, True]
+44.3s 47 7                  -1  1    295424  ultralytics.nn.modules.conv.Conv             [128, 256, 3, 2]
+44.3s 48 8                  -1  1    460288  ultralytics.nn.modules.block.C2f             [256, 256, 1, True]
+44.3s 49 9                  -1  1    164608  ultralytics.nn.modules.block.SPPF            [256, 256, 5]
+44.3s 50 10                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']
+44.3s 51 11             [-1, 6]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+44.3s 52 12                  -1  1    148224  ultralytics.nn.modules.block.C2f             [384, 128, 1]
+44.3s 53 13                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']
+44.3s 54 14             [-1, 4]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+44.3s 55 15                  -1  1     37248  ultralytics.nn.modules.block.C2f             [192, 64, 1]
+44.3s 56 16                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]
+44.3s 57 17            [-1, 12]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+44.3s 58 18                  -1  1    123648  ultralytics.nn.modules.block.C2f             [192, 128, 1]
+44.3s 59 19                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]
+44.3s 60 20             [-1, 9]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+44.3s 61 21                  -1  1    493056  ultralytics.nn.modules.block.C2f             [384, 256, 1]
+44.4s 62 22        [15, 18, 21]  1   1004275  ultralytics.nn.modules.head.Segment          [1, 32, 64, 16, None, [64, 128, 256]]
+44.8s 63 YOLOv8n-seg summary: 151 layers, 3,263,811 parameters, 3,263,795 gradients, 11.5 GFLOPs
+44.8s 64 
+44.8s 65 Transferred 411/417 items from pretrained weights
+44.9s 66 Freezing layer 'model.22.dfl.conv.weight'
+44.9s 67 [34m[1mAMP: [0mrunning Automatic Mixed Precision (AMP) checks...
+44.9s 68 [34m[1mAMP: [0mdownloading yolo26n.pt for AMP checks (one-time, not used for training)...
+45.5s 69 [KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n.pt to 'weights/yolo26n.pt': 15% ━╸────────── 864.0KB/5.3MB 8.4MB/s 0.1s<0.5s[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n.pt to 'weights/yolo26n.pt': 44% ━━━━━─────── 2.3/5.3MB 14.8MB/s 0.2s<0.2s[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n.pt to 'weights/yolo26n.pt': 91% ━━━━━━━━━━╸─ 4.8/5.3MB 24.7MB/s 0.3s<0.0s[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n.pt to 'weights/yolo26n.pt': 100% ━━━━━━━━━━━━ 5.3MB 16.8MB/s 0.3s
+50.3s 70 [34m[1mAMP: [0mchecks passed ✅
+50.3s 71 [34m[1mtrain: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 3514.7±2592.7 MB/s, size: 3113.9 KB)
+50.3s 72 [K[34m[1mtrain: [0mScanning /kaggle/working/patchcore_water_surface_results/water_surface_seg_yolo/labels/train... 10 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 10/10 1.0Kit/s 0.0s
+50.3s 73 [34m[1mtrain: [0mNew cache created: /kaggle/working/patchcore_water_surface_results/water_surface_seg_yolo/labels/train.cache
+51.5s 74 [34m[1malbumentations: [0mBlur(p=0.01, blur_limit=(3, 7)), MedianBlur(p=0.01, blur_limit=(3, 7)), ToGray(p=0.01, method='weighted_average', num_output_channels=3), CLAHE(p=0.01, clip_limit=(1.0, 4.0), tile_grid_size=(8, 8))
+51.5s 75 [34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 2074.6±1024.5 MB/s, size: 2947.2 KB)
+51.5s 76 [K[34m[1mval: [0mScanning /kaggle/working/patchcore_water_surface_results/water_surface_seg_yolo/labels/val... 2 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 2/2 995.1it/s 0.0s
+51.5s 77 [34m[1mval: [0mNew cache created: /kaggle/working/patchcore_water_surface_results/water_surface_seg_yolo/labels/val.cache
+51.5s 78 [34m[1moptimizer:[0m 'optimizer=auto' found, ignoring 'lr0=0.01' and determining best 'optimizer' and 'lr0' automatically...
+51.5s 79 [34m[1moptimizer:[0m AdamW(lr=0.002, momentum=0.9) with parameter groups 66 weight(decay=0.0), 77 weight(decay=0.0005), 76 bias(decay=0.0)
+52.3s 80 Plotting labels to /kaggle/working/patchcore_water_surface_results/yolo_train/water_surface_seg/labels.jpg...
+52.9s 81 Using 10 train, 2 val images for fraction=1.0 at imgsz=640
+52.9s 82 Using 2 dataloader workers
+52.9s 83 Logging results to [1m/kaggle/working/patchcore_water_surface_results/yolo_train/water_surface_seg[0m
+52.9s 84 Starting training for 80 epochs...
+55.4s 85 
+55.4s 86 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+57.7s 87 [K       1/80     0.664G      2.102      2.608      3.642      1.805          0         14        640: 0% ──────────── 0/3  3.7s[K       1/80     0.691G      1.812      2.457      3.834      1.625          0         11        640: 33% ━━━━──────── 1/3 2.0it/s 3.8s<1.0s[K       1/80     0.711G      1.871      2.749        4.4      1.643          0          5        640: 66% ━━━━━━━━──── 2/3 1.7it/s 4.8s<0.6s[K       1/80     0.711G      1.871      2.749        4.4      1.643          0          5        640: 100% ━━━━━━━━━━━━ 3/3 1.6s/it 4.8s
+58.2s 88 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 2.3it/s 0.4s
+58.2s 89 all          2          2          0          0          0          0          0          0          0          0
+58.6s 90 
+58.6s 91 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+58.8s 92 /usr/local/lib/python3.13/dist-packages/ray/train/_internal/session.py:683: UserWarning: `get_trial_id` is meant to only be called inside a function that is executed by a Tuner or Trainer. Returning `None`.
+58.8s 93 warnings.warn(
+58.8s 94 
+58.8s 95 /usr/local/lib/python3.13/dist-packages/ray/train/_internal/session.py:683: UserWarning: `get_trial_id` is meant to only be called inside a function that is executed by a Tuner or Trainer. Returning `None`.
+58.8s 96 warnings.warn(
+58.8s 97 [K       2/80     0.736G      1.536      2.791      4.322      1.506          0          7        640: 33% ━━━━──────── 1/3 1.7it/s 0.2s<1.2s[K       2/80     0.736G      1.642      2.783      4.271       1.56          0          5        640: 100% ━━━━━━━━━━━━ 3/3 12.5it/s 0.2s
+59.0s 98 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.1it/s 0.2s
+59.0s 99 all          2          2          0          0          0          0          0          0          0          0
+59.4s 100 
+59.4s 101 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+59.6s 102 [K       3/80     0.736G      1.451      2.398      5.509       1.46          0          4        640: 33% ━━━━──────── 1/3 2.0it/s 0.1s<1.0s[K       3/80     0.736G      1.645      2.413      4.956      1.561          0          5        640: 100% ━━━━━━━━━━━━ 3/3 14.6it/s 0.2s
+59.9s 103 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.0it/s 0.3s
+59.9s 104 all          2          2          0          0          0          0          0          0          0          0
+60.2s 105 
+60.2s 106 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+60.5s 107 [K       4/80     0.736G      1.621       2.62      4.674       1.63          0          8        640: 33% ━━━━──────── 1/3 1.7it/s 0.2s<1.2s[K       4/80     0.738G      1.563      2.625      5.307      1.546          0          2        640: 100% ━━━━━━━━━━━━ 3/3 11.5it/s 0.3s
+60.8s 108 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.6it/s 0.3s
+60.8s 109 all          2          2          0          0          0          0          0          0          0          0
+61.1s 110 
+61.1s 111 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+61.3s 112 [K       5/80     0.738G      1.532       2.74      4.454       1.51          0          8        640: 33% ━━━━──────── 1/3 2.1it/s 0.1s<1.0s[K       5/80     0.738G      1.357      2.446      4.098      1.438          0          4        640: 100% ━━━━━━━━━━━━ 3/3 14.8it/s 0.2s
+61.6s 113 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.9it/s 0.3s
+61.6s 114 all          2          2          0          0          0          0          0          0          0          0
+62.0s 115 
+62.0s 116 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+62.2s 117 [K       6/80     0.738G      1.665       2.67      4.477      1.592          0          9        640: 33% ━━━━──────── 1/3 1.9it/s 0.2s<1.1s[K       6/80     0.738G      1.635      2.584      4.692      1.649          0          2        640: 100% ━━━━━━━━━━━━ 3/3 13.5it/s 0.2s
+62.6s 118 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 2.7it/s 0.4s
+62.6s 119 all          2          2    0.00333          1    0.00943    0.00466    0.00333          1    0.00485    0.00375
+62.9s 120 
+62.9s 121 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+63.1s 122 [K       7/80     0.738G      1.588      2.903      4.271      1.597          0          8        640: 33% ━━━━──────── 1/3 2.2it/s 0.1s<0.9s[K       7/80     0.738G       1.58      3.002      4.387      1.616          0          5        640: 100% ━━━━━━━━━━━━ 3/3 14.8it/s 0.2s
+63.4s 123 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.1it/s 0.2s
+63.4s 124 all          2          2    0.00333          1    0.00943    0.00466    0.00333          1    0.00485    0.00375
+64.2s 125 
+64.2s 126 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+64.4s 127 [K       8/80     0.738G      1.517      3.038      4.241      1.493          0         10        640: 33% ━━━━──────── 1/3 2.1it/s 0.1s<0.9s[K       8/80     0.738G      1.595      3.099      4.979      1.532          0          2        640: 100% ━━━━━━━━━━━━ 3/3 13.8it/s 0.2s
+64.7s 128 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.1it/s 0.2s
+64.7s 129 all          2          2    0.00333          1    0.00943    0.00466    0.00333          1    0.00485    0.00375
+65.0s 130 
+65.0s 131 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+65.2s 132 [K       9/80     0.738G      1.512      2.454       4.35      1.511          0         11        640: 33% ━━━━──────── 1/3 2.4it/s 0.1s<0.8s[K       9/80     0.738G      1.569      2.323      4.267      1.527          0          5        640: 100% ━━━━━━━━━━━━ 3/3 15.4it/s 0.2s
+65.5s 133 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.1it/s 0.2s
+65.5s 134 all          2          2    0.00333          1    0.00943    0.00466    0.00333          1    0.00485    0.00375
+65.8s 135 
+65.8s 136 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+66.0s 137 [K      10/80     0.738G      1.695      2.748      4.546       1.67          0          5        640: 33% ━━━━──────── 1/3 2.2it/s 0.1s<0.9s[K      10/80     0.738G      1.829      2.978      4.653      1.766          0          5        640: 100% ━━━━━━━━━━━━ 3/3 14.3it/s 0.2s
+66.3s 138 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.9it/s 0.3s
+66.3s 139 all          2          2    0.00333          1    0.00943    0.00466    0.00333          1    0.00485    0.00375
+66.6s 140 
+66.6s 141 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+66.8s 142 [K      11/80     0.738G      1.647      2.996      4.125      1.464          0          7        640: 33% ━━━━──────── 1/3 2.3it/s 0.1s<0.9s[K      11/80     0.738G      1.746      2.984      4.922      1.623          0          2        640: 100% ━━━━━━━━━━━━ 3/3 15.6it/s 0.2s
+67.0s 143 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.0it/s 0.3s
+67.1s 144 all          2          2      0.139          1      0.199     0.0437     0.0721        0.5     0.0599     0.0109
+67.4s 145 
+67.4s 146 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+67.6s 147 [K      12/80     0.738G      1.689      2.772      4.247      1.645          0          9        640: 33% ━━━━──────── 1/3 1.9it/s 0.2s<1.0s[K      12/80     0.738G      1.677      3.289      5.124      1.637          0          2        640: 100% ━━━━━━━━━━━━ 3/3 13.5it/s 0.2s
+67.9s 148 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.0it/s 0.3s
+67.9s 149 all          2          2      0.139          1      0.199     0.0437     0.0721        0.5     0.0599     0.0109
+68.2s 150 
+68.2s 151 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+68.5s 152 [K      13/80     0.738G      1.807      2.646      3.587      1.623          0         10        640: 33% ━━━━──────── 1/3 2.0it/s 0.2s<1.0s[K      13/80     0.738G      1.769      2.626      3.829      1.578          0          8        640: 100% ━━━━━━━━━━━━ 3/3 13.3it/s 0.2s
+68.7s 153 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.0it/s 0.3s
+68.7s 154 all          2          2      0.139          1      0.199     0.0437     0.0721        0.5     0.0599     0.0109
+69.1s 155 
+69.1s 156 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+69.3s 157 [K      14/80     0.738G      1.637      2.504      5.004       1.64          0          7        640: 33% ━━━━──────── 1/3 2.1it/s 0.1s<0.9s[K      14/80     0.738G      1.628      2.574       4.81      1.571          0          5        640: 100% ━━━━━━━━━━━━ 3/3 13.4it/s 0.2s
+69.5s 158 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.2it/s 0.2s
+69.5s 159 all          2          2      0.139          1      0.199     0.0437     0.0721        0.5     0.0599     0.0109
+69.8s 160 
+69.8s 161 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+70.1s 162 [K      15/80     0.738G      1.525       2.66      4.258      1.534          0         10        640: 33% ━━━━──────── 1/3 2.2it/s 0.1s<0.9s[K      15/80     0.738G      1.345      2.335      4.282      1.462          0          3        640: 100% ━━━━━━━━━━━━ 3/3 14.0it/s 0.2s
+70.3s 163 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.1it/s 0.2s
+70.3s 164 all          2          2      0.139          1      0.199     0.0437     0.0721        0.5     0.0599     0.0109
+70.6s 165 
+70.6s 166 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+70.9s 167 [K      16/80     0.738G      1.724      2.452      4.222      1.532          0         11        640: 33% ━━━━──────── 1/3 2.1it/s 0.1s<0.9s[K      16/80     0.738G      1.855      2.627      4.328      1.676          0          6        640: 100% ━━━━━━━━━━━━ 3/3 14.2it/s 0.2s
+71.1s 168 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.9it/s 0.3s
+71.1s 169 all          2          2      0.139          1      0.199     0.0437     0.0721        0.5     0.0599     0.0109
+71.5s 170 
+71.5s 171 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+71.7s 172 [K      17/80     0.738G      1.832      2.908      5.569      1.745          0          5        640: 33% ━━━━──────── 1/3 2.0it/s 0.2s<1.0s[K      17/80     0.738G      1.715      2.851      6.165      1.631          0          2        640: 100% ━━━━━━━━━━━━ 3/3 13.5it/s 0.2s
+71.9s 173 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.0it/s 0.2s
+71.9s 174 all          2          2     0.0466          1     0.0796      0.038     0.0466          1     0.0796     0.0356
+72.3s 175 
+72.3s 176 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+72.5s 177 [K      18/80     0.738G      1.738      2.731      4.186      1.611          0         11        640: 33% ━━━━──────── 1/3 1.8it/s 0.2s<1.1s[K      18/80     0.738G      1.668      2.627      4.291      1.623          0          3        640: 100% ━━━━━━━━━━━━ 3/3 12.8it/s 0.2s
+72.8s 178 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.0it/s 0.3s
+72.8s 179 all          2          2     0.0466          1     0.0796      0.038     0.0466          1     0.0796     0.0356
+73.1s 180 
+73.1s 181 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+73.3s 182 [K      19/80     0.738G      1.705      2.735      4.974       1.68          0          6        640: 33% ━━━━──────── 1/3 2.3it/s 0.1s<0.9s[K      19/80     0.738G      1.622      2.475      4.856      1.632          0          3        640: 100% ━━━━━━━━━━━━ 3/3 14.8it/s 0.2s
+73.6s 183 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.9it/s 0.3s
+73.6s 184 all          2          2     0.0466          1     0.0796      0.038     0.0466          1     0.0796     0.0356
+73.9s 185 
+73.9s 186 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+74.2s 187 [K      20/80     0.738G      2.007      2.803      4.918      1.878          0         10        640: 33% ━━━━──────── 1/3 2.0it/s 0.1s<1.0s[K      20/80     0.738G      1.623       3.07      5.316      1.639          0          2        640: 100% ━━━━━━━━━━━━ 3/3 14.0it/s 0.2s
+74.4s 188 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.1it/s 0.2s
+74.4s 189 all          2          2     0.0466          1     0.0796      0.038     0.0466          1     0.0796     0.0356
+74.7s 190 
+74.7s 191 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+74.9s 192 [K      21/80     0.738G      1.587      2.723      6.135      1.789          0          4        640: 33% ━━━━──────── 1/3 2.1it/s 0.1s<0.9s[K      21/80     0.738G      1.715      3.048      5.508      1.754          0          3        640: 100% ━━━━━━━━━━━━ 3/3 14.1it/s 0.2s
+75.2s 193 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.2it/s 0.2s
+75.2s 194 all          2          2     0.0466          1     0.0796      0.038     0.0466          1     0.0796     0.0356
+75.5s 195 
+75.5s 196 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+75.7s 197 [K      22/80     0.738G      1.393      2.764      4.881      1.432          0          6        640: 33% ━━━━──────── 1/3 2.0it/s 0.2s<1.0s[K      22/80     0.738G      1.528      2.685      5.164      1.699          0          2        640: 100% ━━━━━━━━━━━━ 3/3 13.8it/s 0.2s
+76.0s 198 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.1it/s 0.2s
+76.0s 199 all          2          2     0.0796          1     0.0948     0.0592     0.0796          1     0.0948     0.0592
+76.3s 200 
+76.3s 201 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+76.5s 202 [K      23/80     0.738G      1.471      2.156      3.945      1.478          0         12        640: 33% ━━━━──────── 1/3 2.3it/s 0.1s<0.9s[K      23/80     0.738G      1.558      2.449      3.942      1.529          0          5        640: 100% ━━━━━━━━━━━━ 3/3 16.0it/s 0.2s
+76.7s 203 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.1it/s 0.2s
+76.8s 204 all          2          2     0.0796          1     0.0948     0.0592     0.0796          1     0.0948     0.0592
+77.1s 205 
+77.1s 206 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+77.3s 207 [K      24/80     0.738G      1.546      2.979       4.13      1.424          0         11        640: 33% ━━━━──────── 1/3 2.4it/s 0.1s<0.8s[K      24/80     0.738G      1.624      3.807      4.801      1.488          0          3        640: 100% ━━━━━━━━━━━━ 3/3 15.7it/s 0.2s
+77.5s 208 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.8it/s 0.3s
+77.5s 209 all          2          2     0.0796          1     0.0948     0.0592     0.0796          1     0.0948     0.0592
+77.9s 210 
+77.9s 211 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+78.1s 212 [K      25/80     0.738G      1.706      2.817      4.008      1.694          0          9        640: 33% ━━━━──────── 1/3 2.0it/s 0.2s<1.0s[K      25/80     0.738G      1.772      3.047      4.785      1.729          0          2        640: 100% ━━━━━━━━━━━━ 3/3 13.5it/s 0.2s
+78.4s 213 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.9it/s 0.3s
+78.4s 214 all          2          2     0.0796          1     0.0948     0.0592     0.0796          1     0.0948     0.0592
+78.7s 215 
+78.7s 216 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+79.0s 217 [K      26/80     0.738G      1.593      2.677      3.841      1.554          0         11        640: 33% ━━━━──────── 1/3 2.1it/s 0.1s<1.0s[K      26/80     0.738G       1.76      2.173      5.257      1.626          0          2        640: 100% ━━━━━━━━━━━━ 3/3 14.2it/s 0.2s
+79.2s 218 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.2it/s 0.2s
+79.2s 219 all          2          2     0.0796          1     0.0948     0.0592     0.0796          1     0.0948     0.0592
+79.5s 220 
+79.5s 221 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+79.7s 222 [K      27/80     0.738G      1.977       2.75      4.872      1.731          0          5        640: 33% ━━━━──────── 1/3 2.3it/s 0.1s<0.9s[K      27/80     0.738G       1.91      2.588      4.367      1.689          0          6        640: 100% ━━━━━━━━━━━━ 3/3 14.7it/s 0.2s
+80.0s 223 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.8it/s 0.3s
+80.0s 224 all          2          2     0.0679          1      0.124     0.0777     0.0679          1      0.124     0.0512
+80.4s 225 
+80.4s 226 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+80.6s 227 [K      28/80     0.738G      1.522      2.937      4.099      1.421          0         10        640: 33% ━━━━──────── 1/3 2.0it/s 0.1s<1.0s[K      28/80     0.738G      1.556      2.851      4.582      1.513          0          2        640: 100% ━━━━━━━━━━━━ 3/3 14.0it/s 0.2s
+80.8s 228 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.0it/s 0.2s
+80.8s 229 all          2          2     0.0679          1      0.124     0.0777     0.0679          1      0.124     0.0512
+81.2s 230 
+81.2s 231 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+81.4s 232 [K      29/80     0.738G      1.463      2.046      4.301      1.587          0         10        640: 33% ━━━━──────── 1/3 2.2it/s 0.1s<0.9s[K      29/80     0.738G      1.502       2.24      4.073      1.622          0          4        640: 100% ━━━━━━━━━━━━ 3/3 15.8it/s 0.2s
+81.6s 233 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.0it/s 0.3s
+81.6s 234 all          2          2     0.0679          1      0.124     0.0777     0.0679          1      0.124     0.0512
+81.9s 235 
+81.9s 236 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+82.2s 237 [K      30/80     0.738G      1.576      2.555      4.073      1.486          0         10        640: 33% ━━━━──────── 1/3 1.8it/s 0.2s<1.1s[K      30/80     0.738G      1.822      2.447      4.739      1.608          0          4        640: 100% ━━━━━━━━━━━━ 3/3 13.3it/s 0.2s
+82.4s 238 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.0it/s 0.2s
+82.4s 239 all          2          2     0.0679          1      0.124     0.0777     0.0679          1      0.124     0.0512
+82.8s 240 
+82.8s 241 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+83.0s 242 [K      31/80     0.738G      1.474      2.868      4.095      1.443          0          6        640: 33% ━━━━──────── 1/3 2.1it/s 0.1s<1.0s[K      31/80     0.738G      1.529       2.85      4.633      1.467          0          2        640: 100% ━━━━━━━━━━━━ 3/3 13.7it/s 0.2s
+83.2s 243 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.8it/s 0.3s
+83.2s 244 all          2          2     0.0679          1      0.124     0.0777     0.0679          1      0.124     0.0512
+83.6s 245 
+83.6s 246 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+83.8s 247 [K      32/80     0.738G      1.519      2.599      4.482       1.49          0          7        640: 33% ━━━━──────── 1/3 2.1it/s 0.1s<1.0s[K      32/80     0.738G      1.396       2.38      4.096      1.417          0          5        640: 100% ━━━━━━━━━━━━ 3/3 13.8it/s 0.2s
+84.1s 248 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.8it/s 0.3s
+84.1s 249 all          2          2     0.0679          1      0.124     0.0777     0.0679          1      0.124     0.0512
+84.4s 250 
+84.4s 251 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+84.6s 252 [K      33/80     0.738G      1.733      3.047      4.081      1.681          0         10        640: 33% ━━━━──────── 1/3 2.2it/s 0.1s<0.9s[K      33/80     0.738G      1.687      2.771      3.899      1.628          0          5        640: 100% ━━━━━━━━━━━━ 3/3 14.4it/s 0.2s
+84.9s 253 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.0it/s 0.2s
+84.9s 254 all          2          2     0.0621          1      0.142     0.0746     0.0621          1      0.142     0.0578
+85.2s 255 
+85.2s 256 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+85.4s 257 [K      34/80     0.738G      1.511      2.569      4.532      1.505          0          5        640: 33% ━━━━──────── 1/3 2.2it/s 0.1s<0.9s[K      34/80     0.738G      1.517       2.53      4.606      1.497          0          3        640: 100% ━━━━━━━━━━━━ 3/3 13.4it/s 0.2s
+85.7s 258 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.9it/s 0.3s
+85.7s 259 all          2          2     0.0621          1      0.142     0.0746     0.0621          1      0.142     0.0578
+86.0s 260 
+86.0s 261 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+86.3s 262 [K      35/80     0.738G      1.629      3.045      5.716      1.664          0          6        640: 33% ━━━━──────── 1/3 1.8it/s 0.2s<1.1s[K      35/80     0.738G      1.612      3.023      5.308       1.68          0          6        640: 100% ━━━━━━━━━━━━ 3/3 13.3it/s 0.2s
+86.5s 263 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.1it/s 0.2s
+86.5s 264 all          2          2     0.0621          1      0.142     0.0746     0.0621          1      0.142     0.0578
+86.8s 265 
+86.8s 266 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+87.1s 267 [K      36/80     0.738G      1.767        2.9      4.069      1.619          0         12        640: 33% ━━━━──────── 1/3 1.8it/s 0.2s<1.1s[K      36/80     0.738G      1.757      2.848      4.661      1.638          0          2        640: 100% ━━━━━━━━━━━━ 3/3 11.9it/s 0.3s
+87.4s 268 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.9it/s 0.3s
+87.4s 269 all          2          2     0.0621          1      0.142     0.0746     0.0621          1      0.142     0.0578
+87.7s 270 
+87.7s 271 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+87.9s 272 [K      37/80     0.738G      1.393      2.394       3.77      1.476          0         10        640: 33% ━━━━──────── 1/3 2.0it/s 0.2s<1.0s[K      37/80     0.738G      1.573      2.827       5.26      1.617          0          2        640: 100% ━━━━━━━━━━━━ 3/3 13.9it/s 0.2s
+88.2s 273 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.8it/s 0.3s
+88.2s 274 all          2          2     0.0621          1      0.142     0.0746     0.0621          1      0.142     0.0578
+88.5s 275 
+88.5s 276 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+88.8s 277 [K      38/80     0.738G      1.699      2.819      5.642      1.568          0         13        640: 33% ━━━━──────── 1/3 2.0it/s 0.1s<1.0s[K      38/80     0.738G       1.69      2.687      4.936      1.586          0          6        640: 100% ━━━━━━━━━━━━ 3/3 13.8it/s 0.2s
+89.1s 278 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.6it/s 0.3s
+89.1s 279 all          2          2    0.00167        0.5   0.000861   0.000689          0          0          0          0
+89.4s 280 
+89.4s 281 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+89.6s 282 [K      39/80     0.738G      1.495      2.031      4.429       1.66          0         10        640: 33% ━━━━──────── 1/3 2.0it/s 0.1s<1.0s[K      39/80     0.738G      1.537       1.92      4.149      1.623          0          5        640: 100% ━━━━━━━━━━━━ 3/3 12.9it/s 0.2s
+89.9s 283 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.9it/s 0.3s
+89.9s 284 all          2          2    0.00167        0.5   0.000861   0.000689          0          0          0          0
+90.2s 285 
+90.2s 286 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+90.4s 287 [K      40/80     0.738G      1.644        1.9      8.166      1.545          0         13        640: 33% ━━━━──────── 1/3 2.4it/s 0.1s<0.8s[K      40/80     0.738G      1.497      1.696      7.166      1.445          0          4        640: 100% ━━━━━━━━━━━━ 3/3 16.4it/s 0.2s
+90.7s 288 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.8it/s 0.3s
+90.7s 289 all          2          2    0.00167        0.5   0.000861   0.000689          0          0          0          0
+91.0s 290 
+91.0s 291 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+91.2s 292 [K      41/80     0.738G      1.556      1.748       4.78      1.621          0         12        640: 33% ━━━━──────── 1/3 1.6it/s 0.2s<1.2s[K      41/80     0.738G      1.328      2.282      6.329      1.426          0          2        640: 100% ━━━━━━━━━━━━ 3/3 11.7it/s 0.3s
+91.5s 293 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.9it/s 0.3s
+91.5s 294 all          2          2    0.00167        0.5   0.000861   0.000689          0          0          0          0
+91.8s 295 
+91.8s 296 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+92.1s 297 [K      42/80     0.738G      1.708      2.394      5.797      1.626          0          8        640: 33% ━━━━──────── 1/3 1.9it/s 0.2s<1.1s[K      42/80     0.738G      1.607      2.135       4.86      1.636          0          8        640: 100% ━━━━━━━━━━━━ 3/3 12.8it/s 0.2s
+92.3s 298 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.1it/s 0.2s
+92.3s 299 all          2          2    0.00167        0.5   0.000861   0.000689          0          0          0          0
+92.6s 300 
+92.6s 301 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+92.9s 302 [K      43/80     0.738G      1.388      1.828      7.527      1.662          0          6        640: 33% ━━━━──────── 1/3 1.7it/s 0.2s<1.2s[K      43/80     0.738G      1.484      1.806      6.536      1.743          0          5        640: 100% ━━━━━━━━━━━━ 3/3 11.8it/s 0.3s
+93.1s 303 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.0it/s 0.2s
+93.1s 304 all          2          2    0.00333          1    0.00448   0.000448    0.00333          1    0.00913    0.00255
+93.5s 305 
+93.5s 306 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+93.7s 307 [K      44/80     0.738G      1.666       1.76      6.881      1.735          0          7        640: 33% ━━━━──────── 1/3 1.7it/s 0.2s<1.2s[K      44/80     0.738G      1.728      1.836      6.374      1.678          0          5        640: 100% ━━━━━━━━━━━━ 3/3 12.5it/s 0.2s
+94.0s 308 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.6it/s 0.3s
+94.0s 309 all          2          2    0.00333          1    0.00448   0.000448    0.00333          1    0.00913    0.00255
+94.3s 310 
+94.3s 311 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+94.5s 312 [K      45/80     0.738G       1.65      3.185      7.186      1.736          0          6        640: 33% ━━━━──────── 1/3 2.0it/s 0.2s<1.0s[K      45/80     0.738G      1.451      2.522      6.869       1.55          0          4        640: 100% ━━━━━━━━━━━━ 3/3 14.4it/s 0.2s
+94.8s 313 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.1it/s 0.2s
+94.8s 314 all          2          2    0.00333          1    0.00448   0.000448    0.00333          1    0.00913    0.00255
+95.1s 315 
+95.1s 316 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+95.3s 317 [K      46/80     0.738G      1.474      1.452      6.024      1.754          0          6        640: 33% ━━━━──────── 1/3 2.2it/s 0.1s<0.9s[K      46/80     0.738G      1.484      1.438       4.99      1.856          0          8        640: 100% ━━━━━━━━━━━━ 3/3 13.9it/s 0.2s
+95.6s 318 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.9it/s 0.3s
+95.6s 319 all          2          2    0.00333          1    0.00448   0.000448    0.00333          1    0.00913    0.00255
+95.9s 320 
+95.9s 321 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+96.1s 322 [K      47/80     0.738G      1.459      1.898      5.717      1.825          0          8        640: 33% ━━━━──────── 1/3 2.0it/s 0.1s<1.0s[K      47/80     0.738G      1.636      1.892      7.361      1.863          0          3        640: 100% ━━━━━━━━━━━━ 3/3 14.2it/s 0.2s
+96.4s 323 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.9it/s 0.3s
+96.4s 324 all          2          2    0.00333          1    0.00448   0.000448    0.00333          1    0.00913    0.00255
+96.7s 325 
+96.7s 326 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+96.9s 327 [K      48/80     0.738G      1.466      1.895      6.256      1.475          0         12        640: 33% ━━━━──────── 1/3 1.9it/s 0.2s<1.0s[K      48/80     0.738G      1.526      1.842      7.702      1.442          0          3        640: 100% ━━━━━━━━━━━━ 3/3 13.9it/s 0.2s
+97.2s 328 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.1it/s 0.2s
+97.2s 329 all          2          2    0.00333          1    0.00448   0.000448    0.00333          1    0.00913    0.00255
+97.5s 330 
+97.5s 331 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+97.7s 332 [K      49/80     0.738G       1.32      1.495      6.432      1.377          0          6        640: 33% ━━━━──────── 1/3 2.1it/s 0.1s<0.9s[K      49/80     0.738G       1.45      1.338       5.71      1.267          0          6        640: 100% ━━━━━━━━━━━━ 3/3 14.4it/s 0.2s
+97.9s 333 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.0it/s 0.2s
+97.9s 334 all          2          2      0.934          1      0.995      0.497      0.934          1      0.995        0.3
+98.3s 335 
+98.3s 336 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+98.5s 337 [K      50/80     0.738G      1.361     0.8643      5.021      1.184          0         10        640: 33% ━━━━──────── 1/3 2.0it/s 0.1s<1.0s[K      50/80     0.738G      1.203     0.8237      5.372      1.138          0          2        640: 100% ━━━━━━━━━━━━ 3/3 14.6it/s 0.2s
+98.7s 338 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.0it/s 0.3s
+98.7s 339 all          2          2      0.934          1      0.995      0.497      0.934          1      0.995        0.3
+99.1s 340 
+99.1s 341 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+99.4s 342 [K      51/80     0.738G      1.343     0.8407       5.14      1.057          0         13        640: 33% ━━━━──────── 1/3 1.8it/s 0.2s<1.1s[K      51/80     0.738G      1.324     0.9654       6.41      1.049          0          3        640: 100% ━━━━━━━━━━━━ 3/3 13.2it/s 0.2s
+99.6s 343 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.8it/s 0.3s
+99.6s 344 all          2          2      0.934          1      0.995      0.497      0.934          1      0.995        0.3
+100.0s 345 
+100.0s 346 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+100.2s 347 [K      52/80     0.738G      1.357       1.09      5.657      0.971          0         10        640: 33% ━━━━──────── 1/3 2.0it/s 0.1s<1.0s[K      52/80     0.738G      1.318      1.051      6.707     0.9989          0          2        640: 100% ━━━━━━━━━━━━ 3/3 13.3it/s 0.2s
+100.5s 348 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.0it/s 0.3s
+100.5s 349 all          2          2      0.934          1      0.995      0.497      0.934          1      0.995        0.3
+100.8s 350 
+100.8s 351 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+101.1s 352 [K      53/80     0.738G      1.534      1.156      6.413      1.204          0          9        640: 33% ━━━━──────── 1/3 2.3it/s 0.1s<0.9s[K      53/80     0.738G      1.557      1.106       5.91      1.188          0          5        640: 100% ━━━━━━━━━━━━ 3/3 13.1it/s 0.2s
+101.3s 353 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.8it/s 0.3s
+101.3s 354 all          2          2      0.934          1      0.995      0.497      0.934          1      0.995        0.3
+101.7s 355 
+101.7s 356 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+101.9s 357 [K      54/80     0.738G      1.542      1.203      5.357      1.208          0          8        640: 33% ━━━━──────── 1/3 2.1it/s 0.1s<0.9s[K      54/80     0.738G       1.34      0.941      5.054      1.106          0          2        640: 100% ━━━━━━━━━━━━ 3/3 13.0it/s 0.2s
+102.2s 358 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.0it/s 0.2s
+102.2s 359 all          2          2          1          1      0.995      0.721          1          1      0.995      0.995
+102.5s 360 
+102.5s 361 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+102.7s 362 [K      55/80     0.738G      1.252     0.6904      3.123      1.258          0          6        640: 33% ━━━━──────── 1/3 2.2it/s 0.1s<0.9s[K      55/80     0.738G      1.399     0.6712      2.994      1.233          0          3        640: 100% ━━━━━━━━━━━━ 3/3 15.0it/s 0.2s
+102.9s 363 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.0it/s 0.2s
+102.9s 364 all          2          2          1          1      0.995      0.721          1          1      0.995      0.995
+103.3s 365 
+103.3s 366 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+103.5s 367 [K      56/80     0.738G      1.294     0.6639      2.964        1.1          0         11        640: 33% ━━━━──────── 1/3 1.9it/s 0.2s<1.0s[K      56/80     0.738G      1.287      0.703      2.979      1.174          0          6        640: 100% ━━━━━━━━━━━━ 3/3 13.5it/s 0.2s
+103.7s 368 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.1it/s 0.2s
+103.7s 369 all          2          2          1          1      0.995      0.721          1          1      0.995      0.995
+104.1s 370 
+104.1s 371 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+104.3s 372 [K      57/80     0.738G      1.167     0.6025       2.56      0.997          0         10        640: 33% ━━━━──────── 1/3 1.6it/s 0.2s<1.3s[K      57/80     0.738G      1.345     0.9621      2.951      1.177          0          4        640: 100% ━━━━━━━━━━━━ 3/3 11.3it/s 0.3s
+104.6s 373 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.8it/s 0.3s
+104.6s 374 all          2          2          1          1      0.995      0.721          1          1      0.995      0.995
+105.0s 375 
+105.0s 376 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+105.2s 377 [K      58/80     0.738G      1.326     0.9224      3.615      1.202          0          9        640: 33% ━━━━──────── 1/3 1.6it/s 0.2s<1.3s[K      58/80     0.738G      1.236     0.7219      3.254      1.156          0          2        640: 100% ━━━━━━━━━━━━ 3/3 11.7it/s 0.3s
+105.5s 378 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.8it/s 0.3s
+105.5s 379 all          2          2          1          1      0.995      0.721          1          1      0.995      0.995
+105.9s 380 
+105.9s 381 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+106.1s 382 [K      59/80     0.738G      1.122      0.674      3.127      1.209          0         13        640: 33% ━━━━──────── 1/3 1.8it/s 0.2s<1.1s[K      59/80     0.738G      1.108     0.7046      3.069      1.202          0          6        640: 100% ━━━━━━━━━━━━ 3/3 11.2it/s 0.3s
+106.4s 383 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.1it/s 0.2s
+106.4s 384 all          2          2          1          1      0.995      0.796          1          1      0.995      0.945
+106.7s 385 
+106.7s 386 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+106.9s 387 [K      60/80     0.738G     0.9699     0.7054      1.816     0.9659          0         11        640: 33% ━━━━──────── 1/3 2.1it/s 0.1s<1.0s[K      60/80     0.738G     0.9907     0.7125      1.965      1.021          0          4        640: 100% ━━━━━━━━━━━━ 3/3 14.0it/s 0.2s
+107.2s 388 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.1it/s 0.2s
+107.2s 389 all          2          2          1          1      0.995      0.796          1          1      0.995      0.945
+107.5s 390 
+107.5s 391 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+107.7s 392 [K      61/80     0.738G     0.8816     0.6653      2.358     0.8712          0          5        640: 33% ━━━━──────── 1/3 2.0it/s 0.1s<1.0s[K      61/80     0.738G       1.05      1.095      2.364     0.9517          0          6        640: 100% ━━━━━━━━━━━━ 3/3 14.6it/s 0.2s
+108.0s 393 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.1it/s 0.2s
+108.0s 394 all          2          2          1          1      0.995      0.796          1          1      0.995      0.945
+108.3s 395 
+108.3s 396 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+108.5s 397 [K      62/80     0.738G     0.7744     0.4229      1.717     0.9716          0          8        640: 33% ━━━━──────── 1/3 1.8it/s 0.2s<1.1s[K      62/80     0.738G      0.761     0.4117      2.012     0.9854          0          5        640: 100% ━━━━━━━━━━━━ 3/3 13.1it/s 0.2s
+108.8s 398 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.0it/s 0.2s
+108.8s 399 all          2          2          1          1      0.995      0.796          1          1      0.995      0.945
+109.1s 400 
+109.1s 401 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+109.4s 402 [K      63/80     0.738G     0.8322     0.4909      1.597       1.03          0         12        640: 33% ━━━━──────── 1/3 1.7it/s 0.2s<1.1s[K      63/80     0.738G     0.8544     0.4244      1.901      0.996          0          3        640: 100% ━━━━━━━━━━━━ 3/3 11.4it/s 0.3s
+109.7s 403 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.6it/s 0.3s
+109.7s 404 all          2          2          1          1      0.995      0.796          1          1      0.995      0.945
+110.0s 405 
+110.0s 406 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+110.2s 407 [K      64/80     0.738G     0.8411     0.3203      1.926     0.8566          0          8        640: 33% ━━━━──────── 1/3 1.9it/s 0.2s<1.1s[K      64/80     0.738G     0.8387     0.3255      1.852      0.857          0          3        640: 100% ━━━━━━━━━━━━ 3/3 12.7it/s 0.2s
+110.5s 408 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.7it/s 0.3s
+110.5s 409 all          2          2          1          1      0.995      0.796          1          1      0.995      0.945
+110.9s 410 
+110.9s 411 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+111.2s 412 [K      65/80     0.738G     0.7915     0.4229      1.501     0.9462          0          9        640: 33% ━━━━──────── 1/3 2.3it/s 0.1s<0.9s[K      65/80     0.738G      0.739     0.3854      1.502     0.9327          0          3        640: 66% ━━━━━━━━──── 2/3 3.8it/s 0.3s<0.3s[K      65/80     0.738G      0.739     0.3854      1.502     0.9327          0          3        640: 100% ━━━━━━━━━━━━ 3/3 11.2it/s 0.3s
+111.4s 413 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.9it/s 0.3s
+111.4s 414 all          2          2       0.98          1      0.995      0.895       0.98          1      0.995      0.995
+111.8s 415 
+111.8s 416 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+112.0s 417 [K      66/80     0.738G      0.727     0.4189       1.37      1.117          0          8        640: 33% ━━━━──────── 1/3 1.9it/s 0.2s<1.1s[K      66/80     0.738G     0.7589     0.4551      1.494      1.107          0          6        640: 100% ━━━━━━━━━━━━ 3/3 13.5it/s 0.2s
+112.2s 418 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.9it/s 0.3s
+112.2s 419 all          2          2       0.98          1      0.995      0.895       0.98          1      0.995      0.995
+112.6s 420 
+112.6s 421 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+112.8s 422 [K      67/80     0.738G     0.7766     0.4122      1.948     0.9222          0          5        640: 33% ━━━━──────── 1/3 2.3it/s 0.1s<0.9s[K      67/80     0.738G     0.8237     0.4471      1.887      0.941          0          3        640: 100% ━━━━━━━━━━━━ 3/3 16.1it/s 0.2s
+113.0s 423 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.8it/s 0.3s
+113.0s 424 all          2          2       0.98          1      0.995      0.895       0.98          1      0.995      0.995
+113.4s 425 
+113.4s 426 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+113.6s 427 [K      68/80     0.738G     0.7796     0.5573      1.423      1.044          0          8        640: 33% ━━━━──────── 1/3 2.1it/s 0.1s<0.9s[K      68/80     0.738G     0.7929     0.4475      1.635     0.9935          0          2        640: 100% ━━━━━━━━━━━━ 3/3 14.5it/s 0.2s
+113.8s 428 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.2it/s 0.2s
+113.8s 429 all          2          2       0.98          1      0.995      0.895       0.98          1      0.995      0.995
+114.2s 430 
+114.2s 431 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+114.4s 432 [K      69/80     0.738G     0.6994     0.3286      1.662      0.981          0          9        640: 33% ━━━━──────── 1/3 2.1it/s 0.1s<1.0s[K      69/80     0.738G     0.7031     0.3784      1.594     0.9406          0          5        640: 100% ━━━━━━━━━━━━ 3/3 13.0it/s 0.2s
+114.7s 433 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.5it/s 0.3s
+114.7s 434 all          2          2       0.98          1      0.995      0.895       0.98          1      0.995      0.995
+115.1s 435 
+115.1s 436 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+115.3s 437 [K      70/80     0.738G     0.7589     0.3075      1.745      1.038          0          5        640: 33% ━━━━──────── 1/3 1.9it/s 0.2s<1.0s[K      70/80     0.738G     0.6628     0.3168      1.649     0.9843          0          2        640: 100% ━━━━━━━━━━━━ 3/3 13.2it/s 0.2s
+115.5s 438 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.9it/s 0.3s
+115.5s 439 all          2          2       0.98          1      0.995       0.92       0.98          1      0.995      0.995
+115.9s 440 Closing dataloader mosaic
+115.9s 441 [34m[1malbumentations: [0mBlur(p=0.01, blur_limit=(3, 7)), MedianBlur(p=0.01, blur_limit=(3, 7)), ToGray(p=0.01, method='weighted_average', num_output_channels=3), CLAHE(p=0.01, clip_limit=(1.0, 4.0), tile_grid_size=(8, 8))
+115.9s 442 
+115.9s 443 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+116.9s 444 [K      71/80     0.738G       0.38     0.2864      1.222     0.7781          0          4        640: 0% ──────────── 0/3  0.7s[K      71/80     0.738G     0.5319     0.3588      1.405     0.8588          0          4        640: 33% ━━━━──────── 1/3 2.1it/s 0.8s<0.9s[K      71/80     0.738G     0.4596      0.338      1.354     0.8055          0          2        640: 66% ━━━━━━━━──── 2/3 3.3it/s 1.0s<0.3s[K      71/80     0.738G     0.4596      0.338      1.354     0.8055          0          2        640: 100% ━━━━━━━━━━━━ 3/3 3.0it/s 1.0s
+117.2s 445 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.4it/s 0.3s
+117.3s 446 all          2          2       0.98          1      0.995       0.92       0.98          1      0.995      0.995
+117.7s 447 
+117.7s 448 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+117.9s 449 [K      72/80     0.738G     0.4908     0.3207      1.325     0.8168          0          4        640: 33% ━━━━──────── 1/3 1.8it/s 0.2s<1.1s[K      72/80     0.738G     0.4854     0.3188       1.32      0.789          0          2        640: 100% ━━━━━━━━━━━━ 3/3 13.0it/s 0.2s
+118.2s 450 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.1it/s 0.2s
+118.2s 451 all          2          2       0.98          1      0.995       0.92       0.98          1      0.995      0.995
+118.5s 452 
+118.5s 453 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+118.8s 454 [K      73/80     0.738G     0.5811     0.3767      1.445     0.9013          0          4        640: 33% ━━━━──────── 1/3 2.0it/s 0.2s<1.0s[K      73/80     0.738G     0.5553     0.3717      1.428     0.9031          0          2        640: 100% ━━━━━━━━━━━━ 3/3 13.8it/s 0.2s
+119.1s 455 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.3it/s 0.3s
+119.1s 456 all          2          2       0.98          1      0.995       0.92       0.98          1      0.995      0.995
+119.4s 457 
+119.4s 458 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+119.7s 459 [K      74/80     0.738G     0.3808     0.2849      1.321     0.7715          0          4        640: 33% ━━━━──────── 1/3 1.9it/s 0.2s<1.0s[K      74/80     0.738G     0.4856     0.6014       1.37     0.8072          0          2        640: 100% ━━━━━━━━━━━━ 3/3 13.1it/s 0.2s
+119.9s 460 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.9it/s 0.3s
+119.9s 461 all          2          2       0.98          1      0.995       0.92       0.98          1      0.995      0.995
+120.3s 462 
+120.3s 463 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+120.5s 464 [K      75/80     0.738G     0.5725     0.3315      1.788     0.8272          0          4        640: 33% ━━━━──────── 1/3 1.9it/s 0.2s<1.1s[K      75/80     0.738G      0.551     0.5433      1.705     0.8693          0          2        640: 100% ━━━━━━━━━━━━ 3/3 12.8it/s 0.2s
+120.8s 465 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.6it/s 0.3s
+120.8s 466 all          2          2      0.981          1      0.995      0.895      0.981          1      0.995      0.995
+121.1s 467 
+121.1s 468 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+121.3s 469 [K      76/80     0.738G     0.5424     0.2218      1.171     0.7928          0          4        640: 33% ━━━━──────── 1/3 2.2it/s 0.1s<0.9s[K      76/80     0.738G     0.5513     0.2163      1.358     0.8017          0          2        640: 100% ━━━━━━━━━━━━ 3/3 14.1it/s 0.2s
+121.6s 470 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.8it/s 0.3s
+121.6s 471 all          2          2      0.981          1      0.995      0.895      0.981          1      0.995      0.995
+121.9s 472 
+121.9s 473 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+122.1s 474 [K      77/80     0.738G     0.5064     0.2859      1.461      0.875          0          4        640: 33% ━━━━──────── 1/3 2.1it/s 0.1s<0.9s[K      77/80     0.738G     0.5314     0.3221      1.384     0.8898          0          2        640: 100% ━━━━━━━━━━━━ 3/3 14.5it/s 0.2s
+122.4s 475 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.1it/s 0.2s
+122.4s 476 all          2          2      0.981          1      0.995      0.895      0.981          1      0.995      0.995
+122.7s 477 
+122.7s 478 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+123.0s 479 [K      78/80     0.738G     0.5822     0.4432      1.407     0.9029          0          4        640: 33% ━━━━──────── 1/3 2.1it/s 0.1s<1.0s[K      78/80     0.738G      0.546     0.3761      1.308     0.8633          0          2        640: 100% ━━━━━━━━━━━━ 3/3 12.7it/s 0.2s
+123.2s 480 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.9it/s 0.3s
+123.2s 481 all          2          2      0.981          1      0.995      0.895      0.981          1      0.995      0.995
+123.5s 482 
+123.5s 483 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+123.8s 484 [K      79/80     0.738G     0.4417     0.2122      1.133     0.8253          0          4        640: 33% ━━━━──────── 1/3 1.9it/s 0.2s<1.1s[K      79/80     0.738G     0.4485      0.268      1.259     0.7934          0          2        640: 100% ━━━━━━━━━━━━ 3/3 12.7it/s 0.2s
+124.0s 485 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.2it/s 0.2s
+124.0s 486 all          2          2      0.981          1      0.995      0.895      0.981          1      0.995      0.995
+124.3s 487 
+124.3s 488 Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+124.6s 489 [K      80/80     0.738G     0.4048      0.232      1.163     0.7628          0          4        640: 33% ━━━━──────── 1/3 1.8it/s 0.2s<1.1s[K      80/80     0.738G     0.4013     0.2441      1.098     0.7462          0          2        640: 100% ━━━━━━━━━━━━ 3/3 12.9it/s 0.2s
+124.8s 490 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.0it/s 0.2s
+124.8s 491 all          2          2      0.981          1      0.995      0.895      0.981          1      0.995      0.995
+125.2s 492 
+125.2s 493 80 epochs completed in 0.020 hours.
+125.3s 494 Optimizer stripped from /kaggle/working/patchcore_water_surface_results/yolo_train/water_surface_seg/weights/last.pt, 7.0MB
+125.4s 495 Optimizer stripped from /kaggle/working/patchcore_water_surface_results/yolo_train/water_surface_seg/weights/best.pt, 7.0MB
+125.4s 496 
+125.4s 497 Validating /kaggle/working/patchcore_water_surface_results/yolo_train/water_surface_seg/weights/best.pt...
+125.4s 498 Ultralytics 8.4.183 🚀 Python-3.13.15 torch-2.11.0+cu128 CUDA:0 (Tesla T4, 14912MiB)
+125.6s 499 YOLOv8n-seg summary (fused): 86 layers, 3,385,123 parameters, 0 gradients, 11.9 GFLOPs
+126.2s 500 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 2.3it/s 0.4s
+129.9s 501 all          2          2       0.98          1      0.995      0.995       0.98          1      0.995      0.995
+129.9s 502 Speed: 0.2ms preprocess, 88.8ms inference, 0.0ms loss, 3.0ms postprocess per image
+129.9s 503 Results saved to [1m/kaggle/working/patchcore_water_surface_results/yolo_train/water_surface_seg[0m
+132.8s 504 ✓ Đã lưu trọng số tốt nhất: /kaggle/working/patchcore_water_surface_results/water_surface_yolov8n_seg.pt
+132.8s 505 Ultralytics 8.4.183 🚀 Python-3.13.15 torch-2.11.0+cu128 CUDA:0 (Tesla T4, 14912MiB)
+132.9s 506 YOLOv8n-seg summary (fused): 86 layers, 3,385,123 parameters, 0 gradients, 11.9 GFLOPs
+132.9s 507 [34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 4044.1±20.3 MB/s, size: 2947.2 KB)
+132.9s 508 [K[34m[1mval: [0mScanning /kaggle/working/patchcore_water_surface_results/water_surface_seg_yolo/labels/val.cache... 2 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 2/2 559.2Kit/s 0.0s
+133.3s 509 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 3.4it/s 0.3s
+136.9s 510 all          2          2      0.981          1      0.995       0.92      0.981          1      0.995      0.995
+136.9s 511 Speed: 0.5ms preprocess, 28.2ms inference, 0.0ms loss, 3.1ms postprocess per image
+136.9s 512 Results saved to [1m/kaggle/working/runs/segment/val[0m
+136.9s 513 
+136.9s 514 🏆 [YOLOv8-seg WATER SURFACE EVALUATION METRICS]
+136.9s 515 ├─ Box mAP50    : 0.9950
+136.9s 516 ├─ Box mAP50-95 : 0.9203
+136.9s 517 ├─ Mask mAP50   : 0.9950
+136.9s 518 └─ Mask mAP50-95: 0.9950
+137.9s 519 ⚙️ Đang cắt vùng mặt nước cho 15 mẫu chai chuẩn tại: /kaggle/input/datasets/dangthtai/nghien-cuu-khoa-hoc-dataset/data/conveyor_belt_inspection/angled_view/normal/static...
+147.0s 520 ✓ Đã nạp thành công 15 mẫu Normal Static gốc cho tập huấn luyện Memory Bank.
+147.8s 521 /tmp/ipykernel_23/2818874273.py:34: UserWarning: Glyph 128300 (\N{MICROSCOPE}) missing from font(s) DejaVu Sans.
+147.8s 522 plt.tight_layout()
+147.8s 523 
+147.8s 524 /tmp/ipykernel_23/2818874273.py:34: UserWarning: Glyph 128300 (\N{MICROSCOPE}) missing from font(s) DejaVu Sans.
+147.8s 525 plt.tight_layout()
+148.5s 526 /tmp/ipykernel_23/2818874273.py:36: UserWarning: Glyph 128300 (\N{MICROSCOPE}) missing from font(s) DejaVu Sans.
+148.5s 527 plt.savefig(viz_path, dpi=200, bbox_inches="tight")
+148.5s 528 
+148.5s 529 /tmp/ipykernel_23/2818874273.py:36: UserWarning: Glyph 128300 (\N{MICROSCOPE}) missing from font(s) DejaVu Sans.
+148.5s 530 plt.savefig(viz_path, dpi=200, bbox_inches="tight")
+152.5s 531 /usr/local/lib/python3.13/dist-packages/IPython/core/pylabtools.py:151: UserWarning: Glyph 128300 (\N{MICROSCOPE}) missing from font(s) DejaVu Sans.
+152.5s 532 fig.canvas.print_figure(bytes_io, **kw)
+152.5s 533 
+152.5s 534 /usr/local/lib/python3.13/dist-packages/IPython/core/pylabtools.py:151: UserWarning: Glyph 128300 (\N{MICROSCOPE}) missing from font(s) DejaVu Sans.
+152.5s 535 fig.canvas.print_figure(bytes_io, **kw)
+152.9s 536 ✓ Đã lưu biểu đồ so sánh: /kaggle/working/patchcore_water_surface_results/yolo_water_surface_segmentation_comparison.png
+155.7s 537 ⚙️ Đang xử lý nhóm dị vật 'increase_angle' (8 ảnh)...
+160.5s 538 ⚙️ Đang xử lý nhóm dị vật 'paper' (8 ảnh)...
+165.8s 539 ⚙️ Đang xử lý nhóm dị vật 'tape' (12 ảnh)...
+173.2s 540 ⚙️ Đang xử lý nhóm dị vật 'thread' (6 ảnh)...
+183.5s 541 
+183.5s 542 📊 Tổng số ảnh mẫu gốc đã cắt: 57
+183.5s 543 subset          class_name      label
+183.5s 544 increase_angle  foreign_object  1         8
+183.5s 545 normal_static   normal          0        15
+183.5s 546 paper           foreign_object  1         8
+183.5s 547 tape            foreign_object  1        12
+183.5s 548 thread          foreign_object  1         6
+183.5s 549 topdown_glass   foreign_object  1         8
+183.5s 550 dtype: int64
+183.5s 551 
+183.5s 552 ✅ Phân chia Train/Val/Test hoàn tất:
+183.5s 553 ├─ Train Normal gốc : 9 ảnh (Sau khi Augment x30: 270 patches)
+183.5s 554 ├─ Validation       : 24 ảnh (3 normal, 21 anomaly)
+183.5s 555 └─ Test Độc Lập     : 24 ảnh (3 normal, 21 anomaly)
+183.9s 556 🚀 Đang khởi tạo Backbone wide_resnet50_2 (ImageNet Pretrained)...
+184.6s 557 Downloading: "https://download.pytorch.org/models/wide_resnet50_2-95faca4d.pth" to /root/.cache/torch/hub/checkpoints/wide_resnet50_2-95faca4d.pth
+184.6s 558 0%|          | 0.00/132M [00:00<?, ?B/s]
+184.7s 559 0%|          | 0.00/132M [00:00<?, ?B/s]  6%|▌         | 7.38M/132M [00:00<00:01, 77.1MB/s]
+184.8s 560 6%|▌         | 7.38M/132M [00:00<00:01, 77.1MB/s] 22%|██▏       | 29.6M/132M [00:00<00:00, 168MB/s]
+184.9s 561 22%|██▏       | 29.6M/132M [00:00<00:00, 168MB/s]  37%|███▋      | 48.1M/132M [00:00<00:00, 179MB/s]
+185.0s 562 37%|███▋      | 48.1M/132M [00:00<00:00, 179MB/s] 51%|█████     | 66.9M/132M [00:00<00:00, 186MB/s]
+185.1s 563 51%|█████     | 66.9M/132M [00:00<00:00, 186MB/s] 65%|██████▍   | 85.5M/132M [00:00<00:00, 189MB/s]
+185.2s 564 65%|██████▍   | 85.5M/132M [00:00<00:00, 189MB/s] 79%|███████▉  | 104M/132M [00:00<00:00, 191MB/s]
+185.3s 565 79%|███████▉  | 104M/132M [00:00<00:00, 191MB/s]  93%|█████████▎| 122M/132M [00:00<00:00, 190MB/s]
+185.4s 566 93%|█████████▎| 122M/132M [00:00<00:00, 190MB/s]100%|██████████| 132M/132M [00:00<00:00, 187MB/s]
+185.5s 567 100%|██████████| 132M/132M [00:00<00:00, 187MB/s]
+185.5s 568 
+185.5s 569 
+185.6s 570 
+185.6s 571 🛠️ [BẮT ĐẦU HUẤN LUYỆN MEMORY BANK TỪ CÁC ẢNH MẶT NƯỚC CHUẨN]
+191.6s 572 ✅ Đã trích xuất tổng cộng: 211,680 patch vectors (Số chiều: 1536)
+191.6s 573 📦 Coreset Subsampling (10%): Lấy 21,168/211,680 patches (10.0%, ~124.03 MB)
+1257.4s 574 🎯 Memory Bank đã nạp sẵn sàng trên cuda: torch.Size([21168, 1536]) (124.03 MB)
+1257.4s 575 ⏱️ Thời gian huấn luyện hoàn thành: 1071.57s
+1257.6s 576 🔬 Đang chạy suy luận PatchCore trên 24 mẫu kiểm thử...
+1259.4s 577 
+1259.4s 578 =======================================================
+1259.4s 579 🏆 KẾT QUẢ ĐÁNH GIÁ MẶT NƯỚC (Ngưỡng Tau = 2.1704 theo max_f1):
+1259.4s 580 ├─ Memory Bank: 21,168 patches (124.03 MB)
+1259.4s 581 ├─ ROC-AUC    : 0.8413
+1259.4s 582 ├─ AP         : 0.9750
+1259.4s 583 ├─ Accuracy   : 0.8750
+1259.4s 584 ├─ Precision  : 0.9091
+1259.4s 585 ├─ Recall     : 0.9524 (Độ nhạy phát hiện dị vật)
+1259.4s 586 ├─ FPR        : 0.6667 (Tỷ lệ báo động sai)
+1259.4s 587 ├─ Specificity: 0.3333
+1259.4s 588 ├─ F1-Score   : 0.9302
+1259.4s 589 ├─ F2-Score   : 0.9434
+1259.4s 590 └─ Speed      : 33.9 FPS (29.53 ms/ảnh)
+1259.4s 591 =======================================================
+1259.4s 592 Dự đoán: Normal  Dự đoán: Foreign Object
+1259.4s 593 Thực tế: Normal (Chuẩn)                         1                        2
+1259.4s 594 Thực tế: Foreign Object (Dị vật)                1                       20
+1259.4s 595 =======================================================
+1259.4s 596 
+1259.7s 597 ✓ Hoàn tất phân loại vào 2 thư mục:
+1259.7s 598 ├─ normal/         : 2 ảnh
+1259.7s 599 └─ foreign_object/ : 22 ảnh
+1259.9s 600 =====================================================================================
+1259.9s 601 📊 BẢNG ĐÁNH GIÁ CHI TIẾT HIỆU NĂNG MẶT NƯỚC THEO TỪNG NHÓM CON:
+1259.9s 602 Tập Con / Thư Mục           Nhóm  Tổng Số Mẫu Điểm Dị Thường TB Min / Max Score  Số Mẫu Đúng Tỷ Lệ Nhận Diện (%)                                Tiêu Chí
+1259.9s 603 normal_static         Normal            3     2.247 ± 0.148   2.112 / 2.405            1               33.3% Tỷ lệ Nhận diện Đúng Sạch (Specificity)
+1259.9s 604 increase_angle Foreign Object            3     3.308 ± 0.152   3.157 / 3.462            3              100.0%         Tỷ lệ Phát hiện Dị vật (Recall)
+1259.9s 605 paper Foreign Object            5     2.570 ± 0.098   2.431 / 2.697            5              100.0%         Tỷ lệ Phát hiện Dị vật (Recall)
+1259.9s 606 tape Foreign Object            7     2.351 ± 0.136   2.255 / 2.631            7              100.0%         Tỷ lệ Phát hiện Dị vật (Recall)
+1259.9s 607 thread Foreign Object            3     2.202 ± 0.067   2.155 / 2.279            2               66.7%         Tỷ lệ Phát hiện Dị vật (Recall)
+1259.9s 608 topdown_glass Foreign Object            3     4.600 ± 0.190   4.380 / 4.711            3              100.0%         Tỷ lệ Phát hiện Dị vật (Recall)
+1259.9s 609 =====================================================================================
+1259.9s 610 💾 Đã lưu bảng kết quả chi tiết tại: /kaggle/working/patchcore_water_surface_results/patchcore_water_subsets_breakdown.csv
+1260.6s 611 /tmp/ipykernel_23/1526693425.py:56: UserWarning: Glyph 128300 (\N{MICROSCOPE}) missing from font(s) DejaVu Sans.
+1260.6s 612 plt.tight_layout()
+1260.6s 613 
+1260.6s 614 /tmp/ipykernel_23/1526693425.py:56: UserWarning: Glyph 128300 (\N{MICROSCOPE}) missing from font(s) DejaVu Sans.
+1260.6s 615 plt.tight_layout()
+1261.2s 616 /tmp/ipykernel_23/1526693425.py:58: UserWarning: Glyph 128300 (\N{MICROSCOPE}) missing from font(s) DejaVu Sans.
+1261.2s 617 plt.savefig(save_path, bbox_inches="tight")
+1261.2s 618 
+1261.2s 619 /tmp/ipykernel_23/1526693425.py:58: UserWarning: Glyph 128300 (\N{MICROSCOPE}) missing from font(s) DejaVu Sans.
+1261.2s 620 plt.savefig(save_path, bbox_inches="tight")
+1262.8s 621 /usr/local/lib/python3.13/dist-packages/IPython/core/pylabtools.py:151: UserWarning: Glyph 128300 (\N{MICROSCOPE}) missing from font(s) DejaVu Sans.
+1262.8s 622 fig.canvas.print_figure(bytes_io, **kw)
+1262.8s 623 
+1262.8s 624 /usr/local/lib/python3.13/dist-packages/IPython/core/pylabtools.py:151: UserWarning: Glyph 128300 (\N{MICROSCOPE}) missing from font(s) DejaVu Sans.
+1262.8s 625 fig.canvas.print_figure(bytes_io, **kw)
+1263.7s 626 💾 Đã lưu heatmap paper tại: /kaggle/working/patchcore_water_surface_results/water_heatmap_paper.png
+1266.9s 627 💾 Đã lưu heatmap tape tại: /kaggle/working/patchcore_water_surface_results/water_heatmap_tape.png
+1269.2s 628 💾 Đã lưu heatmap thread tại: /kaggle/working/patchcore_water_surface_results/water_heatmap_thread.png
+1271.4s 629 💾 Đã lưu heatmap normal_static tại: /kaggle/working/patchcore_water_surface_results/water_heatmap_normal_static.png
+1273.1s 630 =================================================================
+1273.1s 631 🎉 HOÀN THÀNH PIPELINE HUẤN LUYỆN & KIỂM THỬ MẶT NƯỚC!
+1273.1s 632 📁 Tệp tổng kết khoa học : /kaggle/working/patchcore_water_surface_results/patchcore_water_test_summary.csv
+1273.1s 633 📁 Thư mục xem ảnh cắt   : /kaggle/working/patchcore_water_surface_results/inspected_water_surface_crops
+1273.1s 634 📁 Thư mục phân loại 2 nhóm: /kaggle/working/patchcore_water_surface_results/classification_predictions
+1273.1s 635 ├─ normal        : 2 ảnh
+1273.1s 636 └─ foreign_object: 22 ảnh
+1273.1s 637 =================================================================
+1273.1s 638 Model_Name                                                                      YOLOv8-seg + PatchCore (WideResNet-50-2)
+1273.1s 639 Task                                                Water Surface Meniscus Anomaly Inspection (Normal vs Foreign Object)
+1273.1s 640 Dataset_Root                  /kaggle/input/datasets/dangthtai/nghien-cuu-khoa-hoc-dataset/data/conveyor_belt_inspection
+1273.1s 641 Total_Test_Samples                                                                                                    24
+1273.1s 642 Memory_Bank_Patches                                                                                                21168
+1273.1s 643 Memory_Bank_MB                                                                                                    124.03
+1273.1s 644 Optimal_Threshold_Tau                                                                                             2.1704
+1273.1s 645 Test_ROC_AUC                                                                                                      0.8413
+1273.1s 646 Test_Average_Precision                                                                                             0.975
+1273.1s 647 Test_Accuracy                                                                                                      0.875
+1273.1s 648 Test_Precision                                                                                                    0.9091
+1273.1s 649 Test_Recall                                                                                                       0.9524
+1273.1s 650 Test_FPR                                                                                                          0.6667
+1273.1s 651 Test_Specificity                                                                                                  0.3333
+1273.1s 652 Test_F1_Score                                                                                                     0.9302
+1273.1s 653 Test_F2_Score                                                                                                     0.9434
+1273.1s 654 Inference_Latency_ms                                                                                               29.53
+1273.1s 655 Inference_Speed_FPS                                                                                                33.86
+1273.1s 656 Test_n                                                                                                                24
+1273.1s 657 Test_tn                                                                                                                1
+1273.1s 658 Test_fp                                                                                                                2
+1273.1s 659 Test_fn                                                                                                                1
+1273.1s 660 Test_tp                                                                                                               20
+1273.1s 661 Test_accuracy                                                                                                      0.875
+1273.1s 662 Test_precision                                                                                                  0.909091
+1273.1s 663 Test_recall                                                                                                     0.952381
+1273.1s 664 Test_specificity                                                                                                0.333333
+1273.1s 665 Test_fpr                                                                                                        0.666667
+1273.1s 666 Test_fnr                                                                                                        0.047619
+1273.1s 667 Test_npv                                                                                                             0.5
+1273.1s 668 Test_balanced_accuracy                                                                                          0.642857
+1273.1s 669 Test_f1                                                                                                         0.930233
+1273.1s 670 Test_f2                                                                                                         0.943396
+1273.1s 671 Test_mcc                                                                                                        0.341882
+1273.1s 672 Test_roc_auc                                                                                                     0.84127
+1273.1s 673 Test_average_precision                                                                                          0.975046
+1273.1s 674 Test_pr_auc                                                                                                     0.974338
+1273.1s 675 Threshold_Selection                                                                                               max_f1
+1273.1s 676 normal_static_Count                                                                                                    3
+1273.1s 677 normal_static_Accuracy_Rate                                                                                        33.3%
+1273.1s 678 increase_angle_Count                                                                                                   3
+1273.1s 679 increase_angle_Accuracy_Rate                                                                                      100.0%
+1273.1s 680 paper_Count                                                                                                            5
+1273.1s 681 paper_Accuracy_Rate                                                                                               100.0%
+1273.1s 682 tape_Count                                                                                                             7
+1273.1s 683 tape_Accuracy_Rate                                                                                                100.0%
+1273.1s 684 thread_Count                                                                                                           3
+1273.1s 685 thread_Accuracy_Rate                                                                                               66.7%
+1273.1s 686 topdown_glass_Count                                                                                                    3
+1273.1s 687 topdown_glass_Accuracy_Rate                                                                                       100.0%
+1273.1s 688 =================================================================
+1277.4s 689 🚀 Đang khởi tạo Backbone resnet50 (ImageNet Pretrained)...
+1277.5s 690 Downloading: "https://download.pytorch.org/models/resnet50-11ad3fa6.pth" to /root/.cache/torch/hub/checkpoints/resnet50-11ad3fa6.pth
+1277.5s 691 0%|          | 0.00/97.8M [00:00<?, ?B/s]
+1277.6s 692 0%|          | 0.00/97.8M [00:00<?, ?B/s]  8%|▊         | 8.12M/97.8M [00:00<00:01, 85.0MB/s]
+1277.7s 693 8%|▊         | 8.12M/97.8M [00:00<00:01, 85.0MB/s] 31%|███▏      | 30.8M/97.8M [00:00<00:00, 174MB/s]
+1277.8s 694 31%|███▏      | 30.8M/97.8M [00:00<00:00, 174MB/s]  54%|█████▍    | 53.2M/97.8M [00:00<00:00, 202MB/s]
+1277.9s 695 54%|█████▍    | 53.2M/97.8M [00:00<00:00, 202MB/s] 77%|███████▋  | 75.2M/97.8M [00:00<00:00, 213MB/s]
+1278.0s 696 77%|███████▋  | 75.2M/97.8M [00:00<00:00, 213MB/s]100%|██████████| 97.8M/97.8M [00:00<00:00, 206MB/s]
+1278.0s 697 100%|██████████| 97.8M/97.8M [00:00<00:00, 206MB/s]
+1278.0s 698 
+1278.0s 699 
+1278.1s 700 
+1278.1s 701 🛠️ [BẮT ĐẦU HUẤN LUYỆN MEMORY BANK TỪ CÁC ẢNH MẶT NƯỚC CHUẨN]
+1283.8s 702 ✅ Đã trích xuất tổng cộng: 211,680 patch vectors (Số chiều: 1536)
+1283.8s 703 📦 Coreset Subsampling (10%): Lấy 3,500/211,680 patches (1.7%, ~20.51 MB)
+1460.5s 704 🎯 Memory Bank đã nạp sẵn sàng trên cuda: torch.Size([3500, 1536]) (20.51 MB)
+1460.5s 705 ⏱️ Thời gian huấn luyện hoàn thành: 182.02s
+1461.5s 706 🚀 Đang khởi tạo Backbone wide_resnet50_2 (ImageNet Pretrained)...
+1462.2s 707 
+1462.2s 708 🛠️ [BẮT ĐẦU HUẤN LUYỆN MEMORY BANK TỪ CÁC ẢNH MẶT NƯỚC CHUẨN]
+1468.2s 709 ✅ Đã trích xuất tổng cộng: 211,680 patch vectors (Số chiều: 1536)
+1468.2s 710 📦 Coreset Subsampling (10%): Lấy 3,500/211,680 patches (1.7%, ~20.51 MB)
+1644.8s 711 🎯 Memory Bank đã nạp sẵn sàng trên cuda: torch.Size([3500, 1536]) (20.51 MB)
+1644.8s 712 ⏱️ Thời gian huấn luyện hoàn thành: 182.20s
+1649.0s 713 🚀 Đang khởi tạo Backbone resnet50 (ImageNet Pretrained)...
+1649.2s 714 
+1649.2s 715 🛠️ [BẮT ĐẦU HUẤN LUYỆN MEMORY BANK TỪ CÁC ẢNH MẶT NƯỚC CHUẨN]
+1654.9s 716 ✅ Đã trích xuất tổng cộng: 211,680 patch vectors (Số chiều: 1536)
+1654.9s 717 📦 Coreset Subsampling (10%): Lấy 3,500/211,680 patches (1.7%, ~20.51 MB)
+1831.7s 718 🎯 Memory Bank đã nạp sẵn sàng trên cuda: torch.Size([3500, 1536]) (20.51 MB)
+1831.7s 719 ⏱️ Thời gian huấn luyện hoàn thành: 182.15s
+1832.7s 720 🚀 Đang khởi tạo Backbone wide_resnet50_2 (ImageNet Pretrained)...
+1833.4s 721 
+1833.4s 722 🛠️ [BẮT ĐẦU HUẤN LUYỆN MEMORY BANK TỪ CÁC ẢNH MẶT NƯỚC CHUẨN]
+1839.3s 723 ✅ Đã trích xuất tổng cộng: 211,680 patch vectors (Số chiều: 1536)
+1839.3s 724 📦 Coreset Subsampling (10%): Lấy 3,500/211,680 patches (1.7%, ~20.51 MB)
+2016.0s 725 🎯 Memory Bank đã nạp sẵn sàng trên cuda: torch.Size([3500, 1536]) (20.51 MB)
+2016.0s 726 ⏱️ Thời gian huấn luyện hoàn thành: 182.22s
+2020.3s 727 🚀 Đang khởi tạo Backbone resnet50 (ImageNet Pretrained)...
+2020.5s 728 
+2020.5s 729 🛠️ [BẮT ĐẦU HUẤN LUYỆN MEMORY BANK TỪ CÁC ẢNH MẶT NƯỚC CHUẨN]
+2026.2s 730 ✅ Đã trích xuất tổng cộng: 211,680 patch vectors (Số chiều: 1536)
+2026.2s 731 📦 Coreset Subsampling (10%): Lấy 3,500/211,680 patches (1.7%, ~20.51 MB)
+2203.0s 732 🎯 Memory Bank đã nạp sẵn sàng trên cuda: torch.Size([3500, 1536]) (20.51 MB)
+2203.0s 733 ⏱️ Thời gian huấn luyện hoàn thành: 182.09s
+2204.0s 734 🚀 Đang khởi tạo Backbone wide_resnet50_2 (ImageNet Pretrained)...
+2204.7s 735 
+2204.7s 736 🛠️ [BẮT ĐẦU HUẤN LUYỆN MEMORY BANK TỪ CÁC ẢNH MẶT NƯỚC CHUẨN]
+2210.8s 737 ✅ Đã trích xuất tổng cộng: 211,680 patch vectors (Số chiều: 1536)
+2210.8s 738 📦 Coreset Subsampling (10%): Lấy 3,500/211,680 patches (1.7%, ~20.51 MB)
+2387.5s 739 🎯 Memory Bank đã nạp sẵn sàng trên cuda: torch.Size([3500, 1536]) (20.51 MB)
+2387.5s 740 ⏱️ Thời gian huấn luyện hoàn thành: 182.37s
+2391.7s 741 🚀 Đang khởi tạo Backbone resnet50 (ImageNet Pretrained)...
+2391.9s 742 
+2391.9s 743 🛠️ [BẮT ĐẦU HUẤN LUYỆN MEMORY BANK TỪ CÁC ẢNH MẶT NƯỚC CHUẨN]
+2397.5s 744 ✅ Đã trích xuất tổng cộng: 211,680 patch vectors (Số chiều: 1536)
+2397.5s 745 📦 Coreset Subsampling (10%): Lấy 3,500/211,680 patches (1.7%, ~20.51 MB)
+2574.2s 746 🎯 Memory Bank đã nạp sẵn sàng trên cuda: torch.Size([3500, 1536]) (20.51 MB)
+2574.2s 747 ⏱️ Thời gian huấn luyện hoàn thành: 181.99s
+2575.2s 748 🚀 Đang khởi tạo Backbone wide_resnet50_2 (ImageNet Pretrained)...
+2575.9s 749 
+2575.9s 750 🛠️ [BẮT ĐẦU HUẤN LUYỆN MEMORY BANK TỪ CÁC ẢNH MẶT NƯỚC CHUẨN]
+2582.0s 751 ✅ Đã trích xuất tổng cộng: 211,680 patch vectors (Số chiều: 1536)
+2582.0s 752 📦 Coreset Subsampling (10%): Lấy 3,500/211,680 patches (1.7%, ~20.51 MB)
+2758.6s 753 🎯 Memory Bank đã nạp sẵn sàng trên cuda: torch.Size([3500, 1536]) (20.51 MB)
+2758.6s 754 ⏱️ Thời gian huấn luyện hoàn thành: 182.34s
+2762.7s 755 🚀 Đang khởi tạo Backbone resnet50 (ImageNet Pretrained)...
+2762.9s 756 
+2762.9s 757 🛠️ [BẮT ĐẦU HUẤN LUYỆN MEMORY BANK TỪ CÁC ẢNH MẶT NƯỚC CHUẨN]
+2768.5s 758 ✅ Đã trích xuất tổng cộng: 211,680 patch vectors (Số chiều: 1536)
+2768.5s 759 📦 Coreset Subsampling (10%): Lấy 3,500/211,680 patches (1.7%, ~20.51 MB)
+2945.2s 760 🎯 Memory Bank đã nạp sẵn sàng trên cuda: torch.Size([3500, 1536]) (20.51 MB)
+2945.2s 761 ⏱️ Thời gian huấn luyện hoàn thành: 181.95s
+2946.1s 762 🚀 Đang khởi tạo Backbone wide_resnet50_2 (ImageNet Pretrained)...
+2946.9s 763 
+2946.9s 764 🛠️ [BẮT ĐẦU HUẤN LUYỆN MEMORY BANK TỪ CÁC ẢNH MẶT NƯỚC CHUẨN]
+2952.9s 765 ✅ Đã trích xuất tổng cộng: 211,680 patch vectors (Số chiều: 1536)
+2952.9s 766 📦 Coreset Subsampling (10%): Lấy 3,500/211,680 patches (1.7%, ~20.51 MB)
+3129.6s 767 🎯 Memory Bank đã nạp sẵn sàng trên cuda: torch.Size([3500, 1536]) (20.51 MB)
+3129.6s 768 ⏱️ Thời gian huấn luyện hoàn thành: 182.40s
+3133.3s 769 ===========================================================================
+3133.3s 770 🔬 BẮT ĐẦU THỰC NGHIỆM ABLATION STUDY: CORESET SUBSAMPLING RATIO (MẶT NƯỚC)
+3133.3s 771 📊 Các tỷ lệ khảo sát: ['1%', '5%', '10%', '20%']
+3133.3s 772 ===========================================================================
+3139.3s 773 
+3139.3s 774 📦 Tổng số patch huấn luyện gốc: 211,680 patches (1240.31 MB, d=1536)
+3139.3s 775 
+3139.3s 776 ⏳ Đang trích xuất đặc trưng tập Validation & Test...
+3140.2s 777 
+3140.2s 778 ------------------------------------------------------------
+3140.2s 779 🚀 [Coreset Ratio = 1%] Đang lấy mẫu Coreset & đánh giá...
+3247.4s 780 ├─ Memory Bank Size   : 2,116 patches (12.40 MB)
+3247.4s 781 ├─ Inference Latency  : 2.57 ms/ảnh (388.9 FPS)
+3247.4s 782 ├─ AUROC              : 0.8413
+3247.4s 783 ├─ Recall (Độ nhạy)   : 0.9524
+3247.4s 784 ├─ FPR (Báo động sai) : 0.3333
+3247.4s 785 ├─ Specificity        : 0.6667
+3247.4s 786 └─ F2-Score           : 0.9524
+3247.4s 787 
+3247.4s 788 ------------------------------------------------------------
+3247.4s 789 🚀 [Coreset Ratio = 5%] Đang lấy mẫu Coreset & đánh giá...
+3781.3s 790 ├─ Memory Bank Size   : 10,584 patches (62.02 MB)
+3781.3s 791 ├─ Inference Latency  : 9.52 ms/ảnh (105.1 FPS)
+3781.3s 792 ├─ AUROC              : 0.9048
+3781.3s 793 ├─ Recall (Độ nhạy)   : 0.9524
+3781.3s 794 ├─ FPR (Báo động sai) : 0.6667
+3781.3s 795 ├─ Specificity        : 0.3333
+3781.3s 796 └─ F2-Score           : 0.9434
+3781.3s 797 
+3781.3s 798 ------------------------------------------------------------
+3781.3s 799 🚀 [Coreset Ratio = 10%] Đang lấy mẫu Coreset & đánh giá...
+4848.5s 800 ├─ Memory Bank Size   : 21,168 patches (124.03 MB)
+4848.5s 801 ├─ Inference Latency  : 18.70 ms/ảnh (53.5 FPS)
+4848.5s 802 ├─ AUROC              : 0.8730
+4848.5s 803 ├─ Recall (Độ nhạy)   : 1.0000
+4848.5s 804 ├─ FPR (Báo động sai) : 0.6667
+4848.5s 805 ├─ Specificity        : 0.3333
+4848.5s 806 └─ F2-Score           : 0.9813
+4848.5s 807 
+4848.5s 808 ------------------------------------------------------------
+4848.5s 809 🚀 [Coreset Ratio = 20%] Đang lấy mẫu Coreset & đánh giá...
+6980.8s 810 ├─ Memory Bank Size   : 42,336 patches (248.06 MB)
+6980.8s 811 ├─ Inference Latency  : 37.52 ms/ảnh (26.7 FPS)
+6980.8s 812 ├─ AUROC              : 0.8571
+6980.8s 813 ├─ Recall (Độ nhạy)   : 0.9524
+6980.8s 814 ├─ FPR (Báo động sai) : 0.6667
+6980.8s 815 ├─ Specificity        : 0.3333
+6980.8s 816 └─ F2-Score           : 0.9434
+6980.8s 817 
+6980.8s 818 ===========================================================================
+6980.8s 819 📊 BẢNG TỔNG HỢP SO SÁNH CÁC TỶ LỆ CORESET SUBSAMPLING MẶT NƯỚC:
+6980.8s 820 ===========================================================================
+6980.8s 821 💾 Đã lưu kết quả thực nghiệm ra: /kaggle/working/patchcore_water_surface_results/patchcore_water_coreset_ratio_ablation.csv
+6983.3s 822 📊 Đã xuất đồ thị phân tích đa chiều ra: /kaggle/working/patchcore_water_surface_results/patchcore_water_coreset_ratio_ablation.png
+6989.7s 823 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+6989.7s 824 cells[i][c] = re.sub('\\\\\|', '|', cell)
+6989.9s 825 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+6989.9s 826 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+6990.7s 827 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+6991.2s 828 [NbConvertApp] Writing 14246033 bytes to __notebook__.ipynb
+6993.7s 829 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+6994.8s 830 [NbConvertApp] Support files will be in __results___files/
+6994.8s 831 [NbConvertApp] Making directory __results___files
+6994.8s 832 [NbConvertApp] Making directory __results___files
+6994.8s 833 [NbConvertApp] Making directory __results___files
+6994.8s 834 [NbConvertApp] Making directory __results___files
+6994.8s 835 [NbConvertApp] Making directory __results___files
+6994.8s 836 [NbConvertApp] Making directory __results___files
+6994.8s 837 [NbConvertApp] Making directory __results___files
+6994.8s 838 [NbConvertApp] Making directory __results___files
+6994.8s 839 [NbConvertApp] Making directory __results___files
+6994.8s 840 [NbConvertApp] Making directory __results___files
+6994.8s 841 [NbConvertApp] Writing 978207 bytes to __results__.html
