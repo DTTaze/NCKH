@@ -84,7 +84,10 @@ class MaskAwarePaDiM:
         major, minor = torch.cuda.get_device_capability()
         capability = f"{major}{minor}"
         architectures = torch.cuda.get_arch_list()
-        if f"sm_{capability}" not in architectures and f"compute_{capability}" not in architectures:
+        # CUDA cubins for an earlier minor revision of the same major version
+        # can run on this GPU (for example, sm_86 on sm_89).
+        compatible_cubin = any(f"sm_{major}{supported_minor}" in architectures for supported_minor in range(minor + 1))
+        if not compatible_cubin and f"compute_{capability}" not in architectures:
             raise RuntimeError(
                 f"PaDiM requested CUDA GPU {torch.cuda.get_device_name(0)} (sm_{capability}), "
                 f"but PyTorch {torch.__version__} supports {architectures}. "

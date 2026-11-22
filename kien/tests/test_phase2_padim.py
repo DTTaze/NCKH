@@ -10,6 +10,15 @@ import torch
 from src.phase2.padim_adapter import MaskAwarePaDiM
 
 
+def test_cuda_accepts_compatible_older_minor_architecture(monkeypatch):
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(torch.cuda, "get_device_capability", lambda: (8, 9))
+    monkeypatch.setattr(torch.cuda, "get_arch_list", lambda: ["sm_75", "sm_80", "sm_86", "sm_90"])
+    monkeypatch.setattr(torch, "empty", lambda *args, **kwargs: torch.zeros(1))
+
+    assert MaskAwarePaDiM._resolve_device("cuda") == torch.device("cuda")
+
+
 def test_explicit_cuda_request_rejects_unsupported_torch_build(monkeypatch):
     assert MaskAwarePaDiM._resolve_device("cpu").type == "cpu"
     monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
