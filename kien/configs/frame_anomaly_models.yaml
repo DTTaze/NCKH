@@ -1,0 +1,144 @@
+# Unified Frame-Level Anomaly Detection Benchmark Configuration
+# Scope: PaDiM (Phase 2 reference), PatchCore, EfficientAD, Reverse Distillation
+# Auxiliary baselines: CV_Reference, CV_Gradient, CV_DoG
+
+study_id: "pilot_phase2_run_02"
+study_status: "pilot" # "pilot" (exploratory on inspected phase2_run_02 test) or "untouched_holdout"
+phase2_run_id: "phase2_run_02"
+phase2_config_path: "configs/phase2_baselines.yaml"
+
+paths:
+  data_dir: "data"
+  annotations_dir: "annotations"
+  phase2_output_base_dir: "output/phase2_baselines"
+  phase3_output_base_dir: "output/phase3_frame_benchmark"
+  benchmark_output_base_dir: "output/model_benchmark"
+  roi_cache_dir: "cache/benchmark_test_rois"
+
+protocol:
+  unit_of_analysis: "annotated_frame"
+  frame_key: ["video", "frame_idx"]
+  input_size: [512, 256] # [H, W] canonical liquid ROI
+  color_space: "RGB"
+  fill_rule: "zero"
+  imagenet_mean: [0.485, 0.456, 0.406]
+  imagenet_std: [0.229, 0.224, 0.225]
+  min_patch_valid_ratio: 0.5
+  min_patch_support_ratio: 0.5
+  train_split: "train_normal"
+  calibration_split: "val_calibration"
+  test_splits: ["test_normal", "test_anomaly"]
+  required_split_match_method: "full_path"
+  required_preprocess_matches_phase2: true
+  require_complete_test_coverage: true
+
+calibration:
+  source_split: "val_calibration"
+  frame_quantile: 0.99
+  primary_pooling: "max"
+  quantile_aggregation: "video_mean"
+  top_k: 50
+  top_pct: 0.01
+  padim_policy: "video_mean_val_calibration_matching_all_models"
+  small_val_note: >-
+    Calibration uses 4 confirmed normal validation videos (425 frames).
+    Due to between-video correlation and small cluster count, the 0.99 empirical
+    quantile does not guarantee a strict 1% false positive rate on unseen videos.
+
+evaluation:
+  primary_models:
+    - "PaDiM"
+    - "PatchCore"
+    - "EfficientAD"
+    - "Reverse_Distillation"
+  cv_baseline_models:
+    - "CV_Reference"
+    - "CV_Gradient"
+    - "CV_DoG"
+  reference_model: "PaDiM"
+  bootstrap_unit: "video"
+  bootstrap_replicates: 1000
+  bootstrap_seed: 2026
+
+models:
+  padim:
+    model_name: "PaDiM"
+    folder_name: "padim"
+    model_run_id: "padim_phase2_run_02"
+    backbone: "resnet18"
+    pretrained_weights: "torchvision.models.ResNet18_Weights.DEFAULT"
+    layers: ["layer1", "layer2", "layer3"]
+    d_dim: 100
+    img_size: [512, 256]
+    fill_rule: "zero"
+    random_seed: 1024
+    gaussian_sigma: 0.0
+    min_patch_valid_ratio: 0.5
+    min_patch_support_ratio: 0.5
+    device: "cuda"
+
+  patchcore:
+    model_name: "PatchCore"
+    folder_name: "patchcore"
+    model_run_id: "patchcore_run_01"
+    backbone: "resnet18"
+    pretrained_weights: "torchvision.models.ResNet18_Weights.DEFAULT"
+    layers: ["layer2", "layer3"]
+    img_size: [512, 256]
+    fill_rule: "zero"
+    patch_kernel_size: 3
+    coreset_sampling_ratio: 0.10
+    max_memory_bank_size: 8192
+    num_neighbors: 9
+    batch_size: 16
+    gaussian_sigma: 2.0
+    min_patch_valid_ratio: 0.5
+    min_patch_support_ratio: 0.5
+    random_seed: 1024
+    device: "cuda"
+
+  efficientad:
+    model_name: "EfficientAD"
+    folder_name: "efficientad"
+    model_run_id: "efficientad_run_01"
+    teacher_backbone: "resnet18"
+    pretrained_weights: "torchvision.models.ResNet18_Weights.DEFAULT"
+    teacher_layers: ["layer2", "layer3"]
+    img_size: [512, 256]
+    fill_rule: "zero"
+    out_channels: 192
+    ae_latent_dim: 128
+    train_steps: 1200
+    batch_size: 8
+    learning_rate: 0.001
+    weight_decay: 0.00001
+    hard_mining_quantile: 0.99
+    internal_norm_video_count: 3
+    map_norm_q_low: 0.90
+    map_norm_q_high: 0.995
+    gaussian_sigma: 2.0
+    min_patch_valid_ratio: 0.5
+    min_patch_support_ratio: 0.5
+    random_seed: 1024
+    device: "cuda"
+
+  reverse_distillation:
+    model_name: "Reverse_Distillation"
+    folder_name: "reverse_distillation"
+    model_run_id: "reverse_distillation_run_01"
+    backbone: "resnet18"
+    pretrained_weights: "torchvision.models.ResNet18_Weights.DEFAULT"
+    layers: ["layer1", "layer2", "layer3"]
+    img_size: [512, 256]
+    fill_rule: "zero"
+    bottleneck_channels: 256
+    epochs: 30
+    batch_size: 8
+    learning_rate: 0.002
+    weight_decay: 0.00001
+    internal_monitor_video_count: 2
+    gaussian_sigma: 2.0
+    min_patch_valid_ratio: 0.5
+    min_patch_support_ratio: 0.5
+    random_seed: 1024
+    device: "cuda"

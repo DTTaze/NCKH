@@ -75,16 +75,16 @@ label_roles:
     status: "confirmed"
   nhỏ đỏ:
     label: "anomaly"
-    status: "pending_verification"
+    status: "confirmed"
   PET+nhiều dị vật:
     label: "anomaly"
-    status: "pending_verification"
+    status: "confirmed"
   vật thể đen:
     label: "anomaly"
-    status: "pending_verification"
+    status: "confirmed"
   thành chai:
     label: "anomaly"
-    status: "pending" # excluded from labeled test metrics and train fit
+    status: "confirmed"
 
 # Splitting strategy
 split:

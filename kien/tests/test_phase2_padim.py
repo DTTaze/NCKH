@@ -10,6 +10,16 @@ import torch
 from src.phase2.padim_adapter import MaskAwarePaDiM
 
 
+def test_explicit_cuda_request_rejects_unsupported_torch_build(monkeypatch):
+    assert MaskAwarePaDiM._resolve_device("cpu").type == "cpu"
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(torch.cuda, "get_device_capability", lambda: (12, 0))
+    monkeypatch.setattr(torch.cuda, "get_device_name", lambda _: "RTX 5060")
+    monkeypatch.setattr(torch.cuda, "get_arch_list", lambda: ["sm_90"])
+    with pytest.raises(RuntimeError, match="sm_120"):
+        MaskAwarePaDiM._resolve_device("cuda")
+
+
 def test_padim_fit_save_load_tolerance(tmp_path: Path):
     # Use smaller input size (128, 64) and small d_dim (20) for fast unit testing
     img_size = (128, 64)

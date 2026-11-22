@@ -194,7 +194,7 @@ def generate_splits(
         "nhỏ đỏ": {"label": "anomaly", "status": "confirmed"},
         "PET+nhiều dị vật": {"label": "anomaly", "status": "confirmed"},
         "vật thể đen": {"label": "anomaly", "status": "confirmed"},
-        "thành chai": {"label": "anomaly", "status": "pending"},
+        "thành chai": {"label": "anomaly", "status": "confirmed"},
     }
     user_roles = label_roles if label_roles is not None else default_cat_roles
 

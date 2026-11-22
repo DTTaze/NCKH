@@ -44,7 +44,7 @@ class MaskAwarePaDiM:
         self,
         d_dim: int = 100,
         img_size: Tuple[int, int] = (512, 256),    # (H, W)
-        device: Optional[str] = "cuda",
+        device: Optional[str] = "cpu",
         random_seed: int = 1024,
         epsilon: float = 0.01,
         gaussian_sigma: float = 0.0,
@@ -61,18 +61,8 @@ class MaskAwarePaDiM:
         self.min_patch_support_ratio = float(min_patch_support_ratio)
         self.fill_rule = fill_rule
 
-        # Device selection with safe fallback
-        use_cuda = False
-        if device == "cuda" and torch.cuda.is_available():
-            try:
-                cap = torch.cuda.get_device_capability()
-                if cap[0] <= 9:
-                    t = torch.zeros(1, device="cuda")
-                    use_cuda = True
-            except Exception:
-                use_cuda = False
-
-        self.device = torch.device("cuda" if use_cuda else "cpu")
+        # An explicit CUDA request must never silently run on CPU.
+        self.device = self._resolve_device(device)
         self._build_transform()
         self._init_backbone()
 
@@ -82,6 +72,29 @@ class MaskAwarePaDiM:
         self.support_mask: Optional[np.ndarray] = None # (Hf, Wf) bool
         self.patch_grid: Optional[Tuple[int, int]] = None
         self.metadata: Dict[str, Any] = {}
+
+    @staticmethod
+    def _resolve_device(requested: Optional[str]) -> torch.device:
+        if requested in (None, "cpu"):
+            return torch.device("cpu")
+        if requested != "cuda":
+            raise ValueError(f"Unsupported PaDiM device: {requested!r}; use cpu or cuda")
+        if not torch.cuda.is_available():
+            raise RuntimeError("PaDiM requested CUDA, but torch.cuda.is_available() is False")
+        major, minor = torch.cuda.get_device_capability()
+        capability = f"{major}{minor}"
+        architectures = torch.cuda.get_arch_list()
+        if f"sm_{capability}" not in architectures and f"compute_{capability}" not in architectures:
+            raise RuntimeError(
+                f"PaDiM requested CUDA GPU {torch.cuda.get_device_name(0)} (sm_{capability}), "
+                f"but PyTorch {torch.__version__} supports {architectures}. "
+                "Install a PyTorch CUDA build that supports this GPU."
+            )
+        try:
+            torch.empty(1, device="cuda").add_(1)
+        except RuntimeError as exc:
+            raise RuntimeError("PaDiM CUDA initialization failed; check the PyTorch build and driver") from exc
+        return torch.device("cuda")
 
     def _build_transform(self) -> None:
         self.transform = transforms.Compose([
@@ -174,7 +187,8 @@ class MaskAwarePaDiM:
         p_total = hf * wf
 
         est_ram = self.estimate_ram_mb(n_samples, hf, wf)
-        print(f"PaDiM pre-fit RAM estimate: ~{est_ram:.1f} MB (Device: {self.device})")
+        print(f"PaDiM pre-fit RAM estimate: ~{est_ram:.1f} MB "
+              f"(feature extraction: {self.device}; covariance fitting: cpu)")
 
         for i in range(0, n_samples, batch_size):
             b_imgs = images_bgr[i : i + batch_size]

@@ -1,30 +1,54 @@
-# Thí nghiệm phát hiện dị vật trong chai (Kiên)
+# Benchmark phát hiện dị vật theo từng frame (4 mô hình Anomaly Detection + 3 baseline CV)
 
-Các bước chính: Phase 1 tách và chuẩn hóa vùng chất lỏng; Phase 2 tạo manifest, huấn luyện baseline CV/PaDiM, hiệu chỉnh và đánh giá. Kết quả Phase 2 hiện là thí nghiệm pilot; chi tiết và giới hạn nằm trong [kế hoạch Phase 2](docs/IMPLEMENTATION_PLAN_PHASE_2.md) và [kế hoạch hoàn thiện](docs/IMPLEMENTATION_PLAN_PHASE_2_COMPLETION.md).
+Điểm tổng hợp và so sánh chính là [`notebooks/04_frame_level_model_comparison.ipynb`](notebooks/04_frame_level_model_comparison.ipynb). Hệ thống tách riêng từng mô hình phát hiện dị vật một lớp thành các notebook và CLI độc lập, dùng chung giao thức dữ liệu, mặt nạ ROI chất lỏng chuẩn hóa `512×256`, quy tắc hiệu chỉnh ngưỡng trên `val_calibration` normal (`quantile=0.99`, `primary_pooling="max"`) và công thức metric/bootstrap theo cụm video trong `src/benchmark/`:
 
-## Cấu trúc
+- **Bốn mô hình phát hiện dị vật chính (`PRIMARY_ANOMALY_MODELS`):**
+  1. **PaDiM** (`src/models/padim/`, `scripts/models/padim/export_existing.py`): tái sử dụng checkpoint và ngưỡng đã khóa từ Phase 2/Phase 3, kiểm tra đối chiếu parity tuyệt đối trước khi đưa vào hợp đồng chung.
+  2. **PatchCore** ([`notebooks/05_patchcore_frame_benchmark.ipynb`](notebooks/05_patchcore_frame_benchmark.ipynb), `src/models/patchcore/`, `scripts/models/patchcore/{fit,calibrate,score}.py`): trích đặc trưng patch cục bộ (`ResNet18` layers 2–3), lọc theo vùng hỗ trợ chất lỏng, giảm chiều bằng *greedy k-Center coreset* và chấm điểm bằng khoảng cách láng giềng gần nhất có trọng số mật độ.
+  3. **EfficientAD** ([`notebooks/06_efficientad_frame_benchmark.ipynb`](notebooks/06_efficientad_frame_benchmark.ipynb), `src/models/efficientad/`, `scripts/models/efficientad/{fit,calibrate,score}.py`): kiến trúc Teacher–Student (PDN) kết hợp Global Autoencoder; tách bạch thống kê chuẩn hóa bản đồ nội bộ (ước lượng trên tập con video `train_normal`) khỏi ngưỡng quyết định chung trên `val_calibration`.
+  4. **Reverse Distillation** ([`notebooks/07_reverse_distillation_frame_benchmark.ipynb`](notebooks/07_reverse_distillation_frame_benchmark.ipynb), `src/models/reverse_distillation/`, `scripts/models/reverse_distillation/{fit,calibrate,score}.py`): Encoder đa tỉ lệ (`layer1`–`layer3`), nút cổ chai một lớp (*One-Class Embedding*) và Decoder khôi phục ngược; chọn epoch tốt nhất trên tập con video `train_normal` giám sát nội bộ (không nhìn `val_calibration` hay `test`).
+- **Ba baseline thị giác máy tính phụ (`CV_BASELINE_MODELS`):**
+  - `CV_Reference`, `CV_Gradient`, `CV_DoG` được giữ nguyên trong bảng baseline phụ của notebook 04 và [`notebooks/03_full_frame_level_benchmark.ipynb`](notebooks/03_full_frame_level_benchmark.ipynb).
 
-| Thư mục/file | Nội dung |
-| --- | --- |
-| `notebooks/` | Notebook Phase 1, Phase 2 và các thử nghiệm trước đó; `backup/` chứa bản sao dự phòng. |
-| `docs/` | Kế hoạch và tiêu chí kiểm chứng Phase 2. |
-| `src/` | Mã pipeline, tiền xử lý và mô hình. |
-| `scripts/phase2/` | CLI audit → split → export → fit → calibrate → evaluate. |
-| `configs/` | Cấu hình thí nghiệm. |
-| `tests/` | Kiểm thử Phase 2. |
-| `run_baseline.py`, `run_deep_learning.py`, `select_save_liquid_roi_and_preview_mp4.py` | Lệnh chạy trực tiếp cho pipeline cũ/Phase 1. |
-| `data/` | Dữ liệu gốc và `source_archive.zip` (không đưa lên Git). |
-| `output/` | Ảnh ROI, báo cáo và kết quả chạy; video bị Git bỏ qua, ảnh được phép theo dõi. |
-| `cache/`, `scratch/` | Cache mô hình và script hỗ trợ phát triển. |
+## Cấu trúc thư mục
 
-## Chạy Phase 2
+- `configs/frame_anomaly_models.yaml`: cấu hình giao thức chung (`study_id`, `study_status`, `input_size`, `calibration`, `evaluation`) và siêu tham số riêng của từng mô hình.
+- `configs/phase2_baselines.yaml`: cấu hình tiền xử lý Phase 1/2, split dữ liệu và baseline CV/PaDiM.
+- `src/benchmark/`: module dùng chung (`data.py`, `protocol.py`, `scoring.py`, `calibration.py`, `metrics.py`, `comparison.py`).
+- `src/models/{padim,patchcore,efficientad,reverse_distillation}/`: adapter và hàm fit/calibrate/score của từng mô hình.
+- `scripts/models/`: CLI độc lập cho từng mô hình.
+- `output/model_benchmark/<study_id>/`: thư mục lưu artifact chuẩn hóa của từng mô hình (`checkpoint/`, `calibration.json`, `test_frame_scores.csv`, `coverage_by_video.csv`, `failed_frames.csv`, `protocol.json`), file khóa môi trường `environment.json` và thư mục tổng hợp `comparison/`.
+- `tests/test_frame_anomaly_models_benchmark.py`: bộ kiểm thử bắt buộc về chống rò rỉ split/group, hash provenance, frame key, save/load/predict, calibration, metric từ ma trận nhầm lẫn, paired cluster bootstrap theo video và đường dẫn Unicode trên Windows.
 
-Mở terminal tại `NCKH/kien`, cài `requirements.txt`, sau đó dùng CLI với cấu hình `configs/phase2_baselines.yaml`. Ví dụ:
+## Hướng dẫn lệnh chạy CLI
 
-```bash
-python -m scripts.phase2.audit --config configs/phase2_baselines.yaml --run-dir output/phase2_baselines/phase2_run_02
+Chạy từ thư mục `NCKH/kien/`:
+
+```powershell
+# 1. Xuất và xác minh tham chiếu PaDiM hiện có từ Phase 2/3
+python -m scripts.models.padim.export_existing --verify-frames 5
+
+# 2. Huấn luyện, hiệu chỉnh ngưỡng và chấm điểm tập test cho PatchCore
+python -m scripts.models.patchcore.fit --device cuda
+python -m scripts.models.patchcore.calibrate --device cuda
+python -m scripts.models.patchcore.score --device cuda
+
+# 3. Huấn luyện, hiệu chỉnh ngưỡng và chấm điểm tập test cho EfficientAD
+python -m scripts.models.efficientad.fit --device cuda
+python -m scripts.models.efficientad.calibrate --device cuda
+python -m scripts.models.efficientad.score --device cuda
+
+# 4. Huấn luyện, hiệu chỉnh ngưỡng và chấm điểm tập test cho Reverse Distillation
+python -m scripts.models.reverse_distillation.fit --device cuda
+python -m scripts.models.reverse_distillation.calibrate --device cuda
+python -m scripts.models.reverse_distillation.score --device cuda
+
+# 5. Chạy toàn bộ bộ kiểm thử
+python -m pytest -q
 ```
 
-Các lệnh còn lại và trình tự chi tiết nằm trong tài liệu ở `docs/`. Mở notebook từ `notebooks/`; đường dẫn dự án được xác định khi chạy từ thư mục `kien`, `NCKH` hoặc thư mục notebook.
+## Chạy các Notebook
 
-`.gitignore` của repository loại trừ dataset nguồn và video theo đuôi file. Ảnh (`.png`, `.jpg`, `.HEIC`), báo cáo, cấu hình và trọng số mô hình không bị loại trừ theo đuôi file.
+- Mở `notebooks/05_patchcore_frame_benchmark.ipynb`, `notebooks/06_efficientad_frame_benchmark.ipynb`, `notebooks/07_reverse_distillation_frame_benchmark.ipynb` để xem chi tiết từng mô hình. Mặc định `FORCE_RERUN = False` giúp đọc nhanh artifact đã tạo; đổi `FORCE_RERUN = True` khi muốn chạy lại từ đầu.
+- Mở `notebooks/04_frame_level_model_comparison.ipynb` từ `kien/` hoặc `kien/notebooks/` để kiểm tra hợp đồng của cả 4 mô hình anomaly chính, xuất bảng metric theo frame (`pilot`), khoảng tin cậy 95% theo cụm video, chênh lệch ghép cặp so với PaDiM, bảng phụ 3 baseline CV, đường cong ROC/PR, phân tích lỗi theo loại dị vật và gallery nhiệt đồ song song trên cùng frame key.
+- Lưu ý khoa học: Bộ test `phase2_run_02` (3.107 frame từ 25 video) đã từng được dùng để phân tích lỗi nên mọi bảng kết quả trên bộ dữ liệu này được gắn nhãn **`pilot`**. Đánh giá công bố cuối cùng cần thực hiện trên tập holdout video/session mới dưới một `study_id` riêng.

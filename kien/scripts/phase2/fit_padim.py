@@ -26,7 +26,8 @@ from src.phase2.padim_adapter import MaskAwarePaDiM
 from src.phase2.provenance import load_run_metadata, verify_fingerprint
 
 
-def run_fit_padim(config_path: Path, run_dir_override: Path | None = None) -> None:
+def run_fit_padim(config_path: Path, run_dir_override: Path | None = None,
+                  device_override: str | None = None) -> None:
     config_path = Path(config_path).resolve()
     with open(config_path, "r", encoding="utf-8") as f:
         cfg_dict = yaml.safe_load(f)
@@ -74,11 +75,14 @@ def run_fit_padim(config_path: Path, run_dir_override: Path | None = None) -> No
     seed = padim_cfg.get("random_seed", 1024)
     epsilon = padim_cfg.get("epsilon", 0.01)
     sigma = padim_cfg.get("gaussian_sigma", 0.0)
-    dev = padim_cfg.get("device", "cuda")
+    dev = device_override or padim_cfg.get("device", "cuda")
     b_size = padim_cfg.get("batch_size", 16)
     min_patch_valid = padim_cfg.get("min_patch_valid_ratio", 0.5)
     min_patch_support = padim_cfg.get("min_patch_support_ratio", 0.5)
     fill_rule = padim_cfg.get("fill_rule", "zero")
+
+    # Fail before loading hundreds of ROI images when the CUDA wheel is incompatible.
+    MaskAwarePaDiM._resolve_device(dev)
 
     images_bgr = []
     masks = []
@@ -102,6 +106,7 @@ def run_fit_padim(config_path: Path, run_dir_override: Path | None = None) -> No
 
     fit_metadata: Dict[str, Any] = {
         "run_id": run_id,
+        "fit_feature_device": str(model.device),
         "train_records_count": len(train_records),
         "full_config_hash": run_meta.get("full_config_hash"),
         "preprocessing_hash": run_meta.get("preprocessing_hash"),
@@ -133,7 +138,7 @@ def run_fit_padim(config_path: Path, run_dir_override: Path | None = None) -> No
     reloaded = MaskAwarePaDiM(
         d_dim=d_dim,
         img_size=img_size,
-        device="cpu",
+        device=str(model.device),
         random_seed=seed,
         fill_rule=fill_rule,
     )
@@ -154,10 +159,12 @@ def main():
     parser = argparse.ArgumentParser(description="Phase 2 Milestone E: Fit PaDiM Baseline")
     parser.add_argument("--config", type=str, default="configs/phase2_baselines.yaml", help="Path to configuration YAML")
     parser.add_argument("--run-dir", type=str, default=None, help="Optional run directory override")
+    parser.add_argument("--device", choices=("cpu", "cuda"), default=None,
+                        help="Runtime device for feature extraction; leaves experiment config fingerprint unchanged")
     args = parser.parse_args()
 
     run_dir = Path(args.run_dir) if args.run_dir else None
-    run_fit_padim(Path(args.config), run_dir)
+    run_fit_padim(Path(args.config), run_dir, args.device)
 
 
 if __name__ == "__main__":

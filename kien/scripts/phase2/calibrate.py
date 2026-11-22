@@ -30,7 +30,8 @@ from src.phase2.provenance import load_run_metadata, verify_fingerprint
 from src.phase2.scoring import pool_anomaly_map
 
 
-def run_calibrate(config_path: Path, run_dir_override: Path | None = None) -> None:
+def run_calibrate(config_path: Path, run_dir_override: Path | None = None,
+                  device_override: str | None = None) -> None:
     config_path = Path(config_path).resolve()
     with open(config_path, "r", encoding="utf-8") as f:
         cfg_dict = yaml.safe_load(f)
@@ -82,7 +83,7 @@ def run_calibrate(config_path: Path, run_dir_override: Path | None = None) -> No
     cv_model = CVReferenceModel()
     cv_model.load(artifacts_dir / "cv_reference.npz")
 
-    padim_model = MaskAwarePaDiM()
+    padim_model = MaskAwarePaDiM(device=device_override or cfg_dict.get("padim", {}).get("device", "cpu"))
     padim_model.load(artifacts_dir / "padim_stats.pt")
 
     cv_cfg = cfg_dict.get("cv", {})
@@ -218,10 +219,12 @@ def main():
     parser = argparse.ArgumentParser(description="Phase 2 Milestone F: Calibrate Thresholds")
     parser.add_argument("--config", type=str, default="configs/phase2_baselines.yaml", help="Path to configuration YAML")
     parser.add_argument("--run-dir", type=str, default=None, help="Optional run directory override")
+    parser.add_argument("--device", choices=("cpu", "cuda"), default=None,
+                        help="Runtime device for PaDiM feature extraction")
     args = parser.parse_args()
 
     run_dir = Path(args.run_dir) if args.run_dir else None
-    run_calibrate(Path(args.config), run_dir)
+    run_calibrate(Path(args.config), run_dir, args.device)
 
 
 if __name__ == "__main__":

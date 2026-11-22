@@ -33,11 +33,14 @@ from sklearn.metrics import (accuracy_score, balanced_accuracy_score, confusion_
 from annotate_frames import (PreprocessConfig, BottleSegmenter, align_canonical,
                              create_liquid_masks, build_temporal_median_background,
                              config_fingerprint)
+from src.phase1.adapter import read_image, read_mask
 from src.phase2.cv_reference import CVReferenceModel
 from src.phase2.padim_adapter import MaskAwarePaDiM
 from src.phase2.scoring import pool_anomaly_map
 
-MODELS = ('CV_Reference', 'PaDiM')
+ARTIFACT_MODELS = ('CV_Reference', 'PaDiM')
+ABLATION_MODELS = ('CV_Gradient', 'CV_DoG')
+MODELS = ARTIFACT_MODELS + ABLATION_MODELS
 TEST_SPLITS = {'test_normal', 'test_anomaly'}
 EXPLORATORY_SPLITS = {'unlabeled_review', 'unverified'}
 TRAIN_SPLITS = {'train_normal', 'val_calibration'}
@@ -197,7 +200,7 @@ def check_current_phase2_provenance(cfg2: dict, manifest_path: Path, splits_path
             )
     if thresholds.get('run_id') != run_id:
         raise ValueError(f'thresholds.json belongs to run {thresholds.get("run_id")}, not {run_id}')
-    for name in MODELS:
+    for name in ARTIFACT_MODELS:
         t = thresholds.get(name, {})
         if not isinstance(t, dict) or not isinstance(t.get('frame_threshold'), (float,int)):
             raise ValueError(f'Missing frame_threshold for {name} in thresholds.json')
@@ -266,11 +269,45 @@ def metric_row(frame: pd.DataFrame, model: str, subset: str) -> dict:
             'auprc':float(average_precision_score(y,frame.score)) if two else None}
 
 
+def calibrate_cv_ablations(run_dir: Path, cv: CVReferenceModel,
+                          primary: str, top_k: int, top_pct: float,
+                          quantile: float) -> tuple[dict[str, float], int]:
+    """Lock CV cue thresholds using normal validation frames only."""
+    if not 0 < quantile < 1:
+        raise ValueError(f'Invalid frame calibration quantile: {quantile}')
+    dataset = (run_dir/'dataset').resolve()
+    records = [json.loads(line) for line in (dataset/'manifest.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
+    values = {name: [] for name in ABLATION_MODELS}
+    for record in records:
+        if record.get('split') != 'val_calibration':
+            continue
+        if record.get('label') != 'normal' or record.get('label_status') != 'confirmed':
+            raise ValueError(f'Validation record is not confirmed normal: {record.get("sample_id")}')
+        paths = []
+        for field in ('roi_path', 'valid_mask_path'):
+            path = (dataset/record[field]).resolve()
+            if not path.is_relative_to(dataset):
+                raise ValueError(f'Asset outside Phase 2 dataset: {path}')
+            paths.append(path)
+        cv.reset_temporal_state()
+        predicted = cv.predict(read_image(paths[0]), read_mask(paths[1]))
+        for name, cue in (('CV_Gradient', 'gradient_residual'), ('CV_DoG', 'dog_residual')):
+            pooled = pool_anomaly_map(predicted[cue], predicted['inspectable_mask'],
+                                      primary=primary, top_k=top_k, top_pct=top_pct)
+            score = pooled['score_primary']
+            if score is None or not np.isfinite(score):
+                raise ValueError(f'Uninspectable validation frame: {record.get("sample_id")}')
+            values[name].append(float(score))
+    if not values['CV_Gradient']:
+        raise ValueError('No confirmed normal validation frames for CV ablation thresholds')
+    return {name: float(np.quantile(scores, quantile)) for name, scores in values.items()}, len(values['CV_Gradient'])
+
+
 def run_benchmark(project_dir: str | Path, run_id: str | None = None,
                   data_dir: str | Path | None = None, annotations_dir: str | Path | None = None,
                   output_dir: str | Path | None = None, max_frames: int | None = None,
                   include_unverified: bool = True, include_train_val: bool = False,
-                  verbose: bool = True) -> dict[str, Any]:
+                  verbose: bool = True, padim_device: str | None = None) -> dict[str, Any]:
     """Run inference on selected annotations; return output paths, counts & headline metrics."""
     project = Path(project_dir).resolve()
     config_file = project/'configs'/'phase2_baselines.yaml'
@@ -299,7 +336,7 @@ def run_benchmark(project_dir: str | Path, run_id: str | None = None,
     run_meta=json.loads(run_meta_file.read_text(encoding='utf-8'))
     check_current_phase2_provenance(cfg2, manifest_file, splits_file, run_meta, thresholds, run_id)
     cv=CVReferenceModel(); cv.load(models_dir/'cv_reference.npz')
-    padim=MaskAwarePaDiM(device=cfg2.get('padim',{}).get('device','cuda'))
+    padim=MaskAwarePaDiM(device=padim_device or cfg2.get('padim',{}).get('device','cpu'))
     padim.load(models_dir/'padim_stats.pt')
     validate_artifact_provenance(cv.metadata,run_meta,'CV_Reference')
     validate_artifact_provenance(padim.metadata,run_meta,'PaDiM')
@@ -313,9 +350,13 @@ def run_benchmark(project_dir: str | Path, run_id: str | None = None,
     cal_cfg=cfg2.get('calibration',{})
     p_pool=thresholds.get('primary_pooling', 'max')
     top_k=int(cal_cfg.get('top_k',50)); top_pct=float(cal_cfg.get('top_pct',0.01))
-    for model in MODELS:
+    for model in ARTIFACT_MODELS:
         if model not in thresholds or 'frame_threshold' not in thresholds[model]:
             raise ValueError(f'Thiếu ngưỡng frame của {model} trong thresholds.json')
+    ablation_thresholds, ablation_calibration_n = calibrate_cv_ablations(
+        run_dir, cv, p_pool, top_k, top_pct, float(cal_cfg.get('frame_quantile', 0.99)))
+    frame_thresholds = {name: float(thresholds[name]['frame_threshold']) for name in ARTIFACT_MODELS}
+    frame_thresholds.update(ablation_thresholds)
     per_video=[]; results=[]; failures=[]; excluded=[]; preprocessing_warnings=[]
     plan=[]
     for key, doc in sorted(docs.items()):
@@ -379,13 +420,19 @@ def run_benchmark(project_dir: str | Path, run_id: str | None = None,
                         padim_res=padim.predict(roi,mask)
                         padim_ms=(time.perf_counter()-t0)*1000
                         completed_frame_rows=[]
-                        for model, pred_result, latency in (('CV_Reference',cv_res,cv_ms),('PaDiM',padim_res,padim_ms)):
-                            pooled=pool_anomaly_map(pred_result['anomaly_map'],pred_result['inspectable_mask'],
+                        variants = (
+                            ('CV_Reference', cv_res['anomaly_map'], cv_res['inspectable_mask'], cv_ms),
+                            ('PaDiM', padim_res['anomaly_map'], padim_res['inspectable_mask'], padim_ms),
+                            ('CV_Gradient', cv_res['gradient_residual'], cv_res['inspectable_mask'], None),
+                            ('CV_DoG', cv_res['dog_residual'], cv_res['inspectable_mask'], None),
+                        )
+                        for model, anomaly_map, inspectable_mask, latency in variants:
+                            pooled=pool_anomaly_map(anomaly_map, inspectable_mask,
                                                      primary=p_pool,top_k=top_k,top_pct=top_pct)
                             score=pooled['score_primary']
                             if score is None or not np.isfinite(score):
                                 raise ValueError(f'{model}: no inspectable pixels or invalid score')
-                            threshold=float(thresholds[model]['frame_threshold'])
+                            threshold=frame_thresholds[model]
                             completed_frame_rows.append({'model':model,'video':doc['rel'],'category':doc['rel'].split('/')[0],
                                             'frame_idx':idx,'timestamp_ms':ann.get('timestamp_ms'),
                                             'label':int(ann['label']),'score':float(score),'pred':int(score>=threshold),
@@ -442,14 +489,18 @@ def run_benchmark(project_dir: str | Path, run_id: str | None = None,
         'created_at_utc':datetime.now(timezone.utc).isoformat(),
         'run_id':run_id,'run_dir':str(run_dir),'data_dir':str(data),'annotations_dir':str(annotations),
         'primary_pooling':p_pool,'cue_weights':cue_weights,
-        'thresholds':{m:thresholds[m]['frame_threshold'] for m in MODELS},
+        'padim_feature_device':str(padim.device),
+        'thresholds':frame_thresholds,
+        'cv_ablation_calibration': {'source_split':'val_calibration',
+                                    'normal_frames':ablation_calibration_n,
+                                    'frame_quantile':float(cal_cfg.get('frame_quantile',0.99))},
         'video_count':len(docs),'video_included':len(plan),
         'selected_total':sum(len(x['selected']) for x in docs.values()),
         'selected_included':sum(v['selected'] for v in per_video if v['included']),
         'frames_scored':sum(v['scored'] for v in per_video),
         'failed_frames':len(failures),'split_counts':dict(Counter(v['split'] for v in per_video)),
         'preprocessing_mismatch_videos':preprocessing_warnings,
-        'notes':['No model training/calibration performed. Reused locked Phase2 thresholds.',
+        'notes':['PaDiM and CV Reference reuse locked Phase2 thresholds; CV Gradient and CV DoG are calibrated on confirmed normal validation frames only.',
                  'Source MOV decoded sequentially; precomputed pose/liquid level from annotation reused.',
                  'Unverified/exploratory or preprocessing-mismatched videos are not counted as matched test.',
                  'Frame-level metrics are correlated within videos, not independent images.',
@@ -474,9 +525,11 @@ def main():
     ap.add_argument('--max-frames',type=int,default=None)
     ap.add_argument('--no-unverified',action='store_true')
     ap.add_argument('--include-train-val',action='store_true',help='Exploratory ONLY! Never claim holdout metrics on training/calibration')
+    ap.add_argument('--padim-device',choices=('cpu','cuda'),default=None,
+                    help='Runtime device for PaDiM feature extraction; does not change experiment config')
     args=ap.parse_args()
     run_benchmark(args.project,args.run_id,args.data_dir,args.annotations_dir,args.output_dir,
                   args.max_frames,include_unverified=not args.no_unverified,
-                  include_train_val=args.include_train_val)
+                  include_train_val=args.include_train_val,padim_device=args.padim_device)
 
 if __name__=='__main__':main()

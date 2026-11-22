@@ -43,6 +43,7 @@ experiments/checkpoints/*.onnx
 /data/
 /kien/data/
 /kien/output/
+/kien/cache/
 /kien/annotations/_cache
 dataset/
 canonical_liquid_roi/

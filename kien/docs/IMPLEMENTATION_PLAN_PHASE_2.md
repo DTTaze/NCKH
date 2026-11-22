@@ -19,7 +19,6 @@ Phase 2 kết thúc bằng bảng so sánh CV-only và PaDiM-only, heatmap, cand
 - `kien/output/phase1_preprocessing_new_data/canonical_liquid_roi/<category>/<video_stem>/bottle_XXXX/frame_XXXXXX.png`: ROI normal.
 - Cùng thư mục bottle, `artifacts/` có `frame_XXXXXX_canonical_bottle.png`, `frame_XXXXXX_canonical_bottle_mask.png`, `frame_XXXXXX_liquid_valid_mask.png`, `frame_XXXXXX_liquid_weight_mask.npz`. NPZ lưu key `weight`.
 - `kien/src/padim.py`: ResNet18 pretrained, layer1/2/3, chọn 100 chiều, covariance cộng epsilon, pseudoinverse, score max, mặc định resize 224 × 224 và blur sigma 4.
-- `kien/src/baseline_cv.py`, `kien/src/dl_pipeline.py`: pipeline cũ; chỉ tái sử dụng phần phù hợp sau khi đọc code.
 
 Đặc điểm cần xử lý: notebook Phase 1 chỉ lưu ROI khi `quality_ok` và video normal. Video abnormal đã có report/debug nhưng chưa chắc có ROI lưu trên đĩa. Các đường dẫn/config cũ trong notebook deep learning không đại diện cho dataset mới.
 
