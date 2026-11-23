@@ -46,6 +46,7 @@ experiments/checkpoints/*.onnx
 /kien/output/
 /kien/cache/
 /kien/annotations/_cache
+/kien/annotations_roi14_v2/_cache
 /benchmarks/frame_anomaly/data/
 /benchmarks/frame_anomaly/output/
 /benchmarks/frame_anomaly/cache/

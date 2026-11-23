@@ -1,0 +1,218 @@
+% KHUNG BAO CAO NGHIEN CUU KHOA HOC -- CHI CO CAC DE MUC
+% Bien dich bang XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX).
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage{fontspec}
+\setmainfont{Tinos}
+\usepackage[vietnamese]{babel}
+\usepackage{geometry}
+\geometry{left=3cm,right=2.3cm,top=2.5cm,bottom=2.5cm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Khung bao cao NCKH - ba phan he}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+\begin{document}
+\begin{titlepage}
+  \centering
+  {\bfseries HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG\par}
+  {\bfseries KHOA CÔNG NGHỆ THÔNG TIN 2\par}
+  \vspace{3.5cm}
+  {\Large\bfseries BÁO CÁO TỔNG KẾT\par}
+  {\large ĐỀ TÀI NGHIÊN CỨU KHOA HỌC CỦA SINH VIÊN -- NĂM 2026\par}
+  \vspace{1.5cm}
+  {\Large\bfseries NGHIÊN CỨU PHƯƠNG PHÁP PHÁT HIỆN SẢN PHẨM LỖI SỬ DỤNG AI\par}
+  \vspace{0.75cm}
+  {Mã số đề tài: 33-SV-2026-CNTT2\par}
+  \vfill
+  {TP. HỒ CHÍ MINH -- 2026\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% CAC CHUONG CHUNG
+\chapter*{MỞ ĐẦU}
+\addcontentsline{toc}{chapter}{MỞ ĐẦU}
+\section*{Bối cảnh và lý do lựa chọn đề tài}
+\mbox{}\par
+\section*{Vấn đề nghiên cứu và khoảng trống cần giải quyết}
+\mbox{}\par
+\section*{Mục tiêu nghiên cứu}
+\mbox{}\par
+\section*{Đối tượng và phạm vi nghiên cứu}
+\mbox{}\par
+\section*{Cách tiếp cận và bố cục báo cáo}
+\mbox{}\par
+\chapter{TỔNG QUAN VÀ CƠ SỞ KHOA HỌC}
+\section{Kiểm định ngoại quan sản phẩm đồ uống đóng chai}
+\mbox{}\par
+\section{Đặc trưng quang học của chai, chất lỏng và dị vật}
+\mbox{}\par
+\section{Bài toán xác định vùng quan tâm và phát hiện bất thường}
+\mbox{}\par
+\section{Các phương pháp xử lý ảnh và phát hiện bất thường}
+\mbox{}\par
+\subsection{Các phương pháp thị giác máy tính cổ điển}
+\mbox{}\par
+\subsection{Các mô hình phát hiện bất thường dựa trên đặc trưng sâu}
+\mbox{}\par
+\section{Phân đoạn vùng quan tâm bằng mô hình học sâu}
+\mbox{}\par
+\section{Các chỉ số đánh giá và nguyên tắc thực nghiệm}
+\mbox{}\par
+\chapter{THIẾT KẾ HỆ THỐNG VÀ QUY TRÌNH THỰC NGHIỆM CHUNG}
+\section{Kiến trúc tổng thể ba phân hệ kiểm định}
+\mbox{}\par
+\section{Bố trí các góc camera và hệ thống chiếu sáng}
+\mbox{}\par
+\section{Quy trình thu thập và tổ chức dữ liệu}
+\mbox{}\par
+\section{Nguyên tắc gán nhãn, chuẩn hóa và kiểm soát rò rỉ dữ liệu}
+\mbox{}\par
+\section{Môi trường phần mềm, phần cứng thực nghiệm}
+\mbox{}\par
+\section{Giao thức đánh giá và đối sánh kết quả}
+\mbox{}\par
+
+% BA PHAN HE DOC LAP: MOI THANH VIEN CHI CAN SUA FILE TUONG UNG
+\chapter{PHÂN HỆ THÂN CHAI -- GÓC NHÌN NGANG (SIDE VIEW)}
+\section{Đặc tả bài toán và đặc điểm quan sát thân chai}
+\mbox{}\par
+\section{Bộ dữ liệu video thân chai}
+\mbox{}\par
+\subsection{Nguồn dữ liệu và các nhóm mẫu}
+\mbox{}\par
+\subsection{Phân hoạch dữ liệu theo video}
+\mbox{}\par
+\section{Tiền xử lý và xác định vùng quan tâm}
+\mbox{}\par
+\subsection{Theo dõi, căn chỉnh tư thế chai và trích xuất ROI động}
+\mbox{}\par
+\subsection{Xây dựng mặt nạ vùng chất lỏng và loại trừ vùng nhiễu}
+\mbox{}\par
+\section{Các phương pháp phát hiện bất thường thân chai}
+\mbox{}\par
+\subsection{Nhóm phương pháp thị giác máy tính cổ điển}
+\mbox{}\par
+\subsection{PaDiM, PatchCore, EfficientAD và Reverse Distillation}
+\mbox{}\par
+\section{Thiết kế huấn luyện và đánh giá}
+\mbox{}\par
+\subsection{Kiểm định chéo 5-Fold theo nhóm video}
+\mbox{}\par
+\subsection{Hiệu chỉnh ngưỡng và các thước đo đánh giá}
+\mbox{}\par
+\section{Kết quả thực nghiệm và phân tích}
+\mbox{}\par
+\subsection{Đối sánh định lượng giữa các phương pháp}
+\mbox{}\par
+\subsection{Đánh giá theo từng nhóm dị vật}
+\mbox{}\par
+\subsection{Trực quan hóa ROI, mặt nạ và bản đồ nhiệt dị thường}
+\mbox{}\par
+\section{Thảo luận và giới hạn của phân hệ thân chai}
+\mbox{}\par
+\chapter{PHÂN HỆ ĐÁY CHAI -- GÓC NHÌN ĐÁY (BOTTOM VIEW)}
+\section{Đặc tả bài toán và đặc điểm quang học vùng đáy chai}
+\mbox{}\par
+\section{Bộ dữ liệu ảnh đáy chai}
+\mbox{}\par
+\section{Tiền xử lý và xác định vùng quan tâm đáy chai}
+\mbox{}\par
+\section{Phương pháp phân đoạn và phát hiện bất thường}
+\mbox{}\par
+\subsection{Phân đoạn vùng đáy bằng YOLOv8-seg}
+\mbox{}\par
+\subsection{Phát hiện dị vật bằng PatchCore}
+\mbox{}\par
+\section{Thiết kế thực nghiệm và chỉ số đánh giá}
+\mbox{}\par
+\section{Kết quả thực nghiệm và phân tích}
+\mbox{}\par
+\subsection{Kết quả định lượng và ma trận nhầm lẫn}
+\mbox{}\par
+\subsection{Trực quan hóa ROI và bản đồ nhiệt dị thường}
+\mbox{}\par
+\section{Thảo luận và giới hạn của phân hệ đáy chai}
+\mbox{}\par
+\chapter{PHÂN HỆ MẶT NƯỚC -- GÓC NHÌN NGHIÊNG (MENISCUS VIEW)}
+\section{Đặc tả bài toán và đặc điểm quang học ngấn nước}
+\mbox{}\par
+\section{Bộ dữ liệu ảnh mặt nước và các nhóm dị vật}
+\mbox{}\par
+\section{Tiền xử lý và tăng cường dữ liệu}
+\mbox{}\par
+\section{Phân đoạn ngấn nước và xác định ROI}
+\mbox{}\par
+\subsection{Huấn luyện mô hình YOLOv8n-seg}
+\mbox{}\par
+\subsection{Trích xuất ROI từ mặt nạ phân đoạn}
+\mbox{}\par
+\section{Phát hiện bất thường bằng PatchCore}
+\mbox{}\par
+\subsection{Trích xuất đặc trưng và xây dựng Memory Bank}
+\mbox{}\par
+\subsection{Lựa chọn mẫu lõi Coreset và tính điểm dị thường}
+\mbox{}\par
+\section{Thiết kế thực nghiệm và đối sánh}
+\mbox{}\par
+\subsection{Khảo sát tỷ lệ Coreset Subsampling}
+\mbox{}\par
+\subsection{Đối sánh backbone và các lần khởi tạo}
+\mbox{}\par
+\subsection{Lựa chọn ngưỡng quyết định}
+\mbox{}\par
+\section{Kết quả thực nghiệm và phân tích}
+\mbox{}\par
+\subsection{Kết quả phân đoạn YOLOv8n-seg}
+\mbox{}\par
+\subsection{Hiệu quả phát hiện dị vật và ma trận nhầm lẫn}
+\mbox{}\par
+\subsection{Nghiên cứu triệt tiêu và đánh đổi tốc độ -- độ chính xác}
+\mbox{}\par
+\subsection{Phân tích theo nhóm dị vật và bản đồ nhiệt}
+\mbox{}\par
+\section{Thảo luận và giới hạn của phân hệ mặt nước}
+\mbox{}\par
+
+% PHAN TONG HOP CHUNG
+\chapter{TỔNG HỢP, THẢO LUẬN VÀ KHẢ NĂNG ỨNG DỤNG}
+\section{Tổng hợp kết quả thực nghiệm của ba phân hệ}
+\mbox{}\par
+\section{Vai trò bổ trợ và giới hạn quan sát của từng góc nhìn}
+\mbox{}\par
+\section{Đề xuất kết hợp phán quyết ở cấp sản phẩm}
+\mbox{}\par
+\section{So sánh độ trễ, thông lượng và chi phí tài nguyên}
+\mbox{}\par
+\section{Giới hạn thực nghiệm và khả năng tái lập}
+\mbox{}\par
+\section{Định hướng hoàn thiện và thử nghiệm trong điều kiện thực tế}
+\mbox{}\par
+\chapter*{KẾT LUẬN VÀ KIẾN NGHỊ}
+\addcontentsline{toc}{chapter}{KẾT LUẬN VÀ KIẾN NGHỊ}
+\section*{Tổng kết các kết quả nghiên cứu}
+\mbox{}\par
+\section*{Đánh giá mức độ hoàn thành mục tiêu}
+\mbox{}\par
+\section*{Kiến nghị và hướng phát triển tiếp theo}
+\mbox{}\par
+
+% MUC TAI LIEU THAM KHAO -- CHUA CO NOI DUNG
+\chapter*{TÀI LIỆU THAM KHẢO}
+\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+
+% PHU LUC
+\appendix
+\chapter{THÔNG TIN KẾT QUẢ NGHIÊN CỨU}
+\section{Thông tin chung và mục tiêu đề tài}
+\mbox{}\par
+\section{Tính mới và đóng góp}
+\mbox{}\par
+\section{Các tài liệu, minh chứng và mã nguồn liên quan}
+\mbox{}\par
+\end{document}
