@@ -41,10 +41,15 @@ experiments/checkpoints/*.pt
 experiments/checkpoints/*.onnx
 # Dataset nguồn và các ROI dùng làm dataset. Giữ ảnh kết quả ở output/.
 /data/
+/data/archive_heic/
 /kien/data/
 /kien/output/
 /kien/cache/
 /kien/annotations/_cache
+/benchmarks/frame_anomaly/data/
+/benchmarks/frame_anomaly/output/
+/benchmarks/frame_anomaly/cache/
+/benchmarks/frame_anomaly/annotations/_cache
 dataset/
 canonical_liquid_roi/
 /conveyor-belt.zip

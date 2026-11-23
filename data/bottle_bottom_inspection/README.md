@@ -1,9 +1,9 @@
-# 🍾 NCKH Bottle Bottom Inspection Dataset (Thực nghiệm Đáy chai NCKH)
+# 🍾 NCKH Bottle Bottom Inspection Dataset (Thực nghiệm Đáy chai Sting Đỏ)
 
-Tập dữ liệu phục vụ nghiên cứu và kiểm định chất lượng đáy chai nước tinh khiết đóng chai trong dây chuyền sản xuất tự động:
-1. **Phân đoạn đa giác đĩa đáy chai (YOLOv8-seg)** nhằm loại bỏ quầng lóa đỏ ngoại biên.
+Tập dữ liệu phục vụ nghiên cứu và kiểm định chất lượng đáy chai nước giải khát **Sting dâu màu đỏ** trong dây chuyền sản xuất tự động sử dụng **Camera Góc 1 (Nhìn thẳng từ trên xuống)**:
+1. **Phân đoạn đa giác đĩa đáy chai (YOLOv8-seg)** nhằm loại bỏ quầng lóa đỏ ngoại biên của chai Sting.
 2. **Trích xuất đặc trưng và phát hiện bất thường không giám sát (PatchCore)** với bộ nhớ Coreset (WideResNet-50-2).
-3. **Kiểm thử và đánh giá phát hiện dị vật (Normal vs. Foreign Object)** từ góc chụp trên xuống.
+3. **Kiểm thử và đánh giá phát hiện dị vật (Normal vs. Foreign Object)**: Mảnh giấy, mảnh vải vụn, sợi chỉ, hạt cặn lắng so với mẫu bọt khí tự nhiên trong dung dịch nước ngọt có màu.
 
 ---
 

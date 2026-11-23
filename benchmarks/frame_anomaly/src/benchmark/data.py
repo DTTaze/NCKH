@@ -64,13 +64,20 @@ def make_frame_key(video_relpath: str, frame_idx: int) -> Tuple[str, int]:
 
 
 def find_project_dir(start: Optional[Path] = None) -> Path:
-    """Finds the `NCKH/kien` project directory from any working directory."""
+    """Finds the benchmark project directory from any working directory."""
     cwd = (Path(start) if start is not None else Path.cwd()).resolve()
-    candidates = [cwd, *cwd.parents, cwd / "kien", cwd / "NCKH" / "kien"]
+    candidates = [
+        cwd,
+        *cwd.parents,
+        cwd / "benchmarks" / "frame_anomaly",
+        cwd / "NCKH" / "benchmarks" / "frame_anomaly",
+        cwd / "kien",
+        cwd / "NCKH" / "kien",
+    ]
     for p in candidates:
         if (p / "phase3_frame_benchmark.py").is_file() and (p / "configs" / "phase2_baselines.yaml").is_file():
             return p.resolve()
-    raise FileNotFoundError(f"Could not locate NCKH/kien project root starting from {cwd}")
+    raise FileNotFoundError(f"Could not locate benchmark project root starting from {cwd}")
 
 
 def load_benchmark_config(

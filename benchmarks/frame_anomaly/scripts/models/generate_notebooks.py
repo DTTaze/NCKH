@@ -83,7 +83,7 @@ from IPython.display import display
 cwd = Path.cwd().resolve()
 PROJECT_DIR = next(
     (
-        p for p in (cwd, *cwd.parents, cwd / "kien", cwd / "NCKH" / "kien")
+        p for p in (cwd, *cwd.parents, cwd / "benchmarks" / "frame_anomaly", cwd / "NCKH" / "benchmarks" / "frame_anomaly", cwd / "kien", cwd / "NCKH" / "kien")
         if (p / "phase3_frame_benchmark.py").is_file()
         and (p / "configs" / "frame_anomaly_models.yaml").is_file()
     ),
@@ -342,7 +342,7 @@ from IPython.display import display
 cwd = Path.cwd().resolve()
 PROJECT_DIR = next(
     (
-        p for p in (cwd, *cwd.parents, cwd / "kien", cwd / "NCKH" / "kien")
+        p for p in (cwd, *cwd.parents, cwd / "benchmarks" / "frame_anomaly", cwd / "NCKH" / "benchmarks" / "frame_anomaly", cwd / "kien", cwd / "NCKH" / "kien")
         if (p / "phase3_frame_benchmark.py").is_file()
         and (p / "configs" / "frame_anomaly_models.yaml").is_file()
     ),
@@ -586,7 +586,7 @@ from IPython.display import display
 cwd = Path.cwd().resolve()
 PROJECT_DIR = next(
     (
-        p for p in (cwd, *cwd.parents, cwd / "kien", cwd / "NCKH" / "kien")
+        p for p in (cwd, *cwd.parents, cwd / "benchmarks" / "frame_anomaly", cwd / "NCKH" / "benchmarks" / "frame_anomaly", cwd / "kien", cwd / "NCKH" / "kien")
         if (p / "phase3_frame_benchmark.py").is_file()
         and (p / "configs" / "frame_anomaly_models.yaml").is_file()
     ),
@@ -841,7 +841,7 @@ from IPython.display import display
 cwd = Path.cwd().resolve()
 PROJECT_DIR = next(
     (
-        p for p in (cwd, *cwd.parents, cwd / "kien", cwd / "NCKH" / "kien")
+        p for p in (cwd, *cwd.parents, cwd / "benchmarks" / "frame_anomaly", cwd / "NCKH" / "benchmarks" / "frame_anomaly", cwd / "kien", cwd / "NCKH" / "kien")
         if (p / "phase3_frame_benchmark.py").is_file()
         and (p / "configs" / "frame_anomaly_models.yaml").is_file()
     ),

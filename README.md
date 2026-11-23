@@ -1,13 +1,17 @@
-# 🧪 NCKH 2026: Nhận diện & Phân tích Động học Dị vật trong Chai Nước
-### *Foreign Object Detection and Spatio-Temporal Motion Analysis in Bottled Water*
+# 🧪 NCKH 2026: Nhận diện & Phân tích Động học Dị vật trong Chai Nước (Chai Sting Đỏ)
+### *Foreign Object Detection and Spatio-Temporal Kinematics in Bottled Beverage using Multi-Camera Setup*
 
 ---
 
 ## 📌 1. Giới thiệu Đề tài Nghiên cứu
-Dự án Nghiên cứu Khoa học (NCKH) tập trung giải quyết bài toán kiểm định chất lượng sản phẩm tự động trong dây chuyền sản xuất nước đóng chai bằng **Thị giác Máy tính (Computer Vision)** và **Học sâu (Deep Learning)**:
-- **Phát hiện dị vật / vật thể lạ (Foreign Object / Anomaly Detection)** trong môi trường chất lỏng trong suốt.
-- **Tách biệt chuyển động của dị vật khỏi nền chai tĩnh** trong điều kiện chai nước đứng yên hoặc di chuyển.
-- **Đo đạc động học định lượng**: Tốc độ chuyển động tức thời ($v$), gia tốc ($a$), và quỹ đạo 2D không-thời gian $(x_t, y_t)$ của hạt dị vật.
+Dự án Nghiên cứu Khoa học (NCKH) 2026 tập trung giải quyết bài toán kiểm định chất lượng sản phẩm tự động trong dây chuyền đóng chai nước giải khát bằng **Thị giác Máy tính (Computer Vision)** và **Học sâu (Deep Learning)**:
+- **Đối tượng thử nghiệm:** Chai nước giải khát **Sting dâu màu đỏ** (môi trường chất lỏng có màu, đặt ra bài toán quang học mới về hấp thụ ánh sáng, phản xạ và tán xạ phức tạp hơn so với nước tinh khiết).
+- **Thiết lập hệ thống thu nhận hình ảnh 3 góc camera đồng bộ (3-Camera Multi-View Setup):**
+  1. 📷 **Góc 1: Camera từ trên xuống (Top-down View)** — Chiếu thẳng đứng từ trên xuống đáy chai để quan sát dị vật chìm, cặn đáy và phân biệt bọt khí tự nhiên.
+  2. 📷 **Góc 2: Camera chụp xiên qua mặt nước tại miệng chai (Angled View through Water Surface)** — Góc nghiêng hướng qua ngấn nước và mặt thoáng chất lỏng tại miệng chai, kết hợp phân đoạn đa giác YOLOv8-seg để phát hiện dị vật nổi, rác bám mép và dị vật lơ lửng.
+  3. 📷 **Góc 3: Camera quay chai di chuyển trên băng chuyền (Conveyor Tracking View)** — Quay ngang trực diện thân chai khi di chuyển liên tục trên băng tải, phục vụ bám vết đồng hành (Conveyor Bottle Tracker), ổn định ROI chuyển động và phân tích động học không-thời gian.
+- **Dị vật / vật thể lạ thực nghiệm (Foreign Objects):** Tập trung vào các dị vật thực tế gồm **mảnh giấy, mảnh vải vụn**, sợi chỉ, mảnh nhựa hoặc dị vật được kéo trên băng tải trong điều kiện rung lắc động học.
+- **Đo đạc động học định lượng:** Tách biệt chuyển động của hạt dị vật khỏi nền rung lắc của chai, đo vận tốc tức thời ($v$), gia tốc ($a$) và quỹ đạo 2D không-thời gian $(x_t, y_t)$ của dị vật.
 
 ---
 
@@ -19,44 +23,59 @@ Repository được tổ chức theo tiêu chuẩn dự án nghiên cứu học 
 NCKH/
 ├── configs/                     # Cấu hình siêu tham số thí nghiệm (YAML)
 │   ├── baseline_config.yaml     # Mô hình baseline ảnh tĩnh 2D (ResNet + k-NN)
+│   ├── conveyor_inspection.yaml # Pipeline kiểm định chai nước trên băng chuyền
 │   ├── motion_tracking.yaml     # Cấu hình bám vết quang lưu & trừ nền MOG2
 │   └── sota_vad_config.yaml     # Cấu hình Video Anomaly Detection R(2+1)D
 │
 ├── data/                        # Quản lý tập dữ liệu nghiên cứu
-│   ├── raw/                     # Dữ liệu ảnh/video gốc (picture/, video/)
-│   ├── processed/               # Dữ liệu sau khi crop ROI, trích xuất frames
-│   └── annotations/             # Nhãn ground truth phân loại và bám vết
+│   ├── bottle_bottom_inspection/# Thực nghiệm kiểm định đáy chai (Top-down view)
+│   │   ├── dataset/             # Dữ liệu phân loại (normal & foreign_object)
+│   │   └── yolo_segmentation/   # Dữ liệu phân đoạn đĩa đáy chai kèm nhãn COCO
+│   ├── conveyor_belt_inspection/# Thực nghiệm kiểm định băng chuyền
+│   │   ├── angled_view/         # Dữ liệu góc nghiêng (JPEG RGB 95)
+│   │   ├── horizontal_view/     # Dữ liệu góc ngang (video MOV)
+│   │   ├── top_down_view/       # Dữ liệu góc trên xuống (JPEG RGB 95)
+│   │   ├── water_surface_segmentation/ # Dữ liệu phân đoạn mặt nước kèm nhãn COCO
+│   │   └── metadata.csv         # Bảng tra cứu thuộc tính dữ liệu
+│   └── archive_heic/            # Lưu trữ bảo tồn ảnh gốc HEIC từ iPhone (117 MB)
 │
 ├── docs/                        # Tài liệu học thuật đề tài
-│   ├── proposal/                # Đề cương thuyết minh đề tài NCKH
-│   ├── report/                  # Báo cáo tổng kết đề tài, bài báo khoa học
-│   └── presentation/            # Slide thuyết trình bảo vệ trước hội đồng
+│   ├── reports/                 # Báo cáo học thuật đề tài 33
+│   │   ├── 01_proposal/         # Đề cương NCKH (De_cuong_NCKH_De_tai_33.docx)
+│   │   ├── 02_progress/         # Báo cáo & slide tiến độ (Bao_cao_tien_do_De_tai_33.*)
+│   │   └── 03_final/            # Báo cáo tổng kết & bảng kết quả (Bao_cao_tong_ket_De_tai_33.*)
+│   ├── technical/               # Đặc tả kỹ thuật & kế hoạch thực hiện
+│   ├── reference/               # Báo cáo tham khảo đề tài 40 (Bao_cao_tong_ket_De_tai_40_Tham_khao.*)
+│   └── guidelines/              # Biểu mẫu & quy định (Ke_hoach_Hoi_thao_NCKH_Sinh_vien_2026.xlsx,...)
 │
-├── experiments/                 # Quản lý kết quả thực nghiệm chuẩn NCKH
-│   ├── checkpoints/             # Trọng số mô hình đã huấn luyện (.pth, .onnx)
-│   ├── logs/                    # Log huấn luyện & kiểm thử
-│   ├── README.md                # Nhật ký thực nghiệm & Bảng đối sánh Paper
-│   └── results/                 # Kết quả định lượng & trực quan hóa
-│       ├── metrics/             # Bảng số liệu CSV định lượng (Baseline, Kinematics, PatchCore)
-│       ├── plots/               # Đồ thị, ma trận nhầm lẫn chuẩn xuất bản (300 DPI)
-│       ├── kinematics/          # Phân tích Động học & Quang thông (Optical Flow, Temporal Signal)
-│       ├── patchcore/           # Deep Learning Anomaly Detection (Chai tĩnh & Băng chuyền)
-│       └── videos/              # Video demo bám vết & slow-motion inspection
+├── notebooks/                   # Chuỗi Jupyter Notebooks nghiên cứu chuẩn hóa
+│   ├── 01_water_surface_inspection.ipynb # Kiểm định mặt nước & ngấn nước (YOLOv8-seg + PatchCore)
+│   ├── 02_bottle_bottom_inspection.ipynb # Kiểm định đáy chai (YOLOv8-seg + PatchCore)
+│   ├── 03_bottle_motion_tracking.ipynb   # Bám vết thân chai bằng sai phân chuyển động & trừ nền
+│   └── experiments/             # Notebooks thử nghiệm rút gọn & tiện ích dữ liệu
 │
-├── notebooks/                   # Chuỗi Jupyter Notebooks nghiên cứu
-│   ├── 02_baseline_image_anomaly_detection.ipynb # Mô hình Baseline phân loại ảnh tĩnh
-│   ├── 03_stationary_bottle_motion_analysis.ipynb # Phân tích quang lưu chai đứng yên
-│   └── 04_sota_spatiotemporal_vad.ipynb         # Mô hình Deep Learning Spatio-Temporal
+├── benchmarks/                  # Module chuyên sâu Frame-level Anomaly Detection Benchmark
+│   └── frame_anomaly/           # 4 mô hình: PaDiM, PatchCore, EfficientAD, Reverse Distillation
+│       ├── annotations/         # Ground truth gán nhãn từng frame
+│       ├── configs/             # Cấu hình benchmark và siêu tham số
+│       ├── notebooks/           # Chuỗi notebook 01 -> 07 phân tích và so sánh
+│       ├── scripts/             # CLI độc lập fit, calibrate, score
+│       ├── src/                 # Benchmark engine & Model adapters
+│       ├── tests/               # Unit tests cho benchmark
+│       └── README.md            # Hướng dẫn chi tiết benchmark
+│
+├── scripts/                     # Scripts thực thi dòng lệnh độc lập
+│   └── infer_bottle_bottom_video.py
 │
 ├── src/                         # Gói mã nguồn Python chuẩn hóa (Package)
-│   ├── data/                    # Dataset loader & Video/Image transforms
-│   ├── models/                  # Định nghĩa các kiến trúc mô hình (ResNet, Farneback, R(2+1)D)
-│   ├── pipelines/               # Script thực thi dòng lệnh (Train, Evaluate, Track)
-│   └── utils/                   # Hàm tính metric, vẽ đồ thị 300 DPI, logger
+│   ├── data/                    # Dataset loader, ConveyorSimulator & Transforms
+│   ├── models/                  # Kiến trúc mô hình (ConveyorTracker, KinematicDetector, OpticalFlow)
+│   ├── pipelines/               # Script thực thi pipeline (ConveyorInspection, Track, Train)
+│   └── utils/                   # Metrics, Visualizer, Logger
 │
 ├── tests/                       # Unit tests kiểm thử hệ thống
 ├── .gitignore                   # Loại trừ file rác, dataset nặng và model weights
-├── requirements.txt             # Danh sách thư viện phụ thuộc
+├── requirements.txt             # Danh sách thư viện phụ thuộc (UTF-8)
 └── README.md                    # Tài liệu hướng dẫn nghiên cứu
 ```
 
@@ -64,23 +83,23 @@ NCKH/
 
 ## 🔬 3. Phương pháp Tiếp cận Khoa học
 
-### 1️⃣ Baseline Phân loại Ảnh tĩnh 2D (Notebook 02)
-- Trích xuất đặc trưng sâu (Deep Embeddings) thông qua **ResNet-50** đã tiền huấn luyện.
-- Xây dựng **Memory Bank** lưu các vector đặc trưng của chai nước tiêu chuẩn (Normal).
-- Đánh giá khoảng cách dị biệt bằng **k-Nearest Neighbors ($k$-NN)** kết hợp khoảng cách Euclidean để tính điểm dị thường (Anomaly Score).
+### 1️⃣ Kiểm định Mặt Nước & Ngấn Nước Xiên Miệng Chai (Camera Góc 2 - Notebook 01)
+- Áp dụng **YOLOv8-seg** để phân đoạn đa giác chính xác đường ngấn nước (water surface meniscus) và vùng mặt thoáng tại miệng chai Sting đỏ.
+- Trích xuất đặc trưng vùng mặt nước và phát hiện dị vật nổi (mảnh giấy, vải lơ lửng bám mép) bằng mô hình dị thường không giám sát **PatchCore**.
 
-### 2️⃣ Phân tích Động học & Bám vết Quỹ đạo trong Chai Đứng Yên (Notebook 03)
-- **MOG2 Adaptive Background Subtraction**: Khử nhiễu nền tĩnh của vỏ chai và môi trường xung quanh.
-- **Dense Optical Flow (Farneback)**: Đo đạc trường vector vận tốc dòng chảy và chuyển động của hạt dị vật.
-- **Centroid Trajectory Tracking**: Xác định tọa độ tâm $(x, y)$, tính vận tốc thực tế theo tỷ lệ pixel-to-mm ($mm/s$), xuất video HUD và đồ thị chuẩn bài báo khoa học 300 DPI.
+### 2️⃣ Baseline & Kiểm Định Đáy Chai Nhìn Từ Trên Xuống (Camera Góc 1 - Notebook 02)
+- Phân đoạn đĩa đáy chai loại bỏ quầng lóa đỏ ngoại biên của chai Sting.
+- Trích xuất đặc trưng sâu (Deep Embeddings) thông qua **WideResNet-50-2 / ResNet-50** đã tiền huấn luyện kết hợp Memory Bank và coreset subsampling để phát hiện dị vật chìm (giấy, vải, cặn lạ) ở đáy chai.
 
-### 3️⃣ Video Anomaly Detection Không - Thời gian (Notebook 04)
-- Áp dụng kiến trúc mạng tích chập 3 chiều **$R(2+1)D-18$** kết hợp Spatial và Temporal Convolutions để phân tích chuỗi chuyển động dị vật liên tục trong video.
+### 3️⃣ Bám Vết & Phân Tích Động Học Sai Phân Chuyển Động (Notebook 03)
+- **MOG2 Adaptive Background Subtraction & Motion Difference**: Khử nhiễu nền tĩnh của vỏ chai, bắt chuyển động trôi lơ lửng của dị vật vải/giấy trong dung dịch nước ngọt.
+- **Dense Optical Flow (Farneback)**: Đo đạc trường vector vận tốc dòng chảy và chuyển động của dị vật.
+- **Centroid Trajectory Tracking**: Xác định tọa độ tâm $(x, y)$, tính vận tốc thực tế ($mm/s$), xuất video HUD và đồ thị chuẩn bài báo khoa học 300 DPI.
 
-### 4️⃣ Kiểm định Dị vật trên Băng chuyền Di chuyển Liên tục (Notebook 05 & Pipeline)
-- **Conveyor Bottle Tracker**: Bắt và bám vết vị trí các chai nước không nhãn mác trên băng chuyền đang chuyển động bằng phân tích năng lượng gradient Sobel-X dọc và sai phân thời gian.
+### 4️⃣ Kiểm Định Chai Di Chuyển Liên Tục Trên Băng Chuyền (Camera Góc 3 - Pipeline Băng Chuyền)
+- **Conveyor Bottle Tracker**: Bắt và bám vết vị trí các chai nước trên băng chuyền đang chuyển động bằng phân tích năng lượng gradient Sobel-X dọc và sai phân thời gian.
 - **Motion Stabilization & Spatial Registration**: Cắt ROI vùng thân chai và đưa về hệ quy chiếu đồng hành chuẩn hóa ($360 \times 720$), triệt tiêu hoàn toàn vận tốc toàn cục của băng tải ($v_{\text{bottle}} \approx 0$).
-- **Kinematic Optical Flow & Spatio-Temporal Analysis**: Phân tích quang lưu Farneback, bộ lọc bọt khí động học ($v_y < 0$), bộ lọc lóa sáng (Specular Glare) và Centroid Trajectory Tracking để phán quyết `PASSED` (Đạt) hay `DEFECTIVE` (Loại bỏ).
+- **Kinematic Optical Flow & Spatio-Temporal Analysis**: Phân tích quang lưu Farneback, bộ lọc bọt khí động học ($v_y < 0$), bộ lọc lóa sáng (Specular Glare) trên nền chai Sting đỏ và Centroid Trajectory Tracking để phán quyết `PASSED` (Đạt) hay `DEFECTIVE` (Dị vật giấy/vải).
 
 ---
 
@@ -115,6 +134,6 @@ pip install -r requirements.txt
   ```
 
 ### Chạy trên Kaggle Notebook
-1. Mở Kaggle và tải lên notebook trong thư mục `notebooks/` (ví dụ: `notebooks/03_stationary_bottle_motion_analysis.ipynb`).
+1. Mở Kaggle và tải lên notebook trong thư mục `notebooks/` (ví dụ: `notebooks/01_water_surface_inspection.ipynb` hoặc `notebooks/02_bottle_bottom_inspection.ipynb`).
 2. Liên kết dữ liệu `nckh-2026-datasets` (hoặc dataset tương đương).
 3. Bật GPU (T4 x2 hoặc P100) và chọn **Run All**.
