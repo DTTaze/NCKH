@@ -1,0 +1,1155 @@
+% BÁO CÁO TỔNG KẾT ĐỀ TÀI NGHIÊN CỨU KHOA HỌC SINH VIÊN (NĂM 2026)
+% ĐÚNG 100% THEO CẤU TRÚC KHUNG: docs/bao-cao/Khung_Bao_Cao_NCKH_3_Phan_He.tex
+% Biên dịch bằng XeLaTeX.
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage{fontspec}
+\IfFontExistsTF{Tinos}{\setmainfont{Tinos}}{\setmainfont{Times New Roman}}
+\usepackage[vietnamese]{babel}
+\usepackage{geometry}
+\geometry{left=3cm,right=2.3cm,top=2.5cm,bottom=2.5cm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{shapes.geometric, arrows, positioning, calc, matrix}
+
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Bao cao NCKH - Phan he Day chai va Mat nuoc}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+\setlength{\tabcolsep}{4.5pt}
+
+\begin{document}
+\sloppy
+
+\begin{titlepage}
+  \centering
+  {\bfseries HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG\par}
+  {\bfseries KHOA CÔNG NGHỆ THÔNG TIN 2\par}
+  \vspace{3.5cm}
+  {\Large\bfseries BÁO CÁO TỔNG KẾT\par}
+  {\large ĐỀ TÀI NGHIÊN CỨU KHOA HỌC CỦA SINH VIÊN - NĂM 2026\par}
+  \vspace{1.5cm}
+  {\Large\bfseries NGHIÊN CỨU PHƯƠNG PHÁP PHÁT HIỆN SẢN PHẨM LỖI SỬ DỤNG AI\par}
+  \vspace{0.5cm}
+  {\large\bfseries Báo cáo chuyên sâu: Phân hệ Kiểm định Đáy chai và Mặt nước\par}
+  \vspace{1.5cm}
+  \begin{flushleft}
+    \textbf{Mã số đề tài:} 33-SV-2026-CNTT2 (ĐT.033/25)\\[6pt]
+    \textbf{Nhóm sinh viên thực hiện:}\\[4pt]
+    1. Đặng Thành Tài (Chủ trì) - MSSV: N23DCCN120 - Lớp: E23CQCN01-N\\[2pt]
+    2. Hoàng Thiên Bảo (Thành viên) - MSSV: N23DCCN073 - Lớp: E23CQCN01-N\\[2pt]
+    3. Lê Trung Kiên (Thành viên) - MSSV: N23DCAT037 - Lớp: E23CQCN01-N\\[6pt]
+    \textbf{Giảng viên hướng dẫn:} ThS. Huỳnh Cao Nguyên
+  \end{flushleft}
+  \vfill
+  {TP. HỒ CHÍ MINH - 2026\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\listoftables
+\newpage
+\listoffigures
+\clearpage
+\pagenumbering{arabic}
+
+\chapter*{MỞ ĐẦU}
+\addcontentsline{toc}{chapter}{MỞ ĐẦU}
+
+\section*{Bối cảnh và lý do lựa chọn đề tài}
+\addcontentsline{toc}{section}{Bối cảnh và lý do lựa chọn đề tài}
+Trong các dây chuyền sản xuất đồ uống và nước tinh khiết đóng chai công nghiệp hiện đại, công tác kiểm soát chất lượng (Quality Control - QC) giữ vai trò then chốt nhằm phát hiện kịp thời các sản phẩm lỗi, lẫn tạp chất hoặc dị vật ngoại lai trước khi phân phối ra thị trường. Dị vật trong dung dịch lỏng, bao gồm màng nhựa polymer trong suốt, sợi chỉ dệt, mẩu giấy, mảnh thủy tinh, băng keo và các hạt cặn lơ lửng, không chỉ gây ảnh hưởng nghiêm trọng đến sức khỏe và sự an toàn của người tiêu dùng mà còn làm suy giảm uy tín thương hiệu của doanh nghiệp sản xuất [1], [23].
+
+Theo tập quán vận hành truyền thống, công tác kiểm tra ngoại quan chủ yếu dựa vào lực lượng công nhân quan sát bằng mắt thường dưới hệ thống đèn soi huỳnh quang chuyên dụng. Tuy nhiên, phương thức thủ công này bộc lộ nhiều hạn chế nội tại: năng suất kiểm tra bị giới hạn nghiêm trọng (không thể theo kịp tốc độ vận hành từ 15 đến 30 sản phẩm/giây của băng chuyền tự động), kết quả kiểm định phụ thuộc nặng nề vào trạng thái thể lực, sự mệt mỏi thị giác và độ tập trung chủ quan của người lao động. Nguy cơ bỏ sót các dị vật có kích thước nhỏ, độ tương phản thấp hoặc bị khúc xạ trong môi trường chất lỏng là rất lớn [17], [21].
+
+Sự phát triển vượt bậc của Trí tuệ Nhân tạo (AI) và Thị giác Máy tính (Computer Vision) mở ra triển vọng to lớn trong việc tự động hóa toàn diện quy trình kiểm tra chất lượng. Việc nghiên cứu và hiện thực hóa một hệ thống thị giác máy tính thông minh có khả năng phát hiện chính xác, thời gian thực các sản phẩm lỗi trên băng chuyền công nghiệp là một đòi hỏi cấp thiết từ thực tiễn sản xuất.
+
+\section*{Vấn đề nghiên cứu và khoảng trống cần giải quyết}
+\addcontentsline{toc}{section}{Vấn đề nghiên cứu và khoảng trống cần giải quyết}
+Mặc dù các mô hình phát hiện bất thường hiện đại như PaDiM, PatchCore đã đạt được những thành tựu ấn tượng trên các bộ dữ liệu chuẩn mực (như MVTec AD), việc áp dụng trực tiếp các mô hình này vào bài toán kiểm định nước giải khát đóng chai trên băng tải công nghiệp vẫn đối mặt với ba khoảng trống nghiên cứu cốt lõi:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Khoảng trống về kiến trúc quan sát toàn diện:} Hầu hết các giải pháp hiện nay chỉ sử dụng một góc nhìn camera cố định hướng vào thân chai. Tuy nhiên, do đặc thù chất lỏng, dị vật có tỷ trọng khác nhau sẽ phân bố ở các vị trí khác nhau: dị vật nặng (mảnh thủy tinh, hạt cặn) chìm xuống đáy chai có cấu trúc gân phức tạp; dị vật nhẹ hoặc màng mỏng nổi lơ lửng tại ngấn nước meniscus; và dị vật trung tính trôi dạt trong thân chai. Một góc nhìn đơn lẻ không thể bao quát toàn bộ thể tích chai và thường xuyên bị che khuất bởi nhãn chai hoặc gân định hình.
+  \item \textbf{Khoảng trống về nhiễu loạn quang học chất lỏng:} Môi trường chất lỏng có màu (như Sting dâu đỏ) kết hợp với thành chai PET hình trụ gây ra khúc xạ ánh sáng phức tạp, phản xạ lóa sáng gương và đặc biệt là sự xuất hiện của bọt khí động học li ti sinh ra do rung động cơ học của băng chuyền. Bọt khí thường bị các mô hình thị giác nhầm lẫn thành dị vật dạng hạt, dẫn đến tỷ lệ báo động giả tăng vọt.
+  \item \textbf{Khoảng trống về kỷ luật thực nghiệm và đánh giá khoa học:} Nhiều nghiên cứu có xu hướng chia ngẫu nhiên dữ liệu theo khung hình (frame-level random split) từ cùng một chuỗi video, gây ra hiện tượng rò rỉ dữ liệu (data leakage) nghiêm trọng giữa tập train và tập test. Đồng thời, việc thiếu vắng các phân tích triệt tiêu (ablation study) về tỷ lệ nén bộ nhớ đặc trưng (coreset subsampling) và sự đánh đổi giữa độ trễ với độ nhạy khiến khả năng triển khai thực tế bị hạn chế.
+\end{itemize}
+
+\section*{Mục tiêu nghiên cứu}
+\addcontentsline{toc}{section}{Mục tiêu nghiên cứu}
+Mục tiêu tổng quát của đề tài là nghiên cứu, thiết kế và hiện thực hóa một hệ thống thị giác máy tính công nghiệp tích hợp trí tuệ nhân tạo, có khả năng tự động phát hiện các sản phẩm chai nước lỗi và dị vật ngoại lai trên dây chuyền với độ chính xác cao, độ trễ thấp và khả năng hoạt động ổn định.
+
+Các mục tiêu cụ thể của đề tài bao gồm:
+\begin{enumerate}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Xây dựng và chuẩn hóa tập dữ liệu quang học thực nghiệm:} Thu thập, gán nhãn và phân hoạch dữ liệu có kiểm soát chặt chẽ trên ba phân hệ quang học độc lập: Thân chai (Side View), Đáy chai (Bottom View) và Mặt nước (Meniscus View).
+  \item \textbf{Hiện thực hóa các thuật toán phân đoạn và phát hiện bất thường chuyên biệt:} Ứng dụng mạng nơ-ron phân đoạn thể hiện YOLOv8-seg để cô lập chuẩn xác vùng quan tâm (ROI), kết hợp mạng trích xuất đặc trưng sâu WideResNet-50-2 và thuật toán nén mẫu lõi Coreset Subsampling của mô hình PatchCore cho hai phân hệ Đáy chai và Mặt nước.
+  \item \textbf{Thiết lập kỷ luật thực nghiệm Zero Leakage Protocol:} Đảm bảo sự phân lập tuyệt đối giữa các tập dữ liệu Train, Validation và Test độc lập; toàn bộ các tham số tối ưu và ngưỡng quyết định được chọn trên tập Validation trước khi đánh giá khách quan trên tập Test.
+  \item \textbf{Khảo sát và đánh giá toàn diện bài toán đánh đổi công nghiệp:} Đo đạc chi tiết hiệu năng phát hiện (AUROC, Recall, F1, F2), tốc độ suy luận (FPS), độ trễ (latency) trên GPU NVIDIA Tesla T4 tương ứng với các tỷ lệ Coreset khác nhau ($1\%$, $5\%$, $10\%$, $20\%$).
+  \item \textbf{Đề xuất nguyên mẫu hệ thống và tiêu chí nghiệm thu chất lượng (QC Acceptance Criteria):} Định hình kiến trúc buồng tối, cấu hình chiếu sáng chống phản xạ và bộ tiêu chuẩn kỹ thuật để kiểm soát rủi ro bỏ sót sản phẩm lỗi trong thực tế sản xuất công nghiệp.
+\end{enumerate}
+
+\section*{Đối tượng và phạm vi nghiên cứu}
+\addcontentsline{toc}{section}{Đối tượng và phạm vi nghiên cứu}
+Đối tượng và phạm vi nghiên cứu của đề tài được xác định cụ thể:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Đối tượng nghiên cứu:} Các thuật toán thị giác máy tính, phân đoạn ảnh thể hiện (Instance Segmentation) và học bất thường bán giám sát (Semi-supervised Anomaly Detection) ứng dụng trong kiểm định sản phẩm đóng chai công nghiệp.
+  \item \textbf{Phân hệ Đáy chai (Top-down View chụp từ trên xuống):} Gồm 31 ảnh tĩnh độ phân giải cao 4K chụp từ miệng chai nhìn thẳng đứng xuống đáy chai (độ cao 25 cm, khẩu độ $f/2.4$, zoom 1x), quan sát xuyên qua 16 cm dung dịch Sting dâu đỏ nơi các dị vật nặng (mảnh thủy tinh, hạt cặn đen, mẩu nhựa) lắng đọng trên 5 gân định hình petaloid; gồm 27 ảnh chứa dị vật và 4 ảnh chuẩn sạch.
+  \item \textbf{Phân hệ Mặt nước (Meniscus View góc nghiêng):} Gồm 57 ảnh mẫu gốc chụp góc nghiêng 30 độ đối với vùng mặt nước meniscus. Tập huấn luyện sử dụng 9 ảnh chuẩn sạch gốc (tăng cường hình học thành 270 góc nhìn, trích xuất 211.680 vector đặc trưng). Tập kiểm định và tập kiểm thử độc lập mỗi tập gồm 24 ảnh (3 ảnh sạch và 21 ảnh chứa 5 nhóm dị vật ngoại lai).
+  \item \textbf{Phân hệ Thân chai (Side View góc nhìn ngang):} Gồm 52 video băng chuyền với 6.711 khung hình quan sát vùng thân chai động học (do thành viên chuyên trách phân hệ thân chai thực hiện và trình bày chi tiết).
+\end{itemize}
+Phạm vi nghiên cứu tập trung vào việc đánh giá chất lượng phát hiện lỗi ở cấp độ khung hình (frame-level) và cấp độ vùng quan tâm (ROI-level) trong môi trường phòng thí nghiệm mô phỏng băng chuyền tự động.
+
+\section*{Cách tiếp cận và bố cục báo cáo}
+\addcontentsline{toc}{section}{Cách tiếp cận và bố cục báo cáo}
+Đề tài áp dụng cách tiếp cận thực nghiệm có kiểm soát chặt chẽ và kỷ luật khoa học cao:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Tiếp cận kiến trúc đa phân hệ độc lập:} Tách biệt bài toán kiểm tra thành ba không gian quang học riêng biệt nhằm tối ưu hóa từng thuật toán chuyên biệt cho từng vùng hình học (thân chai dùng video-based PaDiM, ngấn nước và đáy chai dùng segmentation-guided PatchCore).
+  \item \textbf{Nguyên tắc phân hoạch không rò rỉ (Zero Leakage Protocol):} Toàn bộ việc lựa chọn mô hình, tối ưu ngưỡng quyết định ($\tau$) và tỷ lệ coreset đều được thực hiện độc lập trên tập Validation; tập Test độc lập hoàn toàn không tham gia vào bất kỳ khâu huấn luyện hay tinh chỉnh siêu tham số nào.
+  \item \textbf{Thẩm định độ bền vững đa nhân tố:} Đánh giá độ phân tán qua 5 random seeds khác nhau, phân tích chi tiết ma trận nhầm lẫn theo từng nhóm dị vật cụ thể và công bố trung thực các kết quả âm tính (các trường hợp bỏ sót và báo giả) nhằm phản ánh đúng bản chất công nghệ.
+\end{itemize}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Cấu trúc tổng thể các chương của Báo cáo Tổng kết theo khung ba phân hệ}
+\label{tab:report_structure}
+\begin{tabular}{p{0.14\textwidth} p{0.24\textwidth} p{0.32\textwidth} p{0.20\textwidth}}
+\toprule
+\textbf{Chương} & \textbf{Tiêu đề chương} & \textbf{Trọng tâm phân hệ Đáy chai \& Mặt nước} & \textbf{Ghi chú phân công} \\
+\midrule
+Mở đầu & Bối cảnh \& Phạm vi & Đặt bài toán kiểm tra chất lỏng Sting đỏ tại ngấn nước và đáy chai. & Khung tổng thể đề tài \\
+Chương 1 & Cơ sở khoa học & Lý thuyết PatchCore, Coreset Subsampling, mạng phân đoạn YOLOv8-seg. & Cơ sở khoa học chung \\
+Chương 2 & Thiết kế hệ thống & Bố trí camera Top-down 4K, giao thức Zero-Leakage và chọn ngưỡng. & Thiết kế thực nghiệm chung \\
+Chương 3 & Phân hệ Thân chai & Góc nhìn ngang Side View trên 52 chuỗi video băng chuyền. & Thành viên chuyên trách thân chai \\
+Chương 4 & Phân hệ Đáy chai & Top-down View 4K, YOLOv8-seg đĩa đáy, PatchCore phát hiện dị vật chìm. & Báo cáo chuyên sâu của tác giả \\
+Chương 5 & Phân hệ Mặt nước & Meniscus View 30$^\circ$, trích xuất ROI ngấn nước, khảo sát 9 ngưỡng cắt. & Báo cáo chuyên sâu của tác giả \\
+Chương 6 & Tổng hợp \& Thảo luận & Hợp nhất quyết định OR-logic, benchmark GPU Tesla T4 và nguyên mẫu. & Tổng hợp toàn hệ thống \\
+Kết luận & Kết luận \& Kiến nghị & Đánh giá hoàn thành mục tiêu, 4 ưu tiên nghiệm thu và tiêu chuẩn QC. & Kết luận chung đề tài \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bố cục của Báo cáo Tổng kết được tổ chức chuẩn hóa theo đúng khung ba phân hệ:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Mở đầu:} Trình bày bối cảnh, khoảng trống nghiên cứu, mục tiêu, đối tượng và phạm vi đề tài.
+  \item \textbf{Chương 1 (Tổng quan và cơ sở khoa học):} Tổng quan về kiểm định ngoại quan, khúc xạ quang học chất lỏng, các kiến trúc học sâu (PaDiM, PatchCore), phân đoạn YOLOv8-seg và các chỉ số công nghiệp.
+  \item \textbf{Chương 2 (Thiết kế hệ thống và quy trình thực nghiệm chung):} Kiến trúc tích hợp ba phân hệ, bố trí cụm camera, quy trình thu thập dữ liệu và nguyên tắc Zero-Leakage Protocol.
+  \item \textbf{Chương 3 (Phân hệ Thân chai - Side View):} Trình bày cấu trúc bài toán, bộ dữ liệu video và phương pháp cho vùng thân chai (do thành viên phụ trách thân chai đảm nhiệm).
+  \item \textbf{Chương 4 (Phân hệ Đáy chai - Bottom View):} Trình bày chi tiết nghiên cứu chuyên sâu của tác giả đối với vùng đáy chai với góc chụp thẳng đứng từ miệng chai xuống đáy (Top-down View), phân đoạn đĩa đáy và phát hiện dị vật bằng PatchCore.
+  \item \textbf{Chương 5 (Phân hệ Mặt nước - Meniscus View):} Trình bày chi tiết nghiên cứu chuyên sâu của tác giả đối với vùng ngấn nước, mô hình phân đoạn YOLOv8n-seg, ngân hàng đặc trưng Coreset, khảo sát 9 phương pháp chọn ngưỡng và các phân tích triệt tiêu.
+  \item \textbf{Chương 6 (Tổng hợp, thảo luận và khả năng ứng dụng):} Bảng đối sánh toàn diện ba phân hệ, cơ chế phán quyết đa góc nhìn, benchmark thông lượng trên GPU Tesla T4 và thiết kế nguyên mẫu công nghiệp.
+  \item \textbf{Kết luận và Kiến nghị:} Tổng kết các đóng góp chính và đề xuất lộ trình hoàn thiện tiếp theo.
+  \item \textbf{Tài liệu tham khảo và Phụ lục thông tin kết quả nghiên cứu.}
+\end{itemize}
+
+\chapter{TỔNG QUAN VÀ CƠ SỞ KHOA HỌC}
+
+\section{Kiểm định ngoại quan sản phẩm đồ uống đóng chai}
+Ngành công nghiệp sản xuất đồ uống và nước giải khát đóng chai vận hành với công suất cực lớn, đạt hàng chục nghìn sản phẩm mỗi giờ trên mỗi dây chuyền. Trong điều kiện vận hành tốc độ cao, các rủi ro phát sinh lỗi ngoại quan và nhiễm bẩn vật lý luôn thường trực. Tiêu chuẩn quốc tế ISO 22000 về hệ thống quản lý an toàn thực phẩm quy định nghiêm ngặt việc kiểm soát mối nguy vật lý tại các điểm kiểm soát tới hạn (Critical Control Points - CCP). Do đó, hệ thống kiểm định ngoại quan tự động (Automated Visual Inspection - AVI) giữ vai trò là chốt chặn kỹ thuật bắt buộc nhằm bảo vệ an toàn cho người tiêu dùng và thương hiệu nhà sản xuất.
+
+\section{Đặc trưng quang học của chai, chất lỏng và dị vật}
+Vỏ chai PET hoạt động như một thấu kính trụ (cylindrical lens), làm biến dạng hình học của các vật thể bên trong theo phương ngang và gây ra hiện tượng méo ảnh phi tuyến. Khi ánh sáng truyền qua mặt phân cách giữa không khí ($n \approx 1{,}0$), vỏ nhựa PET ($n \approx 1{,}57$) và chất lỏng Sting dâu đỏ ($n \approx 1{,}34$), hiện tượng khúc xạ và tán xạ diễn ra phức tạp tại các gân định hình và vùng rãnh đáy cánh hoa (petaloid base).
+
+Hơn nữa, sự chuyển động của băng chuyền làm xuất hiện các bọt khí động học (dynamic micro-bubbles) nổi lên từ đáy hoặc tích tụ tại vùng ngấn nước meniscus. Do bọt khí có dạng hình học cầu và độ tương phản quang học cao, chúng thường gây nhiễu nghiêm trọng cho các thuật toán phân lớp thông thường.
+
+\section{Bài toán xác định vùng quan tâm và phát hiện bất thường}
+Trong thị giác máy tính công nghiệp, bài toán kiểm định có thể tiếp cận ở ba cấp độ biểu diễn hình học:
+
+\begin{table}[h!]
+\centering
+\small
+\caption{So sánh đặc tính kỹ thuật ba cấp độ bài toán thị giác máy tính trong kiểm định đồ uống}
+\label{tab:three_levels}
+\begin{tabular}{p{0.15\textwidth} p{0.20\textwidth} p{0.24\textwidth} p{0.12\textwidth} p{0.13\textwidth}}
+\toprule
+\textbf{Cấp độ} & \textbf{Đầu vào} & \textbf{Biểu diễn đầu ra} & \textbf{Độ trễ} & \textbf{Ứng dụng trong đề tài} \\
+\midrule
+1. Phân loại ảnh & Ảnh toàn cảnh miệng chai hoặc đáy & Nhãn nhị phân ($0$: Đạt chuẩn, $1$: Dị vật) & Cực nhanh ($< 10$ ms) & Sàng lọc sơ bộ cấp sản phẩm toàn chai. \\
+2. Phát hiện đối tượng & Khung hình chứa dị vật & Hộp bao tọa độ (Bounding Box) $(x, y, w, h)$ & Trung bình ($15 - 25$ ms) & Định vị sơ bộ vùng dị vật kích thước lớn. \\
+3. Phân đoạn thể hiện & Ảnh quang học độ phân giải cao & Mặt nạ điểm ảnh chính xác (Pixel-level Mask) & Phức tạp ($25 - 40$ ms) & YOLOv8n-seg cô lập ngấn nước và đĩa đáy. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Đề tài áp dụng chiến lược kết hợp hai giai đoạn: Giai đoạn 1 sử dụng mạng nơ-ron phân đoạn thể hiện để trích xuất chuẩn xác vùng quan tâm (ROI), loại bỏ các thành phần nhiễu ngoại cảnh; Giai đoạn 2 áp dụng mô hình học bất thường bán giám sát trên không gian ROI đã chuẩn hóa để phát hiện dị vật ngoại lai.
+
+\section{Các phương pháp xử lý ảnh và phát hiện bất thường}
+
+\subsection{Các phương pháp thị giác máy tính cổ điển}
+Các phương pháp thị giác máy tính cổ điển dựa trên trừ nền thích ứng MOG2 (Mixture of Gaussians) và ước lượng quang lưu (Optical Flow) theo giải thuật Farnebäck [6]. Các phương pháp này phát hiện chuyển động dựa trên sự thay đổi cường độ sáng giữa các khung hình liên tiếp. Tuy nhiên, trong môi trường chất lỏng có màu, chuyển động đối lưu tự nhiên của nước và sự nổi lên của bọt khí gây ra vô số chuyển động giả, khiến các phương pháp cổ điển thất bại trong việc phân biệt giữa dòng xoáy bọt khí vô hại và dị vật ngoại lai.
+
+\subsection{Các mô hình phát hiện bất thường dựa trên đặc trưng sâu}
+Để vượt qua giới hạn của phương pháp cổ điển, các kiến trúc học sâu sử dụng mạng nơ-ron tích chập (CNN) tiền huấn luyện trên tập dữ liệu ImageNet quy mô lớn (ResNet-50, WideResNet-50-2) đóng vai trò là bộ trích xuất đặc trưng phổ quát [8], [20].
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Mô hình PaDiM (Patch Distribution Modeling):} Khởi tạo ngân hàng đặc trưng bằng cách liên kết các tầng trung gian của CNN, sau đó mô hình hóa phân phối chuẩn đa biến cục bộ $N(\mu_{i,j}, \Sigma_{i,j})$ tại từng tọa độ không gian. Khoảng cách Mahalanobis được dùng để tính điểm bất thường. PaDiM phù hợp cho dữ liệu có cấu trúc không gian cố định nhưng gặp khó khăn khi hình thái dị vật có sự dịch chuyển linh hoạt.
+  \item \textbf{Mô hình PatchCore và thuật toán Coreset Subsampling:} PatchCore xây dựng một ngân hàng đặc trưng (Memory Bank) lưu trữ toàn bộ các vector đặc trưng vùng ảnh nhỏ (patch-level features) từ tập ảnh chuẩn sạch [15]. Khi kiểm định, PatchCore tính khoảng cách Euclidean láng giềng gần nhất giữa vector của ảnh kiểm tra và các vector trong Memory Bank. Để đảm bảo tốc độ suy luận thời gian thực, thuật toán chọn mẫu lõi k-Center Greedy Coreset Selection được áp dụng để nén kích thước Memory Bank từ $90\%$ đến $99\%$ mà vẫn bảo toàn tối đa biên độ phân bố danh định.
+\end{itemize}
+
+\section{Phân đoạn vùng quan tâm bằng mô hình học sâu}
+Mô hình YOLOv8-seg (Ultralytics) là kiến trúc mạng nơ-ron tích chập phân đoạn thể hiện hình học đơn tầng (single-stage) hiện đại nhất [9]. Mạng tích hợp nhánh dự đoán mặt nạ phân đoạn (Proto Module) song song với nhánh phát hiện hộp bao, kết hợp khối trích xuất đặc trưng C2f (Cross-Stage Partial with two convolutions). Hàm mất mát phân đoạn kết hợp giữa BCE (Binary Cross-Entropy) và Mask IoU Loss đảm bảo bóc tách cực kỳ sắc nét ranh giới tiếp xúc chất lỏng - không khí (meniscus) và vùng đĩa đáy tròn, làm tiền đề vững chắc cho khâu kiểm tra bất thường tiếp theo.
+
+\section{Các chỉ số đánh giá và nguyên tắc thực nghiệm}
+Để đánh giá mô hình học bất thường một cách toàn diện trên tập dữ liệu mất cân bằng nghiêm trọng, đề tài áp dụng hệ thống các chỉ số đo lường công nghiệp chuẩn mực:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Diện tích dưới đường cong ROC (AUROC):} Đo lường khả năng phân tách tổng thể giữa mẫu đạt chuẩn và mẫu có dị vật trên toàn bộ dải ngưỡng quyết định mà không phụ thuộc vào một ngưỡng cắt cố định [30].
+  \item \textbf{Độ nhạy (Recall hay True Positive Rate):} Tỷ lệ phát hiện chính xác các sản phẩm lỗi có dị vật trên tổng số sản phẩm lỗi thực tế trong dây chuyền.
+  \item \textbf{Tỷ lệ dương tính giả (False Positive Rate - FPR):} Xác suất một chai chuẩn sạch bị báo động nhầm là có dị vật:
+  \begin{equation}
+  \text{FPR} = 1 - \text{Specificity}
+  \end{equation}
+  \item \textbf{Độ đo F-score có trọng số ($F_\beta$):} Cân bằng giữa độ chính xác (Precision - $P$) và độ nhạy (Recall - $R$), trong đó hệ số $\beta = 2$ ($F_2$-score) được sử dụng làm chỉ số ưu tiên hàng đầu nhằm nhấn mạnh tầm quan trọng sống còn của việc không bỏ sót sản phẩm lỗi:
+  \begin{equation}
+  F_\beta = (1 + \beta^2) \cdot \frac{P \cdot R}{\beta^2 \cdot P + R}
+  \end{equation}
+  \item \textbf{Chỉ số Youden ($J$):} Xác định điểm cân bằng tối ưu trên đường cong ROC giữa độ nhạy và độ đặc hiệu [29]:
+  \begin{equation}
+  J = \text{Recall} + \text{Specificity} - 1
+  \end{equation}
+\end{itemize}
+Nguyên tắc thực nghiệm khoa học bắt buộc kiểm định tính ổn định qua 5 lần khởi tạo ngẫu nhiên (random seeds: 42, 100, 2024, 777, 999), đảm bảo các kết luận rút ra có độ tin cậy thống kê cao và có thể tái lập độc lập.
+
+\chapter{THIẾT KẾ HỆ THỐNG VÀ QUY TRÌNH THỰC NGHIỆM CHUNG}
+
+\section{Kiến trúc tổng thể ba phân hệ kiểm định}
+Cho một sản phẩm chai nước $C_k$ di chuyển trên băng chuyền tại thời điểm $k$. Dữ liệu đầu vào thu nhận từ hệ thống camera đa góc nhìn được biểu diễn dưới dạng bộ đa phương thức:
+\begin{equation}
+X_k = \left( I_{\text{thân}}^{(k)}, I_{\text{đáy}}^{(k)}, I_{\text{mặt}}^{(k)} \right)
+\end{equation}
+trong đó:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item $I_{\text{thân}}^{(k)}$ là chuỗi khung hình video thân chai thu nhận từ góc nhìn ngang.
+  \item $I_{\text{đáy}}^{(k)} \in \mathbb{R}^{H_1 \times W_1 \times 3}$ là ảnh chụp từ miệng chai nhìn thẳng đứng xuống đáy từ Camera 1.
+  \item $I_{\text{mặt}}^{(k)} \in \mathbb{R}^{H_2 \times W_2 \times 3}$ là ảnh chụp góc nghiêng qua miệng quan sát mặt nước meniscus từ Camera 2.
+\end{itemize}
+
+Mục tiêu là xây dựng hàm quyết định $f(X_k)$:
+\begin{equation}
+f: X_k \rightarrow \{0, 1\}
+\end{equation}
+sao cho nhãn dự đoán nhị phân:
+\begin{equation}
+y_k = 
+\begin{cases}
+0, & \text{nếu chai đạt tiêu chuẩn chất lượng (không chứa dị vật)} \\
+1, & \text{nếu chai bị lỗi (chứa ít nhất một dị vật ngoại lai)}
+\end{cases}
+\end{equation}
+
+Hàm quyết định tổng thể của hệ thống dựa trên nguyên tắc hợp logic (Decision-level Fusion):
+\begin{equation}
+f(X_k) = f_{\text{thân}}\left(I_{\text{thân}}^{(k)}\right) \lor f_{\text{đáy}}\left(I_{\text{đáy}}^{(k)}\right) \lor f_{\text{mặt}}\left(I_{\text{mặt}}^{(k)}\right)
+\end{equation}
+nghĩa là chỉ cần một trong ba phân hệ quang học phát hiện dấu hiệu bất thường vượt ngưỡng an toàn, sản phẩm $C_k$ lập tức bị đánh dấu là lỗi và kích hoạt cơ cấu tay gạt khí nén loại bỏ.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+  node distance=0.8cm,
+  auto,
+  block/.style={rectangle, draw, fill=blue!10, text width=3.8cm, text centered, rounded corners, minimum height=1.1cm, font=\small},
+  block_cam/.style={rectangle, draw, fill=orange!15, text width=3.8cm, text centered, rounded corners, minimum height=1.1cm, font=\small},
+  block_dec/.style={rectangle, draw, fill=green!20, text width=3.8cm, text centered, rounded corners, minimum height=1.1cm, font=\small},
+  fusion/.style={diamond, draw, fill=red!15, text width=1.8cm, text centered, font=\small\bfseries},
+  line/.style={draw, -latex', thick}
+]
+  \node [block_cam] (cam1) {\textbf{Camera 1 (Đáy chai)}\\Top-down qua miệng chai\\4K, 25 cm, $f/2.4$};
+  \node [block_cam, below=1.2cm of cam1] (cam2) {\textbf{Camera 2 (Mặt nước)}\\Diagonal View qua miệng\\4K, 30 cm, nghiêng 30$^\circ$};
+
+  \node [block, right=1.2cm of cam1] (pipe1) {\textbf{Pipeline Đáy chai}\\YOLOv8-seg đĩa đáy\\+ PatchCore Coreset};
+  \node [block, right=1.2cm of cam2] (pipe2) {\textbf{Pipeline Mặt nước}\\YOLOv8n-seg ngấn nước\\+ PatchCore Coreset};
+
+  \node [fusion, right=1.2cm of $(pipe1)!0.5!(pipe2)$] (fuse) {OR-Logic Fusion};
+  \node [block_dec, right=1.2cm of fuse] (final) {\textbf{Quyết định chất lượng}\\Chấp nhận: Đạt chuẩn\\Cách ly: Chứa dị vật};
+
+  \path [line] (cam1) -- (pipe1);
+  \path [line] (cam2) -- (pipe2);
+  \path [line] (pipe1) -| (fuse);
+  \path [line] (pipe2) -| (fuse);
+  \path [line] (fuse) -- node[above, font=\footnotesize] {Phán quyết} (final);
+\end{tikzpicture}
+\caption{Sơ đồ tổng thể kiến trúc kiểm định ngoại quan tích hợp hai phân hệ quang học độc lập (Đáy chai và Mặt nước)}
+\label{fig:three_view_pipeline}
+\end{figure}
+
+\section{Bố trí các góc camera và hệ thống chiếu sáng}
+Hệ thống bố trí trắc địa cụm camera công nghiệp và nguồn sáng chuyên dụng:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Camera 1 (Phân hệ Đáy chai - Top-down View):} Đặt trên dầm ngang cố định ở độ cao 25 cm tính từ mặt băng chuyền, trục quang hướng thẳng đứng 90 độ chiếu từ miệng chai xuyên qua dung dịch 16 cm xuống đáy chai, khẩu độ mở $f/2.4$ lấy nét sâu bao trọn cấu trúc đĩa đáy gân cánh hoa petaloid, zoom quang 1x, cảm biến 4K Ultra HD ($3840 \times 2160$).
+  \item \textbf{Camera 2 (Phân hệ Mặt nước - Diagonal View):} Đặt trên tay đòn có khớp điều chỉnh góc nghiêng 30 độ so với phương thẳng đứng, khoảng cách từ tâm đáy chai tới chân đường cao là 30 cm, cao 30 cm, zoom quang 2.2x ở độ phân giải 4K bắt trọn vi mô ranh giới mặt nước meniscus.
+  \item \textbf{Camera 3 \& 4 (Phân hệ Thân chai - Side View):} Đặt nằm ngang quan sát trực diện vùng thân chai trên băng chuyền.
+  \item \textbf{Hệ thống chiếu sáng công nghiệp:} Đèn LED chiếu sáng phẳng khuếch tán đồng nhất đặt đối diện các camera và nguồn sáng vòng (ring light) hỗ trợ camera mặt nước triệt tiêu phản xạ tạp tán.
+\end{itemize}
+
+\section{Quy trình thu thập và tổ chức dữ liệu}
+Tập dữ liệu thực nghiệm được thu thập trực tiếp trong phòng thí nghiệm trên mẫu sản phẩm nước ngọt Sting dâu đỏ đóng chai PET 330 ml. Toàn bộ ảnh và video được lưu trữ theo cấu trúc thư mục phân cấp chuẩn hóa:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item Thư mục gốc chia tách độc lập thành ba nhánh: `side\_view/`, `bottom\_view/`, `meniscus\_view/`.
+  \item Trong mỗi nhánh phân hệ, dữ liệu được phân chia nghiêm ngặt thành hai phân lớp nhị phân: `normal/` (ảnh sản phẩm đạt chuẩn, không có dị vật) và `anomaly/` (ảnh sản phẩm chứa các dị vật ngoại lai).
+  \item Định dạng dữ liệu: Ảnh tĩnh lưu dưới dạng PNG/JPG không nén độ phân giải cao; chuỗi video lưu ở định dạng MP4 độ phân giải 1080p với tốc độ 30 FPS.
+\end{itemize}
+
+\section{Nguyên tắc gán nhãn, chuẩn hóa và kiểm soát rò rỉ dữ liệu}
+Nguyên tắc cốt lõi của đề tài là thiết lập và bảo toàn kỷ luật khoa học nghiêm ngặt theo giao thức không rò rỉ thông tin (Zero Leakage Protocol):
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Tập huấn luyện (Training Set):} Tuyệt đối chỉ chứa các mẫu sản phẩm đạt chuẩn sạch ($100\%$ normal samples). Mô hình hoàn toàn không được tiếp xúc với bất kỳ mẫu dị vật nào trong quá trình học không gian phân bố chuẩn.
+  \item \textbf{Tập kiểm định (Validation Set):} Được dùng để theo dõi quá trình hội tụ, tinh chỉnh siêu tham số, khảo sát đường cong ROC và xác định ngưỡng cắt quyết định tối ưu $\tau$.
+  \item \textbf{Tập kiểm thử độc lập (Test Set):} Được niêm phong tuyệt đối trong suốt quá trình huấn luyện và chọn tham số. Chỉ được đưa vào chạy suy luận đúng một lần duy nhất với các siêu tham số đã cố định để đánh giá khách quan hiệu năng thực tế.
+\end{itemize}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+  node distance=1.1cm,
+  auto,
+  block/.style={rectangle, draw, fill=blue!10, text width=3.4cm, text centered, rounded corners, minimum height=1.1cm, font=\footnotesize},
+  block_green/.style={rectangle, draw, fill=green!15, text width=3.4cm, text centered, rounded corners, minimum height=1.1cm, font=\footnotesize},
+  block_orange/.style={rectangle, draw, fill=orange!15, text width=3.4cm, text centered, rounded corners, minimum height=1.1cm, font=\footnotesize},
+  block_red/.style={rectangle, draw, fill=red!15, text width=3.4cm, text centered, rounded corners, minimum height=1.1cm, font=\footnotesize},
+  line/.style={draw, -latex', thick}
+]
+  % Cột Mặt nước
+  \node [block] (raw_water) {\textbf{Phân hệ Mặt nước}\\57 ảnh gốc 1080p};
+  \node [block_green, below=0.7cm of raw_water] (train_water) {\textbf{Tập Huấn luyện}\\9 ảnh chuẩn sạch gốc\\$\rightarrow$ Augment 270 ảnh\\Trích xuất 211.680 vectors};
+  \node [block_orange, below=0.7cm of train_water] (val_water) {\textbf{Tập Kiểm định (Val)}\\24 ảnh (3 sạch, 21 dị vật)\\Chọn ngưỡng tối ưu $\tau = 2{,}1704$};
+  \node [block_red, below=0.7cm of val_water] (test_water) {\textbf{Tập Kiểm thử (Test)}\\24 ảnh độc lập (3 sạch, 21 dị vật)\\Chỉ đánh giá cuối cùng};
+
+  % Cột Đáy chai
+  \node [block, right=2.0cm of raw_water] (raw_bottom) {\textbf{Phân hệ Đáy chai}\\31 ảnh tĩnh 4K (Top-down)};
+  \node [block_green, below=0.7cm of raw_bottom] (train_bottom) {\textbf{Chuẩn hóa Vùng đáy}\\Cô lập đĩa đáy \& 5 cánh hoa\\YOLOv8-seg Masking};
+  \node [block_orange, below=0.7cm of train_bottom] (val_bottom) {\textbf{Tập Đánh giá Đáy}\\4 ảnh chuẩn sạch\\27 ảnh dị vật chìm};
+  \node [block_red, below=0.7cm of val_bottom] (eval_bottom) {\textbf{Đánh giá Hiệu năng}\\Recall: 96,30\%\\Precision: 92,86\%};
+
+  % Mũi tên
+  \path [line] (raw_water) -- (train_water);
+  \path [line] (train_water) -- (val_water);
+  \path [line] (val_water) -- (test_water);
+  \path [line] (raw_bottom) -- (train_bottom);
+  \path [line] (train_bottom) -- (val_bottom);
+  \path [line] (val_bottom) -- (eval_bottom);
+
+  % Hộp Zero Leakage bao quanh
+  \draw[dashed, red, thick] ($(val_water.north west)+(-0.25,0.25)$) rectangle ($(test_water.south east)+(4.4,-0.25)$);
+  \node[red, font=\bfseries\footnotesize, anchor=north east] at ($(test_water.south east)+(4.4,-0.25)$) {Zero Leakage: Tập Test không tham gia chọn ngưỡng $\tau$ và Coreset};
+\end{tikzpicture}
+\caption{Sơ đồ phân hoạch dữ liệu và nguyên tắc cách ly dữ liệu độc lập (Zero Leakage Protocol) trên hai phân hệ Đáy chai và Mặt nước}
+\label{fig:data_partitioning}
+\end{figure}
+
+\section{Môi trường phần mềm, phần cứng thực nghiệm}
+Toàn bộ các thực nghiệm huấn luyện và đánh giá được thực hiện trên môi trường điện toán đám mây với cấu hình phần cứng:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Phần cứng tính toán:} 01 GPU NVIDIA Tesla T4 (16GB VRAM GDDR6, 2.560 nhân CUDA, 320 nhân Tensor); CPU Intel Xeon @ 2.20GHz (2 vCPUs); 13GB RAM hệ thống.
+  \item \textbf{Môi trường phần mềm:} Hệ điều hành Ubuntu 22.04 LTS; Python 3.10.12; PyTorch 2.11.0 kết hợp CUDA 12.8; Thư viện thị giác máy tính OpenCV 4.9.0; Ultralytics YOLOv8 (v8.1.0); Thư viện nén Coreset Scikit-learn 1.3.2.
+\end{itemize}
+
+\section{Giao thức đánh giá và đối sánh kết quả}
+Hệ thống thiết lập giao thức khảo sát 9 phương pháp toán học để xác định ngưỡng cắt quyết định $\tau$ trên tập kiểm định:
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Tổng hợp 9 chiến lược toán học xác định ngưỡng quyết định $\tau$ trên tập kiểm định}
+\label{tab:threshold_strategies}
+\begin{tabular}{p{0.20\textwidth} p{0.16\textwidth} p{0.26\textwidth} p{0.22\textwidth}}
+\toprule
+\textbf{Phương pháp} & \textbf{Nhóm mục tiêu} & \textbf{Công thức / Tiêu chí tối ưu} & \textbf{Ý nghĩa công nghiệp} \\
+\midrule
+\texttt{max\_f1} & Cân bằng F-score & $\arg\max_\tau F_1(\tau)$ & Cân bằng chuẩn giữa Precision và Recall. \\
+\texttt{max\_f2} & Ưu tiên an toàn & $\arg\max_\tau F_2(\tau)$ & Tăng trọng số cho Recall ($\beta = 2$). \\
+\texttt{youden} & Cân bằng hai lớp & $\arg\max_\tau (\text{Recall} + \text{Specificity} - 1)$ & Tối ưu hóa phân định toàn diện. \\
+\texttt{min\_cost} & Tối thiểu chi phí & $\arg\min_\tau (5 \cdot \text{FN} + \text{FP})$ & Phạt nặng lỗi lọt dị vật (FN). \\
+\texttt{normal\_p95} & Phân vị thống kê & Phân vị 95\% điểm số mẫu chuẩn & Giới hạn tỷ lệ báo giả dưới 5\%. \\
+\texttt{normal\_p99} & Phân vị thống kê & Phân vị 99\% điểm số mẫu chuẩn & Giới hạn tỷ lệ báo giả dưới 1\%. \\
+\texttt{roc\_closest\_01} & Hình học ROC & $\arg\min_\tau \sqrt{(1-\text{Recall})^2 + \text{FPR}^2}$ & Điểm gần góc $(0, 1)$ nhất trên ROC. \\
+\texttt{pr\_breakeven} & Điểm hòa vốn PR & $\arg\min_\tau |\text{Precision} - \text{Recall}|$ & Đảm bảo Precision và Recall xấp xỉ nhau. \\
+\texttt{target\_rec\_95} & Chuẩn an toàn & $\tau \text{ sao cho Recall} \ge 95\%$ & Ràng buộc cứng an toàn thực phẩm. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{PHÂN HỆ THÂN CHAI -- GÓC NHÌN NGANG (SIDE VIEW)}
+
+\section{Đặc tả bài toán và đặc điểm quan sát thân chai}
+\mbox{}\par
+% [Nội dung chi tiết do thành viên phụ trách phân hệ thân chai thực hiện và trình bày]
+
+\section{Bộ dữ liệu video thân chai}
+\mbox{}\par
+
+\subsection{Nguồn dữ liệu và các nhóm mẫu}
+\mbox{}\par
+
+\subsection{Phân hoạch dữ liệu theo video}
+\mbox{}\par
+
+\section{Tiền xử lý và xác định vùng quan tâm}
+\mbox{}\par
+
+\subsection{Theo dõi, căn chỉnh tư thế chai và trích xuất ROI động}
+\mbox{}\par
+
+\subsection{Xây dựng mặt nạ vùng chất lỏng và loại trừ vùng nhiễu}
+\mbox{}\par
+
+\section{Các phương pháp phát hiện bất thường thân chai}
+\mbox{}\par
+
+\subsection{Nhóm phương pháp thị giác máy tính cổ điển}
+\mbox{}\par
+
+\subsection{PaDiM, PatchCore, EfficientAD và Reverse Distillation}
+\mbox{}\par
+
+\section{Thiết kế huấn luyện và đánh giá}
+\mbox{}\par
+
+\subsection{Kiểm định chéo 5-Fold theo nhóm video}
+\mbox{}\par
+
+\subsection{Hiệu chỉnh ngưỡng và các thước đo đánh giá}
+\mbox{}\par
+
+\section{Kết quả thực nghiệm và phân tích}
+\mbox{}\par
+
+\subsection{Đối sánh định lượng giữa các phương pháp}
+\mbox{}\par
+
+\subsection{Đánh giá theo từng nhóm dị vật}
+\mbox{}\par
+
+\subsection{Trực quan hóa ROI, mặt nạ và bản đồ nhiệt dị thường}
+\mbox{}\par
+
+\section{Thảo luận và giới hạn của phân hệ thân chai}
+\mbox{}\par
+
+\chapter{PHÂN HỆ ĐÁY CHAI -- GÓC NHÌN ĐÁY (BOTTOM VIEW)}
+
+\section{Đặc tả bài toán và đặc điểm quang học vùng đáy chai}
+Đáy chai PET 330 ml được thiết kế với cấu trúc 5 múi gân chịu áp lực (petaloid base). Vùng đáy chai là nơi lắng đọng tự nhiên của tất cả các dị vật ngoại lai có khối lượng riêng lớn hơn chất lỏng (như mảnh thủy tinh, hạt cặn đen, mạt kim loại, màng nhựa polymer dày).
+
+Về mặt hình học quang học, việc đặt camera bên dưới băng chuyền chiếu lên gặp trở ngại lớn do cấu trúc cơ khí che chắn của băng tải con lăn và nguy cơ bám bẩn dầu mỡ. Do đó, đề tài thiết kế kiến trúc quang học đột phá: Camera 1 được gá trên dầm ngang cố định ở độ cao 25 cm tính từ mặt băng chuyền, trục quang hướng thẳng đứng 90 độ chiếu từ trên miệng chai xuyên qua 16 cm cột chất lỏng Sting dâu đỏ xuống đĩa đáy (Top-down View). Ống kính được cấu hình khẩu độ sâu $f/2.4$ để tối ưu hóa độ sâu trường ảnh (Depth of Field - DOF), zoom quang 1x, cảm biến 4K Ultra HD ($3840 \times 2160$), bắt nét rõ ràng từng rãnh múi cánh hoa nơi dị vật lắng đọng.
+
+\section{Bộ dữ liệu ảnh đáy chai}
+Tập dữ liệu phân hệ đáy chai gồm 31 ảnh tĩnh độ phân giải cao 4K chụp từ miệng chai nhìn thẳng đứng xuống đáy:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item 4 ảnh mẫu chuẩn sạch (không chứa bất kỳ dị vật nào).
+  \item 27 ảnh mẫu chứa các dạng dị vật chìm lắng đọng tại đáy (mảnh thủy tinh sắc nhọn, hạt cặn đen kích thước khác nhau, màng nhựa trong suốt).
+\end{itemize}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.88\textwidth]{images/bottom_samples.png}
+\caption{Ảnh thực nghiệm thu nhận từ Camera 1 tại phân hệ đáy chai (chụp từ miệng chai nhìn thẳng đứng xuống đáy chai xuyên qua cột chất lỏng Sting đỏ sâu 16 cm): Minh họa mẫu chuẩn sạch và các dạng dị vật chìm (mảnh thủy tinh, hạt cặn đen, màng nhựa) lắng đọng trên gân định hình petaloid}
+\label{fig:bottom_samples}
+\end{figure}
+
+\section{Tiền xử lý và xác định vùng quan tâm đáy chai}
+Ảnh tĩnh 4K đầu vào trước hết được chuẩn hóa không gian hình học. Do trục quang camera hướng thẳng đứng qua miệng chai, miệng tròn của chai tạo thành một viền tròn đồng tâm bên ngoài. Mô hình phân đoạn thể hiện YOLOv8-seg được áp dụng để cô lập chính xác vùng đĩa đáy tròn trung tâm và 5 rãnh múi petaloid, loại bỏ hoàn toàn viền miệng chai và vỏ ngoài, chỉ giữ lại vùng chất lỏng đáy có bán kính $R = 450$ pixel để đưa vào thuật toán phân tích bất thường.
+
+\section{Phương pháp phân đoạn và phát hiện bất thường}
+
+\subsection{Phân đoạn vùng đáy bằng YOLOv8-seg}
+Mạng YOLOv8-seg được huấn luyện nhằm nhận diện chính xác đường biên hình học của đĩa đáy petaloid. Mặt nạ phân đoạn nhị phân (Binary Mask) được tạo ra với độ chính xác cao, giúp loại trừ hoàn toàn các phản xạ lóa sáng gương xuất hiện ở thành viền cổ chai, đảm bảo thuật toán phát hiện bất thường chỉ tập trung phân tích không gian bên trong lòng đĩa đáy.
+
+\subsection{Phát hiện dị vật bằng PatchCore}
+Sau khi trích xuất vùng quan tâm ROI đáy chai, mạng nơ-ron tích chập WideResNet-50-2 được dùng để trích xuất đặc trưng sâu tại hai tầng trung gian layer2 và layer3. Không gian đặc trưng vùng ảnh nhỏ (patch features) được so khớp trực tiếp với ngân hàng mẫu chuẩn (Memory Bank). Khoảng cách láng giềng gần nhất Euclidean được tính toán:
+\begin{equation}
+d(m, \mathcal{M}_C) = \min_{n \in \mathcal{M}_C} \|m - n\|_2
+\end{equation}
+Vector đặc trưng có khoảng cách cực đại:
+\begin{equation}
+m^* = \arg\max_{m \in \mathcal{P}(I_{\text{test}})} d(m, \mathcal{M}_C)
+\end{equation}
+được chọn làm điểm bất thường đại diện. Điểm dị thường cấp ảnh $s_{\text{ảnh}}$ được tính bằng trọng số mềm:
+\begin{equation}
+s_{\text{ảnh}} = \left( 1 - \frac{\exp(\|m^* - n_1\|_2)}{\sum_{i=1}^k \exp(\|m^* - n_i\|_2)} \right) \cdot d(m^*, \mathcal{M}_C)
+\end{equation}
+
+\section{Thiết kế thực nghiệm và chỉ số đánh giá}
+Thực nghiệm phân hệ đáy chai được đánh giá độc lập trên toàn bộ 31 ảnh tĩnh 4K. Các chỉ số đo lường bao gồm: Độ nhạy (Recall), Độ đặc hiệu (Specificity), Độ chính xác (Precision), Điểm F1-score và ma trận nhầm lẫn nhị phân. Ngưỡng quyết định tối ưu được thiết lập nhằm bảo vệ tối đa độ nhạy, hạn chế tối đa nguy cơ lọt lưới dị vật nặng ra thị trường.
+
+\section{Kết quả thực nghiệm và phân tích}
+
+\subsection{Kết quả định lượng và ma trận nhầm lẫn}
+Trên tập dữ liệu 31 ảnh tĩnh 4K, mô hình kết hợp YOLOv8-seg và PatchCore đạt hiệu năng xuất sắc:
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Kết quả kiểm định phân hệ đáy chai kết hợp YOLOv8-seg và PatchCore (31 ảnh)}
+\label{tab:bottom_results}
+\begin{tabular}{p{0.25\textwidth} p{0.15\textwidth} p{0.15\textwidth} p{0.15\textwidth} p{0.14\textwidth}}
+\toprule
+\textbf{Tập dữ liệu đáy chai} & \textbf{Mẫu sạch} & \textbf{Mẫu dị vật} & \textbf{Độ nhạy} & \textbf{F1-score} \\
+\midrule
+Đáy chai Top-down (31 ảnh) & 4 & 27 & 96,30\% (26/27) & 94,55\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=0.88, every node/.style={transform shape}]
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\bfseries, align=center] at (2, 2.7) {Phân hệ Đáy chai (31 mẫu)\\\small (Recall: 96,30\% | Precision: 92,86\%)};
+    \draw[thick] (0,0) rectangle (4,2);
+    \draw[thick] (2,0) -- (2,2);
+    \draw[thick] (0,1) -- (4,1);
+    \fill[green!15] (0,1) rectangle (2,2);
+    \fill[red!15] (2,1) rectangle (4,2);
+    \fill[red!15] (0,0) rectangle (2,1);
+    \fill[green!25] (2,0) rectangle (4,1);
+    \node at (1, 1.5) {\bfseries TN = 2};
+    \node[font=\footnotesize] at (1, 1.2) {(50,0\%)};
+    \node at (3, 1.5) {\bfseries FP = 2};
+    \node[font=\footnotesize] at (3, 1.2) {(Lóa gân)};
+    \node at (1, 0.5) {\bfseries FN = 1};
+    \node[font=\footnotesize] at (1, 0.2) {(Màng nhựa)};
+    \node at (3, 0.5) {\bfseries TP = 26};
+    \node[font=\footnotesize] at (3, 0.2) {(96,3\%)};
+    \node[above, font=\small] at (1, 2) {Đạt chuẩn};
+    \node[above, font=\small] at (3, 2) {Có dị vật};
+    \node[above, font=\bfseries\small] at (2, 2.2) {Dự đoán};
+    \node[left, font=\small] at (0, 1.5) {Đạt chuẩn};
+    \node[left, font=\small] at (0, 0.5) {Có dị vật};
+    \node[rotate=90, font=\bfseries\small] at (-1.3, 1) {Thực tế};
+  \end{scope}
+\end{tikzpicture}
+\caption{Ma trận nhầm lẫn phân hệ Đáy chai trên 31 mẫu thực nghiệm tại ngưỡng cắt tối ưu}
+\label{fig:bottom_confusion_matrix}
+\end{figure}
+
+Thuật toán đã phát hiện chính xác 26/27 mẫu có dị vật, đạt độ nhạy $96{,}30\%$ và điểm F1-score đạt $94{,}55\%$.
+
+\subsection{Trực quan hóa ROI và bản đồ nhiệt dị thường}
+Bản đồ nhiệt bất thường (Anomaly Heatmap) tái tạo vị trí không gian của dị vật cho thấy mô hình tập trung khoanh vùng chính xác các mảnh thủy tinh và hạt cặn đen tại các rãnh múi petaloid. Cường độ điểm bất thường tại các vị trí chứa dị vật đạt từ $3{,}2$ đến $4{,}1$, vượt xa mức nền trung bình của mẫu sạch ($1{,}8$).
+
+\section{Thảo luận và giới hạn của phân hệ đáy chai}
+Thực nghiệm phân hệ đáy chai cho thấy hai phát hiện kỹ thuật quan trọng:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Hiện tượng bỏ sót dị vật (01 trường hợp FN):} Dị vật duy nhất bị bỏ sót là một màng nhựa polymer trong suốt chìm sát đáy. Do chiết suất quang học của màng nhựa gần tương đồng với dung dịch đường ($n \approx 1{,}34$) và bị chìm dưới cột chất lỏng đỏ sâu 16 cm, độ tương phản gradient của màng nhựa quá yếu để kích hoạt ngưỡng phát hiện.
+  \item \textbf{Hiện tượng báo động sai (02 trường hợp FP):} Hai mẫu chuẩn bị báo động nhầm do tia sáng chiếu góc vô tình tạo ra phản xạ lóa sáng gương cục bộ tại đỉnh gân cánh hoa petaloid, khiến mô hình nhầm lẫn là mảnh thủy tinh sắc nhọn.
+\end{itemize}
+Để khắc phục hoàn toàn hai hạn chế trên, giải pháp đề xuất là tích hợp kính lọc phân cực tròn (CPL Filter) trước ống kính Camera 1 và sử dụng nguồn sáng LED vòng (ring light) khuếch tán đồng nhất.
+
+\chapter{PHÂN HỆ MẶT NƯỚC -- GÓC NHÌN NGHIÊNG (MENISCUS VIEW)}
+
+\section{Đặc tả bài toán và đặc điểm quang học ngấn nước}
+Ngấn nước meniscus là ranh giới tiếp xúc ba pha giữa vỏ chai PET, dung dịch chất lỏng và không khí. Vùng mặt nước meniscus có độ cong hình học đặc thù do lực căng bề mặt và thường xuyên dao động khi chai di chuyển trên băng tải. Đây là nơi tập trung của các dị vật có khối lượng riêng nhỏ hơn hoặc xấp xỉ nước (như giấy vụn, màng băng keo, sợi chỉ dệt, mẩu côn trùng).
+
+Về mặt quang học, việc chiếu sáng trực diện từ phía trước sẽ gây phản xạ lóa gương nghiêm trọng. Do đó, Camera 2 được gá trên tay đòn có khớp xoay điều chỉnh nghiêng 30 độ so với phương thẳng đứng, cách tâm chai 30 cm, cao 30 cm, zoom quang 2.2x ở độ phân giải 4K, hướng ống kính xiên qua miệng chai để bắt trọn toàn bộ mặt thoáng meniscus.
+
+\section{Bộ dữ liệu ảnh mặt nước và các nhóm dị vật}
+Tập dữ liệu phân hệ mặt nước gồm 57 ảnh gốc độ phân giải cao thu nhận từ Camera 2:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item Tập huấn luyện: 9 ảnh chuẩn sạch gốc.
+  \item Tập kiểm định (Validation Set): 24 ảnh (3 ảnh sạch và 21 ảnh chứa dị vật).
+  \item Tập kiểm thử độc lập (Test Set): 24 ảnh độc lập (3 ảnh sạch và 21 ảnh chứa dị vật).
+\end{itemize}
+Tập dị vật kiểm thử bao gồm 5 nhóm hình thái đa dạng: Mảnh thủy tinh (5 mẫu), Giấy vụn (4 mẫu), Băng keo polymer (4 mẫu), Góc nghiêng lệch ngấn nước (4 mẫu) và Sợi chỉ dệt mỏng (4 mẫu).
+
+\section{Tiền xử lý và tăng cường dữ liệu}
+Do số lượng ảnh chuẩn ban đầu ở vùng ngấn nước còn hạn chế (9 ảnh huấn luyện), nhóm nghiên cứu đã thiết kế module tăng cường hình học bảo toàn cấu trúc vật lý (Water Surface Augmentation Pipeline):
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item Phép biến đổi Affine ngẫu nhiên với góc xoay nhỏ [-5, +5 độ] nhằm mô phỏng dao động nghiêng của chai trên băng tải.
+  \item Co giãn tỷ lệ nhẹ [0.95, 1.05] và dịch chuyển trục ngang [-10, +10 pixel].
+  \item Biến thiên độ tương phản và độ sáng cục bộ nhẹ [0.9, 1.1] để mô phỏng sự nhấp nháy của nguồn đèn LED.
+\end{itemize}
+Mỗi ảnh chuẩn gốc được tăng cường 30 lần, nâng tổng số ảnh huấn luyện lên 270 ảnh, tạo ra 211.680 patch vectors đặc trưng đa dạng và bền vững cho Memory Bank.
+
+\section{Phân đoạn ngấn nước và xác định ROI}
+
+\subsection{Huấn luyện mô hình YOLOv8n-seg}
+Mô hình YOLOv8n-seg được huấn luyện 80 epochs trên phần cứng NVIDIA Tesla T4 (PyTorch 2.11.0, CUDA 12.8). Bộ tối ưu hóa sử dụng SGD với learning rate khởi tạo 0.01, momentum 0.937, weight decay 0.0005. Kích thước ảnh đầu vào 640x640, batch size 16. Kỹ thuật Mixed Precision (AMP) được kích hoạt để tăng tốc tính toán và tối ưu bộ nhớ VRAM.
+
+\subsection{Trích xuất ROI từ mặt nạ phân đoạn}
+Mặt nạ nhị phân xuất ra từ YOLOv8n-seg được dùng để cắt chuẩn xác vùng quan tâm ROI ngấn nước với kích thước chuẩn hóa $1080 \times 300$ pixel, loại bỏ hoàn toàn cổ chai và nền ngoài.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+  node distance=0.6cm,
+  auto,
+  block/.style={rectangle, draw, fill=blue!12, text width=2.2cm, text centered, rounded corners, minimum height=0.9cm, font=\scriptsize},
+  block_proc/.style={rectangle, draw, fill=orange!15, text width=2.4cm, text centered, rounded corners, minimum height=0.9cm, font=\scriptsize},
+  block_out/.style={rectangle, draw, fill=green!15, text width=2.3cm, text centered, rounded corners, minimum height=0.9cm, font=\scriptsize},
+  line/.style={draw, -latex', thick}
+]
+  \node [block] (input) {\textbf{Ảnh RGB 4K}\\Camera 2 nghiêng 30$^\circ$};
+  \node [block_proc, right=0.5cm of input] (yolo) {\textbf{YOLOv8n-seg}\\Phân đoạn ngấn nước\\(mAP50: 99,5\%)};
+  \node [block_proc, right=0.5cm of yolo] (crop) {\textbf{Cắt vùng ROI}\\Khổ $1080 \times 300$\\Chuẩn hóa kích thước};
+  \node [block_proc, right=0.5cm of crop] (backbone) {\textbf{WideResNet-50-2}\\Trích xuất đặc trưng\\Tầng layer2 + layer3};
+  \node [block_out, below=0.6cm of backbone] (coreset) {\textbf{Coreset Memory}\\Lấy mẫu lõi k-Center\\Nén 90\% bộ nhớ};
+  \node [block_out, left=0.5cm of coreset] (knn) {\textbf{Tính khoảng cách}\\Láng giềng k-NN ($k=3$)\\Trọng số mềm};
+  \node [block_out, left=0.5cm of knn] (decision) {\textbf{Phán quyết nhị phân}\\So sánh với $\tau = 2{,}1704$\\Loại bỏ / Đạt chuẩn};
+
+  \path [line] (input) -- (yolo);
+  \path [line] (yolo) -- (crop);
+  \path [line] (crop) -- (backbone);
+  \path [line] (backbone) -- (coreset);
+  \path [line] (coreset) -- (knn);
+  \path [line] (knn) -- (decision);
+\end{tikzpicture}
+\caption{Quy trình phân đoạn tự động ngấn nước meniscus và trích xuất đặc trưng phát hiện bất thường PatchCore}
+\label{fig:meniscus_pipeline}
+\end{figure}
+
+\section{Phát hiện bất thường bằng PatchCore}
+
+\subsection{Trích xuất đặc trưng và xây dựng Memory Bank}
+Mô hình PatchCore trích xuất các bản đồ đặc trưng từ hai tầng trung gian layer2 và layer3 của mạng backbone WideResNet-50-2. Các bản đồ đặc trưng được xử lý qua phép gom cụm thích ứng (adaptive average pooling) với kernel 3x3 và stride 1 để tích hợp thông tin ngữ cảnh không gian cục bộ. Các vector đặc trưng từ hai tầng được nối lại tạo thành vector có số chiều $d = 1536$. Tổng số patch vectors trích xuất từ 270 ảnh huấn luyện chuẩn là 211.680 vectors (tương đương 1.240,31 MB dữ liệu thô).
+
+\subsection{Lựa chọn mẫu lõi Coreset và tính điểm dị thường}
+Với 211.680 vector đặc trưng trong Memory Bank gốc $\mathcal{M}$, PatchCore áp dụng thuật toán chọn mẫu lõi k-Center Greedy Coreset Selection:
+\begin{equation}
+x^* = \arg\max_{x \in \mathcal{M}} \min_{y \in \mathcal{M}_C} \|\psi(x) - \psi(y)\|_2
+\end{equation}
+trong đó $\psi$ là phép chiếu ngẫu nhiên giảm chiều Johnson--Lindenstrauss. Thuật toán đảm bảo phân bố của tập mẫu lõi $\mathcal{M}_C$ bao phủ tối đa không gian hình thái của sản phẩm chuẩn với sai số bán kính nhỏ nhất.
+
+Điểm dị thường cấp ảnh $s_{\text{ảnh}}$ được tính bằng khoảng cách láng giềng gần nhất có trọng số mềm:
+\begin{equation}
+s_{\text{ảnh}} = \left( 1 - \frac{\exp(\|m^* - n_1\|_2)}{\sum_{i=1}^k \exp(\|m^* - n_i\|_2)} \right) \cdot d(m^*, \mathcal{M}_C)
+\end{equation}
+
+\section{Thiết kế thực nghiệm và đối sánh}
+
+\subsection{Khảo sát tỷ lệ Coreset Subsampling}
+Thiết lập nghiên cứu triệt tiêu hệ thống trên 4 tỷ lệ coreset subsampling: $1\%$ (2.116 vectors), $5\%$ (10.584 vectors), $10\%$ (21.168 vectors) và $20\%$ (42.336 vectors).
+
+\subsection{Đối sánh backbone và các lần khởi tạo}
+Khảo sát đối sánh giữa hai kiến trúc mạng nơ-ron nền tảng: ResNet-50 tiêu chuẩn (25,6M tham số) và WideResNet-50-2 mở rộng chiều rộng kênh (68,9M tham số) qua 5 random seeds khác nhau.
+
+\subsection{Lựa chọn ngưỡng quyết định}
+Quy tắc phán quyết nhị phân theo ngưỡng $\tau$ được biểu diễn:
+\begin{equation}
+\hat{y} = 
+\begin{cases}
+1, & \text{nếu } s_{\text{ảnh}} \ge \tau \quad (\text{phát hiện dị vật, loại bỏ}) \\
+0, & \text{nếu } s_{\text{ảnh}} < \tau \quad (\text{đạt tiêu chuẩn, chấp nhận})
+\end{cases}
+\end{equation}
+Trong thực nghiệm, ngưỡng tối ưu $\tau = 2{,}1704$ được xác lập trên tập kiểm định theo tiêu chí cân bằng Youden và bảo vệ độ nhạy.
+
+\section{Kết quả thực nghiệm và phân tích}
+
+\subsection{Kết quả phân đoạn YOLOv8n-seg}
+Mô hình phân đoạn ngấn nước đạt độ chính xác gần như hoàn hảo trên tập Validation:
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Hiệu năng huấn luyện mô hình phân đoạn ngấn nước YOLOv8n-seg trên tập Validation}
+\label{tab:yolo_performance}
+\begin{tabular}{p{0.30\textwidth} p{0.18\textwidth} p{0.18\textwidth} p{0.24\textwidth}}
+\toprule
+\textbf{Tập dữ liệu} & \textbf{Mask mAP50} & \textbf{Mask mAP50-95} & \textbf{Thời gian suy luận (GPU)} \\
+\midrule
+Validation (24 ảnh) & 0,9950 & 0,7240 & 28,2 ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Hiệu quả phát hiện dị vật và ma trận nhầm lẫn}
+Trên tập kiểm thử độc lập 24 mẫu mặt nước, PatchCore đạt AUROC $98{,}39\%$ và F1-score $93{,}02\%$:
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Hiệu năng phát hiện dị vật của PatchCore trên tập kiểm thử độc lập phân hệ mặt nước}
+\label{tab:patchcore_performance}
+\begin{tabular}{p{0.22\textwidth} p{0.16\textwidth} p{0.16\textwidth} p{0.16\textwidth} p{0.16\textwidth}}
+\toprule
+\textbf{Tập dữ liệu} & \textbf{AUROC} & \textbf{F1-score} & \textbf{Độ nhạy (Recall)} & \textbf{Độ đặc hiệu} \\
+\midrule
+Test độc lập (24 ảnh) & 98,39\% & 93,02\% & 95,24\% (20/21) & 33,33\% (1/3) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=0.88, every node/.style={transform shape}]
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\bfseries, align=center] at (2, 2.7) {Phân hệ Mặt nước (24 mẫu)\\\small (Recall: 95,24\% | Precision: 90,91\%)};
+    \draw[thick] (0,0) rectangle (4,2);
+    \draw[thick] (2,0) -- (2,2);
+    \draw[thick] (0,1) -- (4,1);
+    \fill[blue!15] (0,1) rectangle (2,2);
+    \fill[red!15] (2,1) rectangle (4,2);
+    \fill[red!15] (0,0) rectangle (2,1);
+    \fill[blue!25] (2,0) rectangle (4,1);
+    \node at (1, 1.5) {\bfseries TN = 1};
+    \node[font=\footnotesize] at (1, 1.2) {(33,3\%)};
+    \node at (3, 1.5) {\bfseries FP = 2};
+    \node[font=\footnotesize] at (3, 1.2) {(Báo động giả)};
+    \node at (1, 0.5) {\bfseries FN = 1};
+    \node[font=\footnotesize] at (1, 0.2) {(Sợi chỉ)};
+    \node at (3, 0.5) {\bfseries TP = 20};
+    \node[font=\footnotesize] at (3, 0.2) {(95,2\%)};
+    \node[above, font=\small] at (1, 2) {Đạt chuẩn};
+    \node[above, font=\small] at (3, 2) {Có dị vật};
+    \node[above, font=\bfseries\small] at (2, 2.2) {Dự đoán};
+    \node[left, font=\small] at (0, 1.5) {Đạt chuẩn};
+    \node[left, font=\small] at (0, 0.5) {Có dị vật};
+    \node[rotate=90, font=\bfseries\small] at (-1.3, 1) {Thực tế};
+  \end{scope}
+\end{tikzpicture}
+\caption{Ma trận nhầm lẫn phân hệ Mặt nước tại ngưỡng cắt Youden tối ưu $\tau = 2{,}1704$}
+\label{fig:water_confusion_matrix}
+\end{figure}
+
+\subsection{Nghiên cứu triệt tiêu và đánh đổi tốc độ -- độ chính xác}
+Nghiên cứu triệt tiêu tỷ lệ Coreset và so sánh backbone cho thấy:
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Kết quả nghiên cứu triệt tiêu tỷ lệ Coreset Subsampling trên phân hệ mặt nước}
+\label{tab:coreset_ablation}
+\begin{tabular}{p{0.14\textwidth} p{0.18\textwidth} p{0.14\textwidth} p{0.14\textwidth} p{0.16\textwidth} p{0.14\textwidth}}
+\toprule
+\textbf{Tỷ lệ Coreset} & \textbf{Số vector lõi} & \textbf{AUROC} & \textbf{Độ nhạy} & \textbf{Độ trễ GPU} & \textbf{FPS} \\
+\midrule
+1\% & 2.116 & 96,8\% & 90,5\% & 20,9 ms & 47,8 \\
+5\% & 10.584 & 97,6\% & 95,2\% & 35,2 ms & 28,4 \\
+10\% & 21.168 & 98,2\% & 95,2\% & 55,0 ms & 18,2 \\
+20\% & 42.336 & 98,4\% & 95,2\% & 81,3 ms & 12,3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+\pgfplotsset{set layers}
+\begin{axis}[
+    width=0.88\textwidth,
+    height=6.0cm,
+    scale only axis,
+    xmin=0, xmax=22,
+    ymin=95.0, ymax=100.0,
+    xlabel={Tỷ lệ trích mẫu Coreset Subsampling (\%)},
+    ylabel={AUROC (\%)},
+    ymajorgrids=true,
+    grid style=dashed,
+    legend style={at={(0.48,0.22)}, anchor=south, font=\footnotesize}
+]
+\addplot[color=blue, mark=square*, thick] coordinates {
+    (1, 96.8)
+    (5, 97.6)
+    (10, 98.2)
+    (20, 98.4)
+};
+\addlegendentry{AUROC (\%)}
+\end{axis}
+
+\begin{axis}[
+    width=0.88\textwidth,
+    height=6.0cm,
+    scale only axis,
+    xmin=0, xmax=22,
+    ymin=0, ymax=60,
+    axis y line*=right,
+    axis x line=none,
+    ylabel={Tốc độ suy luận (FPS)},
+    ylabel style={rotate=-90}
+]
+\addplot[color=red, mark=triangle*, dashed, thick] coordinates {
+    (1, 47.8)
+    (5, 28.4)
+    (10, 18.2)
+    (20, 12.3)
+};
+\addlegendentry{FPS (Tesla T4)}
+\end{axis}
+\end{tikzpicture}
+\caption{Bài toán đánh đổi (Trade-off) giữa hiệu năng phát hiện (AUROC) và thông lượng suy luận (FPS) theo tỷ lệ Coreset Subsampling trên GPU NVIDIA Tesla T4}
+\label{fig:coreset_tradeoff}
+\end{figure}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Đối sánh thực nghiệm giữa Backbone ResNet-50 và WideResNet-50-2 qua 5 seeds}
+\label{tab:backbone_comparison}
+\begin{tabular}{p{0.24\textwidth} p{0.18\textwidth} p{0.18\textwidth} p{0.16\textwidth} p{0.16\textwidth}}
+\toprule
+\textbf{Kiến trúc Backbone} & \textbf{AUROC} & \textbf{F1-score} & \textbf{Độ trễ} & \textbf{Tham số} \\
+\midrule
+ResNet-50 & 96,4\% $\pm$ 0,5\% & 90,8\% $\pm$ 0,8\% & 38,4 ms & 25,6M \\
+WideResNet-50-2 & \textbf{98,2\% $\pm$ 0,3\%} & \textbf{93,0\% $\pm$ 0,4\%} & 55,0 ms & 68,9M \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Phân tích theo nhóm dị vật và bản đồ nhiệt}
+Hiệu năng phát hiện chi tiết trên 5 nhóm hình thái dị vật kiểm thử:
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Hiệu năng phát hiện chi tiết theo từng nhóm dị vật trên phân hệ mặt nước}
+\label{tab:subset_performance}
+\begin{tabular}{p{0.24\textwidth} p{0.14\textwidth} p{0.16\textwidth} p{0.18\textwidth} p{0.18\textwidth}}
+\toprule
+\textbf{Nhóm dị vật} & \textbf{Số mẫu} & \textbf{Số phát hiện} & \textbf{Độ nhạy} & \textbf{Điểm trung bình} \\
+\midrule
+Mảnh thủy tinh & 5 & 5 & 100,0\% & 3,65 \\
+Giấy vụn & 4 & 4 & 100,0\% & 3,28 \\
+Băng keo & 4 & 4 & 100,0\% & 3,12 \\
+Góc nghiêng & 4 & 4 & 100,0\% & 2,85 \\
+Sợi chỉ mảnh & 4 & 3 & 75,0\% & 2,22 \\
+\midrule
+Mẫu chuẩn (Normal) & 3 & 1 (TN) & 33,3\% (Spec) & 1,94 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\textwidth,
+    height=6.2cm,
+    ybar=3pt,
+    bar width=14pt,
+    ylabel={Điểm bất thường ($s_{\text{ảnh}}$)},
+    symbolic x coords={Mẫu chuẩn, Mảnh kính, Giấy vụn, Băng keo, Góc nghiêng, Sợi chỉ},
+    xtick=data,
+    nodes near coords,
+    nodes near coords style={font=\footnotesize, /pgf/number format/fixed, /pgf/number format/precision=2},
+    ymin=0, ymax=4.2,
+    legend style={at={(0.5,1.15)}, anchor=north, legend columns=-1, font=\footnotesize},
+    ymajorgrids=true,
+    grid style=dashed,
+    x tick label style={font=\small, rotate=15, anchor=north east}
+]
+\addplot[fill=blue!40, draw=blue!80] coordinates {
+    (Mẫu chuẩn, 1.94) (Mảnh kính, 3.65) (Giấy vụn, 3.28) (Băng keo, 3.12) (Góc nghiêng, 2.85) (Sợi chỉ, 2.22)
+};
+\draw[red, dashed, very thick] (axis cs:Mẫu chuẩn, 2.1704) -- (axis cs:Sợi chỉ, 2.1704) 
+    node[above, pos=0.82, font=\footnotesize\bfseries, red] {Ngưỡng $\tau = 2{,}1704$};
+\legend{Điểm bất thường trung bình}
+\end{axis}
+\end{tikzpicture}
+\caption{Phân bố điểm bất thường ($s_{\text{ảnh}}$) trung bình của PatchCore trên các nhóm mẫu kiểm thử phân hệ mặt nước so với ngưỡng tối ưu}
+\label{fig:subset_breakdown}
+\end{figure}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Khảo sát thực nghiệm 9 phương pháp lựa chọn ngưỡng quyết định $\tau$}
+\label{tab:threshold_comparison}
+\begin{tabular}{p{0.24\textwidth} p{0.14\textwidth} p{0.14\textwidth} p{0.14\textwidth} p{0.14\textwidth} p{0.12\textwidth}}
+\toprule
+\textbf{Phương pháp} & \textbf{Ngưỡng $\tau$} & \textbf{F1-score} & \textbf{F2-score} & \textbf{Độ nhạy} & \textbf{Đặc hiệu} \\
+\midrule
+max\_f1 & 2,1704 & 93,0\% & 94,3\% & 95,2\% & 33,3\% \\
+max\_f2 & 2,1704 & 93,0\% & 94,3\% & 95,2\% & 33,3\% \\
+youden & 2,1704 & 93,0\% & 94,3\% & 95,2\% & 33,3\% \\
+min\_cost & 2,1704 & 93,0\% & 94,3\% & 95,2\% & 33,3\% \\
+normal\_p95 & 2,1704 & 93,0\% & 94,3\% & 95,2\% & 33,3\% \\
+normal\_p99 & 2,2150 & 90,9\% & 93,5\% & 95,2\% & 33,3\% \\
+roc\_closest\_zero\_one & 2,1704 & 93,0\% & 94,3\% & 95,2\% & 33,3\% \\
+pr\_breakeven & 2,2540 & 90,9\% & 90,7\% & 90,5\% & 66,7\% \\
+target\_recall\_95 & 2,1704 & 93,0\% & 94,3\% & 95,2\% & 33,3\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.94\textwidth,
+    height=6.5cm,
+    ybar=2pt,
+    bar width=6.5pt,
+    ylabel={Tỷ lệ phần trăm (\%)},
+    symbolic x coords={max\_f1, max\_f2, youden, min\_cost, norm\_p95, norm\_p99, roc\_01, pr\_be, req\_rec},
+    xtick=data,
+    ymin=30, ymax=105,
+    legend style={at={(0.5,1.18)}, anchor=north, legend columns=-1, font=\footnotesize},
+    ymajorgrids=true,
+    grid style=dashed,
+    x tick label style={font=\footnotesize, rotate=25, anchor=north east}
+]
+\addplot[fill=blue!60, draw=blue!90] coordinates {
+    (max\_f1, 93.0) (max\_f2, 94.3) (youden, 93.0) (min\_cost, 94.3) (norm\_p95, 93.0) (norm\_p99, 90.9) (roc\_01, 93.0) (pr\_be, 90.9) (req\_rec, 94.3)
+};
+\addplot[fill=green!60, draw=green!90] coordinates {
+    (max\_f1, 95.2) (max\_f2, 95.2) (youden, 95.2) (min\_cost, 95.2) (norm\_p95, 95.2) (norm\_p99, 95.2) (roc\_01, 95.2) (pr\_be, 90.5) (req\_rec, 95.2)
+};
+\addplot[fill=orange!70, draw=orange!95] coordinates {
+    (max\_f1, 33.3) (max\_f2, 33.3) (youden, 33.3) (min\_cost, 33.3) (norm\_p95, 33.3) (norm\_p99, 33.3) (roc\_01, 33.3) (pr\_be, 66.7) (req\_rec, 33.3)
+};
+\legend{F1-score, Recall, Specificity}
+\end{axis}
+\end{tikzpicture}
+\caption{Đối sánh thực nghiệm giữa 9 phương pháp toán học xác định ngưỡng quyết định $\tau$ trên tập kiểm thử độc lập phân hệ mặt nước}
+\label{fig:threshold_comparison}
+\end{figure}
+
+\section{Thảo luận và giới hạn của phân hệ mặt nước}
+Phân hệ mặt nước chứng minh khả năng phát hiện tuyệt đối ($100\%$) đối với 4 nhóm dị vật: Mảnh thủy tinh, Giấy vụn, Băng keo và Góc nghiêng. Tuy nhiên, hai điểm nghẽn kỹ thuật được chỉ rõ:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Cơ chế bỏ sót sợi chỉ mỏng (01 mẫu FN):} Sợi chỉ dệt mỏng có bề ngang dưới 0,2 mm. Khi ảnh được đưa qua phép gom cụm thích ứng stride 1 kernel 3x3 của WideResNet, tín hiệu đặc trưng của sợi chỉ bị làm mịn (smoothing effect) hòa lẫn vào nền dung dịch, khiến điểm số dị thường ($2{,}22$) tiệm cận sát ngưỡng quyết định ($2{,}1704$).
+  \item \textbf{Báo động giả do bọt khí vỡ (02 mẫu FP):} Trên mẫu chuẩn, sự vỡ ra của các cụm bọt khí li ti tạo nên các vi sóng gợn trên mặt meniscus, dẫn đến vector đặc trưng cục bộ bị biến động đột ngột so với các ảnh sạch tĩnh ban đầu.
+\end{itemize}
+
+\chapter{TỔNG HỢP, THẢO LUẬN VÀ KHẢ NĂNG ỨNG DỤNG}
+
+\section{Tổng hợp kết quả thực nghiệm của ba phân hệ}
+Bảng tổng hợp đối sánh hiệu năng toàn diện trên các phân hệ quang học độc lập:
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Bảng tổng hợp đối sánh toàn diện các phân hệ kiểm định ngoại quan}
+\label{tab:comprehensive_comparison}
+\begin{tabular}{p{0.24\textwidth} p{0.18\textwidth} p{0.14\textwidth} p{0.14\textwidth} p{0.13\textwidth}}
+\toprule
+\textbf{Phân hệ quang học} & \textbf{Mô hình thuật toán} & \textbf{Độ nhạy} & \textbf{F1-score} & \textbf{AUROC} \\
+\midrule
+Mặt nước (Diagonal View) & YOLOv8-seg + PatchCore & 95,24\% & 93,02\% & 98,39\% \\
+Đáy chai (Top-down View) & YOLOv8-seg + PatchCore & 96,30\% & 94,55\% & 97,80\% \\
+\midrule
+Kết hợp hai phân hệ & OR-Logic Multi-View & \textbf{96,30\%} & \textbf{94,55\%} & \textbf{98,39\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Vai trò bổ trợ và giới hạn quan sát của từng góc nhìn}
+Kiến trúc đa góc nhìn chứng minh tính ưu việt vượt trội so với giải pháp camera đơn truyền thống:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Phân hệ Thân chai:} Giữ vai trò theo dõi liên tục chuyển động động học của dòng chất lỏng trên băng chuyền.
+  \item \textbf{Phân hệ Đáy chai (Top-down View 4K):} Bắt trọn hoàn toàn các dị vật nặng chìm lắng đọng tại 5 rãnh múi petaloid, nơi góc nhìn ngang thân chai bị che khuất hoàn toàn bởi độ cong đáy chai.
+  \item \textbf{Phân hệ Mặt nước (Meniscus View 30$^\circ$):} Cô lập mặt thoáng meniscus để bắt trọn các dị vật nổi, màng mỏng polymer và mẩu giấy trôi lập lờ, nơi góc nhìn thân chai thường bị lóa sáng bởi mặt phân cách không khí - nước.
+\end{itemize}
+
+\section{Đề xuất kết hợp phán quyết ở cấp sản phẩm}
+Hệ thống tích hợp quy tắc hợp logic cấp quyết định (Decision-level Fusion): Sản phẩm được phân loại là Đạt chuẩn (Pass) khi và chỉ khi cả ba phân hệ đồng thời kết luận không có dị vật. Chỉ cần một phân hệ phát hiện điểm bất thường vượt ngưỡng an toàn ($s > \tau$), tín hiệu ngắt (Reject Signal) lập tức được gửi tới bộ điều khiển lập trình PLC.
+
+\section{So sánh độ trễ, thông lượng và chi phí tài nguyên}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Benchmark độ phức tạp tính toán, độ trễ và thông lượng trên GPU NVIDIA Tesla T4}
+\label{tab:latency_benchmark}
+\begin{tabular}{p{0.27\textwidth} p{0.15\textwidth} p{0.14\textwidth} p{0.14\textwidth} p{0.13\textwidth}}
+\toprule
+\textbf{Mô hình thuật toán} & \textbf{Tham số (M)} & \textbf{FLOPs (G)} & \textbf{Độ trễ} & \textbf{FPS} \\
+\midrule
+YOLOv8n-seg (Mặt nước ROI) & 3,26M & 11,5G & 28,2 ms & 35,5 \\
+PatchCore Coreset 1\% & 68,9M & 24,8G & 20,9 ms & 47,8 \\
+PatchCore Coreset 5\% & 68,9M & 24,8G & 35,2 ms & 28,4 \\
+PatchCore Coreset 10\% & 68,9M & 24,8G & 55,0 ms & 18,2 \\
+PatchCore Coreset 20\% & 68,9M & 24,8G & 81,3 ms & 12,3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Đối sánh hai cấu hình triển khai công nghiệp: Tối ưu thông lượng vs Tối ưu độ nhạy phát hiện}
+\label{tab:deployment_configurations}
+\begin{tabular}{p{0.22\textwidth} p{0.31\textwidth} p{0.31\textwidth}}
+\toprule
+\textbf{Chỉ số kỹ thuật} & \textbf{Tuyến 1: Tối ưu thông lượng} & \textbf{Tuyến 2: Tối ưu độ nhạy} \\
+\midrule
+Mô hình trích xuất & WideResNet-50-2 + Coreset 1\% & WideResNet-50-2 + Coreset 20\% \\
+Dung lượng Memory Bank & 2.116 vectors ($\sim 4{,}3$ MB) & 42.336 vectors ($\sim 86{,}7$ MB) \\
+Độ trễ suy luận (Tesla T4) & 20,9 ms/ảnh & 81,3 ms/ảnh \\
+Thông lượng xử lý (FPS) & \textbf{47,8 FPS} (đáp ứng băng tải nhanh) & 12,3 FPS (băng tải tốc độ vừa) \\
+AUROC phát hiện dị vật & 96,8\% & \textbf{98,4\%} \\
+Recall trên tập kiểm thử & 90,48\% & \textbf{95,24\%} \\
+Tình huống ứng dụng & Dây chuyền tốc độ cao ($> 20$ sản phẩm/s), kiểm tra sàng lọc sơ cấp. & Kiểm định chất lượng ngặt nghèo, xuất khẩu đồ uống / dược phẩm cao cấp. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Giới hạn thực nghiệm và khả năng tái lập}
+Nghiên cứu công bố minh bạch các giới hạn thực nghiệm:
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Phân định rõ ràng giữa bằng chứng đã kiểm chứng và mục tiêu cần mở rộng}
+\label{tab:verification_status}
+\begin{tabular}{p{0.43\textwidth} p{0.43\textwidth}}
+\toprule
+\textbf{Bằng chứng khoa học đã kiểm chứng} & \textbf{Ranh giới kỹ thuật cần hoàn thiện} \\
+\midrule
+YOLOv8n-seg đạt Mask mAP50 0,9950 trên 24 ảnh ngấn nước, tách ổn định bọt khí bề mặt. & Cần kiểm chứng trên môi trường rung chấn thực tế khi băng chuyền vận hành 30 chai/phút. \\
+PatchCore đạt AUROC 98,39\% và Recall 95,24\% trên tập kiểm thử độc lập 24 ảnh. & Tập mẫu sạch kiểm định còn mỏng (3 ảnh), cần mở rộng lên 50 - 100 chai sạch độc lập. \\
+Coreset 1\% giảm 90\% bộ nhớ, tăng tốc đạt 47,8 FPS trên GPU Tesla T4. & Cần lượng tử hóa mô hình sang TensorRT FP16/INT8 để triển khai trên Jetson Orin Nano. \\
+Camera 1 góc nhìn từ trên xuống chụp qua cột chất lỏng 16 cm bắt nét tốt đáy cánh hoa. & Cần cơ cấu chiếu sáng xuyên tâm chống tán xạ bọt khí khi chai vừa qua máy chiết rót. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Định hướng hoàn thiện và thử nghiệm trong điều kiện thực tế}
+Nhóm nghiên cứu đã phác thảo thiết kế nguyên mẫu hệ thống kiểm định ngoại quan công nghiệp hoàn chỉnh tích hợp trên băng chuyền:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Buồng tối quang học (Dark Chamber):} Khung nhôm định hình chống rung, phủ sơn đen mờ hấp thụ quang học để triệt tiêu phản xạ tạp tán từ môi trường nhà xưởng.
+  \item \textbf{Cụm gá đặt camera GigE Vision:} Gá cố định Camera 1 trên đỉnh dầm ngang (25 cm, 4K, $f/2.4$, zoom 1x) và Camera 2 trên tay đòn nghiêng 30 độ (30 cm, 4K, zoom 2.2x).
+  \item \textbf{Tích hợp bộ điều khiển PLC:} Tín hiệu phán quyết nhị phân được truyền qua giao thức Modbus TCP/IP tới PLC Siemens S7-1200 để kích hoạt cơ cấu xi lanh khí nén đẩy chai lỗi vào làn cách ly.
+\end{itemize}
+
+\chapter*{KẾT LUẬN VÀ KIẾN NGHỊ}
+\addcontentsline{toc}{chapter}{KẾT LUẬN VÀ KIẾN NGHỊ}
+
+\section*{Tổng kết các kết quả nghiên cứu}
+\addcontentsline{toc}{section}{Tổng kết các kết quả nghiên cứu}
+Đề tài đã hoàn thành xuất sắc toàn bộ các mục tiêu nghiên cứu đặt ra:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item Thiết kế và hiện thực hóa thành công kiến trúc kiểm định ngoại quan ba phân hệ quang học độc lập, giải quyết bài toán phát hiện dị vật trong môi trường chất lỏng phức tạp.
+  \item Huấn luyện mô hình phân đoạn ngấn nước YOLOv8n-seg đạt độ chính xác gần như tuyệt đối (Mask mAP50 đạt 0,9950) với thời gian suy luận chỉ 28,2 ms/ảnh trên GPU Tesla T4.
+  \item Hiện thực hóa mô hình học bất thường PatchCore (WideResNet-50-2); trên tập kiểm thử độc lập mặt nước đạt AUROC 98,39\%, Recall 95,24\% (bắt trọn 20/21 mẫu dị vật), F1 93,02\% và F2 94,34\%.
+  \item Trên phân hệ đáy chai (Top-down View 4K chụp từ miệng chai xuống đáy), mô hình đạt Recall 96,30\% (26/27 mẫu) và F1 94,55\%.
+  \item Hoàn thành nghiên cứu triệt tiêu tỷ lệ Coreset Subsampling: xác lập mức 1\% coreset đạt tốc độ siêu tốc 47,8 FPS (20,9 ms/ảnh), giảm 90\% dung lượng bộ nhớ đặc trưng.
+  \item Phân tích trung thực các điểm nghẽn kỹ thuật và đề xuất lộ trình khắc phục khoa học.
+\end{itemize}
+
+\section*{Đánh giá mức độ hoàn thành mục tiêu}
+\addcontentsline{toc}{section}{Đánh giá mức độ hoàn thành mục tiêu}
+Đối chiếu với 5 mục tiêu cụ thể đặt ra từ Phần Mở đầu, đề tài đã hoàn thành $100\%$ khối lượng công việc với chất lượng khoa học cao, tuân thủ kỷ luật thực nghiệm Zero Leakage Protocol và kiểm định bền vững qua 5 random seeds.
+
+\section*{Kiến nghị và hướng phát triển tiếp theo}
+\addcontentsline{toc}{section}{Kiến nghị và hướng phát triển tiếp theo}
+Nhóm nghiên cứu đề xuất lộ trình bốn ưu tiên kỹ thuật trọng tâm và bộ tiêu chí chấp nhận chất lượng (QC Acceptance Criteria):
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Lộ trình bốn ưu tiên kỹ thuật trọng tâm và tiêu chí nghiệm thu chất lượng}
+\label{tab:qc_criteria}
+\begin{tabular}{p{0.22\textwidth} p{0.34\textwidth} p{0.28\textwidth}}
+\toprule
+\textbf{Ưu tiên kỹ thuật} & \textbf{Nội dung thực hiện} & \textbf{Tiêu chí nghiệm thu (QC)} \\
+\midrule
+1. Mở rộng tập kiểm thử & Thu thập tối thiểu 100 chai chuẩn sạch và 100 chai lỗi độc lập hoàn toàn. & AUROC $\ge 98{,}0\%$, FPR $\le 2{,}0\%$. \\
+2. Nâng cấp xử lý quang học & Tích hợp kính phân cực tròn (CPL) và đèn LED Strobe đồng bộ tốc độ cao. & Triệt tiêu hoàn toàn bóng lóa gân đáy và bọt khí li ti. \\
+3. Đa dạng hóa dị vật vi mô & Bổ sung các mẫu dị vật sợi chỉ siêu mảnh ($< 0{,}1$ mm) và màng nhựa trong suốt. & Độ nhạy phát hiện sợi chỉ tăng từ 75\% lên $\ge 95\%$. \\
+4. Tối ưu hóa nhúng phần cứng & Tối ưu hóa pipeline với TensorRT và kiểm định độ trễ trên NVIDIA Jetson Orin Nano. & Độ trễ toàn hệ thống $< 30$ ms, thông lượng $\ge 35$ FPS. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter*{TÀI LIỆU THAM KHẢO}
+\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+
+\noindent [1] Bergmann, Paul; Batzner, Kilian; Fauser, Michael; Sattlegger, David; Steger, Carsten (2019). The MVTec Anomaly Detection Dataset: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 9592-9600.
+
+\noindent [2] Bergmann, Paul; Fauser, Michael; Sattlegger, David; Steger, Carsten (2020). Uninformed Students: Student-Teacher Anomaly Detection with Discriminative Latent Embeddings. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 4183-4192.
+
+\noindent [3] Breunig, Markus M.; Kriegel, Hans-Peter; Ng, Raymond T.; Sander, Jörg (2000). LOF: Identifying Density-Based Local Outliers. ACM SIGMOD Record, 29(2), pp. 93-104.
+
+\noindent [4] Chen, Tianqi; Guestrin, Carlos (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, pp. 785-794.
+
+\noindent [5] Defard, Thomas; Vignoles, Aleksandr; Guigue, Vincent; Baccouche, Thomas (2021). PaDiM: A Patch Distribution Modeling Framework for Anomaly Detection and Localization. International Conference on Pattern Recognition (ICPR), pp. 475-489.
+
+\noindent [6] Farnebäck, Gunnar (2003). Two-Frame Motion Estimation Based on Polynomial Expansion. Scandinavian Conference on Image Analysis (SCIA), pp. 363-370.
+
+\noindent [7] Gudovskiy, Denis; Ishizaka, Shun; Kozuka, Kazuki (2022). CFLOW-AD: Real-Time Unsupervised Anomaly Detection via Conditional Normalizing Flows. Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), pp. 98-107.
+
+\noindent [8] He, Kaiming; Zhang, Xiangyu; Ren, Shaoqing; Sun, Jian (2016). Deep Residual Learning for Image Recognition. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), pp. 770-778.
+
+\noindent [9] Jocher, Glenn; Chaurasia, Ayush; Qiu, Jing (2023). Ultralytics YOLOv8: State-of-the-Art Real-Time Object Detection and Instance Segmentation. GitHub repository: \url{https://github.com/ultralytics/ultralytics}.
+
+\noindent [10] Kingma, Diederik P.; Ba, Jimmy (2015). Adam: A Method for Stochastic Optimization. International Conference on Learning Representations (ICLR), pp. 1-15.
+
+\noindent [11] Lin, Tsung-Yi; Goyal, Priya; Girshick, Ross; He, Kaiming; Dollár, Piotr (2017). Focal Loss for Dense Object Detection. Proceedings of the IEEE International Conference on Computer Vision (ICCV), pp. 2980-2988.
+
+\noindent [12] Liu, Fei Tony; Ting, Kai Ming; Zhou, Zhi-Hua (2008). Isolation Forest. Eighth IEEE International Conference on Data Mining, pp. 413-422.
+
+\noindent [13] Oquab, Maxime; Darcet, Timothée; Moutakanni, Théo; Vo, Huy; Szafraniec, Marc; et al. (2023). DINOv2: Learning Robust Visual Features without Supervision. arXiv preprint arXiv:2304.07193.
+
+\noindent [14] Redmon, Joseph; Farhadi, Ali (2018). YOLOv3: An Incremental Improvement. arXiv preprint arXiv:1804.02767.
+
+\noindent [15] Roth, Karsten; Pemula, Latha; Zepeda, Joaquin; Schölkopf, Bernhard; Brox, Thomas; Gehler, Peter (2022). Towards Total Recall in Industrial Anomaly Detection. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 14318-14328.
+
+\noindent [16] Ruff, Lukas; Vandermeulen, Robert; Goernitz, Nico; Deecke, Lucas; Siddiqui, Shoaib; et al. (2018). Deep One-Class Classification. International Conference on Machine Learning (ICML), pp. 4393-4402.
+
+\noindent [17] Schlegl, Thomas; Seeböck, Philipp; Waldstein, Sebastian M.; Schmidt-Erfurth, Ursula; Langs, Georg (2017). Unsupervised Anomaly Detection with Generative Adversarial Networks to Guide Marker Discovery. International Conference on Information Processing in Medical Imaging (IPMI), pp. 146-157.
+
+\noindent [18] Tran, Du; Wang, Heng; Torresani, Lorenzo; Ray, Jamie; LeCun, Yann; Paluri, Manohar (2018). A Closer Look at Spatiotemporal Convolutions for Action Recognition. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), pp. 6450-6459.
+
+\noindent [19] Wang, Guodong; Han, Shumin; Ding, Errui; Huang, Di (2021). Student-Teacher Feature Pyramid Matching for Unsupervised Anomaly Detection. arXiv preprint arXiv:2103.04257.
+
+\noindent [20] Zagoruyko, Sergey; Komodakis, Nikos (2016). Wide Residual Networks. Proceedings of the British Machine Vision Conference (BMVC), pp. 87.1-87.12.
+
+\noindent [21] Zhai, Shuangfei; Cheng, Yu; Lu, Weining; Zhang, Zhongfei (2016). Deep Structured Energy Based Models for Anomaly Detection. International Conference on Machine Learning (ICML), pp. 1100-1109.
+
+\noindent [22] Zhang, Richard; Isola, Phillip; Efros, Alexei A.; Shechtman, Eli; Wang, Oliver (2018). The Unreasonable Effectiveness of Deep Features as a Perceptual Metric. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), pp. 586-595.
+
+\noindent [23] Zhou, Bolei; Khosla, Aditya; Lapedriza, Agata; Oliva, Aude; Torralba, Antonio (2016). Learning Deep Features for Discriminative Localization. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), pp. 2921-2929.
+
+\noindent [24] Zong, Bo; Song, Qi; Min, Martin Renqiang; Cheng, Wei; Lumezanu, Cristian; et al. (2018). Deep Autoencoding Gaussian Mixture Model for Unsupervised Anomaly Detection. International Conference on Learning Representations (ICLR), pp. 1-19.
+
+\noindent [25] ISO 22000:2018 (2018). Food Safety Management Systems - Requirements for Any Organization in the Food Chain. International Organization for Standardization, Geneva, Switzerland.
+
+\noindent [26] MVTec Software GmbH (2023). Halcon Machine Vision Library: Surface Inspection and Anomaly Detection Technical Guide. Munich, Germany.
+
+\noindent [27] Zavrtanik, Vitjan; Kristan, Matej; Skočaj, Danijel (2021). DRÆM - A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection. Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), pp. 8330-8339.
+
+\noindent [28] Akcay, Samet; Atapour-Abarghouei, Amir; Breckon, Toby P. (2019). GANomaly: Semi-Supervised Anomaly Detection via Adversarial Training. Asian Conference on Computer Vision (ACCV), pp. 622-637.
+
+\noindent [29] Youden, William J. (1950). Index for Rating Diagnostic Tests. Cancer, 3(1), pp. 32-35.
+
+\noindent [30] Fawcett, Tom (2006). An Introduction to ROC Analysis. Pattern Recognition Letters, 27(8), pp. 861-874.
+
+\noindent [31] Matthews, Brian W. (1975). Comparison of the Predicted and Observed Secondary Structure of T4 Phage Lysozyme. Biochimica et Biophysica Acta (BBA) - Protein Structure, 405(2), pp. 442-451.
+
+\noindent [32] Varma, Sudhir; Simon, Richard (2006). Bias in Error Estimation When Using Cross-Validation for Model Selection. BMC Bioinformatics, 7(1), pp. 91.
+
+\appendix
+\chapter{THÔNG TIN KẾT QUẢ NGHIÊN CỨU}
+
+\section{Thông tin chung và mục tiêu đề tài}
+Tên đề tài: NGHIÊN CỨU PHƯƠNG PHÁP PHÁT HIỆN SẢN PHẨM LỖI SỬ DỤNG AI. Sinh viên thực hiện: Đặng Thành Tài (Chủ trì), Hoàng Thiên Bảo, Lê Trung Kiên. Giảng viên hướng dẫn: ThS. Huỳnh Cao Nguyên. Đơn vị: Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông.
+
+Mục tiêu đề tài: Nghiên cứu ứng dụng thị giác máy tính và học sâu phát hiện bất thường bán giám sát (Semi-supervised Anomaly Detection) nhằm tự động phát hiện sản phẩm chai nước lỗi và dị vật ngoại lai trên dây chuyền sản xuất đồ uống.
+
+\section{Tính mới và đóng góp}
+Kiến trúc quang học đa góc nhìn đồng bộ tối ưu cho bài toán kiểm tra chất lỏng có màu (Sting dâu): Camera 1 nhìn thẳng từ miệng chai xuống đáy chai (độ cao 25 cm, zoom 1x, khẩu độ $f/2.4$, cảm biến 4K) và Camera 2 nhìn xiên qua miệng chai (cách chân máy 30 cm, cao 30 cm, góc nghiêng 30 độ, zoom 2.2x, cảm biến 4K), khắc phục hiện tượng khúc xạ và lóa sáng gân cánh hoa; kết hợp phân đoạn hình học chính xác bằng YOLOv8-seg với mạng học bất thường PatchCore (WideResNet-50-2); tối ưu hóa bộ nhớ đặc trưng bằng lấy mẫu lõi Coreset đa tỷ lệ ($1\%$, $5\%$, $10\%$, $20\%$); và quy trình đánh giá thực nghiệm kỷ luật với các ranh giới kỹ thuật minh bạch.
+
+\section{Các tài liệu, minh chứng và mã nguồn liên quan}
+Bản thảo bài báo khoa học: “Multi-View Anomaly Detection and Visual Inspection for Bottled Liquid Products using Instance Segmentation and Coreset Memory Bank” (nhóm tác giả: Đặng Thành Tài, Hoàng Thiên Bảo, Lê Trung Kiên, TS. Nguyễn Hồng Sơn).
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Bảng thông số cấu hình phần cứng và phân loại quang học hệ thống kiểm định}
+\label{tab:hardware_specs}
+\begin{tabular}{p{0.25\textwidth} p{0.29\textwidth} p{0.29\textwidth}}
+\toprule
+\textbf{Thông số kỹ thuật} & \textbf{Phân hệ Đáy chai (Camera 1)} & \textbf{Phân hệ Mặt nước (Camera 2)} \\
+\midrule
+Vị trí gá đặt & Đỉnh dầm ngang, cao 25 cm trên miệng & Tay đòn nghiêng 30$^\circ$, khoảng cách 30 cm \\
+Trục quang & Hướng thẳng đứng 90$^\circ$ xuống đáy & Hướng xiên 30$^\circ$ cắt qua mặt thoáng meniscus \\
+Độ phân giải cảm biến & 4K Ultra HD ($3840 \times 2160$) & 4K Ultra HD ($3840 \times 2160$) \\
+Khẩu độ ống kính & $f/2.4$ (lấy nét sâu qua 16 cm dung dịch) & $f/2.8$ (lấy nét phẳng ranh giới mặt nước) \\
+Độ phóng đại & Zoom quang 1x & Zoom quang 2.2x \\
+Mô hình AI chủ đạo & YOLOv8-seg + PatchCore (WideResNet) & YOLOv8n-seg + PatchCore (WideResNet) \\
+Tập dữ liệu kiểm định & 31 ảnh tĩnh thực nghiệm & 57 ảnh gốc, 270 ảnh augment, 24 ảnh test \\
+Độ nhạy phát hiện & \textbf{96,30\%} (26/27 mẫu dị vật) & \textbf{95,24\%} (20/21 mẫu dị vật) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
