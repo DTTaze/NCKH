@@ -1,7 +1,11 @@
 # Phase 2 — Configuration for Canonical Dataset & Baselines (CV & PaDiM)
 
-run_id: "phase2_run_02"
+run_id: "phase2_roi14_v2"
 description: "Phase 2 baseline experiment: CV intensity-only vs PaDiM-only on canonical liquid ROI"
+
+dataset:
+  backend: metadata # legacy_png keeps previous PNG workflow
+  export_png: false # optional visual/debug artifacts
 
 paths:
   dataset_dir: "data"
@@ -51,7 +55,7 @@ preprocessing:
   liquid_level_max_missed: 3
   min_liquid_level_confidence: 0.12
   surface_exclusion_ratio: 0.04
-  bottom_exclusion_ratio: 0.12
+  bottom_exclusion_ratio: 0.14
   hard_border_exclusion_ratio: 0.08
   soft_border_full_weight_ratio: 0.12
 
@@ -99,6 +103,7 @@ split:
 
 # CV-only baseline configuration (Intensity is primary baseline per Phase 2 Completion plan)
 cv:
+  img_size: [512, 256] # [H, W]; independent of Phase 1 geometry reference grid
   noise_floor: 2.0
   min_train_support_count: 5
   cues:

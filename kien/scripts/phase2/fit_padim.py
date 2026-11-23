@@ -23,6 +23,8 @@ import yaml
 from src.phase1.adapter import read_image, read_mask
 from src.phase2.manifest import enforce_train_normal_only, load_manifest_jsonl
 from src.phase2.padim_adapter import MaskAwarePaDiM
+from src.phase2.dataset import SampleLoader
+from src.phase2.provenance import validate_run_inputs
 from src.phase2.provenance import load_run_metadata, verify_fingerprint
 
 
@@ -38,7 +40,12 @@ def run_fit_padim(config_path: Path, run_dir_override: Path | None = None,
 
     run_dir = run_dir_override.resolve() if run_dir_override else output_base_dir / run_id
     dataset_dir = run_dir / "dataset"
+    validate_run_inputs(run_dir, cfg_dict)
+    cv_loader = SampleLoader(dataset_dir, cfg_dict.get("cv", {}).get("img_size"))
+    padim_loader = SampleLoader(dataset_dir, cfg_dict.get("padim", {}).get("img_size"))
     artifacts_dir = run_dir / "artifacts"
+    if (artifacts_dir / "padim_stats.pt").exists():
+        raise FileExistsError("Existing padim_stats.pt; use a new run directory")
     artifacts_dir.mkdir(parents=True, exist_ok=True)
 
     manifest_path = dataset_dir / "manifest.jsonl"
@@ -87,10 +94,9 @@ def run_fit_padim(config_path: Path, run_dir_override: Path | None = None,
     images_bgr = []
     masks = []
     for r in train_records:
-        img_p = dataset_dir / r["roi_path"]
-        msk_p = dataset_dir / r["valid_mask_path"]
-        images_bgr.append(read_image(img_p))
-        masks.append(read_mask(msk_p))
+        img, msk = padim_loader.pair(r)
+        images_bgr.append(img)
+        masks.append(msk)
 
     model = MaskAwarePaDiM(
         d_dim=d_dim,
@@ -106,6 +112,7 @@ def run_fit_padim(config_path: Path, run_dir_override: Path | None = None,
 
     fit_metadata: Dict[str, Any] = {
         "run_id": run_id,
+        "roi_schema_version": run_meta.get("roi_schema_version", "legacy_png"),
         "fit_feature_device": str(model.device),
         "train_records_count": len(train_records),
         "full_config_hash": run_meta.get("full_config_hash"),

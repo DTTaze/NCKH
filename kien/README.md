@@ -52,3 +52,12 @@ python -m pytest -q
 - Mở `notebooks/05_patchcore_frame_benchmark.ipynb`, `notebooks/06_efficientad_frame_benchmark.ipynb`, `notebooks/07_reverse_distillation_frame_benchmark.ipynb` để xem chi tiết từng mô hình. Mặc định `FORCE_RERUN = False` giúp đọc nhanh artifact đã tạo; đổi `FORCE_RERUN = True` khi muốn chạy lại từ đầu.
 - Mở `notebooks/04_frame_level_model_comparison.ipynb` từ `kien/` hoặc `kien/notebooks/` để kiểm tra hợp đồng của cả 4 mô hình anomaly chính, xuất bảng metric theo frame (`pilot`), khoảng tin cậy 95% theo cụm video, chênh lệch ghép cặp so với PaDiM, bảng phụ 3 baseline CV, đường cong ROC/PR, phân tích lỗi theo loại dị vật và gallery nhiệt đồ song song trên cùng frame key.
 - Lưu ý khoa học: Bộ test `phase2_run_02` (3.107 frame từ 25 video) đã từng được dùng để phân tích lỗi nên mọi bảng kết quả trên bộ dữ liệu này được gắn nhãn **`pilot`**. Đánh giá công bố cuối cùng cần thực hiện trên tập holdout video/session mới dưới một `study_id` riêng.
+
+
+## Metadata ROI workflow
+
+Phase 1 now exports resolution-independent ROI JSONL by default. Phase 2 and Phase 3
+reconstruct model inputs from original videos with a shared loader. See
+[ROI metadata schema, commands and migration](docs/ROI_METADATA.md).
+The previous PNG experiment configuration is preserved in
+`configs/phase2_baselines_legacy.yaml`.

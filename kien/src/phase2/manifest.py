@@ -24,6 +24,42 @@ import numpy as np
 from ..phase1.adapter import read_image, read_mask
 
 
+def metadata_records(metadata_dir: Path, base_dir: Path, cfg_hash: str) -> List[Dict[str, Any]]:
+    from ..phase1.roi import SCHEMA, file_hash
+    records = []
+    for path in sorted(Path(metadata_dir).glob('*_frames.jsonl')):
+        digest = file_hash(path)
+        for line in path.read_text(encoding='utf-8').splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if row.get('schema_version') != SCHEMA:
+                raise ValueError(f'Legacy geometry in {path}; re-export Phase 1 into a new run')
+            if row['preprocessing_hash'] != cfg_hash:
+                raise ValueError(f'Preprocessing mismatch: {path}')
+            if not row['quality_ok']:
+                continue
+            vid, bid, idx = row['video_id'], row['bottle_id'], row['frame_idx']
+            records.append(dict(sample_id=f'{vid}_b{bid:04d}_f{idx:06d}', video_id=vid,
+                group_id=vid, video_relpath=row['video'], bottle_id=bid, frame_idx=idx,
+                timestamp_ms=row['timestamp_ms'], category=row['category'], label='unknown',
+                label_status='pending', split='unlabeled_review', quality_ok=True,
+                preprocessing_hash=cfg_hash, source_fps=row['source_fps'],
+                source_sha256=row['source_sha256'], roi_schema_version=SCHEMA,
+                roi_metadata_path=path.resolve().relative_to(Path(base_dir).resolve()).as_posix(),
+                roi_metadata_sha256=digest))
+    ids = [r['sample_id'] for r in records]
+    if len(set(ids)) != len(ids):
+        raise ValueError('Duplicate metadata sample identity')
+    # Identical content copied under different names must not become independent videos.
+    identities = {}
+    for record in records:
+        previous = identities.setdefault(record['source_sha256'], record['video_id'])
+        if previous != record['video_id']:
+            raise ValueError('Duplicate source video content under different video IDs')
+    return records
+
+
 @dataclass
 class FrameManifestRecord:
     sample_id: str
@@ -38,11 +74,15 @@ class FrameManifestRecord:
     frame_idx: int
     timestamp_ms: float
     quality_ok: bool
-    roi_path: str
-    valid_mask_path: str
-    weight_path: str
     preprocessing_hash: str
     source_fps: float
+    roi_path: Optional[str] = None
+    valid_mask_path: Optional[str] = None
+    weight_path: Optional[str] = None
+    roi_metadata_path: Optional[str] = None
+    roi_metadata_sha256: Optional[str] = None
+    roi_schema_version: Optional[str] = None
+    source_sha256: Optional[str] = None
     canonical_bottle_path: Optional[str] = None
     canonical_bottle_mask_path: Optional[str] = None
 
@@ -64,6 +104,19 @@ def validate_sample_contract(record: Dict[str, Any], base_dir: Path) -> Tuple[bo
     """
     base_dir = Path(base_dir)
     errors: List[str] = []
+
+    if record.get('roi_metadata_path'):
+        from .dataset import SampleLoader
+        loader = SampleLoader(base_dir)
+        try:
+            sample = loader.load(record)
+            if not record.get('quality_ok') or not np.any(sample['mask']):
+                raise ValueError('Rejected or empty ROI')
+            return True, []
+        except Exception as exc:
+            return False, [str(exc)]
+        finally:
+            loader.close()
 
     roi_file = base_dir / record.get("roi_path", "")
     mask_file = base_dir / record.get("valid_mask_path", "")
@@ -136,17 +189,26 @@ def validate_all_records(
     """
     valid: List[Dict[str, Any]] = []
     rejected: List[Dict[str, Any]] = []
-
-    for r in records:
-        ok, errs = validate_sample_contract(r, base_dir)
-        if ok:
-            valid.append(r)
-        else:
-            rejected.append({
-                "sample_id": r.get("sample_id", "unknown"),
-                "reasons": errs,
-                "record": r,
-            })
+    from .dataset import SampleLoader
+    loader = SampleLoader(base_dir)
+    try:
+        for r in records:
+            if r.get('roi_metadata_path'):
+                try:
+                    sample = loader.load(r)
+                    if not r.get('quality_ok') or not np.any(sample['mask']):
+                        raise ValueError('Rejected or empty ROI')
+                    ok, errs = True, []
+                except Exception as exc:
+                    ok, errs = False, [str(exc)]
+            else:
+                ok, errs = validate_sample_contract(r, base_dir)
+            if ok:
+                valid.append(r)
+            else:
+                rejected.append({'sample_id': r.get('sample_id', 'unknown'), 'reasons': errs, 'record': r})
+    finally:
+        loader.close()
 
     return valid, rejected
 

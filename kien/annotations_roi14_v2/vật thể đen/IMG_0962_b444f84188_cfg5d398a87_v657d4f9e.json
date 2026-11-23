@@ -1,0 +1,3909 @@
+{
+  "schema_version": 1,
+  "schema_notes": "label: 1=foreign object visible in liquid ROI, 0=not visible, null=ignore; selected=true is eligible for benchmark; unreviewed frames are absent.",
+  "source_video": {
+    "relative_path": "vật thể đen/IMG_0962.MOV",
+    "file_size_bytes": 15684372,
+    "mtime_ns": 1790927638000000000,
+    "fps_nominal": 59.917355371900825,
+    "frame_count_reported": 145,
+    "width": 3840,
+    "height": 2160
+  },
+  "frame_index_base": 0,
+  "sample_stride": 1,
+  "preprocess_method": "Phase1 temporal tracker + canonical bottle + liquid ROI",
+  "preprocess_config": {
+    "process_scale": 0.25,
+    "segmentation_mode": "color_backlight",
+    "color_min_saturation": 60,
+    "color_min_value": 25,
+    "color_vertical_open_ratio": 0.06,
+    "background_samples": 25,
+    "background_threshold": 22,
+    "blur_kernel": 5,
+    "morph_open": 3,
+    "morph_close": 5,
+    "min_component_area_ratio": 0.002,
+    "min_aspect_ratio": 1.6,
+    "max_aspect_ratio": 7.0,
+    "segmentation_top_ratio": 0.01,
+    "segmentation_bottom_exclusion_ratio": 0.04,
+    "pose_method": "pca",
+    "smooth_alpha": 0.3,
+    "smooth_center_alpha": 0.7,
+    "max_missed_frames": 3,
+    "min_tracking_confidence": 0.35,
+    "max_abs_angle_deg": 30.0,
+    "max_center_jump_ratio": 0.12,
+    "max_angle_jump_deg": 12.0,
+    "inspection_zone": [
+      0.12,
+      0.08,
+      0.88,
+      0.92
+    ],
+    "min_visible_ratio": 0.95,
+    "border_margin_ratio": 0.008,
+    "max_padding_ratio": 0.08,
+    "canonical_bottle_width": 256,
+    "canonical_bottle_height": 512,
+    "align_width_margin": 0.1,
+    "align_height_margin": 0.04,
+    "liquid_search_top_ratio": 0.12,
+    "liquid_search_bottom_ratio": 0.4,
+    "liquid_level_alpha": 0.3,
+    "liquid_level_max_missed": 3,
+    "min_liquid_level_confidence": 0.12,
+    "surface_exclusion_ratio": 0.04,
+    "bottom_exclusion_ratio": 0.14,
+    "hard_border_exclusion_ratio": 0.08,
+    "soft_border_full_weight_ratio": 0.12,
+    "debug_panel_width": 480,
+    "debug_panel_height": 360
+  },
+  "preprocess_config_hash": "5d398a87c3007693645e7fff29cb909bc45a4703e4701cf9666ea87309ad07e3",
+  "preprocess_source_hash": "296c04754348718e",
+  "cache_jsonl_relative": "_cache/IMG_0962_b444f84188_5d398a87c3.jsonl",
+  "updated_at_utc": "2026-11-22T19:42:03+00:00",
+  "frames": [
+    {
+      "frame_idx": 0,
+      "timestamp_ms": 0.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2824,
+        176,
+        448,
+        1792
+      ],
+      "smoothed_center": [
+        3040.058349609375,
+        1072.4833984375
+      ],
+      "smoothed_angle_deg": -1.8681459426879883,
+      "smoothed_width": 434.19451904296875,
+      "smoothed_height": 1795.4879150390625,
+      "rotation_matrix": [
+        [
+          0.49107009903384413,
+          -0.016017163105250247,
+          -1347.7036132908943
+        ],
+        [
+          0.008607458448932851,
+          0.2638960123694835,
+          -53.19126810672229
+        ]
+      ],
+      "liquid_level_y": 133,
+      "valid_area_ratio": 0.8013004076407371,
+      "reviewed_at_utc": "2026-10-21T14:18:49+00:00"
+    },
+    {
+      "frame_idx": 1,
+      "timestamp_ms": 16.667,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2808,
+        176,
+        444,
+        1792
+      ],
+      "smoothed_center": [
+        3026.559326171875,
+        1072.4591064453125
+      ],
+      "smoothed_angle_deg": -1.8337554931640625,
+      "smoothed_width": 433.8858642578125,
+      "smoothed_height": 1795.471923828125,
+      "rotation_matrix": [
+        [
+          0.49142896539548725,
+          -0.01573359141310178,
+          -1342.4652849806366
+        ],
+        [
+          0.008449134758952717,
+          0.2639034816692633,
+          -52.5974997416163
+        ]
+      ],
+      "liquid_level_y": 133,
+      "valid_area_ratio": 0.8010764480588504,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 2,
+      "timestamp_ms": 33.333,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2788,
+        176,
+        448,
+        1792
+      ],
+      "smoothed_center": [
+        3008.72021484375,
+        1072.6153564453125
+      ],
+      "smoothed_angle_deg": -1.8246002197265625,
+      "smoothed_width": 433.614013671875,
+      "smoothed_height": 1795.7861328125,
+      "rotation_matrix": [
+        [
+          0.4917395719331907,
+          -0.015664880751913746,
+          -1334.7043988626158
+        ],
+        [
+          0.008405494634127996,
+          0.2638586529149207,
+          -52.30862466897923
+        ]
+      ],
+      "liquid_level_y": 133,
+      "valid_area_ratio": 0.8010649411923297,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 3,
+      "timestamp_ms": 50.0,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2768,
+        172,
+        448,
+        1796
+      ],
+      "smoothed_center": [
+        2989.552734375,
+        1071.644287109375
+      ],
+      "smoothed_angle_deg": -1.825469970703125,
+      "smoothed_width": 433.3131103515625,
+      "smoothed_height": 1797.0947265625,
+      "rotation_matrix": [
+        [
+          0.4920808100157025,
+          -0.015683228629266095,
+          -1326.294688751925
+        ],
+        [
+          0.008403376451329847,
+          0.2636663909445779,
+          -51.67891860655955
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.801149444603156,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 4,
+      "timestamp_ms": 66.667,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2748,
+        172,
+        448,
+        1796
+      ],
+      "smoothed_center": [
+        2969.9580078125,
+        1071.5419921875
+      ],
+      "smoothed_angle_deg": -1.826202392578125,
+      "smoothed_width": 433.27777099609375,
+      "smoothed_height": 1798.318359375,
+      "rotation_matrix": [
+        [
+          0.49212074497468256,
+          -0.015690798663586063,
+          -1316.7645976892197
+        ],
+        [
+          0.008401026726707356,
+          0.2634868766045694,
+          -51.287949272953604
+        ]
+      ],
+      "liquid_level_y": 129,
+      "valid_area_ratio": 0.8010154819377393,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 5,
+      "timestamp_ms": 83.333,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2728,
+        172,
+        448,
+        1796
+      ],
+      "smoothed_center": [
+        2950.8720703125,
+        1071.61767578125
+      ],
+      "smoothed_angle_deg": -1.8272018432617188,
+      "smoothed_width": 432.7843322753906,
+      "smoothed_height": 1799.3746337890625,
+      "rotation_matrix": [
+        [
+          0.49268156196760554,
+          -0.015717282709795617,
+          -1308.9973428010765
+        ],
+        [
+          0.008400688618280437,
+          0.2633320572313936,
+          -50.9806445440769
+        ]
+      ],
+      "liquid_level_y": 126,
+      "valid_area_ratio": 0.8001122779208771,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 6,
+      "timestamp_ms": 100.0,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2712,
+        172,
+        444,
+        1796
+      ],
+      "smoothed_center": [
+        2932.5234375,
+        1071.357177734375
+      ],
+      "smoothed_angle_deg": -1.807525634765625,
+      "smoothed_width": 432.69061279296875,
+      "smoothed_height": 1799.912109375,
+      "rotation_matrix": [
+        [
+          0.4927936449643282,
+          -0.015551455402609878,
+          -1300.4677503391442
+        ],
+        [
+          0.008307774502407174,
+          0.2632562916198745,
+          -50.40426105246032
+        ]
+      ],
+      "liquid_level_y": 124,
+      "valid_area_ratio": 0.8006173751703528,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 7,
+      "timestamp_ms": 116.667,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2692,
+        168,
+        448,
+        1800
+      ],
+      "smoothed_center": [
+        2913.437744140625,
+        1070.2374267578125
+      ],
+      "smoothed_angle_deg": -1.8251800537109375,
+      "smoothed_width": 432.67315673828125,
+      "smoothed_height": 1801.502197265625,
+      "rotation_matrix": [
+        [
+          0.4928087111375782,
+          -0.015703931597482533,
+          -1290.960564326644
+        ],
+        [
+          0.008381486255437224,
+          0.26302135954422345,
+          -49.91424142953782
+        ]
+      ],
+      "liquid_level_y": 123,
+      "valid_area_ratio": 0.7998167509285165,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 8,
+      "timestamp_ms": 133.333,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2672,
+        168,
+        452,
+        1800
+      ],
+      "smoothed_center": [
+        2894.66162109375,
+        1069.43017578125
+      ],
+      "smoothed_angle_deg": -1.8720779418945312,
+      "smoothed_width": 432.53167724609375,
+      "smoothed_height": 1802.521484375,
+      "rotation_matrix": [
+        [
+          0.492956883656714,
+          -0.016112569978089252,
+          -1281.712103431111
+        ],
+        [
+          0.008591911050751065,
+          0.2628656820105986,
+          -49.98716768991304
+        ]
+      ],
+      "liquid_level_y": 123,
+      "valid_area_ratio": 0.800561797752809,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 9,
+      "timestamp_ms": 150.0,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2656,
+        168,
+        448,
+        1800
+      ],
+      "smoothed_center": [
+        2877.451171875,
+        1069.2728271484375
+      ],
+      "smoothed_angle_deg": -1.8512954711914062,
+      "smoothed_width": 432.07562255859375,
+      "smoothed_height": 1803.156494140625,
+      "rotation_matrix": [
+        [
+          0.493483016453897,
+          -0.015950580393292283,
+          -1274.9177618038818
+        ],
+        [
+          0.008493570982019364,
+          0.2627762078447523,
+          -49.419294445118865
+        ]
+      ],
+      "liquid_level_y": 124,
+      "valid_area_ratio": 0.8005610604370366,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 10,
+      "timestamp_ms": 166.667,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2640,
+        168,
+        440,
+        1800
+      ],
+      "smoothed_center": [
+        2859.885986328125,
+        1069.0535888671875
+      ],
+      "smoothed_angle_deg": -1.7387771606445312,
+      "smoothed_width": 431.8463439941406,
+      "smoothed_height": 1803.236083984375,
+      "rotation_matrix": [
+        [
+          0.4937754080651451,
+          -0.014989394955399244,
+          -1268.1169034469428
+        ],
+        [
+          0.00797715897505356,
+          0.2627807820013969,
+          -47.74050324738667
+        ]
+      ],
+      "liquid_level_y": 126,
+      "valid_area_ratio": 0.8007431874483898,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 11,
+      "timestamp_ms": 183.333,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2616,
+        168,
+        440,
+        1800
+      ],
+      "smoothed_center": [
+        2838.70556640625,
+        1069.038330078125
+      ],
+      "smoothed_angle_deg": -1.6168594360351562,
+      "smoothed_width": 431.29949951171875,
+      "smoothed_height": 1803.3189697265625,
+      "rotation_matrix": [
+        [
+          0.4944322822873608,
+          -0.013956346893857685,
+          -1260.6278021626765
+        ],
+        [
+          0.007417638170240026,
+          0.26278508248513993,
+          -45.983816512804154
+        ]
+      ],
+      "liquid_level_y": 129,
+      "valid_area_ratio": 0.8012055214213164,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 12,
+      "timestamp_ms": 200.0,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2588,
+        168,
+        452,
+        1800
+      ],
+      "smoothed_center": [
+        2816.13134765625,
+        1069.4788818359375
+      ],
+      "smoothed_angle_deg": -1.5813064575195312,
+      "smoothed_width": 432.22271728515625,
+      "smoothed_height": 1803.8341064453125,
+      "rotation_matrix": [
+        [
+          0.4933847329758836,
+          -0.013620385715616823,
+          -1246.869498103082
+        ],
+        [
+          0.007252502511721795,
+          0.26271458752082294,
+          -45.391702975974695
+        ]
+      ],
+      "liquid_level_y": 129,
+      "valid_area_ratio": 0.8025250355289685,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 13,
+      "timestamp_ms": 216.667,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2568,
+        168,
+        440,
+        1800
+      ],
+      "smoothed_center": [
+        2789.4697265625,
+        1069.30908203125
+      ],
+      "smoothed_angle_deg": -1.5269775390625,
+      "smoothed_width": 431.6280212402344,
+      "smoothed_height": 1804.067138671875,
+      "rotation_matrix": [
+        [
+          0.4940772280520783,
+          -0.01317066467025611,
+          -1236.1299588868958
+        ],
+        [
+          0.007002483823826825,
+          0.26268741052752037,
+          -44.42725044965746
+        ]
+      ],
+      "liquid_level_y": 129,
+      "valid_area_ratio": 0.8005673758865248,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 14,
+      "timestamp_ms": 233.333,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2536,
+        168,
+        444,
+        1800
+      ],
+      "smoothed_center": [
+        2761.66455078125,
+        1069.222900390625
+      ],
+      "smoothed_angle_deg": -1.5140380859375,
+      "smoothed_width": 431.17413330078125,
+      "smoothed_height": 1804.26904296875,
+      "rotation_matrix": [
+        [
+          0.4946002976854633,
+          -0.013072830903479458,
+          -1223.942338748863
+        ],
+        [
+          0.006942382390945465,
+          0.2626595893850377,
+          -44.01417932472266
+        ]
+      ],
+      "liquid_level_y": 129,
+      "valid_area_ratio": 0.8006855127202542,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 15,
+      "timestamp_ms": 250.0,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2504,
+        168,
+        452,
+        1800
+      ],
+      "smoothed_center": [
+        2733.4130859375,
+        1069.560302734375
+      ],
+      "smoothed_angle_deg": -1.5288238525390625,
+      "smoothed_width": 432.0637512207031,
+      "smoothed_height": 1804.701416015625,
+      "rotation_matrix": [
+        [
+          0.4935785341432377,
+          -0.013173287451881115,
+          -1207.0643988499344
+        ],
+        [
+          0.007008484668443093,
+          0.26259486114238906,
+          -44.01812288525951
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.8021453517379012,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 16,
+      "timestamp_ms": 266.667,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2480,
+        164,
+        440,
+        1804
+      ],
+      "smoothed_center": [
+        2702.951171875,
+        1068.099609375
+      ],
+      "smoothed_angle_deg": -1.4652938842773438,
+      "smoothed_width": 431.3504638671875,
+      "smoothed_height": 1805.5938720703125,
+      "rotation_matrix": [
+        [
+          0.49440904960011256,
+          -0.012646874602549962,
+          -1194.855398179431
+        ],
+        [
+          0.006713993182414269,
+          0.2624726734990935,
+          -42.49455577636112
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8013348839561106,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 17,
+      "timestamp_ms": 283.333,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2448,
+        168,
+        440,
+        1800
+      ],
+      "smoothed_center": [
+        2671.6533203125,
+        1068.786865234375
+      ],
+      "smoothed_angle_deg": -1.4200363159179688,
+      "smoothed_width": 430.5976257324219,
+      "smoothed_height": 1805.2091064453125,
+      "rotation_matrix": [
+        [
+          0.4952833054902527,
+          -0.012277768615266487,
+          -1182.102969778
+        ],
+        [
+          0.0065080524727023446,
+          0.2625338399826219,
+          -41.979979850432734
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.8010043836812846,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 18,
+      "timestamp_ms": 300.0,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2416,
+        164,
+        440,
+        1804
+      ],
+      "smoothed_center": [
+        2640.251953125,
+        1067.723388671875
+      ],
+      "smoothed_angle_deg": -1.3935317993164062,
+      "smoothed_width": 429.77069091796875,
+      "smoothed_height": 1805.8994140625,
+      "rotation_matrix": [
+        [
+          0.4962419325317458,
+          -0.012071836849684024,
+          -1169.314349040828
+        ],
+        [
+          0.00638416467856885,
+          0.262436467386224,
+          -41.06535753035811
+        ]
+      ],
+      "liquid_level_y": 130,
+      "valid_area_ratio": 0.8009205791279606,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 19,
+      "timestamp_ms": 316.667,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2384,
+        164,
+        440,
+        1804
+      ],
+      "smoothed_center": [
+        2609.01708984375,
+        1067.446044921875
+      ],
+      "smoothed_angle_deg": -1.3943710327148438,
+      "smoothed_width": 428.7278137207031,
+      "smoothed_height": 1806.494140625,
+      "rotation_matrix": [
+        [
+          0.4974488600132522,
+          -0.012108487829211043,
+          -1156.9274196545905
+        ],
+        [
+          0.006385905652204767,
+          0.26234997562436563,
+          -40.705380846311485
+        ]
+      ],
+      "liquid_level_y": 129,
+      "valid_area_ratio": 0.8002336643578403,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 20,
+      "timestamp_ms": 333.333,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2356,
+        164,
+        436,
+        1804
+      ],
+      "smoothed_center": [
+        2577.95703125,
+        1067.358642578125
+      ],
+      "smoothed_angle_deg": -1.3767166137695312,
+      "smoothed_width": 427.652099609375,
+      "smoothed_height": 1806.97900390625,
+      "rotation_matrix": [
+        [
+          0.4987038572443213,
+          -0.011985281543297905,
+          -1144.8445214555231
+        ],
+        [
+          0.006303376218687761,
+          0.26228153444418223,
+          -40.198295621230216
+        ]
+      ],
+      "liquid_level_y": 129,
+      "valid_area_ratio": 0.8003175664382417,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 21,
+      "timestamp_ms": 350.0,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2328,
+        164,
+        436,
+        1808
+      ],
+      "smoothed_center": [
+        2548.3369140625,
+        1068.6451416015625
+      ],
+      "smoothed_angle_deg": -1.3479156494140625,
+      "smoothed_width": 427.16900634765625,
+      "smoothed_height": 1808.4879150390625,
+      "rotation_matrix": [
+        [
+          0.4992738189778265,
+          -0.011747866615481757,
+          -1131.7636025433358
+        ],
+        [
+          0.006166384717934991,
+          0.26206583273193373,
+          -39.76940473177335
+        ]
+      ],
+      "liquid_level_y": 128,
+      "valid_area_ratio": 0.8005456753564358,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 22,
+      "timestamp_ms": 366.667,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2296,
+        164,
+        436,
+        1808
+      ],
+      "smoothed_center": [
+        2518.274169921875,
+        1068.81201171875
+      ],
+      "smoothed_angle_deg": -1.3107833862304688,
+      "smoothed_width": 426.47503662109375,
+      "smoothed_height": 1809.3089599609375,
+      "rotation_matrix": [
+        [
+          0.500093769441355,
+          -0.011442884537004023,
+          -1119.142929681169
+        ],
+        [
+          0.005993822577156871,
+          0.26195084956768033,
+          -39.07030307301681
+        ]
+      ],
+      "liquid_level_y": 128,
+      "valid_area_ratio": 0.8007415042894195,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 23,
+      "timestamp_ms": 383.333,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2268,
+        164,
+        432,
+        1804
+      ],
+      "smoothed_center": [
+        2488.800537109375,
+        1067.494140625
+      ],
+      "smoothed_angle_deg": -1.2474365234375,
+      "smoothed_width": 425.6590576171875,
+      "smoothed_height": 1808.705078125,
+      "rotation_matrix": [
+        [
+          0.5010648075376705,
+          -0.010910844148600734,
+          -1107.403099928456
+        ],
+        [
+          0.005706107638701656,
+          0.2620447773641737,
+          -37.93262817364264
+        ]
+      ],
+      "liquid_level_y": 129,
+      "valid_area_ratio": 0.8014677674922859,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 24,
+      "timestamp_ms": 400.0,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2240,
+        164,
+        432,
+        1804
+      ],
+      "smoothed_center": [
+        2458.035400390625,
+        1067.3590087890625
+      ],
+      "smoothed_angle_deg": -1.2110443115234375,
+      "smoothed_width": 425.15191650390625,
+      "smoothed_height": 1808.51513671875,
+      "rotation_matrix": [
+        [
+          0.5016693383489731,
+          -0.010605219011581936,
+          -1093.801416900125
+        ],
+        [
+          0.0055402469206475265,
+          0.2620758707515455,
+          -37.34716469075678
+        ]
+      ],
+      "liquid_level_y": 130,
+      "valid_area_ratio": 0.8008920038228735,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 25,
+      "timestamp_ms": 416.667,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2208,
+        164,
+        432,
+        1804
+      ],
+      "smoothed_center": [
+        2429.624755859375,
+        1066.9140625
+      ],
+      "smoothed_angle_deg": -1.153839111328125,
+      "smoothed_width": 424.5900573730469,
+      "smoothed_height": 1807.962158203125,
+      "rotation_matrix": [
+        [
+          0.5023435484204012,
+          -0.01011770861199439,
+          -1081.7115955900351
+        ],
+        [
+          0.005280197142965773,
+          0.26216143109836393,
+          -36.53261517833688
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.8022747449706025,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 26,
+      "timestamp_ms": 433.333,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2180,
+        164,
+        432,
+        1804
+      ],
+      "smoothed_center": [
+        2401.262451171875,
+        1066.748291015625
+      ],
+      "smoothed_angle_deg": -1.10577392578125,
+      "smoothed_width": 424.19805908203125,
+      "smoothed_height": 1807.593994140625,
+      "rotation_matrix": [
+        [
+          0.5028160790011488,
+          -0.009705251507855643,
+          -1069.0403098910476
+        ],
+        [
+          0.005061299859101281,
+          0.2622191653397619,
+          -35.87535580351606
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.802031053294167,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 27,
+      "timestamp_ms": 450.0,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2148,
+        164,
+        440,
+        1804
+      ],
+      "smoothed_center": [
+        2372.556640625,
+        1067.2315673828125
+      ],
+      "smoothed_angle_deg": -1.1268081665039062,
+      "smoothed_width": 424.78704833984375,
+      "smoothed_height": 1807.8885498046875,
+      "rotation_matrix": [
+        [
+          0.5021153065917333,
+          -0.009876130277663207,
+          -1052.7568870177672
+        ],
+        [
+          0.005156724253607019,
+          0.262174567043233,
+          -36.035594485227136
+        ]
+      ],
+      "liquid_level_y": 133,
+      "valid_area_ratio": 0.802141011443337,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 28,
+      "timestamp_ms": 466.667,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2128,
+        164,
+        428,
+        1808
+      ],
+      "smoothed_center": [
+        2346.623291015625,
+        1067.8516845703125
+      ],
+      "smoothed_angle_deg": -1.0656204223632812,
+      "smoothed_width": 424.338623046875,
+      "smoothed_height": 1808.35302734375,
+      "rotation_matrix": [
+        [
+          0.5026561949041564,
+          -0.009349772016445086,
+          -1041.5605645372736
+        ],
+        [
+          0.004875485315175605,
+          0.262112583336449,
+          -35.338291058499195
+        ]
+      ],
+      "liquid_level_y": 133,
+      "valid_area_ratio": 0.8013834159211216,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 29,
+      "timestamp_ms": 483.333,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2100,
+        164,
+        428,
+        1808
+      ],
+      "smoothed_center": [
+        2317.5244140625,
+        1068.2340087890625
+      ],
+      "smoothed_angle_deg": -1.0093612670898438,
+      "smoothed_width": 423.7353820800781,
+      "smoothed_height": 1808.9210205078125,
+      "rotation_matrix": [
+        [
+          0.5033807406588985,
+          -0.00886881363399301,
+          -1029.1231877044177
+        ],
+        [
+          0.004616662629505031,
+          0.2620349406041349,
+          -34.61386339972677
+        ]
+      ],
+      "liquid_level_y": 133,
+      "valid_area_ratio": 0.8016604386128067,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 30,
+      "timestamp_ms": 500.0,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2072,
+        164,
+        428,
+        1808
+      ],
+      "smoothed_center": [
+        2291.548828125,
+        1068.16943359375
+      ],
+      "smoothed_angle_deg": -0.9613571166992188,
+      "smoothed_width": 423.0633544921875,
+      "smoothed_height": 1809.117431640625,
+      "rotation_matrix": [
+        [
+          0.504187616199,
+          -0.008460480832123786,
+          -1018.3333140375752
+        ],
+        [
+          0.0043966427912485034,
+          0.262010267759409,
+          -33.946480944284396
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.80205988104439,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 31,
+      "timestamp_ms": 516.667,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2048,
+        164,
+        424,
+        1808
+      ],
+      "smoothed_center": [
+        2265.36083984375,
+        1068.026611328125
+      ],
+      "smoothed_angle_deg": -0.9027099609375,
+      "smoothed_width": 422.30316162109375,
+      "smoothed_height": 1809.1102294921875,
+      "rotation_matrix": [
+        [
+          0.5051036212522663,
+          -0.007958697924823623,
+          -1007.7418624729198
+        ],
+        [
+          0.0041284669376253705,
+          0.26201567393463326,
+          -33.19217967634743
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.8016832980546316,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 32,
+      "timestamp_ms": 533.333,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        2020,
+        164,
+        424,
+        1804
+      ],
+      "smoothed_center": [
+        2238.484130859375,
+        1066.74658203125
+      ],
+      "smoothed_angle_deg": -0.8724746704101562,
+      "smoothed_width": 421.5359802246094,
+      "smoothed_height": 1808.0322265625,
+      "rotation_matrix": [
+        [
+          0.5060270299968077,
+          -0.007706150393347791,
+          -996.5129668410325
+        ],
+        [
+          0.003992578367298168,
+          0.26217403893095986,
+          -32.610583243338695
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.8017587138565843,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 33,
+      "timestamp_ms": 550.0,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1996,
+        164,
+        424,
+        1808
+      ],
+      "smoothed_center": [
+        2210.719970703125,
+        1067.716796875
+      ],
+      "smoothed_angle_deg": -0.8600616455078125,
+      "smoothed_width": 421.5374450683594,
+      "smoothed_height": 1808.547119140625,
+      "rotation_matrix": [
+        [
+          0.5060269291934637,
+          -0.007596493993161166,
+          -982.5729338477081
+        ],
+        [
+          0.003934658237806197,
+          0.2621002566835826,
+          -32.54727407051984
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.8015901030373321,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 34,
+      "timestamp_ms": 566.667,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1968,
+        164,
+        424,
+        1808
+      ],
+      "smoothed_center": [
+        2185.3857421875,
+        1067.7783203125
+      ],
+      "smoothed_angle_deg": -0.8169021606445312,
+      "smoothed_width": 421.26080322265625,
+      "smoothed_height": 1808.6243896484375,
+      "rotation_matrix": [
+        [
+          0.5063648192762932,
+          -0.00722005267588757,
+          -970.8930406729343
+        ],
+        [
+          0.0037370638726098356,
+          0.26209194827590626,
+          -32.02302640232335
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.8020622013580351,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 35,
+      "timestamp_ms": 583.333,
+      "label": 1,
+      "status": "positive",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1940,
+        164,
+        424,
+        1808
+      ],
+      "smoothed_center": [
+        2158.98388671875,
+        1067.74267578125
+      ],
+      "smoothed_angle_deg": -0.7875137329101562,
+      "smoothed_width": 420.9476013183594,
+      "smoothed_height": 1808.5670166015625,
+      "rotation_matrix": [
+        [
+          0.5067452144575322,
+          -0.006965503411510138,
+          -958.61738743488
+        ],
+        [
+          0.00360274420593764,
+          0.26210214501606144,
+          -31.6359123360434
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.802091363072695,
+      "reviewed_at_utc": "2026-10-21T14:19:18+00:00"
+    },
+    {
+      "frame_idx": 36,
+      "timestamp_ms": 600.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1916,
+        164,
+        420,
+        1804
+      ],
+      "smoothed_center": [
+        2131.457763671875,
+        1066.66748046875
+      ],
+      "smoothed_angle_deg": -0.7365341186523438,
+      "smoothed_width": 420.0456848144531,
+      "smoothed_height": 1807.6700439453125,
+      "rotation_matrix": [
+        [
+          0.5078393009654708,
+          -0.00652860611847645,
+          -947.4741689011825
+        ],
+        [
+          0.003371206225881136,
+          0.26223530445752297,
+          -30.903455178754907
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.8017328398384926,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 37,
+      "timestamp_ms": 616.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1888,
+        164,
+        420,
+        1808
+      ],
+      "smoothed_center": [
+        2104.8310546875,
+        1067.4549560546875
+      ],
+      "smoothed_angle_deg": -0.6843109130859375,
+      "smoothed_width": 419.447021484375,
+      "smoothed_height": 1807.924072265625,
+      "rotation_matrix": [
+        [
+          0.5085698716216087,
+          -0.006074382181044667,
+          -935.9695299034707
+        ],
+        [
+          0.003131745964928757,
+          0.2622014216203624,
+          -30.48000315561482
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8027142329268703,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 38,
+      "timestamp_ms": 633.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1864,
+        164,
+        420,
+        1808
+      ],
+      "smoothed_center": [
+        2082.8994140625,
+        1067.486572265625
+      ],
+      "smoothed_angle_deg": -0.6596832275390625,
+      "smoothed_width": 419.31292724609375,
+      "smoothed_height": 1807.64697265625,
+      "rotation_matrix": [
+        [
+          0.5087350746133852,
+          -0.005857653553052589,
+          -925.3910223123945
+        ],
+        [
+          0.003019505338865672,
+          0.26224293737256327,
+          -30.23014021778842
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8026346781520239,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 39,
+      "timestamp_ms": 650.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1836,
+        164,
+        420,
+        1808
+      ],
+      "smoothed_center": [
+        2053.8076171875,
+        1067.9200439453125
+      ],
+      "smoothed_angle_deg": -0.620391845703125,
+      "smoothed_width": 418.9591064453125,
+      "smoothed_height": 1808.120361328125,
+      "rotation_matrix": [
+        [
+          0.5091686139637613,
+          -0.005513432307208601,
+          -911.846472919771
+        ],
+        [
+          0.0028389244215260736,
+          0.2621762873494211,
+          -29.813916909162508
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8030653653955797,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 40,
+      "timestamp_ms": 666.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1812,
+        164,
+        416,
+        1808
+      ],
+      "smoothed_center": [
+        2029.7921142578125,
+        1067.6259765625
+      ],
+      "smoothed_angle_deg": -0.5653610229492188,
+      "smoothed_width": 417.7713623046875,
+      "smoothed_height": 1807.7841796875,
+      "rotation_matrix": [
+        [
+          0.5106212799144558,
+          -0.005038673726610051,
+          -903.0756283846416
+        ],
+        [
+          0.00258759204976755,
+          0.26222764878997534,
+          -29.213323558620072
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8028865563181268,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 41,
+      "timestamp_ms": 683.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1784,
+        164,
+        416,
+        1808
+      ],
+      "smoothed_center": [
+        2002.987548828125,
+        1067.537841796875
+      ],
+      "smoothed_angle_deg": -0.49051666259765625,
+      "smoothed_width": 416.93994140625,
+      "smoothed_height": 1807.548828125,
+      "rotation_matrix": [
+        [
+          0.5116456695076752,
+          -0.004380372516345945,
+          -892.1436920133372
+        ],
+        [
+          0.002245339387407164,
+          0.26226494889531043,
+          -28.475144358537378
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.80357501842793,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 42,
+      "timestamp_ms": 700.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1760,
+        164,
+        416,
+        1808
+      ],
+      "smoothed_center": [
+        1978.146240234375,
+        1067.51123046875
+      ],
+      "smoothed_angle_deg": -0.4749908447265625,
+      "smoothed_width": 416.3579406738281,
+      "smoothed_height": 1807.3841552734375,
+      "rotation_matrix": [
+        [
+          0.512362036825269,
+          -0.004247657579179825,
+          -880.992614615772
+        ],
+        [
+          0.0021744697313515176,
+          0.26228944301703394,
+          -28.29834517765346
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8033534540576794,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 43,
+      "timestamp_ms": 716.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1732,
+        160,
+        416,
+        1812
+      ],
+      "smoothed_center": [
+        1951.09375,
+        1066.103271484375
+      ],
+      "smoothed_angle_deg": -0.4133758544921875,
+      "smoothed_width": 415.9505615234375,
+      "smoothed_height": 1808.4688720703125,
+      "rotation_matrix": [
+        [
+          0.5128681165053686,
+          -0.0037002895555693165,
+          -868.7088858872645
+        ],
+        [
+          0.001891271477962562,
+          0.26213430763629697,
+          -27.152290899553776
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8041887964725924,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 44,
+      "timestamp_ms": 733.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1708,
+        160,
+        416,
+        1812
+      ],
+      "smoothed_center": [
+        1926.177978515625,
+        1065.680908203125
+      ],
+      "smoothed_angle_deg": -0.3838958740234375,
+      "smoothed_width": 415.6653747558594,
+      "smoothed_height": 1809.2281494140625,
+      "rotation_matrix": [
+        [
+          0.5132218310386019,
+          -0.003438764486164995,
+          -856.8919633793089
+        ],
+        [
+          0.0017556600701082031,
+          0.26202523594954313,
+          -26.61700518364889
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8037298690862825,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 45,
+      "timestamp_ms": 750.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1680,
+        160,
+        416,
+        1812
+      ],
+      "smoothed_center": [
+        1899.1033935546875,
+        1065.55419921875
+      ],
+      "smoothed_angle_deg": -0.3189544677734375,
+      "smoothed_width": 415.46575927734375,
+      "smoothed_height": 1809.759765625,
+      "rotation_matrix": [
+        [
+          0.5134719842736156,
+          -0.002858428258133698,
+          -844.0905775956626
+        ],
+        [
+          0.0014582402828172572,
+          0.2619500872324756,
+          -25.89136450599864
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8041132050253943,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 46,
+      "timestamp_ms": 766.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1656,
+        160,
+        416,
+        1812
+      ],
+      "smoothed_center": [
+        1874.180908203125,
+        1065.51611328125
+      ],
+      "smoothed_angle_deg": -0.30030059814453125,
+      "smoothed_width": 415.3260192871094,
+      "smoothed_height": 1810.1317138671875,
+      "rotation_matrix": [
+        [
+          0.5136456500262921,
+          -0.002692161790790854,
+          -831.7963290932129
+        ],
+        [
+          0.0013726746221224427,
+          0.26189672216823007,
+          -25.627818055748666
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.804045469742561,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 47,
+      "timestamp_ms": 783.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1628,
+        160,
+        416,
+        1812
+      ],
+      "smoothed_center": [
+        1847.104248046875,
+        1065.5048828125
+      ],
+      "smoothed_angle_deg": -0.25136566162109375,
+      "smoothed_width": 415.22821044921875,
+      "smoothed_height": 1810.3922119140625,
+      "rotation_matrix": [
+        [
+          0.5137687539956317,
+          -0.0022539993769665465,
+          -818.5828006770672
+        ],
+        [
+          0.0011488291769561473,
+          0.2618601144393071,
+          -25.135237801957675
+        ]
+      ],
+      "liquid_level_y": 133,
+      "valid_area_ratio": 0.8051349681985878,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 48,
+      "timestamp_ms": 801.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1600,
+        160,
+        416,
+        1812
+      ],
+      "smoothed_center": [
+        1819.38134765625,
+        1065.50146484375
+      ],
+      "smoothed_angle_deg": -0.21094512939453125,
+      "smoothed_width": 415.15972900390625,
+      "smoothed_height": 1810.574462890625,
+      "rotation_matrix": [
+        [
+          0.513854963725403,
+          -0.0018918617129576795,
+          -804.8823549761388
+        ],
+        [
+          0.0009639970470543694,
+          0.26183450103818423,
+          -24.738922649424072
+        ]
+      ],
+      "liquid_level_y": 133,
+      "valid_area_ratio": 0.8039799829285845,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 49,
+      "timestamp_ms": 818.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1572,
+        160,
+        416,
+        1812
+      ],
+      "smoothed_center": [
+        1791.4644775390625,
+        1065.50048828125
+      ],
+      "smoothed_angle_deg": -0.150238037109375,
+      "smoothed_width": 415.11181640625,
+      "smoothed_height": 1810.7021484375,
+      "rotation_matrix": [
+        [
+          0.5139159896161535,
+          -0.0013475670831552004,
+          -791.2264064515791
+        ],
+        [
+          0.0006865243716527189,
+          0.26181691157625353,
+          -24.19593114956766
+        ]
+      ],
+      "liquid_level_y": 133,
+      "valid_area_ratio": 0.8052745785344684,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 50,
+      "timestamp_ms": 835.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1544,
+        160,
+        416,
+        1812
+      ],
+      "smoothed_center": [
+        1763.4892578125,
+        1065.5001220703125
+      ],
+      "smoothed_angle_deg": -0.07611083984375,
+      "smoothed_width": 415.0782775878906,
+      "smoothed_height": 1810.79150390625,
+      "rotation_matrix": [
+        [
+          0.513958828075612,
+          -0.0006827354718198751,
+          -777.6334175406774
+        ],
+        [
+          0.0003477775241499789,
+          0.26180466098635424,
+          -23.566200167484315
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.804657136661607,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 51,
+      "timestamp_ms": 851.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1516,
+        160,
+        420,
+        1812
+      ],
+      "smoothed_center": [
+        1736.896728515625,
+        1065.5
+      ],
+      "smoothed_angle_deg": -0.02156829833984375,
+      "smoothed_width": 416.2547912597656,
+      "smoothed_height": 1810.8541259765625,
+      "rotation_matrix": [
+        [
+          0.5125065769752445,
+          -0.00019292686772753623,
+          -761.9654333134798
+        ],
+        [
+          9.854985237485708e-05,
+          0.26179581982009653,
+          -23.11461693449848
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8047894412318563,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 52,
+      "timestamp_ms": 868.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1488,
+        160,
+        420,
+        1812
+      ],
+      "smoothed_center": [
+        1709.319091796875,
+        1065.5
+      ],
+      "smoothed_angle_deg": 0.00926971435546875,
+      "smoothed_width": 417.078369140625,
+      "smoothed_height": 1810.89794921875,
+      "rotation_matrix": [
+        [
+          0.5114945926850492,
+          8.275319491627652e-05,
+          -746.395646156604
+        ],
+        [
+          -4.235414761652974e-05,
+          0.2617894995541532,
+          -22.86431502181252
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8047317560813062,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 53,
+      "timestamp_ms": 885.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1460,
+        160,
+        420,
+        1812
+      ],
+      "smoothed_center": [
+        1681.44580078125,
+        1065.5
+      ],
+      "smoothed_angle_deg": 0.0538482666015625,
+      "smoothed_width": 417.6548767089844,
+      "smoothed_height": 1810.9285888671875,
+      "rotation_matrix": [
+        [
+          0.5107883350910782,
+          0.00048005411178490804,
+          -731.3743987830463
+        ],
+        [
+          -0.00024603331143509716,
+          0.26178495806986407,
+          -22.51818114507534
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.8052952280027817,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 54,
+      "timestamp_ms": 901.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1432,
+        160,
+        420,
+        1812
+      ],
+      "smoothed_center": [
+        1653.483642578125,
+        1065.5
+      ],
+      "smoothed_angle_deg": 0.103515625,
+      "smoothed_width": 418.05841064453125,
+      "smoothed_height": 1810.9500732421875,
+      "rotation_matrix": [
+        [
+          0.5102946854516757,
+          0.0009219445345155319,
+          -716.7462471904216
+        ],
+        [
+          -0.00047295820942814333,
+          0.2617815407287456,
+          -22.14620298356597
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.8048464515271804,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 55,
+      "timestamp_ms": 918.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1404,
+        160,
+        424,
+        1812
+      ],
+      "smoothed_center": [
+        1626.89501953125,
+        1065.5
+      ],
+      "smoothed_angle_deg": 0.14056396484375,
+      "smoothed_width": 419.5408630371094,
+      "smoothed_height": 1810.965087890625,
+      "rotation_matrix": [
+        [
+          0.5084908530592068,
+          0.0012474851445791256,
+          -700.5904317407693
+        ],
+        [
+          -0.0006422247792164923,
+          0.2617790097610589,
+          -21.88070260568139
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.8047204597548417,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 56,
+      "timestamp_ms": 935.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1380,
+        160,
+        420,
+        1812
+      ],
+      "smoothed_center": [
+        1600.718505859375,
+        1065.5
+      ],
+      "smoothed_angle_deg": 0.174102783203125,
+      "smoothed_width": 419.37860107421875,
+      "smoothed_height": 1810.9755859375,
+      "rotation_matrix": [
+        [
+          0.5086867758188336,
+          0.0015457343767164055,
+          -687.9113157175375
+        ],
+        [
+          -0.0007954557453555222,
+          0.2617770714726792,
+          -21.650168921956933
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.8044672281215672,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 57,
+      "timestamp_ms": 951.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1352,
+        160,
+        424,
+        1812
+      ],
+      "smoothed_center": [
+        1574.66552734375,
+        1065.5
+      ],
+      "smoothed_angle_deg": 0.2137451171875,
+      "smoothed_width": 420.4649963378906,
+      "smoothed_height": 1810.98291015625,
+      "rotation_matrix": [
+        [
+          0.5073712454257379,
+          0.0018927856524186258,
+          -672.9567728500267
+        ],
+        [
+          -0.000976572332871305,
+          0.26177539973641256,
+          -21.383913631617464
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8046263937427193,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 58,
+      "timestamp_ms": 968.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1324,
+        160,
+        424,
+        1812
+      ],
+      "smoothed_center": [
+        1547.2496337890625,
+        1065.5
+      ],
+      "smoothed_angle_deg": 0.2490692138671875,
+      "smoothed_width": 421.2254943847656,
+      "smoothed_height": 1810.9879150390625,
+      "rotation_matrix": [
+        [
+          0.5064539551646614,
+          0.002201608637205423,
+          -657.9565106624871
+        ],
+        [
+          -0.0011379592307938005,
+          0.26177402446204234,
+          -21.159516061193553
+        ]
+      ],
+      "liquid_level_y": 133,
+      "valid_area_ratio": 0.8042651567185433,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 59,
+      "timestamp_ms": 985.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1296,
+        160,
+        428,
+        1812
+      ],
+      "smoothed_center": [
+        1523.8828125,
+        1065.940185546875
+      ],
+      "smoothed_angle_deg": 0.2971649169921875,
+      "smoothed_width": 422.7852783203125,
+      "smoothed_height": 1811.67138671875,
+      "rotation_matrix": [
+        [
+          0.5045834728927077,
+          0.002617048788257888,
+          -643.7156992836977
+        ],
+        [
+          -0.0013571871421332704,
+          0.2616742204484465,
+          -20.8608729384081
+        ]
+      ],
+      "liquid_level_y": 133,
+      "valid_area_ratio": 0.804455072996973,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 60,
+      "timestamp_ms": 1001.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1268,
+        160,
+        428,
+        1812
+      ],
+      "smoothed_center": [
+        1494.21484375,
+        1065.6319580078125
+      ],
+      "smoothed_angle_deg": 0.35411834716796875,
+      "smoothed_width": 424.0496826171875,
+      "smoothed_height": 1811.4698486328125,
+      "rotation_matrix": [
+        [
+          0.5030760958796787,
+          0.0031093170471491937,
+          -627.0171576122349
+        ],
+        [
+          -0.0016174770486273636,
+          0.26170185492807835,
+          -20.461001865800675
+        ]
+      ],
+      "liquid_level_y": 133,
+      "valid_area_ratio": 0.8041244015935188,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 61,
+      "timestamp_ms": 1018.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1240,
+        156,
+        428,
+        1816
+      ],
+      "smoothed_center": [
+        1465.7144775390625,
+        1064.1396484375
+      ],
+      "smoothed_angle_deg": 0.40631866455078125,
+      "smoothed_width": 424.9347839355469,
+      "smoothed_height": 1812.5289306640625,
+      "rotation_matrix": [
+        [
+          0.5020251979170406,
+          0.0035602208271687456,
+          -611.6141728158029
+        ],
+        [
+          -0.001854819948417488,
+          0.26154735812982466,
+          -19.604277278404776
+        ]
+      ],
+      "liquid_level_y": 133,
+      "valid_area_ratio": 0.8034353067597971,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 62,
+      "timestamp_ms": 1035.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1212,
+        156,
+        432,
+        1816
+      ],
+      "smoothed_center": [
+        1441.8681640625,
+        1064.25927734375
+      ],
+      "smoothed_angle_deg": 0.47434234619140625,
+      "smoothed_width": 425.8934326171875,
+      "smoothed_height": 1813.96044921875,
+      "rotation_matrix": [
+        [
+          0.5008906129981859,
+          0.004146885841778163,
+          -598.6315902890325
+        ],
+        [
+          -0.0021636285112894733,
+          0.26133856890920204,
+          -19.01232942007097
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8033261874455684,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 63,
+      "timestamp_ms": 1051.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1184,
+        156,
+        432,
+        1816
+      ],
+      "smoothed_center": [
+        1412.21044921875,
+        1063.727783203125
+      ],
+      "smoothed_angle_deg": 0.51776123046875,
+      "smoothed_width": 427.4254150390625,
+      "smoothed_height": 1814.2723388671875,
+      "rotation_matrix": [
+        [
+          0.499092041320386,
+          0.004510236981897439,
+          -581.6206602610397
+        ],
+        [
+          -0.002361264896507254,
+          0.2612919281239608,
+          -18.60888051195006
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8033643857650291,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 64,
+      "timestamp_ms": 1068.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1156,
+        156,
+        432,
+        1816
+      ],
+      "smoothed_center": [
+        1383.713134765625,
+        1063.568359375
+      ],
+      "smoothed_angle_deg": 0.5638504028320312,
+      "smoothed_width": 428.497802734375,
+      "smoothed_height": 1814.4906005859375,
+      "rotation_matrix": [
+        [
+          0.4978391996306787,
+          0.004899416637481226,
+          -566.0775040451966
+        ],
+        [
+          -0.0025711400619521383,
+          0.2612585140827454,
+          -18.3085689206906
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.8026018383645588,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 65,
+      "timestamp_ms": 1085.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1128,
+        156,
+        436,
+        1816
+      ],
+      "smoothed_center": [
+        1359.3905029296875,
+        1064.0029296875
+      ],
+      "smoothed_angle_deg": 0.5925827026367188,
+      "smoothed_width": 429.6170959472656,
+      "smoothed_height": 1815.3173828125,
+      "rotation_matrix": [
+        [
+          0.4965396525392204,
+          0.005135654033139178,
+          -552.4556389269446
+        ],
+        [
+          -0.002700923195025556,
+          0.2611382028733254,
+          -18.18020357008674
+        ]
+      ],
+      "liquid_level_y": 130,
+      "valid_area_ratio": 0.8025259088939984,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 66,
+      "timestamp_ms": 1101.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1100,
+        156,
+        436,
+        1816
+      ],
+      "smoothed_center": [
+        1332.958740234375,
+        1064.1728515625
+      ],
+      "smoothed_angle_deg": 0.6273269653320312,
+      "smoothed_width": 430.52203369140625,
+      "smoothed_height": 1815.9771728515625,
+      "rotation_matrix": [
+        [
+          0.4954927499351324,
+          0.005425327786554885,
+          -538.2448782900796
+        ],
+        [
+          -0.0028582385126722514,
+          0.2610416395713843,
+          -17.983511952089415
+        ]
+      ],
+      "liquid_level_y": 130,
+      "valid_area_ratio": 0.8025397037012348,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 67,
+      "timestamp_ms": 1118.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1068,
+        156,
+        440,
+        1816
+      ],
+      "smoothed_center": [
+        1305.14599609375,
+        1064.2703857421875
+      ],
+      "smoothed_angle_deg": 0.6860504150390625,
+      "smoothed_width": 432.16595458984375,
+      "smoothed_height": 1816.548583984375,
+      "rotation_matrix": [
+        [
+          0.4936021409153855,
+          0.0059105948321981775,
+          -522.5133289210477
+        ],
+        [
+          -0.0031247998788854043,
+          0.2609564610566183,
+          -17.649913420121763
+        ]
+      ],
+      "liquid_level_y": 130,
+      "valid_area_ratio": 0.8028694739297796,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 68,
+      "timestamp_ms": 1135.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1040,
+        156,
+        440,
+        1816
+      ],
+      "smoothed_center": [
+        1277.560302734375,
+        1064.336181640625
+      ],
+      "smoothed_angle_deg": 0.7383499145507812,
+      "smoothed_width": 433.349365234375,
+      "smoothed_height": 1816.993896484375,
+      "rotation_matrix": [
+        [
+          0.49224860366165096,
+          0.006343780253913449,
+          -507.6291899671697
+        ],
+        [
+          -0.003362174990165925,
+          0.26088954502393485,
+          -17.378800882452456
+        ]
+      ],
+      "liquid_level_y": 130,
+      "valid_area_ratio": 0.8019666438504817,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 69,
+      "timestamp_ms": 1151.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        1012,
+        156,
+        444,
+        1820
+      ],
+      "smoothed_center": [
+        1249.9686279296875,
+        1065.5955810546875
+      ],
+      "smoothed_angle_deg": 0.7820510864257812,
+      "smoothed_width": 435.21356201171875,
+      "smoothed_height": 1818.3367919921875,
+      "rotation_matrix": [
+        [
+          0.49013514216081633,
+          0.006690449623245517,
+          -491.78286470067735
+        ],
+        [
+          -0.0035585320788338844,
+          0.26069423201141806,
+          -17.34656817778873
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.8024489250455206,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 70,
+      "timestamp_ms": 1168.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        984,
+        152,
+        444,
+        1824
+      ],
+      "smoothed_center": [
+        1222.6915283203125,
+        1064.75244140625
+      ],
+      "smoothed_angle_deg": 0.8284988403320312,
+      "smoothed_width": 436.5963134765625,
+      "smoothed_height": 1820.471435546875,
+      "rotation_matrix": [
+        [
+          0.4885772598920427,
+          0.007065335555077308,
+          -476.90210988157514
+        ],
+        [
+          -0.003765446437651259,
+          0.2603855809022188,
+          -16.642203512962034
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8021560988715745,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 71,
+      "timestamp_ms": 1185.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        960,
+        152,
+        444,
+        1824
+      ],
+      "smoothed_center": [
+        1197.3897705078125,
+        1064.6090087890625
+      ],
+      "smoothed_angle_deg": 0.8732833862304688,
+      "smoothed_width": 436.77166748046875,
+      "smoothed_height": 1822.1708984375,
+      "rotation_matrix": [
+        [
+          0.4883754376020709,
+          0.007444233909721232,
+          -464.7009516358185
+        ],
+        [
+          -0.003965270778756473,
+          0.26013971017985055,
+          -16.199104333468142
+        ]
+      ],
+      "liquid_level_y": 133,
+      "valid_area_ratio": 0.8016852699302589,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 72,
+      "timestamp_ms": 1201.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        932,
+        152,
+        444,
+        1824
+      ],
+      "smoothed_center": [
+        1169.8226318359375,
+        1064.39697265625
+      ],
+      "smoothed_angle_deg": 0.91241455078125,
+      "smoothed_width": 437.7239990234375,
+      "smoothed_height": 1823.15478515625,
+      "rotation_matrix": [
+        [
+          0.48730771980478305,
+          0.007760855105699728,
+          -450.3242299757315
+        ],
+        [
+          -0.00414070106555825,
+          0.2599965554270581,
+          -15.895660679456299
+        ]
+      ],
+      "liquid_level_y": 133,
+      "valid_area_ratio": 0.8021284849302592,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 73,
+      "timestamp_ms": 1218.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        904,
+        152,
+        444,
+        1824
+      ],
+      "smoothed_center": [
+        1142.7957763671875,
+        1064.4375
+      ],
+      "smoothed_angle_deg": 0.9492263793945312,
+      "smoothed_width": 438.58343505859375,
+      "smoothed_height": 1823.989990234375,
+      "rotation_matrix": [
+        [
+          0.48634772813863575,
+          0.008058121180104112,
+          -436.3734959262572
+        ],
+        [
+          -0.004305772249251269,
+          0.2598747902273024,
+          -15.699853682130836
+        ]
+      ],
+      "liquid_level_y": 133,
+      "valid_area_ratio": 0.8015968131256014,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 74,
+      "timestamp_ms": 1235.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        876,
+        152,
+        448,
+        1820
+      ],
+      "smoothed_center": [
+        1116.020751953125,
+        1063.136474609375
+      ],
+      "smoothed_angle_deg": 0.9918670654296875,
+      "smoothed_width": 439.3062744140625,
+      "smoothed_height": 1823.509033203125,
+      "rotation_matrix": [
+        [
+          0.48554136464657577,
+          0.0084062143262577,
+          -422.81119194084636
+        ],
+        [
+          -0.004500361824193115,
+          0.2599400558580395,
+          -15.329257407582983
+        ]
+      ],
+      "liquid_level_y": 133,
+      "valid_area_ratio": 0.8019588341396807,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 75,
+      "timestamp_ms": 1251.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        848,
+        152,
+        448,
+        1824
+      ],
+      "smoothed_center": [
+        1089.1165771484375,
+        1064.092041015625
+      ],
+      "smoothed_angle_deg": 1.0378265380859375,
+      "smoothed_width": 439.955078125,
+      "smoothed_height": 1824.428466796875,
+      "rotation_matrix": [
+        [
+          0.4848184456085244,
+          0.008782714694016373,
+          -409.3694228239958
+        ],
+        [
+          -0.0047064966733140895,
+          0.259805365529226,
+          -15.330898125604248
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8020164678205344,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 76,
+      "timestamp_ms": 1268.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        820,
+        152,
+        452,
+        1824
+      ],
+      "smoothed_center": [
+        1062.074951171875,
+        1064.32275390625
+      ],
+      "smoothed_angle_deg": 1.0794448852539062,
+      "smoothed_width": 441.4100341796875,
+      "smoothed_height": 1825.015869140625,
+      "rotation_matrix": [
+        [
+          0.4832139226710898,
+          0.009104763442914022,
+          -394.8998102276951
+        ],
+        [
+          -0.004893636525445189,
+          0.25971825807591414,
+          -15.226642901276026
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.802470578415825,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 77,
+      "timestamp_ms": 1285.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        792,
+        152,
+        452,
+        1824
+      ],
+      "smoothed_center": [
+        1035.4947509765625,
+        1064.4542236328125
+      ],
+      "smoothed_angle_deg": 1.1379623413085938,
+      "smoothed_width": 442.35858154296875,
+      "smoothed_height": 1825.5452880859375,
+      "rotation_matrix": [
+        [
+          0.48216823896161604,
+          0.009577694216621104,
+          -381.4776975939121
+        ],
+        [
+          -0.005157393861399826,
+          0.2596378062965443,
+          -15.032105254916395
+        ]
+      ],
+      "liquid_level_y": 130,
+      "valid_area_ratio": 0.801275399189904,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 78,
+      "timestamp_ms": 1301.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        768,
+        152,
+        452,
+        1824
+      ],
+      "smoothed_center": [
+        1009.8734130859375,
+        1064.451416015625
+      ],
+      "smoothed_angle_deg": 1.1679306030273438,
+      "smoothed_width": 443.1050720214844,
+      "smoothed_height": 1825.858642578125,
+      "rotation_matrix": [
+        [
+          0.4813508725596452,
+          0.00981332828191659,
+          -368.5492597492153
+        ],
+        [
+          -0.005292286944074877,
+          0.25959051457197674,
+          -14.976950941122338
+        ]
+      ],
+      "liquid_level_y": 129,
+      "valid_area_ratio": 0.8013993003498251,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 79,
+      "timestamp_ms": 1318.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        744,
+        152,
+        452,
+        1824
+      ],
+      "smoothed_center": [
+        985.7283935546875,
+        1064.51953125
+      ],
+      "smoothed_angle_deg": 1.1902313232421875,
+      "smoothed_width": 443.7814636230469,
+      "smoothed_height": 1826.1171875,
+      "rotation_matrix": [
+        [
+          0.48061336923028186,
+          0.009985436816148042,
+          -356.383936891124
+        ],
+        [
+          -0.005392561022088944,
+          0.2595516820470797,
+          -14.98223439445693
+        ]
+      ],
+      "liquid_level_y": 130,
+      "valid_area_ratio": 0.8015716435378699,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 80,
+      "timestamp_ms": 1335.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        720,
+        152,
+        452,
+        1824
+      ],
+      "smoothed_center": [
+        961.8897705078125,
+        1064.5384521484375
+      ],
+      "smoothed_angle_deg": 1.2142868041992188,
+      "smoothed_width": 444.29376220703125,
+      "smoothed_height": 1826.34619140625,
+      "rotation_matrix": [
+        [
+          0.48005496202519693,
+          0.010175473673558548,
+          -344.59214024788054
+        ],
+        [
+          -0.0055008427961999486,
+          0.2595168504536891,
+          -14.974461873571451
+        ]
+      ],
+      "liquid_level_y": 130,
+      "valid_area_ratio": 0.801354401805869,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 81,
+      "timestamp_ms": 1351.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        696,
+        152,
+        452,
+        1824
+      ],
+      "smoothed_center": [
+        937.8527221679688,
+        1064.536376953125
+      ],
+      "smoothed_angle_deg": 1.2433624267578125,
+      "smoothed_width": 444.7081604003906,
+      "smoothed_height": 1826.4971923828125,
+      "rotation_matrix": [
+        [
+          0.47960240551878985,
+          0.010409374659875726,
+          -332.8775795608749
+        ],
+        [
+          -0.005632072234848726,
+          0.2594925708939065,
+          -14.957226988751652
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.8014866270680224,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 82,
+      "timestamp_ms": 1368.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        668,
+        152,
+        456,
+        1824
+      ],
+      "smoothed_center": [
+        913.1171875,
+        1064.5736083984375
+      ],
+      "smoothed_angle_deg": 1.2937545776367188,
+      "smoothed_width": 445.90460205078125,
+      "smoothed_height": 1826.662353515625,
+      "rotation_matrix": [
+        [
+          0.47830623107668396,
+          0.010802123184129932,
+          -320.2492957409604
+        ],
+        [
+          -0.005859766195922721,
+          0.2594640550183751,
+          -14.867932072373815
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8015109196756065,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 83,
+      "timestamp_ms": 1385.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        644,
+        152,
+        456,
+        1824
+      ],
+      "smoothed_center": [
+        889.5152587890625,
+        1064.6553955078125
+      ],
+      "smoothed_angle_deg": 1.3297271728515625,
+      "smoothed_width": 446.802490234375,
+      "smoothed_height": 1826.9102783203125,
+      "rotation_matrix": [
+        [
+          0.47733817094692854,
+          0.011080109654579529,
+          -308.3960851863212
+        ],
+        [
+          -0.006021849682475006,
+          0.2594251142597598,
+          -14.841820448188372
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8014017117056406,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 84,
+      "timestamp_ms": 1401.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        620,
+        152,
+        460,
+        1824
+      ],
+      "smoothed_center": [
+        866.4139404296875,
+        1064.7947998046875
+      ],
+      "smoothed_angle_deg": 1.3513870239257812,
+      "smoothed_width": 447.55126953125,
+      "smoothed_height": 1827.161865234375,
+      "rotation_matrix": [
+        [
+          0.4765353407114531,
+          0.011241720164940596,
+          -296.846987472302
+        ],
+        [
+          -0.00611907854016577,
+          0.25938709861076187,
+          -14.892378787381139
+        ]
+      ],
+      "liquid_level_y": 133,
+      "valid_area_ratio": 0.8018144107380739,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 85,
+      "timestamp_ms": 1418.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        596,
+        152,
+        460,
+        1824
+      ],
+      "smoothed_center": [
+        841.5935668945312,
+        1064.451171875
+      ],
+      "smoothed_angle_deg": 1.3753509521484375,
+      "smoothed_width": 448.9208679199219,
+      "smoothed_height": 1826.92919921875,
+      "rotation_matrix": [
+        [
+          0.4750767651545475,
+          0.011406124745876576,
+          -283.96281218743195
+        ],
+        [
+          -0.006228359615944575,
+          0.2594175501746864,
+          -14.895567903301865
+        ]
+      ],
+      "liquid_level_y": 133,
+      "valid_area_ratio": 0.801762114537445,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 86,
+      "timestamp_ms": 1435.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        572,
+        152,
+        460,
+        1824
+      ],
+      "smoothed_center": [
+        818.1652221679688,
+        1064.5478515625
+      ],
+      "smoothed_angle_deg": 1.423431396484375,
+      "smoothed_width": 449.97796630859375,
+      "smoothed_height": 1826.977294921875,
+      "rotation_matrix": [
+        [
+          0.47395098812135983,
+          0.011777055007600878,
+          -272.3074540991156
+        ],
+        [
+          -0.006445881068940762,
+          0.25940540313053917,
+          -14.875668869481455
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8010991975183761,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 87,
+      "timestamp_ms": 1451.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        548,
+        152,
+        460,
+        1824
+      ],
+      "smoothed_center": [
+        794.5859375,
+        1064.57666015625
+      ],
+      "smoothed_angle_deg": 1.4863815307617188,
+      "smoothed_width": 450.72900390625,
+      "smoothed_height": 1827.062744140625,
+      "rotation_matrix": [
+        [
+          0.4731480530418415,
+          0.012277280189452476,
+          -261.02689524244124
+        ],
+        [
+          -0.006730567699095128,
+          0.25938603286329226,
+          -14.78830211169028
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8007376328077418,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 88,
+      "timestamp_ms": 1468.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        524,
+        152,
+        460,
+        1824
+      ],
+      "smoothed_center": [
+        771.050048828125,
+        1064.51611328125
+      ],
+      "smoothed_angle_deg": 1.52740478515625,
+      "smoothed_width": 451.3592529296875,
+      "smoothed_height": 1827.07763671875,
+      "rotation_matrix": [
+        [
+          0.47247848028575923,
+          0.012598430458566841,
+          -249.71578751977063
+        ],
+        [
+          -0.006916227611649086,
+          0.2593790331271231,
+          -14.780402573465285
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.8005560704355885,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 89,
+      "timestamp_ms": 1485.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        500,
+        152,
+        460,
+        1824
+      ],
+      "smoothed_center": [
+        746.8526611328125,
+        1064.4921875
+      ],
+      "smoothed_angle_deg": 1.5388336181640625,
+      "smoothed_width": 451.73876953125,
+      "smoothed_height": 1827.06884765625,
+      "rotation_matrix": [
+        [
+          0.4720790194555073,
+          0.012682012429362939,
+          -238.0733750981491
+        ],
+        [
+          -0.006967999527244592,
+          0.25937889611052095,
+          -14.902739522328874
+        ]
+      ],
+      "liquid_level_y": 130,
+      "valid_area_ratio": 0.800111021396851,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 90,
+      "timestamp_ms": 1501.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        476,
+        152,
+        464,
+        1824
+      ],
+      "smoothed_center": [
+        724.0962524414062,
+        1064.560302734375
+      ],
+      "smoothed_angle_deg": 1.5810165405273438,
+      "smoothed_width": 452.17486572265625,
+      "smoothed_height": 1827.2347412109375,
+      "rotation_matrix": [
+        [
+          0.4716142711708697,
+          0.013017001858614588,
+          -227.35150979201254
+        ],
+        [
+          -0.007158310417594789,
+          0.25935014737472867,
+          -14.910565656253253
+        ]
+      ],
+      "liquid_level_y": 130,
+      "valid_area_ratio": 0.8006234184109534,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 91,
+      "timestamp_ms": 1518.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        452,
+        152,
+        464,
+        1820
+      ],
+      "smoothed_center": [
+        700.61865234375,
+        1063.30859375
+      ],
+      "smoothed_angle_deg": 1.61700439453125,
+      "smoothed_width": 452.461669921875,
+      "smoothed_height": 1826.264404296875,
+      "rotation_matrix": [
+        [
+          0.47130706276202594,
+          0.013304784359837292,
+          -216.3536107002274
+        ],
+        [
+          -0.0073250984483695675,
+          0.25948339640628004,
+          -14.778824731053472
+        ]
+      ],
+      "liquid_level_y": 130,
+      "valid_area_ratio": 0.7998284964858594,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 92,
+      "timestamp_ms": 1535.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        428,
+        152,
+        464,
+        1820
+      ],
+      "smoothed_center": [
+        676.8045043945312,
+        1062.93359375
+      ],
+      "smoothed_angle_deg": 1.663909912109375,
+      "smoothed_width": 452.7374267578125,
+      "smoothed_height": 1825.5850830078125,
+      "rotation_matrix": [
+        [
+          0.47100895214713406,
+          0.01368227929247634,
+          -205.32433472237165
+        ],
+        [
+          -0.007540328336030695,
+          0.25957386722489334,
+          -14.806455350501919
+        ]
+      ],
+      "liquid_level_y": 130,
+      "valid_area_ratio": 0.8002218823015246,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 93,
+      "timestamp_ms": 1551.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        404,
+        152,
+        464,
+        1824
+      ],
+      "smoothed_center": [
+        652.7467041015625,
+        1064.072998046875
+      ],
+      "smoothed_angle_deg": 1.6988067626953125,
+      "smoothed_width": 452.9554443359375,
+      "smoothed_height": 1826.234375,
+      "rotation_matrix": [
+        [
+          0.4707738283064536,
+          0.013962428111805432,
+          -194.15310754525524
+        ],
+        [
+          -0.007695687203214919,
+          0.25947694033555924,
+          -15.079071369193526
+        ]
+      ],
+      "liquid_level_y": 130,
+      "valid_area_ratio": 0.8001075503722251,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 94,
+      "timestamp_ms": 1568.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        380,
+        148,
+        464,
+        1824
+      ],
+      "smoothed_center": [
+        628.6935424804688,
+        1061.934814453125
+      ],
+      "smoothed_angle_deg": 1.7152938842773438,
+      "smoothed_width": 453.1830139160156,
+      "smoothed_height": 1826.6138916015625,
+      "rotation_matrix": [
+        [
+          0.4705333901385822,
+          0.014090815471790573,
+          -182.78483141509884
+        ],
+        [
+          -0.007768738104728879,
+          0.2594208039154991,
+          -14.603827791621077
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.8005218415958253,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 95,
+      "timestamp_ms": 1585.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        352,
+        148,
+        468,
+        1828
+      ],
+      "smoothed_center": [
+        603.511474609375,
+        1062.6690673828125
+      ],
+      "smoothed_angle_deg": 1.7688522338867188,
+      "smoothed_width": 454.317138671875,
+      "smoothed_height": 1828.12939453125,
+      "rotation_matrix": [
+        [
+          0.46934544045048743,
+          0.014494376260926083,
+          -170.65808417095417
+        ],
+        [
+          -0.00800459210065435,
+          0.2591983771827425,
+          -14.61123456561099
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.8005080240890893,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 96,
+      "timestamp_ms": 1601.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        328,
+        148,
+        468,
+        1824
+      ],
+      "smoothed_center": [
+        579.1282348632812,
+        1061.4595947265625
+      ],
+      "smoothed_angle_deg": 1.8024139404296875,
+      "smoothed_width": 455.1610107421875,
+      "smoothed_height": 1828.015380859375,
+      "rotation_matrix": [
+        [
+          0.46846671544822754,
+          0.014741916219669386,
+          -158.95025042575426
+        ],
+        [
+          -0.008156928069010166,
+          0.2592098098846979,
+          -14.416832394848115
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8008145882273411,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 97,
+      "timestamp_ms": 1618.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        304,
+        148,
+        468,
+        1824
+      ],
+      "smoothed_center": [
+        554.8955078125,
+        1061.1527099609375
+      ],
+      "smoothed_angle_deg": 1.82647705078125,
+      "smoothed_width": 455.8516845703125,
+      "smoothed_height": 1827.935546875,
+      "rotation_matrix": [
+        [
+          0.4677507050397903,
+          0.014916027810409009,
+          -147.3809483355776
+        ],
+        [
+          -0.008266151416427553,
+          0.2592176819556109,
+          -14.482695389115346
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8008689477955099,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 98,
+      "timestamp_ms": 1635.0,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        276,
+        148,
+        468,
+        1824
+      ],
+      "smoothed_center": [
+        529.714111328125,
+        1061.180908203125
+      ],
+      "smoothed_angle_deg": 1.8759765625,
+      "smoothed_width": 456.16265869140625,
+      "smoothed_height": 1828.1282958984375,
+      "rotation_matrix": [
+        [
+          0.46741877909451474,
+          0.015309681806907345,
+          -135.84466523028286
+        ],
+        [
+          -0.008489198940585961,
+          0.25918311395008037,
+          -14.543323779760152
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.7994637887735017,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 99,
+      "timestamp_ms": 1651.667,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        252,
+        148,
+        468,
+        1824
+      ],
+      "smoothed_center": [
+        504.8695068359375,
+        1061.182861328125
+      ],
+      "smoothed_angle_deg": 1.8988571166992188,
+      "smoothed_width": 456.51068115234375,
+      "smoothed_height": 1828.255859375,
+      "rotation_matrix": [
+        [
+          0.46705629444355845,
+          0.015484526379184637,
+          -124.23439504971377
+        ],
+        [
+          -0.008592101165022736,
+          0.259161619370822,
+          -14.679978912489783
+        ]
+      ],
+      "liquid_level_y": 132,
+      "valid_area_ratio": 0.8001454471654715,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    },
+    {
+      "frame_idx": 100,
+      "timestamp_ms": 1668.333,
+      "label": 0,
+      "status": "negative",
+      "selected": true,
+      "quality_gate_override": false,
+      "quality_ok": true,
+      "quality_reasons": [],
+      "bottle_bbox_xywh": [
+        224,
+        148,
+        472,
+        1824
+      ],
+      "smoothed_center": [
+        478.48089599609375,
+        1061.0126953125
+      ],
+      "smoothed_angle_deg": 1.927978515625,
+      "smoothed_width": 457.83258056640625,
+      "smoothed_height": 1828.1826171875,
+      "rotation_matrix": [
+        [
+          0.46569985575085565,
+          0.015676518549426154,
+          -111.46146944416407
+        ],
+        [
+          -0.008724172148163721,
+          0.2591676014119984,
+          -14.80576560554258
+        ]
+      ],
+      "liquid_level_y": 131,
+      "valid_area_ratio": 0.800279894786538,
+      "reviewed_at_utc": "2026-10-21T14:20:11+00:00"
+    }
+  ]
+}

@@ -32,13 +32,14 @@ from phase3_frame_benchmark import (
     norm,
     reconstruct_roi,
 )
-from src.phase1.adapter import read_image, read_mask
 from src.phase2.manifest import (
     enforce_train_normal_only,
     enforce_val_calibration_only,
     load_manifest_jsonl,
     validate_group_disjointness,
 )
+from src.phase2.dataset import SampleLoader
+from src.phase1.roi import ROIReader
 from src.phase2.provenance import (
     compute_dict_hash,
     compute_sha256_bytes,
@@ -241,6 +242,35 @@ def load_phase2_dataset_bundle(
     }
 
 
+def _load_roi_pairs(
+    records: List[Dict[str, Any]], dataset_dir: Path,
+    expected_hw: Tuple[int, int], context: str,
+) -> Tuple[List[np.ndarray], List[np.ndarray]]:
+    """Load legacy PNGs or reconstruct metadata ROIs at the model's [H, W] size."""
+    images_bgr: List[np.ndarray] = []
+    masks: List[np.ndarray] = []
+    loader = SampleLoader(dataset_dir, expected_hw)
+    try:
+        for record in records:
+            paths = ([record['roi_metadata_path']] if record.get('roi_metadata_path') else
+                     [record['roi_path'], record['valid_mask_path']])
+            for relative_path in paths:
+                asset = (dataset_dir / relative_path).resolve()
+                if not asset.is_relative_to(dataset_dir):
+                    raise ValueError(f"{context} asset outside Phase 2 dataset directory: {asset}")
+            image, mask = loader.pair(record)
+            if image.shape[:2] != expected_hw or mask.shape[:2] != expected_hw:
+                raise ValueError(
+                    f"{context} ROI/mask shape mismatch for {record['sample_id']}: "
+                    f"expected {expected_hw}, got {image.shape[:2]} and {mask.shape[:2]}"
+                )
+            images_bgr.append(image)
+            masks.append(mask)
+    finally:
+        loader.close()
+    return images_bgr, masks
+
+
 def load_train_normal_samples(
     run_dir: Path,
     expected_img_size: Tuple[int, int] = (512, 256),
@@ -266,27 +296,8 @@ def load_train_normal_samples(
 
     enforce_train_normal_only(train_records, context="load_train_normal_samples")
 
-    images_bgr: List[np.ndarray] = []
-    masks: List[np.ndarray] = []
     expected_hw = (int(expected_img_size[0]), int(expected_img_size[1]))
-
-    for r in train_records:
-        roi_p = (dataset_dir / r["roi_path"]).resolve()
-        msk_p = (dataset_dir / r["valid_mask_path"]).resolve()
-        if not roi_p.is_relative_to(dataset_dir) or not msk_p.is_relative_to(dataset_dir):
-            raise ValueError(f"Train asset outside Phase 2 dataset directory: {roi_p}")
-        img = read_image(roi_p)
-        msk = read_mask(msk_p)
-        if img.shape[:2] != expected_hw:
-            raise ValueError(
-                f"Train ROI shape mismatch for {r['sample_id']}: expected {expected_hw}, got {img.shape[:2]}"
-            )
-        if msk.shape[:2] != expected_hw:
-            raise ValueError(
-                f"Train mask shape mismatch for {r['sample_id']}: expected {expected_hw}, got {msk.shape[:2]}"
-            )
-        images_bgr.append(img)
-        masks.append(msk)
+    images_bgr, masks = _load_roi_pairs(train_records, dataset_dir, expected_hw, 'Train')
 
     video_ids = sorted({str(r["video_id"]) for r in train_records})
     group_ids = sorted({str(r.get("group_id", r["video_id"])) for r in train_records})
@@ -398,23 +409,8 @@ def load_val_calibration_samples(
         key=lambda r: (str(r["video_id"]), int(r.get("bottle_id", 0)), int(r["frame_idx"]), str(r["sample_id"])),
     )
 
-    images_bgr: List[np.ndarray] = []
-    masks: List[np.ndarray] = []
     expected_hw = (int(expected_img_size[0]), int(expected_img_size[1]))
-
-    for r in val_records:
-        roi_p = (dataset_dir / r["roi_path"]).resolve()
-        msk_p = (dataset_dir / r["valid_mask_path"]).resolve()
-        if not roi_p.is_relative_to(dataset_dir) or not msk_p.is_relative_to(dataset_dir):
-            raise ValueError(f"Calibration asset outside Phase 2 dataset directory: {roi_p}")
-        img = read_image(roi_p)
-        msk = read_mask(msk_p)
-        if img.shape[:2] != expected_hw or msk.shape[:2] != expected_hw:
-            raise ValueError(
-                f"Calibration ROI/mask shape mismatch for {r['sample_id']}: expected {expected_hw}"
-            )
-        images_bgr.append(img)
-        masks.append(msk)
+    images_bgr, masks = _load_roi_pairs(val_records, dataset_dir, expected_hw, 'Calibration')
 
     video_ids = sorted({str(r["video_id"]) for r in val_records})
     group_ids = sorted({str(r.get("group_id", r["video_id"])) for r in val_records})
@@ -456,6 +452,16 @@ def build_test_evaluation_plan(
 
     manifest_file = run_dir / "dataset" / "manifest.jsonl"
     split_records = manifest_splits(manifest_file)
+    metadata_mode = (cfg2.get('dataset') or {}).get('backend') == 'metadata'
+    metadata_by_video: Dict[str, Dict[int, Dict[str, Any]]] = {}
+    if metadata_mode:
+        for record in load_manifest_jsonl(manifest_file):
+            video_key = normalize_relpath(record['video_relpath'])
+            frames = metadata_by_video.setdefault(video_key, {})
+            frame_idx = int(record['frame_idx'])
+            if frame_idx in frames:
+                raise ValueError(f"Ambiguous ROI metadata for {video_key} frame {frame_idx}")
+            frames[frame_idx] = record
 
     per_video: List[Dict[str, Any]] = []
     plan: List[Tuple[str, Dict[str, Any], Dict[str, Any]]] = []
@@ -464,7 +470,10 @@ def build_test_evaluation_plan(
 
     for key, doc in sorted(docs.items()):
         split, old_vid, how = determine_split(key, split_records)
-        cfg_mismatch = inspect_phase1_consistency(doc["cfg"], cfg2)
+        cfg_mismatch = [] if metadata_mode else inspect_phase1_consistency(doc["cfg"], cfg2)
+        if metadata_mode:
+            doc['metadata_records'] = metadata_by_video.get(key, {})
+            doc['metadata_dataset_dir'] = run_dir / 'dataset'
         if cfg_mismatch:
             preprocessing_warnings.append({"video": doc["rel"], "differences": cfg_mismatch})
 
@@ -540,7 +549,8 @@ def iter_video_reconstructed_rois(
     without re-decoding HEVC/MOV video streams repeatedly.
     """
     cfg1 = doc["cfg"]
-    if (cfg1.canonical_bottle_height, cfg1.canonical_bottle_width) != tuple(expected_img_size):
+    metadata_mode = 'metadata_records' in doc
+    if not metadata_mode and (cfg1.canonical_bottle_height, cfg1.canonical_bottle_width) != tuple(expected_img_size):
         raise ValueError(
             f"{doc['rel']}: canonical input size {(cfg1.canonical_bottle_height, cfg1.canonical_bottle_width)} "
             f"does not match expected {expected_img_size}"
@@ -553,7 +563,13 @@ def iter_video_reconstructed_rois(
 
     vid_cache_dir: Optional[Path] = None
     if cache_root is not None:
-        vid_cache_dir = _video_cache_dir(Path(cache_root), doc, preprocessing_hash)
+        metadata_records = doc.get('metadata_records', {})
+        metadata_identity = (next(iter(metadata_records.values()))['roi_metadata_sha256']
+                             if metadata_records else 'missing')
+        cache_identity = (f"{preprocessing_hash}|metadata:{metadata_identity}"
+                          if metadata_mode else preprocessing_hash)
+        size_root = Path(cache_root) / f"{expected_img_size[0]}x{expected_img_size[1]}"
+        vid_cache_dir = _video_cache_dir(size_root, doc, cache_identity)
         # Check if all selected frames are already cached
         all_cached = vid_cache_dir.is_dir() and all(
             (vid_cache_dir / f"frame_{idx:06d}.npz").is_file() for idx in sorted_indices
@@ -572,11 +588,14 @@ def iter_video_reconstructed_rois(
             return
         vid_cache_dir.mkdir(parents=True, exist_ok=True)
 
-    if cfg1.segmentation_mode == "temporal_median":
+    if metadata_mode:
+        segmenter = None
+        roi_reader = ROIReader()
+    elif cfg1.segmentation_mode == "temporal_median":
         bg = build_temporal_median_background(doc["source"], cfg1)
+        segmenter = BottleSegmenter(bg, cfg1)
     else:
-        bg = None
-    segmenter = BottleSegmenter(bg, cfg1)
+        segmenter = BottleSegmenter(None, cfg1)
 
     needed = set(sorted_indices)
     last_idx = max(needed)
@@ -593,7 +612,17 @@ def iter_video_reconstructed_rois(
             if idx in needed:
                 ann = selected[idx]
                 try:
-                    roi, mask, _ = reconstruct_roi(frame, ann, cfg1, segmenter)
+                    if metadata_mode:
+                        record = doc['metadata_records'].get(idx)
+                        if record is None:
+                            raise ValueError('Missing accepted Phase 1 ROI metadata for selected frame')
+                        loaded = roi_reader.get_roi(
+                            record, doc['metadata_dataset_dir'],
+                            tuple(expected_img_size[::-1]), frame=frame,
+                        )
+                        roi, mask = loaded['image'], loaded['mask']
+                    else:
+                        roi, mask, _ = reconstruct_roi(frame, ann, cfg1, segmenter)
                     if vid_cache_dir is not None:
                         tmp_npz = vid_cache_dir / f"frame_{idx:06d}_tmp.npz"
                         final_npz = vid_cache_dir / f"frame_{idx:06d}.npz"
@@ -606,6 +635,8 @@ def iter_video_reconstructed_rois(
             idx += 1
     finally:
         capture.release()
+        if metadata_mode:
+            roi_reader.close()
 
     for remaining in sorted(needed):
         yield remaining, selected[remaining], None, None, "video_ended_or_not_decoded"

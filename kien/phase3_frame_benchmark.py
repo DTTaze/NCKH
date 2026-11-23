@@ -46,6 +46,10 @@ EXPLORATORY_SPLITS = {'unlabeled_review', 'unverified'}
 TRAIN_SPLITS = {'train_normal', 'val_calibration'}
 
 
+from src.phase1.roi import ROIReader, file_hash
+from src.phase2.dataset import SampleLoader
+
+
 def norm(s: str) -> str:
     s = unicodedata.normalize('NFC', str(s)).replace('\\', '/').strip().casefold()
     while s.startswith('./'):
@@ -167,7 +171,7 @@ def determine_split(key: str, split_records: dict[str, dict]) -> tuple[str, str,
 def validate_artifact_provenance(artifact_meta: dict, run_meta: dict, model: str) -> None:
     for name in ('run_id', 'full_config_hash', 'preprocessing_hash', 'manifest_hash', 'splits_hash', 'train_samples_hash'):
         a, b = artifact_meta.get(name), run_meta.get(name)
-        if a is not None and b is not None and a != b:
+        if b is not None and a != b:
             raise ValueError(f'{model}: provenance mismatch {name}: artifact={a}, run_meta={b}')
 
 
@@ -278,19 +282,15 @@ def calibrate_cv_ablations(run_dir: Path, cv: CVReferenceModel,
     dataset = (run_dir/'dataset').resolve()
     records = [json.loads(line) for line in (dataset/'manifest.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
     values = {name: [] for name in ABLATION_MODELS}
+    loader = SampleLoader(dataset, cv.median_intensity.shape if hasattr(cv, 'median_intensity') else None)
     for record in records:
         if record.get('split') != 'val_calibration':
             continue
         if record.get('label') != 'normal' or record.get('label_status') != 'confirmed':
             raise ValueError(f'Validation record is not confirmed normal: {record.get("sample_id")}')
-        paths = []
-        for field in ('roi_path', 'valid_mask_path'):
-            path = (dataset/record[field]).resolve()
-            if not path.is_relative_to(dataset):
-                raise ValueError(f'Asset outside Phase 2 dataset: {path}')
-            paths.append(path)
         cv.reset_temporal_state()
-        predicted = cv.predict(read_image(paths[0]), read_mask(paths[1]))
+        image, mask = loader.pair(record)
+        predicted = cv.predict(image, mask)
         for name, cue in (('CV_Gradient', 'gradient_residual'), ('CV_DoG', 'dog_residual')):
             pooled = pool_anomaly_map(predicted[cue], predicted['inspectable_mask'],
                                       primary=primary, top_k=top_k, top_pct=top_pct)
@@ -307,10 +307,10 @@ def run_benchmark(project_dir: str | Path, run_id: str | None = None,
                   data_dir: str | Path | None = None, annotations_dir: str | Path | None = None,
                   output_dir: str | Path | None = None, max_frames: int | None = None,
                   include_unverified: bool = True, include_train_val: bool = False,
-                  verbose: bool = True, padim_device: str | None = None) -> dict[str, Any]:
+                  verbose: bool = True, padim_device: str | None = None, config_path: str | Path | None = None) -> dict[str, Any]:
     """Run inference on selected annotations; return output paths, counts & headline metrics."""
     project = Path(project_dir).resolve()
-    config_file = project/'configs'/'phase2_baselines.yaml'
+    config_file = Path(config_path).resolve() if config_path else project/'configs'/'phase2_baselines.yaml'
     if not config_file.is_file():
         raise FileNotFoundError(f'No Phase2 YAML config: {config_file}')
     cfg2 = yaml.safe_load(config_file.read_text(encoding='utf-8')) or {}
@@ -340,8 +340,22 @@ def run_benchmark(project_dir: str | Path, run_id: str | None = None,
     padim.load(models_dir/'padim_stats.pt')
     validate_artifact_provenance(cv.metadata,run_meta,'CV_Reference')
     validate_artifact_provenance(padim.metadata,run_meta,'PaDiM')
-    if cv.median_intensity.shape != (padim.img_size[0],padim.img_size[1]):
-        raise ValueError('Kích thước model CV và PaDiM khác nhau')
+    metadata_mode = cfg2.get('dataset', {}).get('backend') == 'metadata'
+    roi_reader = ROIReader()
+    geometry_records = {}
+    if metadata_mode:
+        for line in manifest_file.read_text(encoding='utf-8').splitlines():
+            record = json.loads(line)
+            if not record.get('roi_metadata_path'):
+                raise ValueError('Metadata checkpoint requires metadata manifest')
+            identity = (norm(record['video_relpath']), record['frame_idx'])
+            if identity in geometry_records:
+                raise ValueError('Ambiguous per-frame ROI geometry')
+            geometry_records[identity] = record
+        if tuple(cfg2['padim']['img_size']) != tuple(padim.img_size) or tuple(cfg2['cv']['img_size']) != cv.median_intensity.shape:
+            raise ValueError('Model input resolution mismatch; retrain/recalibrate')
+    elif cv.median_intensity.shape != tuple(padim.img_size):
+        raise ValueError('Legacy benchmark requires matching CV and PaDiM sizes')
     cvcfg=cfg2.get('cv',{}).get('cues',{})
     cue_weights={k: float(cvcfg.get(k,{}).get('weight', 1 if k=='intensity' else 0))
                  for k in ('intensity','gradient','dog','temporal')}
@@ -361,7 +375,7 @@ def run_benchmark(project_dir: str | Path, run_id: str | None = None,
     plan=[]
     for key, doc in sorted(docs.items()):
         split, old_vid, how=determine_split(key,manifest)
-        cfg_mismatch = inspect_phase1_consistency(doc['cfg'], cfg2)
+        cfg_mismatch = [] if metadata_mode else inspect_phase1_consistency(doc['cfg'], cfg2)
         if cfg_mismatch:
             preprocessing_warnings.append({'video': doc['rel'], 'differences': cfg_mismatch})
             # Do not claim the preprocessed samples are equivalent to fitted model input.
@@ -386,12 +400,18 @@ def run_benchmark(project_dir: str | Path, run_id: str | None = None,
             break
         cv.reset_temporal_state()
         cfg1=doc['cfg']
-        if (cfg1.canonical_bottle_height,cfg1.canonical_bottle_width) != tuple(padim.img_size):
-            raise ValueError(f'{doc["rel"]}: canonical input size does not match fitted PaDiM checkpoint')
-        if cfg1.segmentation_mode == 'temporal_median':
-            bg=build_temporal_median_background(doc['source'],cfg1)
-        else: bg=None
-        segmenter=BottleSegmenter(bg,cfg1)
+        segmenter = None
+        if metadata_mode:
+            video_records = [r for (video_key, _), r in geometry_records.items() if video_key == key]
+            if video_records and file_hash(doc['source']) != video_records[0]['source_sha256']:
+                raise ValueError('Annotated video content differs from ROI metadata source')
+        else:
+            if (cfg1.canonical_bottle_height,cfg1.canonical_bottle_width) != tuple(padim.img_size):
+                raise ValueError(f'{doc["rel"]}: canonical input size does not match fitted PaDiM checkpoint')
+            if cfg1.segmentation_mode == 'temporal_median':
+                bg=build_temporal_median_background(doc['source'],cfg1)
+            else: bg=None
+            segmenter=BottleSegmenter(bg,cfg1)
         selected=doc['selected']
         needed=set(selected)
         if not needed: continue
@@ -409,7 +429,17 @@ def run_benchmark(project_dir: str | Path, run_id: str | None = None,
                     processed+=1
                     ann=selected[idx]
                     try:
-                        roi,mask,_=reconstruct_roi(frame,ann,cfg1,segmenter)
+                        if metadata_mode:
+                            record = geometry_records.get((key, idx))
+                            if record is None:
+                                raise ValueError('Missing accepted Phase 1 ROI metadata for selected frame; export geometry first')
+                            sample = roi_reader.get_roi(record, run_dir/'dataset', tuple(cv.median_intensity.shape[::-1]), frame=frame)
+                            roi, mask = sample['image'], sample['mask']
+                            padim_sample = roi_reader.get_roi(record, run_dir/'dataset', tuple(padim.img_size[::-1]), frame=frame)
+                            padim_roi, padim_mask = padim_sample['image'], padim_sample['mask']
+                        else:
+                            roi,mask,_=reconstruct_roi(frame,ann,cfg1,segmenter)
+                            padim_roi, padim_mask = roi, mask
                         t0=time.perf_counter()
                         cv_res=cv.predict(roi,mask, video_id=key,
                                           bottle_id=int(ann.get('bottle_id') or 0),
@@ -417,7 +447,7 @@ def run_benchmark(project_dir: str | Path, run_id: str | None = None,
                                           cue_weights=cue_weights)
                         cv_ms=(time.perf_counter()-t0)*1000
                         t0=time.perf_counter()
-                        padim_res=padim.predict(roi,mask)
+                        padim_res=padim.predict(padim_roi,padim_mask)
                         padim_ms=(time.perf_counter()-t0)*1000
                         completed_frame_rows=[]
                         variants = (
@@ -501,7 +531,7 @@ def run_benchmark(project_dir: str | Path, run_id: str | None = None,
         'failed_frames':len(failures),'split_counts':dict(Counter(v['split'] for v in per_video)),
         'preprocessing_mismatch_videos':preprocessing_warnings,
         'notes':['PaDiM and CV Reference reuse locked Phase2 thresholds; CV Gradient and CV DoG are calibrated on confirmed normal validation frames only.',
-                 'Source MOV decoded sequentially; precomputed pose/liquid level from annotation reused.',
+                 'Source video decoded sequentially; ROI JSONL geometry reused for metadata runs; annotation geometry is legacy-only.',
                  'Unverified/exploratory or preprocessing-mismatched videos are not counted as matched test.',
                  'Frame-level metrics are correlated within videos, not independent images.',
                  'CV temporal feature must be disabled to guarantee sparse frame parity.'],
@@ -519,6 +549,7 @@ def main():
     ap=argparse.ArgumentParser(description='Run Phase3 frame-level inference directly on annotated MOV sources')
     ap.add_argument('--project',type=Path,default=Path(__file__).resolve().parent)
     ap.add_argument('--run-id',default=None)
+    ap.add_argument('--config',type=Path,default=None,help='Explicit config, including frozen legacy experiments')
     ap.add_argument('--data-dir',type=Path,default=None)
     ap.add_argument('--annotations-dir',type=Path,default=None)
     ap.add_argument('--output-dir',type=Path,default=None)
@@ -530,6 +561,6 @@ def main():
     args=ap.parse_args()
     run_benchmark(args.project,args.run_id,args.data_dir,args.annotations_dir,args.output_dir,
                   args.max_frames,include_unverified=not args.no_unverified,
-                  include_train_val=args.include_train_val,padim_device=args.padim_device)
+                  include_train_val=args.include_train_val,padim_device=args.padim_device,config_path=args.config)
 
 if __name__=='__main__':main()

@@ -45,6 +45,8 @@ experiments/checkpoints/*.onnx
 /kien/output/
 /kien/cache/
 /kien/annotations/_cache
+/kien/annotations_roi14_v2/_cache
+
 dataset/
 canonical_liquid_roi/
 /conveyor-belt.zip

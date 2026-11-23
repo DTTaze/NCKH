@@ -290,6 +290,8 @@ class MaskAwarePaDiM:
         if self.mean is None or self.inv_cov is None:
             raise RuntimeError("PaDiM model is not fitted or loaded.")
 
+        if self.metadata.get('roi_schema_version') == 'source-roi-v1' and image_bgr.shape[:2] != tuple(self.img_size):
+            raise ValueError('Metadata ROI input resolution differs from PaDiM checkpoint; reconstruct at fitted size')
         orig_h, orig_w = image_bgr.shape[:2]
         rgb = self._apply_fill_rule(image_bgr, valid_mask)
         tensor = self.transform(rgb).unsqueeze(0).to(self.device)

@@ -190,6 +190,8 @@ class CVReferenceModel:
         if self.median_intensity is None:
             raise RuntimeError("CVReferenceModel has not been fitted or loaded.")
 
+        if image_bgr.shape[:2] != self.median_intensity.shape or valid_mask.shape != self.median_intensity.shape:
+            raise ValueError('CV input image/mask resolution differs from fitted reference; reconstruct at fitted size')
         gray = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2GRAY) if image_bgr.ndim == 3 else image_bgr.copy()
         gray_f = gray.astype(np.float32)
 

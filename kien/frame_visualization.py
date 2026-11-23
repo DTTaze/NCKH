@@ -25,8 +25,11 @@ from src.benchmark.data import (
     get_model_artifact_dir,
     get_phase2_run_dir,
     load_benchmark_config,
+    load_phase2_config,
     load_phase2_dataset_bundle,
 )
+from src.phase1.roi import ROIReader
+from src.phase2.manifest import load_manifest_jsonl
 
 CASES = {
     "TP": (1, 1),
@@ -102,8 +105,21 @@ def _load_or_reconstruct_roi(
     idx: int,
     backgrounds: Dict[Path, Any],
 ) -> Tuple[np.ndarray, np.ndarray]:
+    cfg_bench = load_benchmark_config(project)
+    cfg2 = load_phase2_config(project, cfg_bench)
+    if (cfg2.get('dataset') or {}).get('backend') == 'metadata':
+        run_dir = get_phase2_run_dir(project, cfg_bench)
+        manifest = run_dir / 'dataset' / 'manifest.jsonl'
+        matches = [record for record in load_manifest_jsonl(manifest)
+                   if norm(record['video_relpath']) == norm(doc['rel'])
+                   and int(record['frame_idx']) == int(idx)]
+        if len(matches) != 1:
+            raise ValueError(f"Expected one ROI metadata record for {doc['rel']} frame {idx}; found {len(matches)}")
+        height, width = cfg_bench.get('protocol', {}).get('input_size', [512, 256])
+        with ROIReader() as reader:
+            loaded = reader.get_roi(matches[0], run_dir / 'dataset', (width, height), frame=frame)
+        return loaded['image'], loaded['mask']
     try:
-        cfg_bench = load_benchmark_config(project)
         run_dir = get_phase2_run_dir(project, cfg_bench)
         prep_hash = str(load_phase2_dataset_bundle(run_dir)["provenance_hashes"].get("preprocessing_hash", ""))
         cache_root = project / cfg_bench.get("paths", {}).get("roi_cache_dir", "cache/benchmark_test_rois")

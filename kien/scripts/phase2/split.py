@@ -30,6 +30,7 @@ from src.phase1.adapter import (
 )
 from src.phase2.manifest import (
     generate_splits,
+    metadata_records,
     sample_train_records,
     save_manifest_jsonl,
     save_rejections_jsonl,
@@ -64,7 +65,10 @@ def run_split(
     reports_dir = run_dir / "reports"
     reports_dir.mkdir(parents=True, exist_ok=True)
 
-    if not canonical_dir.is_dir():
+    metadata_mode = cfg_dict.get("dataset", {}).get("backend") == "metadata"
+    if (run_dir / "run_metadata.json").exists():
+        raise FileExistsError("Run already has provenance; use a new run directory")
+    if not metadata_mode and not canonical_dir.is_dir():
         raise FileNotFoundError(f"Canonical ROI directory not found: {canonical_dir}. Run export first.")
 
     prep_cfg = PreprocessConfig.from_dict(cfg_dict.get("preprocessing", {}))
@@ -94,7 +98,7 @@ def run_split(
     frame_meta_cache: Dict[Tuple[str, int, int], Dict[str, Any]] = {}
     fps_cache: Dict[str, float] = {}
 
-    for v in videos:
+    for v in ([] if metadata_mode else videos):
         cat = video_category(v, dataset_dir)
         vid_id = compute_video_id(v, dataset_dir)
         stem_safe = safe_video_stem(v, dataset_dir)
@@ -130,7 +134,7 @@ def run_split(
     frame_pat = re.compile(r"frame_(\d+)\.png")
     bottle_pat = re.compile(r"bottle_(\d+)")
 
-    for cat_dir in canonical_dir.iterdir():
+    for cat_dir in ([] if metadata_mode else canonical_dir.iterdir()):
         if not cat_dir.is_dir():
             continue
         cat_name = cat_dir.name
@@ -194,6 +198,11 @@ def run_split(
                         "source_fps": fps,
                     }
                     raw_records.append(record)
+
+    if metadata_mode:
+        raw_records = metadata_records(out_dataset_dir / "metadata", out_dataset_dir, cfg_hash)
+        if not raw_records:
+            raise ValueError("No accepted metadata samples; run export first")
 
     raw_records.sort(key=lambda x: (x["category"], x["video_id"], x["bottle_id"], x["frame_idx"]))
     print(f"Scanned {len(raw_records)} canonical frames.")

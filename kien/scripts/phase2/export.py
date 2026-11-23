@@ -143,14 +143,18 @@ def export_reuse_run(
     return count
 
 
+from src.phase1.roi import encode_metadata, file_hash, SCHEMA
+
+
 def process_and_export_video(
     video_path: Path,
     dataset_dir: Path,
     out_canonical_dir: Path,
     metadata_dir: Path,
     cfg: PreprocessConfig,
-    max_frames: Optional[int] = 300,
+    max_frames: Optional[int] = None,
     force_recompute: bool = False,
+    export_png: bool = False,
 ) -> Tuple[int, int]:
     """
     Process video using PreprocessingPipeline and export canonical ROI and artifacts.
@@ -164,10 +168,20 @@ def process_and_export_video(
     roi_vid_dir = out_canonical_dir / cat / video_path.stem
     meta_file = metadata_dir / f"{stem_safe}_frames.jsonl"
 
-    if not force_recompute and meta_file.is_file() and roi_vid_dir.is_dir():
-        existing_rois = list(roi_vid_dir.glob("bottle_*/frame_*.png"))
-        if len(existing_rois) > 0:
-            return len(existing_rois), 0
+    if meta_file.is_file():
+        rows = [json.loads(line) for line in meta_file.read_text(encoding='utf-8').splitlines() if line.strip()]
+        if not force_recompute and rows and all(r.get('schema_version') == SCHEMA and r.get('preprocessing_hash') == cfg.config_hash() for r in rows):
+            if rows[0]['source_sha256'] != file_hash(video_path):
+                raise ValueError('Source identity changed; use a new run directory')
+            source_count = rows[0].get('source_frame_count')
+            requested = source_count if max_frames is None else min(source_count or max_frames, max_frames)
+            if source_count is None or len(rows) < requested:
+                raise ValueError('Existing metadata is a partial export; use a new run directory for complete export')
+            if export_png and not roi_vid_dir.is_dir():
+                raise ValueError('Existing metadata has no debug PNGs; reconstruct previews through SampleLoader')
+            return sum(bool(r['quality_ok']) for r in rows), len(rows)
+        raise FileExistsError(f'Refusing to replace ROI metadata: {meta_file}. Use a new run directory.')
+    source_hash = file_hash(video_path)
 
     cap = cv2.VideoCapture(str(video_path))
     if not cap.isOpened():
@@ -185,28 +199,19 @@ def process_and_export_video(
         for frame_idx in range(limit):
             ok, frame = cap.read()
             if not ok:
-                break
+                raise RuntimeError(f"Failed to decode source frame {frame_idx}: {video_path}")
             result = pipeline.process(frame, frame_idx, fps)
             source_timestamp = cap.get(cv2.CAP_PROP_POS_MSEC)
             if source_timestamp >= 0:
                 result["timestamp_ms"] = float(source_timestamp)
 
-            metadata = {
-                "frame_idx": int(frame_idx),
-                "timestamp_ms": float(result["timestamp_ms"]),
-                "bottle_detected": bool(result["bottle_detected"]),
-                "bottle_id": result["bottle_id"],
-                "quality_ok": bool(result["quality_ok"]),
-                "quality_reasons": list(result["quality_reasons"]),
-                "valid_area_ratio": float(result["valid_area_ratio"]),
-                "liquid_level_y": result["liquid_level_y"],
-                "video": rel.as_posix(),
-                "category": cat,
-                "video_id": vid_id,
-            }
+            metadata = encode_metadata(result, cfg, video_path, vid_id, fps, source_hash)
+            metadata.update(video=rel.as_posix(), category=cat, source_frame_count=total)
             records.append(metadata)
 
             if result["quality_ok"]:
+                accepted_count += 1
+            if result["quality_ok"] and export_png:
                 bottle_id = int(result["bottle_id"])
                 bottle_dir = roi_vid_dir / f"bottle_{bottle_id:04d}"
                 art_dir = bottle_dir / "artifacts"
@@ -222,7 +227,6 @@ def process_and_export_video(
                     art_dir / f"{frame_name}_liquid_weight_mask.npz",
                     weight=result["liquid_weight_mask"].astype(np.float32),
                 )
-                accepted_count += 1
     finally:
         cap.release()
 
@@ -231,7 +235,7 @@ def process_and_export_video(
         for r in records:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
-    return accepted_count, limit
+    return accepted_count, len(records)
 
 
 def run_export(
@@ -240,7 +244,7 @@ def run_export(
     reuse_phase1: bool = True,
     reuse_run: Optional[Path] = None,
     force_recompute: bool = False,
-    max_frames: int = 300,
+    max_frames: Optional[int] = None,
     categories: Optional[List[str]] = None,
 ) -> None:
     config_path = Path(config_path).resolve()
@@ -270,6 +274,19 @@ def run_export(
     print(f"==================================================")
 
     # 1. Reuse existing run if requested
+    if reuse_run and cfg_dict.get('dataset', {}).get('backend') == 'metadata':
+        source = Path(reuse_run).resolve()
+        source = source/'dataset' if (source/'dataset').is_dir() else source
+        metadata_source = source/'metadata' if (source/'metadata').is_dir() else source/'reports'
+        files = sorted(metadata_source.glob('*_frames.jsonl'))
+        if not files:
+            raise ValueError('No reconstructible ROI metadata to reuse')
+        for path in files:
+            target = out_metadata_dir/path.name
+            if target.exists():
+                raise FileExistsError(target)
+            shutil.copy2(path, target)
+        return
     if reuse_run:
         reuse_run_p = Path(reuse_run).resolve()
         src_ds = reuse_run_p / "dataset" if (reuse_run_p / "dataset").is_dir() else reuse_run_p
@@ -279,7 +296,7 @@ def run_export(
         return
 
     # 2. Reuse Normal videos from Phase 1 if enabled
-    if reuse_phase1:
+    if reuse_phase1 and cfg_dict.get("dataset", {}).get("backend", "legacy_png") == "legacy_png":
         phase1_norm_dir = phase1_output_dir / "canonical_liquid_roi" / "bình thường"
         out_norm_dir = out_canonical_dir / "bình thường"
         print("Reusing normal canonical ROIs from Phase 1 output...")
@@ -298,7 +315,7 @@ def run_export(
     total_exported = 0
     for vpath in tqdm(videos, desc="Exporting videos"):
         cat = video_category(vpath, dataset_dir)
-        if cat == "bình thường" and reuse_phase1 and not force_recompute:
+        if cat == "bình thường" and reuse_phase1 and not force_recompute and cfg_dict.get("dataset", {}).get("backend", "legacy_png") == "legacy_png":
             continue
 
         acc, tot = process_and_export_video(
@@ -309,6 +326,7 @@ def run_export(
             cfg=prep_cfg,
             max_frames=max_frames,
             force_recompute=force_recompute,
+            export_png=cfg_dict.get("dataset", {}).get("export_png", False) or cfg_dict.get("dataset", {}).get("backend", "legacy_png") == "legacy_png",
         )
         total_exported += acc
 
@@ -323,7 +341,7 @@ def main():
     parser.add_argument("--reuse-run", type=str, default=None, help="Reuse canonical dataset from existing run directory")
     parser.add_argument("--no-reuse-phase1", action="store_true", help="Do not reuse normal canonical ROIs from Phase 1")
     parser.add_argument("--force-recompute", action="store_true", help="Force recomputation of all videos")
-    parser.add_argument("--max-frames", type=int, default=300, help="Max frames per video (default 300)")
+    parser.add_argument("--max-frames", type=int, default=None, help="Optional smoke-test frame limit; default processes complete videos")
     parser.add_argument("--categories", nargs="+", default=None, help="Optional category filter")
     args = parser.parse_args()
 

@@ -11,6 +11,7 @@ import cv2
 
 from ..phase1.adapter import read_image, write_image
 from .visualization import draw_candidates
+from .dataset import SampleLoader
 
 
 def export_padim_detected_frames(run_dir: Path) -> dict:
@@ -44,13 +45,16 @@ def export_padim_detected_frames(run_dir: Path) -> dict:
                 candidates[record["sample_id"]].append(record)
 
     output_dir.mkdir(parents=True, exist_ok=True)
+    meta_path = run_dir/'run_metadata.json'
+    metadata = json.loads(meta_path.read_text(encoding='utf-8')) if meta_path.is_file() else {}
+    loader = SampleLoader(dataset_dir, metadata.get('model_input_sizes', {}).get('padim'))
     index_rows = []
     for score_row in positive_rows:
         sample_id = score_row["sample_id"]
         if sample_id not in manifest:
             raise ValueError(f"Positive frame missing from manifest: {sample_id}")
         record = manifest[sample_id]
-        roi = read_image(dataset_dir / record["roi_path"])
+        roi, _ = loader.pair(record)
         boxes = candidates[sample_id]
         annotated = draw_candidates(roi, boxes, color=(255, 255, 0))
 
@@ -78,7 +82,7 @@ def export_padim_detected_frames(run_dir: Path) -> dict:
             "timestamp_ms": record["timestamp_ms"],
             "padim_score": score_row["padim_score"],
             "candidate_count": len(boxes),
-            "roi_path": record["roi_path"],
+            "roi_path": record.get("roi_path", record.get("roi_metadata_path")),
             "saved_image": image_path.relative_to(run_dir).as_posix(),
         })
 

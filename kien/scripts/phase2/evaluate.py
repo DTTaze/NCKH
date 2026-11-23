@@ -36,6 +36,8 @@ from src.phase2.evaluation import (
 )
 from src.phase2.manifest import load_manifest_jsonl
 from src.phase2.padim_adapter import MaskAwarePaDiM
+from src.phase2.dataset import SampleLoader
+from src.phase2.provenance import validate_run_inputs
 from src.phase2.provenance import load_run_metadata, verify_fingerprint
 from src.phase2.scoring import extract_candidates, pool_anomaly_map
 from src.phase2.visualization import create_debug_panel
@@ -52,6 +54,9 @@ def run_evaluate(config_path: Path, run_dir_override: Path | None = None) -> Non
 
     run_dir = run_dir_override.resolve() if run_dir_override else output_base_dir / run_id
     dataset_dir = run_dir / "dataset"
+    validate_run_inputs(run_dir, cfg_dict)
+    cv_loader = SampleLoader(dataset_dir, cfg_dict.get("cv", {}).get("img_size"))
+    padim_loader = SampleLoader(dataset_dir, cfg_dict.get("padim", {}).get("img_size"))
     artifacts_dir = run_dir / "artifacts"
     reports_dir = run_dir / "reports"
     debug_dir = run_dir / "debug"
@@ -80,7 +85,7 @@ def run_evaluate(config_path: Path, run_dir_override: Path | None = None) -> Non
         raise ValueError("No test records found in manifest!")
 
     # 1. Load thresholds and models with verification
-    th_data = load_thresholds(artifacts_dir / "thresholds.json")
+    th_data = load_thresholds(artifacts_dir / "thresholds.json", expected_hashes=run_meta)
     cv_prov = th_data["CV_Reference"]
     padim_prov = th_data["PaDiM"]
     p_pool = th_data.get("primary_pooling", "max")
@@ -109,10 +114,10 @@ def run_evaluate(config_path: Path, run_dir_override: Path | None = None) -> Non
     }
 
     cv_model = CVReferenceModel()
-    cv_model.load(artifacts_dir / "cv_reference.npz")
+    cv_model.load(artifacts_dir / "cv_reference.npz", expected_hashes=run_meta)
 
     padim_model = MaskAwarePaDiM()
-    padim_model.load(artifacts_dir / "padim_stats.pt")
+    padim_model.load(artifacts_dir / "padim_stats.pt", expected_hashes=run_meta, expected_img_size=cfg_dict.get("padim", {}).get("img_size"))
 
     # 2. Evaluate both models, extract candidates, and track latency
     frame_scores_list: List[Dict[str, Any]] = []
@@ -131,8 +136,8 @@ def run_evaluate(config_path: Path, run_dir_override: Path | None = None) -> Non
     print("\nEvaluating test set with CV Reference and PaDiM...")
     for r in tqdm(test_records, desc="Test Evaluation"):
         t_read_0 = time.perf_counter()
-        img = read_image(dataset_dir / r["roi_path"])
-        msk = read_mask(dataset_dir / r["valid_mask_path"])
+        img, msk = cv_loader.pair(r)
+        padim_img, padim_msk = padim_loader.pair(r)
         read_latencies.append((time.perf_counter() - t_read_0) * 1000.0)
 
         # CV inference
@@ -158,7 +163,7 @@ def run_evaluate(config_path: Path, run_dir_override: Path | None = None) -> Non
 
         # PaDiM inference
         t0 = time.perf_counter()
-        pred_padim = padim_model.predict(image_bgr=img, valid_mask=msk)
+        pred_padim = padim_model.predict(image_bgr=padim_img, valid_mask=padim_msk)
         pool_padim = pool_anomaly_map(pred_padim["anomaly_map"], pred_padim["inspectable_mask"], primary=p_pool, top_k=top_k, top_pct=top_pct)
         t_padim = (time.perf_counter() - t0) * 1000.0
         padim_latencies.append(t_padim)
@@ -344,7 +349,7 @@ def run_evaluate(config_path: Path, run_dir_override: Path | None = None) -> Non
     top_normal_false = norm_frames[:5]
 
     for rank, f in enumerate(top_normal_false):
-        img = read_image(dataset_dir / f["roi_path"])
+        img, _ = cv_loader.pair(f)
         cand, _ = extract_candidates(f["anomaly_map"], f["inspectable_mask"], threshold=cv_pixel_th, min_area=min_area, max_area=max_area, morph_open=morph_open)
         panel = create_debug_panel(
             image_bgr=img,
@@ -363,7 +368,7 @@ def run_evaluate(config_path: Path, run_dir_override: Path | None = None) -> Non
     top_anom = anom_frames[:5]
 
     for rank, f in enumerate(top_anom):
-        img = read_image(dataset_dir / f["roi_path"])
+        img, _ = padim_loader.pair(f)
         cand, _ = extract_candidates(f["anomaly_map"], f["inspectable_mask"], threshold=padim_pixel_th, min_area=min_area, max_area=max_area, morph_open=morph_open)
         panel = create_debug_panel(
             image_bgr=img,
@@ -383,7 +388,7 @@ def run_evaluate(config_path: Path, run_dir_override: Path | None = None) -> Non
     top_pending = pending_frames[:3]
 
     for rank, f in enumerate(top_pending):
-        img = read_image(dataset_dir / f["roi_path"])
+        img, _ = padim_loader.pair(f)
         cand, _ = extract_candidates(f["anomaly_map"], f["inspectable_mask"], threshold=padim_pixel_th, min_area=min_area, max_area=max_area, morph_open=morph_open)
         panel = create_debug_panel(
             image_bgr=img,
@@ -429,13 +434,13 @@ def run_evaluate(config_path: Path, run_dir_override: Path | None = None) -> Non
         f.write("- **Methodological Note on Ablation**: Retaining sub-15px components demonstrates candidate retention under no area filtering. However, without pixel-level ground truth for fine fibers, this candidate expansion cannot be claimed as proven fiber detection sensitivity, as single-pixel speckles and noise are also retained.\n")
         f.write("- Detailed candidate records saved to `reports/candidates.jsonl` and `reports/candidates_ablation_min_area_1.jsonl`.\n\n")
 
-        f.write("## 4. Dataset Video Coverage (52 Source Videos)\n\n")
-        f.write(f"- **Total Source Videos**: {dataset_coverage['total_source_videos']}\n")
-        f.write(f"- **Inspectable Videos**: {dataset_coverage['inspectable_videos']} (100.0% coverage rate)\n")
-        f.write(f"  - Train Normal: {dataset_coverage.get('train_val_inspectable_videos', 16) - 4} videos\n")
-        f.write(f"  - Validation Calibration: 4 videos\n")
-        f.write(f"  - Test Evaluation: {dataset_coverage.get('test_inspectable_videos', 36)} videos (4 test_normal, 21 test_anomaly, 11 unlabeled_review)\n")
-        f.write(f"- **Uninspectable Videos**: 0 zero-ROI videos, 0 zero-mask videos.\n\n")
+        f.write("## 4. Dataset Video Coverage\n\n")
+        if audit_file.is_file():
+            f.write(f"- Source videos: {dataset_coverage['total_source_videos']}\n")
+            f.write(f"- Inspectable videos: {dataset_coverage['inspectable_videos']}\n")
+            f.write(f"- Coverage rate: {dataset_coverage['overall_video_coverage_rate']:.1%}\n\n")
+        else:
+            f.write("No dataset audit was supplied; source-video coverage was not measured.\n\n")
 
         f.write("## 5. Runtime Latency\n\n")
         f.write(f"- **Image Read / Preprocessing**: Median `{cv_metrics['read_latency_median_ms']:.2f} ms/frame`\n")
@@ -444,9 +449,9 @@ def run_evaluate(config_path: Path, run_dir_override: Path | None = None) -> Non
 
         f.write("## 6. Provenance & Methodological Rigor\n\n")
         f.write("1. **Group-Disjoint Splits**: Split strictly by video ensures zero video/bottle leakage across train, val, and test splits.\n")
-        f.write("2. **Label Roles & Pilot Status**: Labels are assigned from capture directory categories without bottle-level physical ground-truth sign-off. PaDiM's 21/21 detection rate is strictly a **pilot baseline metric** pending physical ground-truth confirmation.\n")
-        f.write("3. **Independent Calibration**: Thresholds were locked entirely on 4-video normal validation split before test evaluation (CV frame exceedance rate: 0.94%, PaDiM frame exceedance rate: 1.18%).\n")
-        f.write("4. **Generalization Limitation**: 4 normal test videos represent a pilot sample; actual false reject rate on diverse unobserved batches requires future large-scale untouched holdouts.\n")
+        f.write("2. **Label Roles**: Use manifest label/status fields when interpreting category-derived labels.\n")
+        f.write("3. **Independent Calibration**: Thresholds are fitted only on held-out confirmed normal validation records.\n")
+        f.write("4. **Generalization**: Metrics describe this run's evaluated sample; they do not establish performance on unobserved batches.\n")
 
     print(f"Saved run summary report to: {summary_md_path}")
     print("\nEvaluation pipeline successfully executed!")

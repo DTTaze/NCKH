@@ -1,0 +1,148 @@
+# Phase 2 — Configuration for Canonical Dataset & Baselines (CV & PaDiM)
+
+run_id: "phase2_run_02"
+description: "Phase 2 baseline experiment: CV intensity-only vs PaDiM-only on canonical liquid ROI"
+
+paths:
+  dataset_dir: "data"
+  phase1_output_dir: "output/phase1_preprocessing_new_data"
+  output_base_dir: "output/phase2_baselines"
+
+# Preprocessing settings matching Phase 1 frozen configuration
+preprocessing:
+  process_scale: 0.25
+  segmentation_mode: "color_backlight"
+  color_min_saturation: 60
+  color_min_value: 25
+  color_vertical_open_ratio: 0.06
+  background_samples: 25
+  background_threshold: 22
+  blur_kernel: 5
+  morph_open: 3
+  morph_close: 5
+  min_component_area_ratio: 0.002
+  min_aspect_ratio: 1.6
+  max_aspect_ratio: 7.0
+  segmentation_top_ratio: 0.01
+  segmentation_bottom_exclusion_ratio: 0.04
+
+  pose_method: "pca"
+  smooth_alpha: 0.3
+  smooth_center_alpha: 0.7
+  max_missed_frames: 3
+  min_tracking_confidence: 0.35
+  max_abs_angle_deg: 30.0
+  max_center_jump_ratio: 0.12
+  max_angle_jump_deg: 12.0
+
+  inspection_zone: [0.12, 0.08, 0.88, 0.92]
+  min_visible_ratio: 0.95
+  border_margin_ratio: 0.008
+  max_padding_ratio: 0.08
+
+  canonical_bottle_width: 256
+  canonical_bottle_height: 512
+  align_width_margin: 0.1
+  align_height_margin: 0.04
+
+  liquid_search_top_ratio: 0.12
+  liquid_search_bottom_ratio: 0.4
+  liquid_level_alpha: 0.3
+  liquid_level_max_missed: 3
+  min_liquid_level_confidence: 0.12
+  surface_exclusion_ratio: 0.04
+  bottom_exclusion_ratio: 0.12
+  hard_border_exclusion_ratio: 0.08
+  soft_border_full_weight_ratio: 0.12
+
+  debug_panel_width: 480
+  debug_panel_height: 360
+
+# Video discovery exclusions
+discovery:
+  excluded_directories:
+    - "Trên xuống"
+  video_extensions:
+    - ".mov"
+    - ".mp4"
+    - ".avi"
+    - ".mkv"
+
+# Category role mappings and label status
+label_roles:
+  bình thường:
+    label: "normal"
+    status: "confirmed"
+  nhỏ đỏ:
+    label: "anomaly"
+    status: "confirmed"
+  PET+nhiều dị vật:
+    label: "anomaly"
+    status: "confirmed"
+  vật thể đen:
+    label: "anomaly"
+    status: "confirmed"
+  thành chai:
+    label: "anomaly"
+    status: "confirmed"
+
+# Splitting strategy
+split:
+  seed: 42
+  normal_train_count: 12
+  normal_val_count: 4
+  normal_test_count: 4
+  # Subsampling configuration for training
+  train_sampling:
+    min_time_delta_ms: 100.0
+    max_frames_per_video: 40
+
+# CV-only baseline configuration (Intensity is primary baseline per Phase 2 Completion plan)
+cv:
+  noise_floor: 2.0
+  min_train_support_count: 5
+  cues:
+    intensity:
+      enabled: true
+      weight: 1.0
+    gradient:
+      enabled: false
+      weight: 0.0
+    dog:
+      enabled: false
+      weight: 0.0
+      sigma1: 1.0
+      sigma2: 3.0
+    temporal:
+      enabled: false
+      weight: 0.0
+      max_dt_ms: 150.0
+
+# PaDiM-only baseline configuration
+padim:
+  backbone: "resnet18"
+  d_dim: 100
+  random_seed: 1024
+  img_size: [512, 256] # [H, W] preserves 2:1 aspect ratio
+  batch_size: 16
+  epsilon: 0.01
+  gaussian_sigma: 0.0 # 0.0 for raw resolution baseline, ablation at 1.0/4.0
+  min_patch_valid_ratio: 0.5
+  min_patch_support_ratio: 0.5
+  fill_rule: "zero"
+  device: "cpu"
+
+# Pooling and Calibration
+calibration:
+  frame_quantile: 0.99
+  bottle_aggregation: "max" # max frame score per bottle observation
+  primary_pooling: "max" # primary decision pooling
+  top_k: 50 # for mean_top_k ablation
+  top_pct: 0.01 # for mean_top_1pct ablation
+  pixel_threshold_quantile: 0.999
+
+# Candidate localization
+localization:
+  min_area: 15
+  max_area: 15000
+  morph_open: 0 # 0 = no opening in baseline per plan

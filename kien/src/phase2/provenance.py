@@ -105,6 +105,27 @@ def atomic_save(target_path: Union[str, Path], save_func: Callable[[Path], None]
                 pass
 
 
+def validate_run_inputs(run_dir: Path, cfg_dict: Dict[str, Any]) -> None:
+    """Reject changed configs/manifests before training, calibration or evaluation."""
+    run_dir = Path(run_dir)
+    path = run_dir / 'run_metadata.json'
+    if not path.is_file():
+        if cfg_dict.get('dataset', {}).get('backend') == 'metadata':
+            raise FileNotFoundError('Metadata runs require split-generated run_metadata.json')
+        return
+    meta = load_run_metadata(path)
+    expected = {'full_config_hash': compute_dict_hash(cfg_dict),
+                'manifest_hash': compute_sha256_file(run_dir/'dataset'/'manifest.jsonl'),
+                'splits_hash': compute_sha256_file(run_dir/'dataset'/'splits.json')}
+    sample_path = run_dir/'dataset'/'train_samples.json'
+    if sample_path.is_file():
+        selected = json.loads(sample_path.read_text(encoding='utf-8'))['selected_sample_ids']
+        expected['train_samples_hash'] = compute_sha256_bytes(json.dumps(sorted(selected)).encode('utf-8')) if selected else None
+    for key, value in expected.items():
+        if meta.get(key) != value:
+            raise ValueError(f'{key} mismatch; use a new run and retrain/recalibrate')
+
+
 def create_run_metadata(
     run_id: str,
     dataset_root: Path,
@@ -129,6 +150,8 @@ def create_run_metadata(
         "schema_version": SCHEMA_VERSION,
         "run_id": run_id,
         "dataset_root": str(dataset_root),
+        "roi_schema_version": 'source-roi-v1' if cfg_dict.get('dataset', {}).get('backend') == 'metadata' else 'legacy_png',
+        "model_input_sizes": {name: cfg_dict.get(name, {}).get('img_size') for name in ('cv', 'padim')},
         "code_revision": get_code_revision(),
         "full_config_hash": full_config_hash,
         "preprocessing_hash": preprocessing_hash,
@@ -192,7 +215,7 @@ def verify_fingerprint(
     for k in check_keys:
         exp_val = expected_hashes.get(k)
         art_val = artifact_metadata.get(k)
-        if exp_val and art_val and exp_val != art_val:
+        if exp_val and (art_val or expected_hashes.get('roi_schema_version') == 'source-roi-v1') and exp_val != art_val:
             raise ValueError(
                 f"[{context}] Provenance hash mismatch for '{k}':\n"
                 f"  Expected: {exp_val}\n"

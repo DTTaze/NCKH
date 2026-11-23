@@ -19,6 +19,36 @@ import torch
 from torch.utils.data import Dataset
 
 from ..phase1.adapter import read_image, read_mask
+from ..phase1.roi import ROIReader
+
+
+class SampleLoader:
+    """Shared legacy/metadata dispatch. Model sizes use the YAML [H, W] convention."""
+    def __init__(self, base_dir, img_size=None):
+        self.base_dir = Path(base_dir)
+        self.output_size = tuple(reversed(img_size)) if img_size is not None else None
+        self.reader = ROIReader()
+
+    def load(self, record):
+        if record.get('roi_metadata_path'):
+            return self.reader.get_roi(record, self.base_dir, self.output_size)
+        image = read_image(self.base_dir / record['roi_path'])
+        mask = read_mask(self.base_dir / record['valid_mask_path'])
+        if self.output_size and image.shape[:2] != self.output_size[::-1]:
+            raise ValueError('Legacy PNG resolution mismatch; use a matching legacy config or metadata run')
+        weight = None
+        path = self.base_dir / (record.get('weight_path') or '')
+        if path.is_file():
+            with np.load(path) as data:
+                weight = data['weight'].astype(np.float32)
+        return dict(image=image, mask=mask, weight=weight)
+
+    def pair(self, record):
+        sample = self.load(record)
+        return sample['image'], sample['mask']
+
+    def close(self):
+        self.reader.close()
 
 
 class CanonicalLiquidDataset(Dataset):
@@ -34,11 +64,13 @@ class CanonicalLiquidDataset(Dataset):
         use_weight: bool = False,
         fill_outside_mask: int = 0,
         sample_ids_filter: Optional[set[str]] = None,
+        img_size: Optional[Tuple[int, int]] = None,
     ):
         self.base_dir = Path(base_dir)
         self.transform = transform
         self.use_weight = use_weight
         self.fill_outside_mask = fill_outside_mask
+        self.loader = SampleLoader(self.base_dir, img_size)
 
         if sample_ids_filter is not None:
             self.records = [r for r in records if r["sample_id"] in sample_ids_filter]
@@ -50,13 +82,8 @@ class CanonicalLiquidDataset(Dataset):
 
     def __getitem__(self, idx: int) -> Dict[str, Any]:
         rec = self.records[idx]
-        roi_path = self.base_dir / rec["roi_path"]
-        mask_path = self.base_dir / rec["valid_mask_path"]
-        weight_path = self.base_dir / rec["weight_path"]
-
-        # Read ROI image (BGR uint8) and mask (binary uint8)
-        image_bgr = read_image(roi_path)
-        valid_mask = read_mask(mask_path)
+        loaded = self.loader.load(rec)
+        image_bgr, valid_mask = loaded['image'], loaded['mask']
 
         # Enforce outside mask fill
         if self.fill_outside_mask is not None:
@@ -64,10 +91,7 @@ class CanonicalLiquidDataset(Dataset):
             image_bgr[mask_inv] = self.fill_outside_mask
 
         # Read weight mask if requested
-        weight = None
-        if self.use_weight and weight_path.is_file():
-            with np.load(str(weight_path)) as npz:
-                weight = npz["weight"].astype(np.float32)
+        weight = loaded['weight'] if self.use_weight else None
 
         sample: Dict[str, Any] = {
             "image": image_bgr,

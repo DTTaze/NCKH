@@ -32,6 +32,9 @@ import cv2
 import numpy as np
 from PIL import Image, ImageTk
 
+# Annotation JSON stores labels and selection. Its cached geometry is legacy preview
+# data, not the source-roi-v1 contract. Metadata benchmarks load Phase 1 JSONL
+# independently through src.phase1.roi and never use annotation geometry.
 PIPELINE_SOURCE_HASH = "296c04754348718e"
 PIPELINE_CACHE_VERSION = 2
 SUPPORTED_VIDEO_EXTS = {".mov", ".mp4", ".avi", ".mkv"}

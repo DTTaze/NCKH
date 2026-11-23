@@ -26,6 +26,8 @@ from src.phase2.calibration import ThresholdCalibrator, save_thresholds
 from src.phase2.cv_reference import CVReferenceModel
 from src.phase2.manifest import enforce_val_calibration_only, load_manifest_jsonl
 from src.phase2.padim_adapter import MaskAwarePaDiM
+from src.phase2.dataset import SampleLoader
+from src.phase2.provenance import validate_run_inputs
 from src.phase2.provenance import load_run_metadata, verify_fingerprint
 from src.phase2.scoring import pool_anomaly_map
 
@@ -42,7 +44,12 @@ def run_calibrate(config_path: Path, run_dir_override: Path | None = None,
 
     run_dir = run_dir_override.resolve() if run_dir_override else output_base_dir / run_id
     dataset_dir = run_dir / "dataset"
+    validate_run_inputs(run_dir, cfg_dict)
+    cv_loader = SampleLoader(dataset_dir, cfg_dict.get("cv", {}).get("img_size"))
+    padim_loader = SampleLoader(dataset_dir, cfg_dict.get("padim", {}).get("img_size"))
     artifacts_dir = run_dir / "artifacts"
+    if (artifacts_dir / "thresholds.json").exists():
+        raise FileExistsError("Existing thresholds.json; use a new run directory")
 
     manifest_path = dataset_dir / "manifest.jsonl"
     records = load_manifest_jsonl(manifest_path)
@@ -81,10 +88,10 @@ def run_calibrate(config_path: Path, run_dir_override: Path | None = None,
 
     # 1. Load models with verification
     cv_model = CVReferenceModel()
-    cv_model.load(artifacts_dir / "cv_reference.npz")
+    cv_model.load(artifacts_dir / "cv_reference.npz", expected_hashes=run_meta)
 
     padim_model = MaskAwarePaDiM(device=device_override or cfg_dict.get("padim", {}).get("device", "cpu"))
-    padim_model.load(artifacts_dir / "padim_stats.pt")
+    padim_model.load(artifacts_dir / "padim_stats.pt", expected_hashes=run_meta, expected_img_size=cfg_dict.get("padim", {}).get("img_size"))
 
     cv_cfg = cfg_dict.get("cv", {})
     cue_weights = {
@@ -106,8 +113,7 @@ def run_calibrate(config_path: Path, run_dir_override: Path | None = None,
     print("\nScoring calibration frames with CV Reference...")
     cv_model.reset_temporal_state()
     for r in tqdm(val_records, desc="CV Calibration"):
-        img = read_image(dataset_dir / r["roi_path"])
-        msk = read_mask(dataset_dir / r["valid_mask_path"])
+        img, msk = cv_loader.pair(r)
 
         pred_cv = cv_model.predict(
             image_bgr=img,
@@ -136,8 +142,7 @@ def run_calibrate(config_path: Path, run_dir_override: Path | None = None,
 
     print("Scoring calibration frames with PaDiM...")
     for r in tqdm(val_records, desc="PaDiM Calibration"):
-        img = read_image(dataset_dir / r["roi_path"])
-        msk = read_mask(dataset_dir / r["valid_mask_path"])
+        img, msk = padim_loader.pair(r)
 
         pred_padim = padim_model.predict(image_bgr=img, valid_mask=msk)
         pool_padim = pool_anomaly_map(
@@ -176,6 +181,8 @@ def run_calibrate(config_path: Path, run_dir_override: Path | None = None,
     # 3. Calibrate thresholds with provenance hashes
     prov_hashes = {
         "full_config_hash": run_meta.get("full_config_hash"),
+        "preprocessing_hash": run_meta.get("preprocessing_hash"),
+        "train_samples_hash": run_meta.get("train_samples_hash"),
         "manifest_hash": run_meta.get("manifest_hash"),
         "splits_hash": run_meta.get("splits_hash"),
     }

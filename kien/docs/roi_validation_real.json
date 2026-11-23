@@ -1,0 +1,35 @@
+{
+  "video": "bình thường/IMG_0937.MOV",
+  "comparisons": [
+    {
+      "frame_idx": 0,
+      "image_mae": 0.0,
+      "image_max_error": 0.0,
+      "mask_iou": 1.0,
+      "weight_max_error": 0.0,
+      "saved_png_mae": 0.0,
+      "saved_png_max_error": 0.0
+    },
+    {
+      "frame_idx": 1,
+      "image_mae": 0.0,
+      "image_max_error": 0.0,
+      "mask_iou": 1.0,
+      "weight_max_error": 0.0,
+      "saved_png_mae": 0.0,
+      "saved_png_max_error": 0.0
+    },
+    {
+      "frame_idx": 2,
+      "image_mae": 0.0,
+      "image_max_error": 0.0,
+      "mask_iou": 1.0,
+      "weight_max_error": 0.0,
+      "saved_png_mae": 0.0,
+      "saved_png_max_error": 0.0
+    }
+  ],
+  "accepted": 60,
+  "processed": 60,
+  "metadata_bytes_per_frame": 9400.166666666666
+}
