@@ -134,6 +134,11 @@ pip install -r requirements.txt
   ```
 
 ### Chạy trên Kaggle Notebook
-1. Mở Kaggle và tải lên notebook trong thư mục `notebooks/` (ví dụ: `notebooks/01_water_surface_inspection.ipynb` hoặc `notebooks/02_bottle_bottom_inspection.ipynb`).
-2. Liên kết dữ liệu `nckh-2026-datasets` (hoặc dataset tương đương).
-3. Bật GPU (T4 x2 hoặc P100) và chọn **Run All**.
+Các notebook nghiên cứu đã được cấu hình sẵn và lưu trữ trực tuyến trên Kaggle:
+- 🍾 **Kiểm định Đáy Chai (YOLOv8-seg + PatchCore):** [Kaggle Notebook](https://www.kaggle.com/code/dangthtai/bottle-bottom-inspection-yolo-patchcore/notebook)
+- 🌊 **Kiểm định Mặt Nước & Ngấn Nước (YOLOv8-seg + PatchCore):** [Kaggle Notebook](https://www.kaggle.com/code/dangthtai/notebooka60a0ab9d7)
+- 📖 **Chi tiết cấu hình và hướng dẫn:** Xem tại [docs/technical/kaggle_notebooks.md](file:///D:/PARA%20Method/Project/NCKH/docs/technical/kaggle_notebooks.md)
+
+1. Mở notebook trên Kaggle qua các đường link trên (hoặc tải tệp `.ipynb` trong thư mục `notebooks/` lên).
+2. Liên kết dữ liệu `dangthtai/bottle-bottom-dataset` (hoặc dataset NCKH tương đương).
+3. Bật GPU (T4 x2 hoặc P100), bật Internet ON và chọn **Run All**.

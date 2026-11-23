@@ -40,6 +40,10 @@
 3.  **Kiểm thử Output:** Lấy output từ model trên tập test, yêu cầu trích xuất được 2 thông tin: 
     *   `anomaly_score` (điểm bất thường của cả ảnh).
     *   `anomaly_map` (bản đồ nhiệt/bản đồ bất thường của các pixel).
+4.  **Môi trường thực nghiệm trực tuyến (Kaggle Notebooks):**
+    *   🧪 [Kiểm định đáy chai (Bottle Bottom YOLO + PatchCore)](https://www.kaggle.com/code/dangthtai/bottle-bottom-inspection-yolo-patchcore/notebook)
+    *   🌊 [Kiểm định mặt nước & ngấn nước (Water Surface)](https://www.kaggle.com/code/dangthtai/notebooka60a0ab9d7)
+    *   📖 Chi tiết cấu hình xem tại: [kaggle_notebooks.md](file:///D:/PARA%20Method/Project/NCKH/docs/technical/kaggle_notebooks.md)
 
 ---
 
