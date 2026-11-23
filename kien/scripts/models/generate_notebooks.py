@@ -1107,6 +1107,70 @@ display(paired_examples)
 plt.show()
 """,
         ),
+        _md_cell(
+            "nb04_sec8_md",
+            """## 8. Đánh giá 5-Fold Cross-Validation xoay vòng trên 20 video bình thường (Phương án B: `12 train_normal / 4 val_calibration / 4 test_normal`)
+
+Để loại bỏ sự phụ thuộc vào một cách chia 4 video hiệu chỉnh cố định và đánh giá trực tiếp tỷ lệ báo động giả trên **toàn bộ 20/20 video chai bình thường độc lập (`2.713` frame ROI)**, 20 video `bình thường` được chia thành 5 nhóm rời nhau $G_1, G_2, G_3, G_4, G_5$ (mỗi nhóm 4 video theo hoán vị `seed=42` của Phase 2) và xoay vòng qua 5 Folds:
+- **Mỗi Fold $k \\in \\{1..5\\}$:**
+  - `train_normal`: 3 nhóm (**12 video**, lấy mẫu tối đa 40 frame/video cách nhau $\\ge 100\\text{ ms}$) để huấn luyện mô hình một lớp.
+  - `val_calibration`: 1 nhóm (**4 video**) để khóa ngưỡng quyết định theo `video_mean_q99`.
+  - `test_normal`: 1 nhóm (**4 video** độc lập, toàn bộ frame có nhãn thực `label = 0`).
+  - `test_anomaly`: **36 video lỗi** đã xác nhận (`4.741` frame có nhãn).
+- **Fold 1 trùng khớp 100%** với cách chia gốc của `phase2_run_02`.
+- Kết quả xuất đồng thời 3 bảng tổng hợp:
+  1. **Standard Protocol (36 video lỗi, `4.741` frame / fold):** Mean ± Std qua 5 Folds.
+  2. **Extended Protocol (36 video lỗi + 4 video `test_normal` = 40 video / fold):** Mean ± Std qua 5 Folds.
+  3. **Out-of-Fold (OOF) Independent Normal Videos (`20/20` video bình thường, `2.713` frame):** Độ đặc hiệu (`Specificity`) và tỷ lệ báo động giả (`FPR`) khi ghép kết quả `test_normal` độc lập của cả 5 Folds.
+""",
+        ),
+        _code_cell(
+            "nb04_sec8_code",
+            """from IPython.display import Image as IPImage
+
+kfold_std_path = COMPARISON_DIR / "kfold_summary_standard.csv"
+kfold_ext_path = COMPARISON_DIR / "kfold_summary_extended.csv"
+kfold_oof_path = COMPARISON_DIR / "kfold_independent_test_normal_oof.csv"
+kfold_per_fold_path = COMPARISON_DIR / "kfold_per_fold_metrics_standard.csv"
+kfold_plot_path = COMPARISON_DIR / "kfold_comparison_plots.png"
+
+if kfold_std_path.is_file() and kfold_ext_path.is_file() and kfold_oof_path.is_file():
+    kfold_std_df = pd.read_csv(kfold_std_path)
+    kfold_ext_df = pd.read_csv(kfold_ext_path)
+    kfold_oof_df = pd.read_csv(kfold_oof_path)
+    kfold_pf_df = pd.read_csv(kfold_per_fold_path)
+
+    show_cols = [
+        "model", "n_folds", "threshold_mean_pm_std",
+        "balanced_accuracy_mean_pm_std", "f1_mean_pm_std",
+        "recall_mean_pm_std", "specificity_mean_pm_std",
+        "auroc_mean_pm_std", "auprc_mean_pm_std",
+    ]
+    print("=== BẢNG 8.1: 5-FOLD MEAN ± STD — STANDARD BENCHMARK (36 VIDEO LỖI, 4.741 FRAME / FOLD) ===")
+    display(kfold_std_df[show_cols])
+
+    print("=== BẢNG 8.2: 5-FOLD MEAN ± STD — EXTENDED BENCHMARK (36 VIDEO LỖI + 4 VIDEO TEST_NORMAL / FOLD) ===")
+    display(kfold_ext_df[show_cols])
+
+    print("=== BẢNG 8.3: OUT-OF-FOLD (OOF) SPECIFICITY TRÊN TOÀN BỘ 20/20 VIDEO BÌNH THƯỜNG ĐỘC LẬP (2.713 FRAME) ===")
+    display(kfold_oof_df[[
+        "model", "oof_normal_videos", "oof_normal_frames",
+        "oof_tn", "oof_fp", "oof_specificity", "oof_false_positive_rate",
+        "oof_fp_per_1000_normal", "fold_specificity_mean_pm_std",
+    ]])
+
+    print("=== CHI TIẾT TỪNG FOLD (FOLD 1–5, STANDARD BENCHMARK) ===")
+    display(kfold_pf_df[[
+        "fold", "model", "threshold", "tp", "fp", "fn", "tn",
+        "recall", "specificity", "f1", "balanced_accuracy", "auroc", "auprc",
+    ]].round(4))
+
+    if kfold_plot_path.is_file():
+        display(IPImage(filename=str(kfold_plot_path)))
+else:
+    print("Chưa tìm thấy kết quả 5-Fold. Chạy `python -m scripts.models.run_kfold_benchmark` để tạo bảng 5-Fold.")
+""",
+        ),
     ]
     return _notebook_doc(cells)
 

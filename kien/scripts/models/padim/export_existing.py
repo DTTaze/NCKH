@@ -90,8 +90,11 @@ def export_existing_padim(
         if not req.is_file():
             raise FileNotFoundError(f"Missing required Phase 2/3 file for PaDiM export: {req}")
 
-    # 1. Load adapter and verify checkpoint provenance
-    adapter = PaDiMBenchmarkAdapter(device="cpu", img_size=tuple(padim_cfg.get("img_size", [512, 256])))
+    p3_summary = json.loads(p3_summary_path.read_text(encoding="utf-8")) if p3_summary_path.is_file() else {}
+    p3_device = str(p3_summary.get("padim_feature_device", padim_cfg.get("device", "cpu")))
+
+    # 1. Load adapter on the exact device used by Phase 3 and verify checkpoint provenance
+    adapter = PaDiMBenchmarkAdapter(device=p3_device, img_size=tuple(padim_cfg.get("img_size", [512, 256])))
     ckpt_meta = adapter.load(
         ckpt_path,
         expected_hashes=provenance_hashes,

@@ -346,3 +346,63 @@ def test_real_pilot_study_four_models_contract_and_comparison():
         m_df = scores[scores["model"] == model]
         assert len(m_df) == 4741
         assert m_df["video"].nunique() == 36
+
+
+def test_cyclic_5fold_cross_validation_splits_and_oof_coverage():
+    from src.benchmark.data import (
+        get_phase2_run_dir,
+        load_benchmark_config,
+        load_phase2_config,
+        load_phase2_dataset_bundle,
+    )
+    from src.benchmark.kfold import build_cyclic_5fold_splits
+
+    proj = find_project_dir()
+    cfg_bench = load_benchmark_config(proj)
+    cfg2 = load_phase2_config(proj, cfg_bench)
+    run_dir = get_phase2_run_dir(proj, cfg_bench)
+    bundle = load_phase2_dataset_bundle(run_dir, cfg2=cfg2)
+
+    kfold_plan = build_cyclic_5fold_splits(bundle["records"], seed=42)
+    assert len(kfold_plan["groups"]) == 5
+    all_group_vids = []
+    for g_name, g_vids in kfold_plan["groups"].items():
+        assert len(g_vids) == 4
+        all_group_vids.extend(g_vids)
+    assert len(set(all_group_vids)) == 20
+
+    # Fold 1 must match current phase2 run's splits.json and train_samples.json exactly
+    f1 = kfold_plan["folds"][0]
+    assert f1["splits"]["train_normal"] == sorted(bundle["splits"]["train_normal"])
+    assert f1["splits"]["val_calibration"] == sorted(bundle["splits"]["val_calibration"])
+    assert f1["splits"]["test_normal"] == sorted(bundle["splits"]["test_normal"])
+    assert f1["selected_train_sample_ids"] == sorted(bundle["selected_train_ids"])
+    assert f1["n_train_frames"] == len(bundle["selected_train_ids"])
+    assert f1["n_val_frames"] == sum(1 for r in bundle["records"] if r["split"] == "val_calibration")
+    assert f1["n_test_normal_frames"] == sum(1 for r in bundle["records"] if r["split"] == "test_normal")
+
+    # Across all 5 folds, every normal video must appear 3x in train, 1x in val, 1x in test_normal
+    train_counts, val_counts, test_norm_counts = {}, {}, {}
+    total_test_norm_frames = 0
+    for f in kfold_plan["folds"]:
+        tr_set = set(f["splits"]["train_normal"])
+        va_set = set(f["splits"]["val_calibration"])
+        te_set = set(f["splits"]["test_normal"])
+        assert len(tr_set) == 12 and len(va_set) == 4 and len(te_set) == 4
+        assert tr_set.isdisjoint(va_set)
+        assert tr_set.isdisjoint(te_set)
+        assert va_set.isdisjoint(te_set)
+        for v in tr_set:
+            train_counts[v] = train_counts.get(v, 0) + 1
+        for v in va_set:
+            val_counts[v] = val_counts.get(v, 0) + 1
+        for v in te_set:
+            test_norm_counts[v] = test_norm_counts.get(v, 0) + 1
+        total_test_norm_frames += f["n_test_normal_frames"]
+
+    assert all(c == 3 for c in train_counts.values()) and len(train_counts) == 20
+    assert all(c == 1 for c in val_counts.values()) and len(val_counts) == 20
+    assert all(c == 1 for c in test_norm_counts.values()) and len(test_norm_counts) == 20
+    expected_total_normal_frames = sum(1 for r in bundle["records"] if r.get("category") == "bình thường")
+    assert total_test_norm_frames == expected_total_normal_frames
+
