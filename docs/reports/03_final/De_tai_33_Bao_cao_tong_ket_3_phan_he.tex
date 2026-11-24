@@ -907,8 +907,8 @@ Trên khung hình thân chai chuẩn hóa $512 \times 256$, hệ thống xác đ
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{hinh_anh_luong_quay_ngang/Hinh_3_3_quy_trinh_ROI_mat_na_14_mau_sach_TN.png}
-  \caption{Minh họa trực quan khung hình gốc, vùng $\text{ROI}$ chuẩn hóa $512\times 256$, mặt nạ kiểm định cắt vùng đáy $14\%$ và bản đồ nhiệt của bốn mô hình học sâu trên một mẫu chai chuẩn sạch điển hình (cả bốn mô hình đều nhận diện đúng trạng thái sạch).}
+  \includegraphics[width=0.92\textwidth]{hinh_anh_luong_quay_ngang/Hinh_3_3_quy_trinh_ROI_mat_na_14_mau_sach_TN.png}
+  \caption{Minh họa trực quan vùng $\text{ROI}$ chuẩn hóa $512\times 256$, mặt nạ kiểm định cắt vùng đáy $14\%$ và bản đồ nhiệt của bốn mô hình học sâu trên một mẫu chai chuẩn sạch điển hình (cả bốn mô hình đều nhận diện đúng trạng thái sạch).}
   \label{fig:side_roi_clean_example}
 \end{figure}
 
@@ -1050,7 +1050,7 @@ Phân tích sâu theo từng nhóm hình thái dị vật qua $5$ lượt kiểm
 \end{table}
 
 \subsection{Trực quan hóa ROI, mặt nạ và bản đồ nhiệt dị thường}
-Bảng~\ref{tab:side_case_scores} cùng Hình~\ref{fig:side_4cat} và Hình~\ref{fig:side_wall} tổng hợp và đối chiếu điểm dị thường của bốn mô hình học sâu (so với ngưỡng quyết định $\tau$ của từng mô hình) trên các trường hợp mẫu điển hình sau khi áp dụng vùng $\text{ROI}$ $512\times 256$ và mặt nạ cắt đáy $14\%$:
+Bảng~\ref{tab:side_case_scores} cùng Hình~\ref{fig:side_4cat_a}, Hình~\ref{fig:side_4cat_b} và Hình~\ref{fig:side_wall} tổng hợp và đối chiếu điểm dị thường của bốn mô hình học sâu (so với ngưỡng quyết định $\tau$ của từng mô hình) trên các trường hợp mẫu điển hình sau khi áp dụng vùng $\text{ROI}$ $512\times 256$ và mặt nạ cắt đáy $14\%$:
 \begin{itemize}
   \item \textbf{Mẫu chai chuẩn sạch:} Toàn bộ cột chất lỏng giữ mức năng lượng thấp đồng nhất; cả bốn mô hình đều cho điểm dưới ngưỡng và kết luận đúng trạng thái sạch.
   \item \textbf{Dị vật bám sát mép biên trái thành chai:} Mô hình phân phối theo vị trí ($\text{PaDiM}$) có điểm số giảm nhẹ xuống $16{,}266$ (sát dưới ngưỡng $16{,}918$), trong khi ba mô hình còn lại ($\text{Reverse Distillation}$, $\text{PatchCore}$ và $\text{EfficientAD}$) đều vượt ngưỡng và định vị chính xác đỉnh dị vật ngay sát ranh giới mặt nạ nhờ cơ chế nội suy chuẩn hóa theo mặt nạ.
@@ -1076,14 +1076,21 @@ Bảng~\ref{tab:side_case_scores} cùng Hình~\ref{fig:side_4cat} và Hình~\ref
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{hinh_anh_luong_quay_ngang/Hinh_4_6_bang_doi_sanh_4_nhom_mau_dac_trung.png}
-  \caption{Đối sánh trực quan khung hình gốc, vùng $\text{ROI}$ $512\times 256$, mặt nạ kiểm định (cắt đáy $14\%$) và bản đồ nhiệt của bốn mô hình học sâu trên $4$ nhóm mẫu đặc trưng.}
-  \label{fig:side_4cat}
+  \includegraphics[width=\textwidth]{hinh_anh_luong_quay_ngang/Hinh_4_6a_doi_sanh_sach_va_vat_the_den.png}
+  \caption{Đối sánh trực quan vùng $\text{ROI}$ $512\times 256$, mặt nạ kiểm định (cắt đáy $14\%$) và bản đồ nhiệt của bốn mô hình học sâu trên nhóm mẫu chuẩn sạch (hàng trên) và vật thể tối màu (hàng dưới).}
+  \label{fig:side_4cat_a}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{hinh_anh_luong_quay_ngang/Hinh_4_7_di_vat_sat_bien_thanh_chai_TP.png}
+  \includegraphics[width=\textwidth]{hinh_anh_luong_quay_ngang/Hinh_4_6b_doi_sanh_nho_do_va_nhua_trong.png}
+  \caption{Đối sánh trực quan vùng $\text{ROI}$ $512\times 256$, mặt nạ kiểm định (cắt đáy $14\%$) và bản đồ nhiệt của bốn mô hình học sâu trên nhóm dị vật hạt nhỏ màu đỏ (hàng trên) và màng nhựa trong suốt (hàng dưới).}
+  \label{fig:side_4cat_b}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{hinh_anh_luong_quay_ngang/Hinh_4_7_di_vat_sat_bien_thanh_chai_TP.png}
   \caption{Minh họa trường hợp dị vật bám sát biên mặt nạ thành chai: $\text{Reverse Distillation}$, $\text{PatchCore}$ và $\text{EfficientAD}$ định vị chính xác đỉnh dị vật sát biên nhờ cơ chế nội suy chuẩn hóa theo mặt nạ.}
   \label{fig:side_wall}
 \end{figure}
