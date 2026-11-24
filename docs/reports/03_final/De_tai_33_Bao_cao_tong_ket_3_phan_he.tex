@@ -21,7 +21,7 @@
 \usepackage{tikz}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-\usetikzlibrary{shapes.geometric, arrows, positioning, calc, matrix}
+\usetikzlibrary{shapes.geometric, arrows, positioning, calc, matrix, arrows.meta}
 \usepackage{hyperref}
 \hypersetup{hidelinks,pdftitle={Bao cao NCKH - Ba phan he}}
 \setcounter{secnumdepth}{2}
@@ -324,15 +324,15 @@ với $V_{\text{cal}}$ là tập các video sạch dùng để hiệu chỉnh ng
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
   \item \textbf{Diện tích dưới đường cong ROC (AUROC):} Đo lường khả năng phân tách tổng thể giữa mẫu đạt chuẩn và mẫu có dị vật trên toàn bộ dải ngưỡng quyết định mà không phụ thuộc vào một ngưỡng cắt cố định \cite{fawcett2006}.
   \item \textbf{Độ nhạy (Recall):} Tỷ lệ mẫu chứa dị vật được phát hiện chính xác trên tổng số mẫu chứa dị vật thực tế. Chỉ số này phản ánh khả năng phát hiện bất thường và hạn chế bỏ sót dị vật:
-      \begin{equation}
-        \text{Recall} = \frac{TP}{TP + FN}
-      \end{equation}
-      trong đó $TP$ là số mẫu bất thường được phát hiện đúng và $FN$ là số mẫu bất thường bị bỏ sót.
+        \begin{equation}
+          \text{Recall} = \frac{TP}{TP + FN}
+        \end{equation}
+        trong đó $TP$ là số mẫu bất thường được phát hiện đúng và $FN$ là số mẫu bất thường bị bỏ sót.
   \item \textbf{Độ đặc hiệu (Specificity):} Tỷ lệ mẫu bình thường được phân loại chính xác trên tổng số mẫu bình thường thực tế. Chỉ số này phản ánh khả năng nhận diện đúng các mẫu không chứa dị vật và hạn chế cảnh báo nhầm:
-      \begin{equation}
-        \text{Specificity} = \frac{TN}{TN + FP}
-      \end{equation}
-      trong đó $TN$ là số mẫu bình thường được phân loại đúng và $FP$ là số mẫu bình thường bị phân loại nhầm thành mẫu bất thường.
+        \begin{equation}
+          \text{Specificity} = \frac{TN}{TN + FP}
+        \end{equation}
+        trong đó $TN$ là số mẫu bình thường được phân loại đúng và $FP$ là số mẫu bình thường bị phân loại nhầm thành mẫu bất thường.
   \item \textbf{Tỷ lệ dương tính giả (False Positive Rate - FPR):} Xác suất một chai chuẩn sạch bị báo động nhầm là có dị vật:
         \begin{equation}
           \text{FPR} = 1 - \text{Specificity}
@@ -354,7 +354,7 @@ Trong kiến trúc kiểm định ngoại quan đa góc nhìn của đề tài, 
 \begin{equation}
   f(X_k) = f_{\text{thân}}(I_{\text{thân}}) \lor f_{\text{đáy}}(I_{\text{đáy}}) \lor f_{\text{mặt}}(I_{\text{mặt}}),
 \end{equation}
-trong đó giá trị $1$ biểu thị sản phẩm có dấu hiệu chứa dị vật và $0$ biểu thị sản phẩm đạt chuẩn. Trong báo cáo này, phần thiết kế và thực nghiệm tập trung chuyên biệt vào luồng xử lý của phân hệ thân chai ($f_{\text{thân}}$), tiếp nhận chuỗi video từ cặp máy quay ngang và thực hiện theo dõi tư thế, tái tạo vùng chất lỏng chuẩn hóa $512 \times 256$ kèm mặt nạ loại trừ vùng nhiễu trước khi đưa qua các mô hình phát hiện bất thường một lớp.
+trong đó giá trị $1$ biểu thị sản phẩm có dấu hiệu chứa dị vật và $0$ biểu thị sản phẩm đạt chuẩn. Trong báo cáo này, phần thiết kế và thực nghiệm tập trung chuyên biệt vào luồng xử lý của phân hệ thân chai ($f_{\text{thân}}$), tiếp nhận chuỗi video từ cặp máy quay ngang và thực hiện theo dõi tư thế, tái tạo vùng chất lỏng chuẩn hóa kèm mặt nạ loại trừ vùng nhiễu trước khi đưa qua các mô hình phát hiện bất thường một lớp.
 
 Cho một sản phẩm chai nước $C_k$ di chuyển trên băng chuyền tại thời điểm $k$. Dữ liệu đầu vào thu nhận từ hệ thống camera đa góc nhìn được biểu diễn dưới dạng bộ đa phương thức:
 \begin{equation}
@@ -363,8 +363,8 @@ Cho một sản phẩm chai nước $C_k$ di chuyển trên băng chuyền tại
 trong đó:
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
   \item $I_{\text{thân}}^{(k)}$ là chuỗi khung hình video thân chai thu nhận từ góc nhìn ngang.
-  \item $I_{\text{đáy}}^{(k)} \in \mathbb{R}^{H_1 \times W_1 \times 3}$ là ảnh chụp từ miệng chai nhìn thẳng đứng xuống đáy từ Camera 1.
-  \item $I_{\text{mặt}}^{(k)} \in \mathbb{R}^{H_2 \times W_2 \times 3}$ là ảnh chụp góc nghiêng qua miệng quan sát mặt nước ngấn nước từ Camera 2.
+  \item $I_{\text{đáy}}^{(k)} \in \mathbb{R}^{H_1 \times W_1 \times 3}$ là ảnh chụp từ miệng chai nhìn thẳng đứng xuống đáy từ Camera.
+  \item $I_{\text{mặt}}^{(k)} \in \mathbb{R}^{H_2 \times W_2 \times 3}$ là ảnh chụp góc nghiêng qua miệng quan sát mặt nước ngấn nước từ Camera.
 \end{itemize}
 
 Mục tiêu là xây dựng hàm quyết định $f(X_k)$:
@@ -386,34 +386,43 @@ Hàm quyết định tổng thể của hệ thống dựa trên nguyên tắc h
 \end{equation}
 nghĩa là chỉ cần một trong ba phân hệ quang học phát hiện dấu hiệu bất thường vượt ngưỡng an toàn, sản phẩm $C_k$ lập tức bị đánh dấu là lỗi và kích hoạt cơ cấu tay gạt khí nén loại bỏ.
 
-\begin{figure}[h!]
-  \centering
-  \begin{tikzpicture}[
-      node distance=0.8cm,
-      auto,
-      block/.style={rectangle, draw, fill=blue!10, text width=3.8cm, text centered, rounded corners, minimum height=1.1cm, font=\small},
-      block_cam/.style={rectangle, draw, fill=orange!15, text width=3.8cm, text centered, rounded corners, minimum height=1.1cm, font=\small},
-      block_dec/.style={rectangle, draw, fill=green!20, text width=3.8cm, text centered, rounded corners, minimum height=1.1cm, font=\small},
-      fusion/.style={diamond, draw, fill=red!15, text width=1.8cm, text centered, font=\small\bfseries},
-      line/.style={draw, -latex', thick}
-    ]
-    \node [block_cam] (cam1) {\textbf{Camera 1 (Đáy chai)}\\Top-down qua miệng chai\\4K, 25 cm, $f/2.4$};
-    \node [block_cam, below=1.2cm of cam1] (cam2) {\textbf{Camera 2 (Mặt nước)}\\Góc nhìn nghiêng qua miệng\\4K, 30 cm, nghiêng 30$^\circ$};
+\begin{figure}[H]
+    \centering
+    \resizebox{\textwidth}{!}{
+        \begin{tikzpicture}[
+            node distance=0.8cm,
+            block/.style={rectangle, draw, fill=blue!10, text width=3.5cm, align=center, rounded corners, minimum height=1.4cm, font=\small},
+            block_cam/.style={rectangle, draw, fill=orange!15, text width=3.5cm, align=center, rounded corners, minimum height=1.4cm, font=\small},
+            block_dec/.style={rectangle, draw, fill=green!20, text width=4cm, align=center, rounded corners, minimum height=1.8cm, font=\small},
+            fusion/.style={diamond, draw, fill=red!15, text width=1.8cm, align=center, font=\small\bfseries, aspect=1.2},
+            line/.style={draw, -latex, thick}
+        ]
+            % Thu nhận dữ liệu
+            \node[block_cam] (input1) {\textbf{Thu nhận dữ liệu}\\Góc nhìn thân chai};
+            \node[block_cam, below=0.8cm of input1] (input2) {\textbf{Thu nhận dữ liệu}\\Góc nhìn đáy chai};
+            \node[block_cam, below=0.8cm of input2] (input3) {\textbf{Thu nhận dữ liệu}\\Góc nhìn mặt nước};
 
-    \node [block, right=1.2cm of cam1] (pipe1) {\textbf{Quy trình xử lý Đáy chai}\\YOLOv8-seg đĩa đáy\\+ PatchCore Coreset};
-    \node [block, right=1.2cm of cam2] (pipe2) {\textbf{Quy trình xử lý Mặt nước}\\YOLOv8n-seg ngấn nước\\+ PatchCore Coreset};
+            % Ba phân hệ kiểm định
+            \node[block, right=1cm of input1] (pipe1) {\textbf{Phân hệ thân chai}\\Phát hiện bất thường};
+            \node[block, right=1cm of input2] (pipe2) {\textbf{Phân hệ đáy chai}\\Phát hiện bất thường};
+            \node[block, right=1cm of input3] (pipe3) {\textbf{Phân hệ mặt nước}\\Phát hiện bất thường};
 
-    \node [fusion, right=1.2cm of $(pipe1)!0.5!(pipe2)$] (fuse) {Logic tuyển (HOẶC) Fusion};
-    \node [block_dec, right=1.2cm of fuse] (final) {\textbf{Quyết định chất lượng}\\Chấp nhận: Đạt chuẩn\\Cách ly: Chứa dị vật};
+            % Kết hợp kết quả
+            \node[fusion, right=1.5cm of pipe2] (fuse) {Kết hợp\\HOẶC};
+            \node[block_dec, right=1cm of fuse] (final) {\textbf{Kết quả kiểm định}\\0: Không phát hiện dị vật\\1: Phát hiện dị vật};
 
-    \path [line] (cam1) -- (pipe1);
-    \path [line] (cam2) -- (pipe2);
-    \path [line] (pipe1) -| (fuse);
-    \path [line] (pipe2) -| (fuse);
-    \path [line] (fuse) -- node[above, font=\footnotesize] {Phán quyết} (final);
-  \end{tikzpicture}
-  \caption{Sơ đồ tổng thể kiến trúc kiểm định ngoại quan tích hợp hai phân hệ quang học độc lập (Đáy chai và Mặt nước)}
-  \label{fig:three_view_quy trình xử lý}
+            % Luồng xử lý
+            \path[line] (input1) -- (pipe1);
+            \path[line] (input2) -- (pipe2);
+            \path[line] (input3) -- (pipe3);
+            \path[line] (pipe1.east) -| (fuse.north);
+            \path[line] (pipe2.east) -- (fuse.west);
+            \path[line] (pipe3.east) -| (fuse.south);
+            \path[line] (fuse.east) -- (final.west);
+        \end{tikzpicture}
+    }
+    \caption{Sơ đồ kiến trúc tổng thể hệ thống kiểm định ngoại quan tích hợp ba phân hệ}
+    \label{fig:three_view_architecture}
 \end{figure}
 
 \section{Bố trí các góc camera và hệ thống chiếu sáng}
