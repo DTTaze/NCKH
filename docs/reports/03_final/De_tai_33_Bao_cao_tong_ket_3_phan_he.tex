@@ -295,23 +295,16 @@ Hạn chế chung của nhóm phương pháp dựa trên đặc trưng mức đi
 Các phương pháp thị giác máy tính cổ điển dựa trên trừ nền thích ứng MOG2 (Mixture of Gaussians) và ước lượng quang lưu (Optical Flow) theo giải thuật Farnebäck \cite{farneback2003}. Các phương pháp này phát hiện chuyển động dựa trên sự thay đổi cường độ sáng giữa các khung hình liên tiếp. Tuy nhiên, trong môi trường chất lỏng có màu, chuyển động đối lưu tự nhiên của nước và sự nổi lên của bọt khí gây ra vô số chuyển động giả, khiến các phương pháp cổ điển thất bại trong việc phân biệt giữa dòng xoáy bọt khí vô hại và dị vật ngoại lai.
 
 \subsection{Các mô hình phát hiện bất thường dựa trên đặc trưng sâu}
-Để khắc phục giới hạn của đặc trưng thô, phân hệ thân chai khai thác biểu diễn đặc trưng phân cấp từ mạng xương sống $\text{ResNet-18}$ tiền huấn luyện (sử dụng ba tầng tích chập trung gian) làm nền chung cho bốn kiến trúc phát hiện bất thường một lớp \cite{he2016}:
-\begin{itemize}
-  \item \textbf{PaDiM:} Mô hình hóa phân phối đặc trưng bình thường tại từng tọa độ vùng cục bộ $(i,j)$ bằng phân phối chuẩn đa biến $\mathcal{N}(\mu_{ij}, \Sigma_{ij})$ có điều chuẩn ma trận hiệp phương sai; điểm dị thường được xác định qua khoảng cách Mahalanobis \cite{defard2021}.
-  \item \textbf{PatchCore:} Xây dựng ngân hàng đặc trưng từ các vectơ vùng cục bộ có ngữ cảnh lân cận và nén tập mẫu bằng thuật toán chọn mẫu lõi tham lam nhằm giảm chi phí bộ nhớ trong khi bảo toàn độ phủ không gian đặc trưng; điểm dị thường được tính bằng khoảng cách $k$ láng giềng gần nhất ($k\text{-NN}$) \cite{roth2022}.
-  \item \textbf{EfficientAD:} \cite{batzner2024} Kết hợp mạng mô tả cục bộ tốc độ cao học chưng cất từ mạng $\text{Teacher}$ đóng băng thông qua cơ chế khai thác mẫu khó trực tuyến với một nhánh $\text{Autoencoder}$ toàn cục nắm bắt tính nhất quán của toàn bộ cột chất lỏng.
-  \item \textbf{Reverse Distillation:} \cite{deng2022} Sử dụng bộ mã hóa đa tỉ lệ đóng băng kết hợp nút cổ chai nhúng một lớp để nén thông tin chuẩn trước khi khôi phục ngược lại kim tự tháp đặc trưng qua mạng giải mã đối xứng; khoảng cách cosine đa tỉ lệ giúp làm nổi bật các vùng sai lệch ngoại lai.
-\end{itemize}
-
-Để vượt qua giới hạn của phương pháp cổ điển, các kiến trúc học sâu sử dụng mạng nơ-ron tích chập (CNN) tiền huấn luyện trên tập dữ liệu ImageNet quy mô lớn (ResNet-50, WideResNet-50-2) đóng vai trò là bộ trích xuất đặc trưng phổ quát \cite{he2016,zagoruyko2016}.
+Để khắc phục những hạn chế của phương pháp sử dụng đặc trưng thủ công, các mô hình học sâu khai thác biểu diễn đặc trưng phân cấp từ mạng nơ-ron tích chập (CNN) tiền huấn luyện trên tập dữ liệu ImageNet, tiêu biểu như ResNet-18, ResNet-50 và WideResNet-50-2 \cite{he2016,zagoruyko2016}. Các mô hình phát hiện bất thường được nghiên cứu trong đề tài bao gồm:
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
-  \item \textbf{Mô hình PaDiM (Patch Distribution Modeling):} \cite{defard2021} Khởi tạo ngân hàng đặc trưng bằng cách liên kết các tầng trung gian của CNN, sau đó mô hình hóa phân phối chuẩn đa biến cục bộ $N(\mu_{i,j}, \Sigma_{i,j})$ tại từng tọa độ không gian. Khoảng cách Mahalanobis được dùng để tính điểm bất thường. PaDiM phù hợp cho dữ liệu có cấu trúc không gian cố định nhưng gặp khó khăn khi hình thái dị vật có sự dịch chuyển linh hoạt.
-  \item \textbf{Mô hình PatchCore và thuật toán nén mẫu lõi Coreset:} PatchCore xây dựng một ngân hàng đặc trưng lưu trữ toàn bộ các vector đặc trưng vùng ảnh nhỏ (patch-level features) từ tập ảnh chuẩn sạch \cite{roth2022}. Khi kiểm định, PatchCore tính khoảng cách Euclidean láng giềng gần nhất giữa vector của ảnh kiểm tra và các vector trong Ngân hàng đặc trưng. Để đảm bảo tốc độ suy luận thời gian thực, thuật toán chọn mẫu lõi k-Center Greedy Coreset Selection được áp dụng để nén kích thước Ngân hàng đặc trưng từ $90\%$ đến $99\%$ mà vẫn bảo toàn tối đa biên độ phân bố danh định.
+  \item \textbf{PaDiM:} Kết hợp đặc trưng từ các tầng trung gian của CNN và mô hình hóa phân phối đặc trưng bình thường tại từng tọa độ không gian $(i,j)$ bằng phân phối chuẩn đa biến $\mathcal{N}(\mu_{ij}, \Sigma_{ij})$ có điều chuẩn ma trận hiệp phương sai. Điểm bất thường được xác định thông qua khoảng cách Mahalanobis. Phương pháp phù hợp với dữ liệu có cấu trúc không gian ổn định \cite{defard2021}.
+  \item \textbf{PatchCore:} Xây dựng ngân hàng đặc trưng từ các vectơ đặc trưng vùng cục bộ kết hợp thông tin lân cận của tập ảnh bình thường. Thuật toán chọn mẫu lõi tham lam (k-Center Greedy Coreset Selection) được sử dụng để giảm chi phí lưu trữ và tính toán, đồng thời duy trì độ bao phủ của không gian đặc trưng. Điểm bất thường được xác định dựa trên khoảng cách Euclidean đến đặc trưng láng giềng gần nhất trong ngân hàng \cite{roth2022}.
+  \item \textbf{EfficientAD:} Kết hợp cơ chế học chưng cất giữa mạng giáo viên và mạng học sinh, khai thác mẫu khó trong quá trình huấn luyện và sử dụng nhánh tự mã hóa để phát hiện sai lệch ở cả cấp độ cục bộ và toàn cục \cite{batzner2024}.
+  \item \textbf{Reverse Distillation:} Sử dụng bộ mã hóa đa tỉ lệ đã đóng băng kết hợp tầng nút cổ chai để nén đặc trưng bình thường, sau đó khôi phục thông qua bộ giải mã. Điểm bất thường được xác định dựa trên khoảng cách cosine giữa đặc trưng gốc và đặc trưng được khôi phục tại nhiều cấp độ \cite{deng2022}.
 \end{itemize}
 
 \section{Phân đoạn vùng quan tâm bằng mô hình học sâu}
-Mô hình YOLOv8-seg (Ultralytics) là kiến trúc mạng nơ-ron tích chập phân đoạn thể hiện hình học đơn tầng (single-stage) hiện đại nhất \cite{ultralytics2023}. Mạng tích hợp nhánh dự đoán mặt nạ phân đoạn (Proto Module) song song với nhánh phát hiện hộp bao, kết hợp khối trích xuất đặc trưng C2f (Cross-Stage Partial with two convolutions). Hàm mất mát phân đoạn kết hợp giữa BCE (Binary Cross-Entropy) và Mask IoU Loss đảm bảo bóc tách cực kỳ sắc nét ranh giới tiếp xúc chất lỏng - không khí (ngấn nước) và vùng đĩa đáy tròn, làm tiền đề vững chắc cho khâu kiểm tra bất thường tiếp theo.
-% TODO: Kiểm chứng mô tả hàm mất mát YOLOv8-seg và nhận định hiệu quả trên ranh giới mặt nước/đáy chai; tài liệu Ultralytics chỉ hỗ trợ kiến trúc chung.
+YOLOv8-seg là mô hình phân đoạn đối tượng một giai đoạn do Ultralytics phát triển, dựa trên kiến trúc YOLOv8 \cite{ultralytics2023}. Kiến trúc gồm ba thành phần chính: mạng trích xuất đặc trưng sử dụng các khối C2f và SPPF, mạng tổng hợp đặc trưng đa tỉ lệ và mạng dự đoán. Bên cạnh nhánh xác định hộp giới hạn và phân loại đối tượng, mô hình tích hợp mô-đun tạo mặt nạ nguyên mẫu (Proto Module) và nhánh dự đoán hệ số mặt nạ tương ứng với từng đối tượng. Mặt nạ phân đoạn được hình thành thông qua tổ hợp tuyến tính giữa các mặt nạ nguyên mẫu và hệ số dự đoán. Trong đề tài, YOLOv8-seg được sử dụng để xác định vùng đáy chai và vùng ngấn nước, loại bỏ các vùng không liên quan trước khi thực hiện trích xuất đặc trưng và phát hiện bất thường.
 
 \section{Các chỉ số đánh giá và nguyên tắc thực nghiệm}
 Trong phân hệ thân chai, hiệu năng phân loại ở cấp độ khung hình được đánh giá bằng hệ thống chỉ số chuẩn cho dữ liệu mất cân bằng: độ nhạy ($\text{Recall}$), độ đặc hiệu ($\text{Specificity}$), độ chuẩn xác ($\text{Precision}$), độ chính xác cân bằng, điểm điều hòa $F_\beta\text{-Score}$, diện tích dưới đường cong $\text{AUROC}$ \cite{fawcett2006} và diện tích dưới đường cong $\text{AUPRC}$:
@@ -330,7 +323,16 @@ với $V_{\text{cal}}$ là tập các video sạch dùng để hiệu chỉnh ng
 Để đánh giá mô hình học bất thường một cách toàn diện trên tập dữ liệu mất cân bằng nghiêm trọng, đề tài áp dụng hệ thống các chỉ số đo lường công nghiệp chuẩn mực:
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
   \item \textbf{Diện tích dưới đường cong ROC (AUROC):} Đo lường khả năng phân tách tổng thể giữa mẫu đạt chuẩn và mẫu có dị vật trên toàn bộ dải ngưỡng quyết định mà không phụ thuộc vào một ngưỡng cắt cố định \cite{fawcett2006}.
-  \item \textbf{Độ nhạy (Recall hay True Positive Rate):} Tỷ lệ phát hiện chính xác các sản phẩm lỗi có dị vật trên tổng số sản phẩm lỗi thực tế trong dây chuyền.
+  \item \textbf{Độ nhạy (Recall):} Tỷ lệ mẫu chứa dị vật được phát hiện chính xác trên tổng số mẫu chứa dị vật thực tế. Chỉ số này phản ánh khả năng phát hiện bất thường và hạn chế bỏ sót dị vật:
+      \begin{equation}
+        \text{Recall} = \frac{TP}{TP + FN}
+      \end{equation}
+      trong đó $TP$ là số mẫu bất thường được phát hiện đúng và $FN$ là số mẫu bất thường bị bỏ sót.
+  \item \textbf{Độ đặc hiệu (Specificity):} Tỷ lệ mẫu bình thường được phân loại chính xác trên tổng số mẫu bình thường thực tế. Chỉ số này phản ánh khả năng nhận diện đúng các mẫu không chứa dị vật và hạn chế cảnh báo nhầm:
+      \begin{equation}
+        \text{Specificity} = \frac{TN}{TN + FP}
+      \end{equation}
+      trong đó $TN$ là số mẫu bình thường được phân loại đúng và $FP$ là số mẫu bình thường bị phân loại nhầm thành mẫu bất thường.
   \item \textbf{Tỷ lệ dương tính giả (False Positive Rate - FPR):} Xác suất một chai chuẩn sạch bị báo động nhầm là có dị vật:
         \begin{equation}
           \text{FPR} = 1 - \text{Specificity}
@@ -344,7 +346,7 @@ với $V_{\text{cal}}$ là tập các video sạch dùng để hiệu chỉnh ng
           J = \text{Recall} + \text{Specificity} - 1
         \end{equation}
 \end{itemize}
-Nguyên tắc thực nghiệm khoa học bắt buộc kiểm định tính ổn định qua 5 lần khởi tạo ngẫu nhiên (random seeds: 42, 100, 2024, 777, 999), đảm bảo các kết luận rút ra có độ tin cậy thống kê cao và có thể tái lập độc lập.
+Nguyên tắc thực nghiệm khoa học bắt buộc kiểm định tính ổn định qua nhiều lần lần khởi tạo ngẫu nhiên, đảm bảo các kết luận rút ra có độ tin cậy thống kê cao và có thể tái lập độc lập.
 
 \chapter{THIẾT KẾ HỆ THỐNG VÀ QUY TRÌNH THỰC NGHIỆM CHUNG}
 \section{Kiến trúc tổng thể ba phân hệ kiểm định}
