@@ -1,4 +1,3 @@
-% !TeX program = xelatex
 % BAO CAO NGHIEN CUU KHOA HOC -- GOP BA PHAN HE (GIU NGUYEN CAU TRUC KHUNG)
 % Bien dich bang XeLaTeX.
 \documentclass[12pt,a4paper,oneside]{report}
@@ -430,51 +429,168 @@ nghĩa là chỉ cần một trong ba phân hệ quang học phát hiện dấu 
 \end{figure}
 
 \section{Bố trí các góc camera và hệ thống chiếu sáng}
-Hệ thống thu nhận hình ảnh được thiết kế gồm bốn máy quay bố trí đồng bộ quanh băng chuyền để bao phủ đồng thời ba vùng quan sát độc lập: thân chai, đáy chai và mặt nước.
 
-\begin{itemize}[leftmargin=1.5em, itemsep=6pt, parsep=2pt]
-  \item \textbf{Phân hệ Thân chai (Cặp máy quay ngang đối xứng):} Hệ thống sử dụng cặp máy quay bố trí đối xứng qua mặt phẳng trung trực vuông góc với băng chuyền để thu nhận đồng bộ từ hai góc xiên ngang phía sau sản phẩm. Hệ tọa độ quy chiếu đặt gốc $O(0,0,0)$ tại tâm đáy chai ở vị trí chuẩn, trục $Ox$ song song với hướng di chuyển của băng chuyền (chai di chuyển từ phải sang trái theo chiều âm), trục $Oy$ hướng ra phía sau băng chuyền và trục $Oz$ hướng thẳng đứng lên trên. Điểm nhắm quy ước cho cặp máy quay ngang là điểm giữa thân chai ở độ cao $11\text{ cm}$ tính từ đáy.
+Hệ thống thu nhận dữ liệu được thiết kế với bốn góc quan sát, tương ứng với ba phân hệ kiểm định: đáy chai, mặt nước và thân chai. Việc bố trí nhiều góc quan sát nhằm khai thác đặc điểm hình ảnh tại từng khu vực, hạn chế sự che khuất do cấu trúc hình học của chai và hỗ trợ phát hiện dị vật tại các vị trí khác nhau bên trong chất lỏng.
 
-  Máy quay ngang thứ nhất đặt ở phía hạ lưu tại tọa độ $(-20,\, 50,\, 3)\text{ cm}$ (lệch trái $20\text{ cm}$, lùi sau $50\text{ cm}$, cao $3\text{ cm}$ so với mặt băng chuyền) với góc lệch phương vị $21{,}80^\circ$ về phía dương của trục băng chuyền. Máy quay ngang thứ hai đặt đối xứng ở phía thượng lưu tại tọa độ $(20,\, 50,\, 3)\text{ cm}$ với góc lệch phương vị $21{,}80^\circ$ về phía ngược lại. Hai trục ngắm hội tụ về tâm thân chai ở khoảng cách không gian $54{,}44\text{ cm}$ (khoảng cách nằm ngang $53{,}85\text{ cm}$), tạo góc ngẩng $8{,}45^\circ$ so với mặt phẳng ngang và góc hợp bởi hai hướng quan sát trong không gian đạt $43{,}11^\circ$ ($43{,}60^\circ$ trên hình chiếu ngang). Cả hai máy quay ngang sử dụng cảm biến $48\text{ MP}$, khẩu độ $f/1{,}6$, mức thu phóng quang học $1{,}5\times$ (tương đương tiêu cự quy đổi $39\text{ mm}$), quay theo khung ngang tỷ lệ $16:9$ ở độ phân giải $4\text{K UHD}$ ($3840 \times 2160$ điểm ảnh), tốc độ $60\text{ FPS}$ với chuẩn mã hóa $\text{HEVC/H.265}$. Tại mặt phẳng vuông góc với trục ngắm đi qua tâm thân chai, mỗi máy quay bao quát vùng nhìn lý thuyết $50{,}25 \times 28{,}27\text{ cm}$ (góc nhìn ước lượng $49{,}6^\circ$ ngang $\times 29{,}1^\circ$ dọc).
+\subsection{Hệ tọa độ quy chiếu}
 
-  \item \textbf{Phân hệ Đáy chai (Camera 1 -- Góc nhìn thẳng đứng từ trên xuống):} Do việc đặt camera bên dưới băng chuyền chiếu lên gặp trở ngại bởi kết cấu cơ khí của băng tải con lăn và nguy cơ bám bẩn dầu mỡ, hệ thống bố trí Camera 1 trên dầm ngang cố định phía trên ở độ cao $25\text{ cm}$ tính từ mặt băng chuyền. Trục quang hướng thẳng đứng $90^\circ$ nhìn từ miệng chai xuyên qua $16\text{ cm}$ cột chất lỏng xuống trực tiếp vùng đĩa đáy. Ống kính sử dụng cảm biến $4\text{K Ultra HD}$ ($3840 \times 2160$ điểm ảnh), zoom quang $1\times$ và khẩu độ mở $f/2{,}4$ nhằm tối ưu hóa độ sâu trường ảnh (DOF), lấy nét rõ nét toàn bộ cấu trúc đĩa đáy 5 rãnh múi cánh hoa (\textit{petaloid}) nơi các dị vật nặng thường lắng đọng.
+Hệ tọa độ không gian $Oxyz$ được thiết lập với gốc tọa độ $O(0,0,0)$ tại tâm đáy chai ở vị trí tham chiếu trên mặt băng chuyền. Các trục tọa độ được quy ước như sau:
 
-  \item \textbf{Phân hệ Mặt nước (Camera 2 -- Góc nhìn nghiêng qua miệng chai):} Nhằm tránh hiện tượng phản xạ lóa gương nghiêm trọng khi quan sát trực diện mặt phân cách không khí -- chất lỏng, Camera 2 được gá trên tay đòn có khớp xoay điều chỉnh góc nghiêng $30^\circ$ so với phương thẳng đứng, với khoảng cách ngang từ tâm đáy chai tới chân đường cao là $30\text{ cm}$ và độ cao lắp đặt $30\text{ cm}$. Camera sử dụng cảm biến $4\text{K Ultra HD}$ ($3840 \times 2160$ điểm ảnh), khẩu độ $f/2{,}8$ để lấy nét phẳng vùng ranh giới bề mặt chất lỏng, kết hợp mức thu phóng quang học $2{,}2\times$ để phóng đại và bắt trọn các dị vật nổi hoặc màng mỏng tại vùng ngấn nước.
-
-  \item \textbf{Hệ thống chiếu sáng đồng bộ:} Đối với phân hệ thân chai, đèn nền ánh sáng trắng khuếch tán phẳng được bố trí phía sau thân chai ở khoảng cách $10\text{ cm}$ nhằm tạo độ tương phản rõ nét giữa cột chất lỏng truyền sáng và dị vật bên trong. Đối với phân hệ đáy chai và mặt nước, hệ thống kết hợp đèn LED chiếu sáng phẳng khuếch tán đồng nhất và nguồn sáng vòng chuyên dụng để triệt tiêu phản xạ tạp tán tại mặt thoáng và gân đáy cánh hoa.
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item Trục $Ox$ song song với băng chuyền, chiều dương hướng từ trái sang phải. Chai di chuyển theo chiều âm của trục $Ox$.
+  \item Trục $Oy$ vuông góc với trục $Ox$ trên mặt phẳng băng chuyền, chiều dương hướng từ phía trước về phía sau.
+  \item Trục $Oz$ vuông góc với mặt phẳng băng chuyền, chiều dương hướng thẳng đứng lên trên.
 \end{itemize}
 
+Các điểm tham chiếu trên trục tâm chai bao gồm tâm đáy chai $O(0,0,0)$, điểm giữa thân chai $B(0,0,11)$, tâm bề mặt chất lỏng $S(0,0,16)$ và tâm mặt phẳng đỉnh chai $T(0,0,22)$. Tất cả tọa độ được biểu diễn theo đơn vị centimet. Vị trí của mỗi camera được xác định tại tâm quang học của ống kính.
+
+\subsection{Cấu hình ghi hình chung}
+
+Các góc quan sát sử dụng camera chính có độ phân giải cảm biến $48\text{ MP}$, khẩu độ $f/1{,}6$ và tiêu cự quy đổi $26\text{ mm}$ tại mức thu phóng $1\times$.
+
+Video được ghi ở độ phân giải 4K UHD, tốc độ $60$ khung hình/giây và sử dụng chuẩn mã hóa HEVC/H.265. Camera 1 và Camera 2 được bố trí quay dọc với tỷ lệ khung hình $9:16$, tương ứng độ phân giải $2160 \times 3840$ điểm ảnh. Camera 3 và Camera 4 được bố trí quay ngang với tỷ lệ $16:9$, tương ứng độ phân giải $3840 \times 2160$ điểm ảnh.
+
+Do giới hạn về số lượng thiết bị, quá trình thu thập dữ liệu được thực hiện tuần tự theo từng góc quan sát qua các lượt ghi hình riêng biệt, thay vì thu nhận đồng thời từ cả bốn camera.
+
+\subsection{Bố trí camera theo từng phân hệ}
+
+\paragraph{Camera 1 -- Phân hệ đáy chai.}
+
+Camera 1 được đặt tại tọa độ $C_1(0,0,25)$, ở độ cao $25\text{ cm}$ so với mặt băng chuyền. Trục quang học hướng thẳng đứng xuống theo chiều âm của trục $Oz$, trùng với trục tâm chai.
+
+Camera cách đỉnh chai $3\text{ cm}$ và cách bề mặt chất lỏng $9\text{ cm}$, sử dụng mức thu phóng $1\times$ với tiêu cự quy đổi $26\text{ mm}$. Trong quá trình ghi hình, chế độ lấy nét được khóa tại vùng đáy chai nhằm phục vụ quan sát và phát hiện các dị vật nằm ở khu vực này.
+
+\paragraph{Camera 2 -- Phân hệ mặt nước.}
+
+Camera 2 được đặt tại tọa độ $C_2(0,30,30)$, có độ cao $30\text{ cm}$ so với mặt băng chuyền và cách trục tâm chai $30\text{ cm}$ theo chiều dương của trục $Oy$.
+
+Trục quang học hướng về tâm bề mặt chất lỏng $S(0,0,16)$ với khoảng cách $33{,}11\text{ cm}$, tạo góc chúi $25{,}02^\circ$ so với phương ngang, tương đương góc $64{,}98^\circ$ so với phương thẳng đứng.
+
+Camera sử dụng mức thu phóng $2{,}2\times$, tương ứng tiêu cự quy đổi ước lượng $57{,}2\text{ mm}$, nhằm tập trung quan sát khu vực bề mặt chất lỏng và đường ranh giới giữa chất lỏng với không khí.
+
+\paragraph{Camera 3 và Camera 4 -- Phân hệ thân chai.}
+
+Hai camera được bố trí đối xứng qua mặt phẳng $Oyz$, lần lượt tại các tọa độ $C_3(-20,50,3)$ và $C_4(20,50,3)$. Cả hai camera đều đặt ở độ cao $3\text{ cm}$ so với mặt băng chuyền, cách trục tâm chai $50\text{ cm}$ theo phương $Oy$ và có tọa độ theo phương $Ox$ lần lượt là $-20\text{ cm}$ và $20\text{ cm}$.
+
+Hai trục quang học cùng hướng về điểm tham chiếu $B(0,0,11)$ tại giữa thân chai, với khoảng cách $54{,}44\text{ cm}$. Mỗi trục quan sát tạo góc ngẩng $8{,}45^\circ$ so với phương ngang và góc lệch phương vị $21{,}80^\circ$ so với hướng âm của trục $Oy$.
+
+Góc hợp giữa hai hướng quan sát trong không gian là $43{,}11^\circ$. Cả hai camera sử dụng mức thu phóng $1{,}5\times$, tương ứng tiêu cự quy đổi ước lượng $39\text{ mm}$.
+
+Cách bố trí này cho phép quan sát thân chai từ hai góc xiên ngang khác nhau, hỗ trợ hạn chế ảnh hưởng che khuất do các đường cong và gân định hình trên thân chai.
+
+\subsection{Bố trí hệ thống chiếu sáng}
+
+Hệ thống sử dụng phương pháp chiếu sáng nền với nguồn sáng trắng dạng mặt phẳng, được tạo bởi màn hình sử dụng công nghệ IPS và đèn nền LED. Màn hình hiển thị nền trắng toàn phần trong quá trình thu thập dữ liệu.
+
+Các thông số kỹ thuật của nguồn chiếu sáng bao gồm:
+
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item Kích thước đường chéo: $27$ inch.
+  \item Kích thước vùng phát sáng: $59{,}71 \times 33{,}59\text{ cm}$.
+  \item Độ phân giải: $1920 \times 1080$ điểm ảnh.
+  \item Tỷ lệ khung hình: $16:9$.
+  \item Độ chói danh định: $250\text{ cd/m}^2$.
+  \item Tần số quét tối đa: $100\text{ Hz}$.
+\end{itemize}
+
+Nguồn sáng được bố trí thẳng đứng, song song với mặt phẳng $Oxz$, có tâm mặt hiển thị tại tọa độ $M(0,-10,0)$ và hướng phát sáng theo chiều dương của trục $Oy$. Khoảng cách từ mặt phát sáng đến trục tâm chai là $10\text{ cm}$, tương ứng khoảng cách gần nhất đến thành chai xấp xỉ $7{,}5\text{ cm}$ tại tiết diện có đường kính lớn nhất.
+
+Nguồn sáng nằm đối diện Camera 2, Camera 3 và Camera 4 qua vị trí tham chiếu của chai. Ánh sáng truyền qua thành chai và chất lỏng, tạo nền sáng phục vụ quan sát, tăng khả năng phân biệt dị vật với môi trường chất lỏng xung quanh và hỗ trợ quá trình xử lý ảnh.
+
+Độ chói và tần số quét nêu trên là các thông số danh định của thiết bị, không phải giá trị đo trực tiếp trong quá trình thực nghiệm.
+
+\subsection{Mô hình mô phỏng bố trí hệ thống}
+
+Mô hình thể hiện vị trí tương
+đối giữa sản phẩm, băng chuyền, nguồn chiếu sáng nền và bốn
+camera, đồng thời minh họa hướng quan sát của từng camera
+đối với các khu vực kiểm định trên chai.
+
+\begin{figure}[htbp]
+  \centering
+
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/hinh_anh_mo_phong/Hinh_2_2_goc_nhin_thu_1.png}
+    \small (a) Góc nhìn thứ nhất
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/hinh_anh_mo_phong/Hinh_2_2_goc_nhin_thu_2.png}
+    \small (b) Góc nhìn thứ hai
+  \end{minipage}
+
+  \vspace{0.3cm}
+
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/hinh_anh_mo_phong/Hinh_2_2_goc_nhin_thu_3.png}
+    \small (c) Góc nhìn thứ ba
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/hinh_anh_mo_phong/Hinh_2_2_goc_nhin_thu_4.png}
+    \small (d) Góc nhìn thứ tư
+  \end{minipage}
+
+  \caption{Mô hình không gian ba chiều minh họa bố trí camera
+    và hệ thống chiếu sáng từ các góc nhìn khác nhau}
+  \label{fig:mo_hinh_bo_tri_he_thong}
+\end{figure}
+
+Hình~\ref{fig:mo_hinh_bo_tri_he_thong} minh họa cách bố trí
+bốn camera tương ứng với ba phân hệ kiểm định. Các đường
+nối từ camera đến sản phẩm biểu diễn hướng quan sát quy
+ước, qua đó thể hiện sự phân bố các góc quan sát đối với
+vùng đáy chai, bề mặt chất lỏng và thân chai.
+
+Mô hình được xây dựng nhằm trực quan hóa phương án bố trí
+thiết bị trong không gian, không nhằm mô phỏng chính xác
+quá trình truyền sáng, khúc xạ hay các đặc tính quang học
+của hệ thống. Trong quá trình thực nghiệm, dữ liệu tại
+từng góc quan sát được thu nhận tuần tự theo cấu hình
+ghi hình đã trình bày.
 \section{Quy trình thu thập và tổ chức dữ liệu}
-Tập dữ liệu thực nghiệm được thu thập trực tiếp trong phòng thí nghiệm trên mẫu sản phẩm chứa chất lỏng trong suốt màu đỏ đóng chai PET $330\text{ ml}$ (chiều cao $22\text{ cm}$, cột chất lỏng $16\text{ cm}$), tổ chức độc lập theo ba phân hệ quan sát:
+
+Tập dữ liệu thực nghiệm được thu thập trong môi trường mô phỏng băng chuyền sản xuất, sử dụng mẫu sản phẩm chứa chất lỏng bán trong suốt màu đỏ đóng chai PET dung tích $330\text{ ml}$, chiều cao chai $22\text{ cm}$ và chiều cao cột chất lỏng $16\text{ cm}$. Dữ liệu được thu thập tuần tự theo từng góc quan sát và tổ chức độc lập theo ba phân hệ kiểm định.
+
+\subsection{Thu thập dữ liệu}
 
 \begin{itemize}[leftmargin=1.5em, itemsep=5pt, parsep=2pt]
-  \item \textbf{Phân hệ Thân chai (Luồng video băng chuyền):} Dữ liệu được ghi hình trực tiếp trên mô hình băng chuyền bằng cặp máy quay ngang đối xứng ở độ phân giải $4\text{K UHD}$ ($3840 \times 2160$), tốc độ $60\text{ FPS}$, chuẩn mã hóa $\text{HEVC/H.265}$. Toàn bộ tập dữ liệu gồm $52$ chuỗi video với $6.934$ khung hình vùng quan tâm đạt chuẩn kiểm soát hình học:
-  \begin{itemize}
-    \item $20$ video mẫu chai chuẩn sạch ($2.713$ khung hình vùng quan tâm);
-    \item $32$ video mẫu chai chứa dị vật nhân tạo ($4.112$ khung hình được gán nhãn chi tiết), phân bổ vào bốn nhóm hình thái: dị vật hạt nhỏ màu đỏ ($8$ video), màng nhựa trong suốt và nhiều dị vật ($5$ video), vật thể tối màu ($8$ video) và dị vật bám sát thành chai ($11$ video).
-  \end{itemize}
+  \item \textbf{Phân hệ thân chai:} Dữ liệu được ghi hình bằng Camera 3 và Camera 4 trong quá trình sản phẩm di chuyển trên băng chuyền. Tập dữ liệu gồm $52$ chuỗi video, bao gồm:
+        \begin{itemize}
+          \item $20$ video mẫu chai sạch.
+          \item $32$ video mẫu chai chứa dị vật nhân tạo, phân bổ thành bốn nhóm: dị vật dạng hạt nhỏ màu đỏ ($8$ video), màng nhựa trong suốt và nhiều dị vật ($5$ video), dị vật tối màu ($8$ video) và dị vật bám sát thành chai ($11$ video).
+        \end{itemize}
 
-  \item \textbf{Phân hệ Đáy chai (Luồng ảnh tĩnh 4K từ trên xuống):} Thu nhận bằng Camera 1 đặt trên dầm ngang ở độ cao $25\text{ cm}$ với độ phân giải $4\text{K Ultra HD}$ ($3840 \times 2160$). Tập dữ liệu gồm $31$ ảnh tĩnh thực nghiệm:
-  \begin{itemize}
-    \item $4$ ảnh mẫu chuẩn sạch (không chứa bất kỳ dị vật nào);
-    \item $27$ ảnh mẫu chứa các dạng dị vật chìm lắng đọng tại rãnh đáy cánh hoa (\textit{petaloid}), bao gồm mảnh thủy tinh sắc nhọn, hạt cặn đen kích thước khác nhau và màng nhựa trong suốt.
-  \end{itemize}
+  \item \textbf{Phân hệ đáy chai:} Dữ liệu được thu nhận bằng Camera 1 nhằm quan sát các dị vật chìm hoặc lắng đọng tại vùng đáy chai. Tập dữ liệu gồm $31$ ảnh thực nghiệm, bao gồm:
+        \begin{itemize}
+          \item $4$ ảnh mẫu chai sạch, không chứa dị vật.
+          \item $27$ ảnh mẫu chai chứa dị vật tại vùng đáy có cấu trúc cánh hoa, bao gồm mảnh thủy tinh, hạt cặn đen có kích thước khác nhau và màng nhựa trong suốt.
+        \end{itemize}
 
-  \item \textbf{Phân hệ Mặt nước (Luồng ảnh tĩnh 4K góc nghiêng):} Thu nhận bằng Camera 2 ở góc nghiêng $30^\circ$, zoom quang $2{,}2\times$, độ phân giải $4\text{K Ultra HD}$ ($3840 \times 2160$). Tập dữ liệu gồm $57$ ảnh gốc:
-  \begin{itemize}
-    \item $9$ ảnh chuẩn sạch gốc dùng cho huấn luyện (được tăng cường hình học $30$ lần lên $270$ ảnh);
-    \item $24$ ảnh kiểm định ($3$ ảnh sạch và $21$ ảnh chứa dị vật) dùng để tối ưu ngưỡng quyết định;
-    \item $24$ ảnh kiểm thử độc lập ($3$ ảnh sạch và $21$ ảnh chứa dị vật) phân bổ qua $5$ nhóm hình thái: mảnh thủy tinh ($5$ mẫu), giấy vụn ($4$ mẫu), băng keo polymer ($4$ mẫu), góc nghiêng lệch ngấn nước ($4$ mẫu) và sợi chỉ dệt mỏng ($4$ mẫu).
-  \end{itemize}
+  \item \textbf{Phân hệ mặt nước:} Dữ liệu được thu nhận bằng Camera 2 nhằm quan sát các bất thường tại bề mặt chất lỏng và vùng tiếp giáp giữa chất lỏng với không khí. Tập dữ liệu gồm $57$ ảnh gốc, được phân chia như sau:
+        \begin{itemize}
+          \item $9$ ảnh mẫu sạch dùng cho huấn luyện, được tăng cường dữ liệu bằng các phép biến đổi hình học để tạo thành $270$ ảnh.
+          \item $24$ ảnh kiểm định, gồm $3$ ảnh mẫu sạch và $21$ ảnh mẫu bất thường, được sử dụng để xác định ngưỡng quyết định.
+          \item $24$ ảnh kiểm thử độc lập, gồm $3$ ảnh mẫu sạch và $21$ ảnh mẫu bất thường, phân bổ thành năm nhóm: mảnh thủy tinh ($5$ mẫu), giấy vụn ($4$ mẫu), băng keo polymer ($4$ mẫu), ngấn nước bị nghiêng lệch ($4$ mẫu) và sợi chỉ dệt mỏng ($4$ mẫu).
+        \end{itemize}
 \end{itemize}
 
-Toàn bộ ảnh và video được lưu trữ theo cấu trúc thư mục phân cấp chuẩn hóa:
+\subsection{Tổ chức dữ liệu}
+
+Dữ liệu của từng phân hệ được tổ chức độc lập theo hai nhóm chính:
+
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
-  \item Thư mục gốc chia tách độc lập thành ba nhánh: \texttt{side\_view/} (thân chai), \texttt{bottom\_view/} (đáy chai) và \texttt{water\_surface\_view/} (mặt nước).
-  \item Trong mỗi nhánh phân hệ, dữ liệu được phân chia nghiêm ngặt thành hai phân lớp nhị phân: \texttt{normal/} (mẫu đạt chuẩn, không có dị vật) và \texttt{anomaly/} (mẫu chứa dị vật ngoại lai).
-  \item Định dạng lưu trữ: Ảnh tĩnh độ phân giải cao định dạng PNG/JPG cho phân hệ đáy chai và mặt nước; chuỗi video độ phân giải $4\text{K UHD}$ ($60\text{ FPS}$, MP4/HEVC) cho phân hệ thân chai.
+  \item \textbf{Dữ liệu bình thường:} Bao gồm các mẫu sản phẩm đạt chuẩn, không chứa dị vật và không xuất hiện dấu hiệu bất thường tại khu vực quan sát.
+  \item \textbf{Dữ liệu bất thường:} Bao gồm các mẫu sản phẩm chứa dị vật hoặc xuất hiện dấu hiệu bất thường tại khu vực quan sát, được phân loại theo đặc điểm và vị trí xuất hiện.
 \end{itemize}
 
+Tùy theo đặc điểm của từng phân hệ và phương pháp phát hiện bất thường được triển khai, dữ liệu được phân chia thành các tập huấn luyện, kiểm định và kiểm thử nhằm phục vụ quá trình xây dựng mô hình, xác định ngưỡng quyết định và đánh giá hiệu quả phát hiện.
+
+Về định dạng lưu trữ, dữ liệu của phân hệ thân chai được lưu dưới dạng video độ phân giải cao sử dụng chuẩn mã hóa HEVC/H.265, trong khi dữ liệu của phân hệ đáy chai và mặt nước được lưu dưới dạng ảnh tĩnh với định dạng PNG hoặc JPG. Việc lưu trữ dữ liệu ở độ phân giải cao nhằm bảo toàn các đặc điểm hình ảnh của dị vật có kích thước nhỏ, phục vụ quá trình trích xuất vùng quan tâm và xử lý ảnh ở các giai đoạn tiếp theo.
 \section{Nguyên tắc gán nhãn, chuẩn hóa và kiểm soát rò rỉ dữ liệu}
 Quy trình gán nhãn, chuẩn hóa vùng quan tâm và kiểm soát rò rỉ dữ liệu được thiết lập thống nhất nhưng tùy biến theo đặc thù từng phân hệ:
 
@@ -1453,12 +1569,12 @@ Nghiên cứu công bố minh bạch các giới hạn thực nghiệm:
   \label{tab:verification_status}
   \begin{tabular}{p{0.43\textwidth} p{0.43\textwidth}}
     \toprule
-    \textbf{Bằng chứng khoa học đã kiểm chứng}                                             & \textbf{Ranh giới kỹ thuật cần hoàn thiện}                                              \\
+    \textbf{Bằng chứng khoa học đã kiểm chứng}                                                            & \textbf{Ranh giới kỹ thuật cần hoàn thiện}                                              \\
     \midrule
-    YOLOv8n-seg đạt Mask mAP50 0,9950 trên 24 ảnh ngấn nước, tách ổn định bọt khí bề mặt.  & Cần kiểm chứng trên môi trường rung chấn thực tế khi băng chuyền vận hành 30 chai/phút. \\
-    PatchCore đạt AUROC 98,39\% và Recall 95,24\% trên tập kiểm thử độc lập 24 ảnh.        & Tập mẫu sạch kiểm định còn mỏng (3 ảnh), cần mở rộng lên 50 - 100 chai sạch độc lập.    \\
+    YOLOv8n-seg đạt Mask mAP50 0,9950 trên 24 ảnh ngấn nước, tách ổn định bọt khí bề mặt.                 & Cần kiểm chứng trên môi trường rung chấn thực tế khi băng chuyền vận hành 30 chai/phút. \\
+    PatchCore đạt AUROC 98,39\% và Recall 95,24\% trên tập kiểm thử độc lập 24 ảnh.                       & Tập mẫu sạch kiểm định còn mỏng (3 ảnh), cần mở rộng lên 50 - 100 chai sạch độc lập.    \\
     Coreset 1\% (phân hệ Mặt nước và Đáy chai) giảm 90\% bộ nhớ, tăng tốc đạt 47,8 FPS trên GPU Tesla T4. & Cần lượng tử hóa mô hình sang TensorRT FP16/INT8 để triển khai trên Jetson Orin Nano.   \\
-    Camera 1 góc nhìn từ trên xuống chụp qua cột chất lỏng 16 cm bắt nét tốt đáy cánh hoa. & Cần cơ cấu chiếu sáng xuyên tâm chống tán xạ bọt khí khi chai vừa qua máy chiết rót.    \\
+    Camera 1 góc nhìn từ trên xuống chụp qua cột chất lỏng 16 cm bắt nét tốt đáy cánh hoa.                & Cần cơ cấu chiếu sáng xuyên tâm chống tán xạ bọt khí khi chai vừa qua máy chiết rót.    \\
     \bottomrule
   \end{tabular}
 \end{table}
