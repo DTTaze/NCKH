@@ -303,7 +303,18 @@ Các phương pháp thị giác máy tính cổ điển dựa trên trừ nền 
   \item \textbf{Reverse Distillation:} Sử dụng bộ mã hóa đa tỉ lệ đã đóng băng kết hợp tầng nút cổ chai để nén đặc trưng bình thường, sau đó khôi phục thông qua bộ giải mã. Điểm bất thường được xác định dựa trên khoảng cách cosine giữa đặc trưng gốc và đặc trưng được khôi phục tại nhiều cấp độ \cite{deng2022}.
 \end{itemize}
 
-\section{Phân đoạn vùng quan tâm bằng mô hình học sâu}
+\section{Phương pháp phân đoạn vùng quan tâm}
+
+\subsection{Phân đoạn dựa trên không gian màu và đặc trưng hình học}
+
+Đối với phân hệ thân chai, vùng quan tâm được xác định bằng phương pháp thị giác máy tính truyền thống, kết hợp phân đoạn màu trong không gian HSV, xử lý hình thái học và phân tích đặc trưng hình học của đối tượng. Các phép toán mở và đóng hình thái học được sử dụng để loại bỏ nhiễu và khôi phục tính liên tục của vùng phân đoạn, kết hợp với phương pháp bao lồi (Convex Hull) để xác định đường bao tổng thể của chai.
+
+Phương pháp phân tích thành phần chính (PCA) được sử dụng để ước lượng góc nghiêng của chai, kết hợp với hình chữ nhật bao có diện tích nhỏ nhất để xác định vị trí và kích thước đối tượng. Các thông số hình học được ổn định theo thời gian bằng phương pháp trung bình trượt hàm mũ (EMA), sau đó thực hiện phép biến đổi Affine để đưa chai về hệ tọa độ chuẩn.
+
+Vị trí mặt nước được xác định động dựa trên sự thay đổi tỷ lệ điểm ảnh màu theo từng hàng ảnh. Kết hợp với phép biến đổi khoảng cách Euclid, phương pháp xây dựng mặt nạ vùng chất lỏng hợp lệ, loại trừ các khu vực dễ phát sinh nhiễu quang học như thành chai, đáy chai và vùng lân cận mặt nước trước khi thực hiện phát hiện bất thường.
+
+\subsection{Phân đoạn bằng mô hình học sâu}
+
 YOLOv8-seg là mô hình phân đoạn đối tượng một giai đoạn do Ultralytics phát triển, dựa trên kiến trúc YOLOv8 \cite{ultralytics2023}. Kiến trúc gồm ba thành phần chính: mạng trích xuất đặc trưng sử dụng các khối C2f và SPPF, mạng tổng hợp đặc trưng đa tỉ lệ và mạng dự đoán. Bên cạnh nhánh xác định hộp giới hạn và phân loại đối tượng, mô hình tích hợp mô-đun tạo mặt nạ nguyên mẫu (Proto Module) và nhánh dự đoán hệ số mặt nạ tương ứng với từng đối tượng. Mặt nạ phân đoạn được hình thành thông qua tổ hợp tuyến tính giữa các mặt nạ nguyên mẫu và hệ số dự đoán. Trong đề tài, YOLOv8-seg được sử dụng để xác định vùng đáy chai và vùng ngấn nước, loại bỏ các vùng không liên quan trước khi thực hiện trích xuất đặc trưng và phát hiện bất thường.
 
 \section{Các chỉ số đánh giá và nguyên tắc thực nghiệm}
@@ -387,42 +398,42 @@ Hàm quyết định tổng thể của hệ thống dựa trên nguyên tắc h
 nghĩa là chỉ cần một trong ba phân hệ quang học phát hiện dấu hiệu bất thường vượt ngưỡng an toàn, sản phẩm $C_k$ lập tức bị đánh dấu là lỗi và kích hoạt cơ cấu tay gạt khí nén loại bỏ.
 
 \begin{figure}[H]
-    \centering
-    \resizebox{\textwidth}{!}{
-        \begin{tikzpicture}[
-            node distance=0.8cm,
-            block/.style={rectangle, draw, fill=blue!10, text width=3.5cm, align=center, rounded corners, minimum height=1.4cm, font=\small},
-            block_cam/.style={rectangle, draw, fill=orange!15, text width=3.5cm, align=center, rounded corners, minimum height=1.4cm, font=\small},
-            block_dec/.style={rectangle, draw, fill=green!20, text width=4cm, align=center, rounded corners, minimum height=1.8cm, font=\small},
-            fusion/.style={diamond, draw, fill=red!15, text width=1.8cm, align=center, font=\small\bfseries, aspect=1.2},
-            line/.style={draw, -latex, thick}
-        ]
-            % Thu nhận dữ liệu
-            \node[block_cam] (input1) {\textbf{Thu nhận dữ liệu}\\Góc nhìn thân chai};
-            \node[block_cam, below=0.8cm of input1] (input2) {\textbf{Thu nhận dữ liệu}\\Góc nhìn đáy chai};
-            \node[block_cam, below=0.8cm of input2] (input3) {\textbf{Thu nhận dữ liệu}\\Góc nhìn mặt nước};
+  \centering
+  \resizebox{\textwidth}{!}{
+    \begin{tikzpicture}[
+        node distance=0.8cm,
+        block/.style={rectangle, draw, fill=blue!10, text width=3.5cm, align=center, rounded corners, minimum height=1.4cm, font=\small},
+        block_cam/.style={rectangle, draw, fill=orange!15, text width=3.5cm, align=center, rounded corners, minimum height=1.4cm, font=\small},
+        block_dec/.style={rectangle, draw, fill=green!20, text width=4cm, align=center, rounded corners, minimum height=1.8cm, font=\small},
+        fusion/.style={diamond, draw, fill=red!15, text width=1.8cm, align=center, font=\small\bfseries, aspect=1.2},
+        line/.style={draw, -latex, thick}
+      ]
+      % Thu nhận dữ liệu
+      \node[block_cam] (input1) {\textbf{Thu nhận dữ liệu}\\Góc nhìn thân chai};
+      \node[block_cam, below=0.8cm of input1] (input2) {\textbf{Thu nhận dữ liệu}\\Góc nhìn đáy chai};
+      \node[block_cam, below=0.8cm of input2] (input3) {\textbf{Thu nhận dữ liệu}\\Góc nhìn mặt nước};
 
-            % Ba phân hệ kiểm định
-            \node[block, right=1cm of input1] (pipe1) {\textbf{Phân hệ thân chai}\\Phát hiện bất thường};
-            \node[block, right=1cm of input2] (pipe2) {\textbf{Phân hệ đáy chai}\\Phát hiện bất thường};
-            \node[block, right=1cm of input3] (pipe3) {\textbf{Phân hệ mặt nước}\\Phát hiện bất thường};
+      % Ba phân hệ kiểm định
+      \node[block, right=1cm of input1] (pipe1) {\textbf{Phân hệ thân chai}\\Phát hiện bất thường};
+      \node[block, right=1cm of input2] (pipe2) {\textbf{Phân hệ đáy chai}\\Phát hiện bất thường};
+      \node[block, right=1cm of input3] (pipe3) {\textbf{Phân hệ mặt nước}\\Phát hiện bất thường};
 
-            % Kết hợp kết quả
-            \node[fusion, right=1.5cm of pipe2] (fuse) {Kết hợp\\HOẶC};
-            \node[block_dec, right=1cm of fuse] (final) {\textbf{Kết quả kiểm định}\\0: Không phát hiện dị vật\\1: Phát hiện dị vật};
+      % Kết hợp kết quả
+      \node[fusion, right=1.5cm of pipe2] (fuse) {Kết hợp\\HOẶC};
+      \node[block_dec, right=1cm of fuse] (final) {\textbf{Kết quả kiểm định}\\0: Không phát hiện dị vật\\1: Phát hiện dị vật};
 
-            % Luồng xử lý
-            \path[line] (input1) -- (pipe1);
-            \path[line] (input2) -- (pipe2);
-            \path[line] (input3) -- (pipe3);
-            \path[line] (pipe1.east) -| (fuse.north);
-            \path[line] (pipe2.east) -- (fuse.west);
-            \path[line] (pipe3.east) -| (fuse.south);
-            \path[line] (fuse.east) -- (final.west);
-        \end{tikzpicture}
-    }
-    \caption{Sơ đồ kiến trúc tổng thể hệ thống kiểm định ngoại quan tích hợp ba phân hệ}
-    \label{fig:three_view_architecture}
+      % Luồng xử lý
+      \path[line] (input1) -- (pipe1);
+      \path[line] (input2) -- (pipe2);
+      \path[line] (input3) -- (pipe3);
+      \path[line] (pipe1.east) -| (fuse.north);
+      \path[line] (pipe2.east) -- (fuse.west);
+      \path[line] (pipe3.east) -| (fuse.south);
+      \path[line] (fuse.east) -- (final.west);
+    \end{tikzpicture}
+  }
+  \caption{Sơ đồ kiến trúc tổng thể hệ thống kiểm định ngoại quan tích hợp ba phân hệ}
+  \label{fig:three_view_architecture}
 \end{figure}
 
 \section{Bố trí các góc camera và hệ thống chiếu sáng}
