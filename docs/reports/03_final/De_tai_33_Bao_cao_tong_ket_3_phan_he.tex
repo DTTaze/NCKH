@@ -764,8 +764,8 @@ Trong điều kiện quan sát từ góc ngang, cột chất lỏng đóng vai t
       % Mặt băng chuyền (kéo dài sang trái đủ chứa đèn nền tách biệt)
       \draw[thick, fill=gray!20] (-2.9, -0.35) rectangle (4.9, 0);
       \foreach \x in {-2.4, -1.6, -0.8, 0.0, 0.8, 1.6, 2.4, 3.2, 4.0} {
-        \draw[fill=gray!45] (\x, -0.175) circle (0.12);
-      }
+          \draw[fill=gray!45] (\x, -0.175) circle (0.12);
+        }
       \node[below, font=\scriptsize\bfseries] at (1.0, -0.42) {Mặt băng chuyền};
 
       % Đèn nền trắng lùi sang trái (x = -2.45 .. -2.25) để chừa khoảng trống rộng cho B(0,0,11)
@@ -1141,8 +1141,8 @@ Về mặt hình học quang học, việc đặt camera bên dưới băng chuy
     % Mặt băng chuyền & con lăn
     \draw[thick, fill=gray!20] (-4.0, -0.35) rectangle (4.0, 0);
     \foreach \x in {-3.2, -2.4, -1.6, -0.8, 0.0, 0.8, 1.6, 2.4, 3.2} {
-      \draw[fill=gray!45] (\x, -0.175) circle (0.13);
-    }
+        \draw[fill=gray!45] (\x, -0.175) circle (0.13);
+      }
     \node[below, font=\scriptsize\bfseries] at (0, -0.42) {Băng tải con lăn (che chắn phía dưới)};
 
     % Thân chai PET (tỉ lệ 1 đơn vị = 4 cm -> cao 22cm = 5.5, chất lỏng 16cm = 4.0, rộng 5cm = 1.25)
@@ -1267,18 +1267,18 @@ Hình~\ref{fig:bottom_yolo_results} minh họa diễn biến hàm mất mát và
           title style={font=\footnotesize}
         ]
         \addplot[blue, thick] coordinates {
-          (1,1.995) (3,1.844) (5,2.008) (7,2.122) (9,2.056) (11,2.204) (13,1.944) (15,2.095) (17,1.884) (19,2.116) (21,2.208) (23,1.920) (25,1.931) (27,2.329) (29,2.127) (31,2.281) (33,2.125) (35,2.207) (37,1.870) (39,1.475) (41,1.671) (43,1.237) (45,0.764) (47,0.823) (49,0.544) (50,0.908)
-        };
+            (1,1.995) (3,1.844) (5,2.008) (7,2.122) (9,2.056) (11,2.204) (13,1.944) (15,2.095) (17,1.884) (19,2.116) (21,2.208) (23,1.920) (25,1.931) (27,2.329) (29,2.127) (31,2.281) (33,2.125) (35,2.207) (37,1.870) (39,1.475) (41,1.671) (43,1.237) (45,0.764) (47,0.823) (49,0.544) (50,0.908)
+          };
         \addlegendentry{train/box\_loss}
 
         \addplot[red, thick] coordinates {
-          (1,4.181) (3,4.594) (5,4.270) (7,3.906) (9,4.027) (11,4.374) (13,4.677) (15,4.343) (17,4.534) (19,4.600) (21,4.427) (23,5.014) (25,4.001) (27,4.680) (29,4.676) (31,4.654) (33,3.995) (35,4.763) (37,4.127) (39,2.652) (41,2.370) (43,2.208) (45,2.020) (47,1.975) (49,1.350) (50,1.588)
-        };
+            (1,4.181) (3,4.594) (5,4.270) (7,3.906) (9,4.027) (11,4.374) (13,4.677) (15,4.343) (17,4.534) (19,4.600) (21,4.427) (23,5.014) (25,4.001) (27,4.680) (29,4.676) (31,4.654) (33,3.995) (35,4.763) (37,4.127) (39,2.652) (41,2.370) (43,2.208) (45,2.020) (47,1.975) (49,1.350) (50,1.588)
+          };
         \addlegendentry{train/seg\_loss}
 
         \addplot[green!60!black, thick, dashed] coordinates {
-          (1,3.085) (3,3.085) (5,2.942) (7,2.942) (9,2.942) (11,2.651) (13,2.651) (15,2.543) (17,2.543) (19,2.383) (21,2.383) (23,2.383) (25,2.309) (27,2.309) (29,2.072) (31,2.072) (33,1.813) (35,1.813) (37,1.813) (39,1.352) (41,1.352) (43,0.613) (45,0.613) (47,0.474) (49,0.474) (50,0.474)
-        };
+            (1,3.085) (3,3.085) (5,2.942) (7,2.942) (9,2.942) (11,2.651) (13,2.651) (15,2.543) (17,2.543) (19,2.383) (21,2.383) (23,2.383) (25,2.309) (27,2.309) (29,2.072) (31,2.072) (33,1.813) (35,1.813) (37,1.813) (39,1.352) (41,1.352) (43,0.613) (45,0.613) (47,0.474) (49,0.474) (50,0.474)
+          };
         \addlegendentry{val/box\_loss}
       \end{axis}
     \end{tikzpicture}
@@ -1304,13 +1304,13 @@ Hình~\ref{fig:bottom_yolo_results} minh họa diễn biến hàm mất mát và
           title style={font=\footnotesize}
         ]
         \addplot[blue, thick] coordinates {
-          (1,0.016) (3,0.016) (5,0.087) (7,0.087) (9,0.087) (11,0.170) (13,0.170) (15,0.070) (17,0.070) (19,0.055) (21,0.055) (23,0.055) (25,0.074) (27,0.074) (29,0.142) (31,0.142) (33,0.320) (35,0.320) (37,0.320) (39,0.493) (41,0.493) (43,0.050) (45,0.050) (47,0.995) (49,0.995) (50,0.995)
-        };
+            (1,0.016) (3,0.016) (5,0.087) (7,0.087) (9,0.087) (11,0.170) (13,0.170) (15,0.070) (17,0.070) (19,0.055) (21,0.055) (23,0.055) (25,0.074) (27,0.074) (29,0.142) (31,0.142) (33,0.320) (35,0.320) (37,0.320) (39,0.493) (41,0.493) (43,0.050) (45,0.050) (47,0.995) (49,0.995) (50,0.995)
+          };
         \addlegendentry{Mask mAP50}
 
         \addplot[orange!90!black, thick, dashed] coordinates {
-          (1,0.002) (3,0.002) (5,0.017) (7,0.017) (9,0.017) (11,0.051) (13,0.051) (15,0.027) (17,0.027) (19,0.020) (21,0.020) (23,0.020) (25,0.028) (27,0.028) (29,0.065) (31,0.065) (33,0.109) (35,0.109) (37,0.109) (39,0.073) (41,0.073) (43,0.033) (45,0.033) (47,0.796) (49,0.796) (50,0.796)
-        };
+            (1,0.002) (3,0.002) (5,0.017) (7,0.017) (9,0.017) (11,0.051) (13,0.051) (15,0.027) (17,0.027) (19,0.020) (21,0.020) (23,0.020) (25,0.028) (27,0.028) (29,0.065) (31,0.065) (33,0.109) (35,0.109) (37,0.109) (39,0.073) (41,0.073) (43,0.033) (45,0.033) (47,0.796) (49,0.796) (50,0.796)
+          };
         \addlegendentry{Mask mAP50-95}
       \end{axis}
     \end{tikzpicture}
@@ -1450,8 +1450,8 @@ Về mặt quang học, việc chiếu sáng trực diện từ phía trước s
     % Mặt băng chuyền & con lăn
     \draw[thick, fill=gray!20] (-2.2, -0.35) rectangle (5.2, 0);
     \foreach \x in {-1.6, -0.8, 0.0, 0.8, 1.6, 2.4, 3.2, 4.0, 4.8} {
-      \draw[fill=gray!45] (\x, -0.175) circle (0.13);
-    }
+        \draw[fill=gray!45] (\x, -0.175) circle (0.13);
+      }
     \node[below, font=\scriptsize\bfseries] at (-1.3, -0.42) {Mặt băng chuyền};
 
     % Chai PET 330 ml (cao 22 cm = 4.4, chất lỏng 16 cm = 3.2, rộng 1.1)
@@ -1555,18 +1555,18 @@ Hình~\ref{fig:water_yolo_results} minh họa diễn biến các hàm mất mát
           title style={font=\footnotesize}
         ]
         \addplot[blue, thick] coordinates {
-          (1,1.871) (3,1.645) (5,1.357) (7,1.580) (9,1.569) (11,1.746) (13,1.769) (15,1.345) (17,1.715) (19,1.622) (21,1.715) (23,1.558) (25,1.772) (27,1.910) (29,1.502) (31,1.529) (33,1.687) (35,1.612) (37,1.573) (39,1.537) (41,1.328) (43,1.484) (45,1.451) (47,1.636) (49,1.450) (51,1.324) (53,1.557) (55,1.399) (57,1.345) (59,1.108) (61,1.050) (63,0.854) (65,0.739) (67,0.824) (69,0.703) (71,0.460) (73,0.555) (75,0.551) (77,0.531) (79,0.449) (80,0.401)
-        };
+            (1,1.871) (3,1.645) (5,1.357) (7,1.580) (9,1.569) (11,1.746) (13,1.769) (15,1.345) (17,1.715) (19,1.622) (21,1.715) (23,1.558) (25,1.772) (27,1.910) (29,1.502) (31,1.529) (33,1.687) (35,1.612) (37,1.573) (39,1.537) (41,1.328) (43,1.484) (45,1.451) (47,1.636) (49,1.450) (51,1.324) (53,1.557) (55,1.399) (57,1.345) (59,1.108) (61,1.050) (63,0.854) (65,0.739) (67,0.824) (69,0.703) (71,0.460) (73,0.555) (75,0.551) (77,0.531) (79,0.449) (80,0.401)
+          };
         \addlegendentry{train/box\_loss}
 
         \addplot[red, thick] coordinates {
-          (1,2.749) (3,2.413) (5,2.446) (7,3.002) (9,2.323) (11,2.984) (13,2.626) (15,2.335) (17,2.851) (19,2.475) (21,3.048) (23,2.449) (25,3.047) (27,2.588) (29,2.240) (31,2.850) (33,2.771) (35,3.023) (37,2.827) (39,1.920) (41,2.282) (43,1.806) (45,2.522) (47,1.892) (49,1.338) (51,0.965) (53,1.106) (55,0.671) (57,0.962) (59,0.705) (61,1.095) (63,0.424) (65,0.385) (67,0.447) (69,0.378) (71,0.338) (73,0.372) (75,0.543) (77,0.322) (79,0.268) (80,0.244)
-        };
+            (1,2.749) (3,2.413) (5,2.446) (7,3.002) (9,2.323) (11,2.984) (13,2.626) (15,2.335) (17,2.851) (19,2.475) (21,3.048) (23,2.449) (25,3.047) (27,2.588) (29,2.240) (31,2.850) (33,2.771) (35,3.023) (37,2.827) (39,1.920) (41,2.282) (43,1.806) (45,2.522) (47,1.892) (49,1.338) (51,0.965) (53,1.106) (55,0.671) (57,0.962) (59,0.705) (61,1.095) (63,0.424) (65,0.385) (67,0.447) (69,0.378) (71,0.338) (73,0.372) (75,0.543) (77,0.322) (79,0.268) (80,0.244)
+          };
         \addlegendentry{train/seg\_loss}
 
         \addplot[green!60!black, thick, dashed] coordinates {
-          (1,1.972) (3,1.972) (5,1.972) (7,1.082) (9,1.082) (11,1.147) (13,1.147) (15,1.147) (17,1.197) (19,1.197) (21,1.197) (23,1.450) (25,1.450) (27,1.740) (29,1.740) (31,1.740) (33,1.961) (35,1.961) (37,1.961) (39,1.642) (41,1.642) (43,2.429) (45,2.429) (47,2.429) (49,1.492) (51,1.492) (53,1.492) (55,1.160) (57,1.160) (59,1.019) (61,1.019) (63,1.019) (65,0.583) (67,0.583) (69,0.583) (71,0.477) (73,0.477) (75,0.511) (77,0.511) (79,0.511) (80,0.511)
-        };
+            (1,1.972) (3,1.972) (5,1.972) (7,1.082) (9,1.082) (11,1.147) (13,1.147) (15,1.147) (17,1.197) (19,1.197) (21,1.197) (23,1.450) (25,1.450) (27,1.740) (29,1.740) (31,1.740) (33,1.961) (35,1.961) (37,1.961) (39,1.642) (41,1.642) (43,2.429) (45,2.429) (47,2.429) (49,1.492) (51,1.492) (53,1.492) (55,1.160) (57,1.160) (59,1.019) (61,1.019) (63,1.019) (65,0.583) (67,0.583) (69,0.583) (71,0.477) (73,0.477) (75,0.511) (77,0.511) (79,0.511) (80,0.511)
+          };
         \addlegendentry{val/box\_loss}
       \end{axis}
     \end{tikzpicture}
@@ -1592,13 +1592,13 @@ Hình~\ref{fig:water_yolo_results} minh họa diễn biến các hàm mất mát
           title style={font=\footnotesize}
         ]
         \addplot[blue, thick] coordinates {
-          (1,0.000) (3,0.000) (5,0.000) (7,0.005) (9,0.005) (11,0.060) (13,0.060) (15,0.060) (17,0.080) (19,0.080) (21,0.080) (23,0.095) (25,0.095) (27,0.124) (29,0.124) (31,0.124) (33,0.142) (35,0.142) (37,0.142) (39,0.000) (41,0.000) (43,0.009) (45,0.009) (47,0.009) (49,0.995) (51,0.995) (53,0.995) (55,0.995) (57,0.995) (59,0.995) (61,0.995) (63,0.995) (65,0.995) (67,0.995) (69,0.995) (71,0.995) (73,0.995) (75,0.995) (77,0.995) (79,0.995) (80,0.995)
-        };
+            (1,0.000) (3,0.000) (5,0.000) (7,0.005) (9,0.005) (11,0.060) (13,0.060) (15,0.060) (17,0.080) (19,0.080) (21,0.080) (23,0.095) (25,0.095) (27,0.124) (29,0.124) (31,0.124) (33,0.142) (35,0.142) (37,0.142) (39,0.000) (41,0.000) (43,0.009) (45,0.009) (47,0.009) (49,0.995) (51,0.995) (53,0.995) (55,0.995) (57,0.995) (59,0.995) (61,0.995) (63,0.995) (65,0.995) (67,0.995) (69,0.995) (71,0.995) (73,0.995) (75,0.995) (77,0.995) (79,0.995) (80,0.995)
+          };
         \addlegendentry{Mask mAP50}
 
         \addplot[orange!90!black, thick, dashed] coordinates {
-          (1,0.000) (3,0.000) (5,0.000) (7,0.004) (9,0.004) (11,0.011) (13,0.011) (15,0.011) (17,0.036) (19,0.036) (21,0.036) (23,0.059) (25,0.059) (27,0.051) (29,0.051) (31,0.051) (33,0.058) (35,0.058) (37,0.058) (39,0.000) (41,0.000) (43,0.003) (45,0.003) (47,0.003) (49,0.300) (51,0.300) (53,0.300) (55,0.995) (57,0.995) (59,0.945) (61,0.945) (63,0.945) (65,0.995) (67,0.995) (69,0.995) (71,0.995) (73,0.995) (75,0.995) (77,0.995) (79,0.995) (80,0.995)
-        };
+            (1,0.000) (3,0.000) (5,0.000) (7,0.004) (9,0.004) (11,0.011) (13,0.011) (15,0.011) (17,0.036) (19,0.036) (21,0.036) (23,0.059) (25,0.059) (27,0.051) (29,0.051) (31,0.051) (33,0.058) (35,0.058) (37,0.058) (39,0.000) (41,0.000) (43,0.003) (45,0.003) (47,0.003) (49,0.300) (51,0.300) (53,0.300) (55,0.995) (57,0.995) (59,0.945) (61,0.945) (63,0.945) (65,0.995) (67,0.995) (69,0.995) (71,0.995) (73,0.995) (75,0.995) (77,0.995) (79,0.995) (80,0.995)
+          };
         \addlegendentry{Mask mAP50-95}
       \end{axis}
     \end{tikzpicture}
@@ -1653,14 +1653,14 @@ Mô hình \texttt{PatchCore} \cite{roth2022} khai thác biểu diễn đặc tr�
   \label{tab:patchcore_memory_specs}
   \begin{tabular}{>{\raggedright\arraybackslash}p{0.38\textwidth} >{\raggedright\arraybackslash}p{0.48\textwidth}}
     \toprule
-    \textbf{Thành phần / Thông số}         & \textbf{Giá trị cấu hình thực nghiệm}                                 \\
+    \textbf{Thành phần / Thông số}      & \textbf{Giá trị cấu hình thực nghiệm}                                   \\
     \midrule
-    Mạng xương sống trích xuất             & \texttt{WideResNet-50-2} ($68{,}9\text{M}$ tham số, đóng băng trọng số) \\
-    Tầng đặc trưng sử dụng                 & \texttt{layer2} + \texttt{layer3} (kết hợp đa tỉ lệ)                  \\
-    Gom cụm ngữ cảnh cục bộ                & \textit{Adaptive Average Pooling} (kernel $3 \times 3$, stride $1$)   \\
-    Số chiều vectơ đặc trưng ($d$)         & $1536$ chiều / vectơ vùng ảnh                                         \\
-    Tổng số vectơ gốc ($|\mathcal{M}|$)    & $211.680$ vectơ (từ $270$ ảnh chuẩn sạch)                             \\
-    Dung lượng bộ nhớ thô                  & $1.240{,}31\text{ MB}$                                                \\
+    Mạng xương sống trích xuất          & \texttt{WideResNet-50-2} ($68{,}9\text{M}$ tham số, đóng băng trọng số) \\
+    Tầng đặc trưng sử dụng              & \texttt{layer2} + \texttt{layer3} (kết hợp đa tỉ lệ)                    \\
+    Gom cụm ngữ cảnh cục bộ             & \textit{Adaptive Average Pooling} (kernel $3 \times 3$, stride $1$)     \\
+    Số chiều vectơ đặc trưng ($d$)      & $1536$ chiều / vectơ vùng ảnh                                           \\
+    Tổng số vectơ gốc ($|\mathcal{M}|$) & $211.680$ vectơ (từ $270$ ảnh chuẩn sạch)                               \\
+    Dung lượng bộ nhớ thô               & $1.240{,}31\text{ MB}$                                                  \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -1702,8 +1702,8 @@ trong đó $n_1, \dots, n_k \in \mathcal{M}_C$ là $k$ vectơ gần $m^*$ nhất
           title style={font=\footnotesize}
         ]
         \addplot[fill=blue!45, draw=blue!70!black] coordinates {
-          (Gốc (100\%), 1240.3) (20\%, 248.1) (10\%, 124.0) (5\%, 62.0) (1\%, 12.4)
-        };
+            (Gốc (100\%), 1240.3) (20\%, 248.1) (10\%, 124.0) (5\%, 62.0) (1\%, 12.4)
+          };
       \end{axis}
     \end{tikzpicture}
   \end{minipage}
@@ -1730,8 +1730,8 @@ trong đó $n_1, \dots, n_k \in \mathcal{M}_C$ là $k$ vectơ gần $m^*$ nhất
           title style={font=\footnotesize}
         ]
         \addplot[fill=orange!60, draw=orange!80!black] coordinates {
-          (20\%, 2130.5) (10\%, 1066.1) (5\%, 533.1) (1\%, 106.8)
-        };
+            (20\%, 2130.5) (10\%, 1066.1) (5\%, 533.1) (1\%, 106.8)
+          };
       \end{axis}
     \end{tikzpicture}
   \end{minipage}
@@ -1754,10 +1754,10 @@ Nhằm lượng hóa bài toán đánh đổi giữa dung lượng lưu trữ, t
     \toprule
     \textbf{Tỷ lệ Coreset} & \textbf{Số vectơ lõi ($|\mathcal{M}_C|$)} & \textbf{Dung lượng (MB)} & \textbf{Hệ số nén bộ nhớ} \\
     \midrule
-    $1\%$                  & $2.116$                                  & $12{,}40$                & $100\times$               \\
-    $5\%$                  & $10.584$                                 & $62{,}02$                & $20\times$                \\
-    $10\%$                 & $21.168$                                 & $124{,}03$               & $10\times$                \\
-    $20\%$                 & $42.336$                                 & $248{,}06$               & $5\times$                 \\
+    $1\%$                  & $2.116$                                   & $12{,}40$                & $100\times$               \\
+    $5\%$                  & $10.584$                                  & $62{,}02$                & $20\times$                \\
+    $10\%$                 & $21.168$                                  & $124{,}03$               & $10\times$                \\
+    $20\%$                 & $42.336$                                  & $248{,}06$               & $5\times$                 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -1783,8 +1783,8 @@ Nhằm lượng hóa bài toán đánh đổi giữa dung lượng lưu trữ, t
         label style={font=\footnotesize}
       ]
       \addplot[fill=teal!55, draw=teal!80!black] coordinates {
-        (1\%, 2.12) (5\%, 10.58) (10\%, 21.17) (20\%, 42.34)
-      };
+          (1\%, 2.12) (5\%, 10.58) (10\%, 21.17) (20\%, 42.34)
+        };
     \end{axis}
   \end{tikzpicture}
   \caption{Quy mô số lượng vectơ đặc trưng trong tập mẫu lõi $\mathcal{M}_C$ theo bốn mức nén Coreset}
@@ -2104,201 +2104,708 @@ Trên tập kiểm thử độc lập hiện tại ($24$ ảnh), phân hệ mặ
   \item \textbf{Cơ chế bỏ sót sợi chỉ mỏng (01 mẫu âm tính giả):} Sợi chỉ dệt mỏng có kích thước tiết diện rất nhỏ. Khi ảnh được đưa qua phép gom cụm thích ứng stride $1$, kernel $3 \times 3$ của \texttt{WideResNet-50-2}, tín hiệu đặc trưng của sợi chỉ dễ bị làm mịn và hòa lẫn vào nền dung dịch, khiến điểm số trung bình của nhóm sợi chỉ ($2{,}22$) tiệm cận sát ngưỡng quyết định ($2{,}1704$) và có $1/4$ mẫu rơi xuống dưới ngưỡng.
   \item \textbf{Báo động giả trên mẫu chuẩn (02 mẫu dương tính giả):} Trên $2/3$ mẫu chuẩn kiểm thử, sự xuất hiện của bọt khí hoặc biến động cục bộ trên mặt ngấn nước làm thay đổi đặc trưng so với tập $9$ ảnh sạch huấn luyện ban đầu, dẫn đến điểm bất thường vượt ngưỡng và gây ra báo động giả. Điều này cho thấy cần mở rộng tập mẫu sạch huấn luyện và kiểm định để ổn định hơn phân bố nền.
 \end{itemize}
+\chapter{TỔNG HỢP KẾT QUẢ, THẢO LUẬN VÀ ĐỊNH HƯỚNG PHÁT TRIỂN}
 
-\chapter{TỔNG HỢP, THẢO LUẬN VÀ KHẢ NĂNG ỨNG DỤNG}
 \section{Tổng hợp kết quả thực nghiệm của ba phân hệ}
-Đối với phân hệ thân chai góc nhìn ngang ($52$ video, $6.934$ khung hình vùng quan tâm chuẩn hóa $512 \times 256$ với tỷ lệ loại trừ vùng đáy $14\%$), kết quả kiểm định chéo $5\text{-Fold}$ xác lập $\text{Reverse Distillation}$ đạt $\text{Balanced Accuracy}$ $82{,}29\% \pm 1{,}07\%$, $\text{F1-Score}$ $82{,}29\% \pm 1{,}99\%$, $\text{AUROC}$ $0{,}8835 \pm 0{,}0156$, $\text{AUPRC}$ $0{,}9563 \pm 0{,}0094$ và độ đặc hiệu ngoại mẫu trên $20/20$ video sạch đạt $91{,}67\%$; $\text{PatchCore}$ và $\text{PaDiM}$ đạt lần lượt $80{,}48\%$ và $79{,}99\%$ $\text{Balanced Accuracy}$ ($\text{F1-Score}$ $81{,}75\%$ và $82{,}34\%$). Các kết quả của phân hệ đáy chai và mặt nước sẽ được tích hợp bổ sung đồng bộ trong bảng tổng hợp chung của nhóm nghiên cứu.
 
-Bảng tổng hợp đối sánh hiệu năng toàn diện trên các phân hệ quang học độc lập:
+Đề tài nghiên cứu phương pháp phát hiện dị vật trong sản phẩm chai chứa chất lỏng thông qua việc kết hợp các kỹ thuật thị giác máy tính và mô hình học sâu phát hiện bất thường. Hệ thống được tổ chức thành ba phân hệ tương ứng với ba vùng quan sát, bao gồm thân chai, đáy chai và mặt nước. Mỗi phân hệ sử dụng phương pháp thu nhận dữ liệu, quy trình tiền xử lý và mô hình phát hiện bất thường phù hợp với đặc điểm của vùng quan sát tương ứng.
 
-\begin{table}[h!]
+\subsection{Phân hệ thân chai}
+
+Phân hệ thân chai được thực nghiệm trên tập dữ liệu gồm $52$ video, trong đó có $20$ video mẫu sạch và $32$ video chứa dị vật thuộc bốn nhóm: hạt nhỏ màu đỏ, màng nhựa trong suốt và nhiều dị vật, vật thể tối màu và dị vật bám sát thành chai.
+
+Quy trình xử lý sử dụng phương pháp phân tích thành phần chính (PCA) để xác định tư thế chai, kết hợp làm mượt thông tin hình học theo thời gian và chuẩn hóa vùng chất lỏng về kích thước $512 \times 256$ điểm ảnh. Mặt nạ kiểm định loại trừ $4\%$ chiều cao vùng ngấn nước, $8\%$ bề rộng tại mỗi biên thành chai và $14\%$ chiều cao vùng đáy chai.
+
+Nghiên cứu thực hiện đối sánh ba phương pháp thị giác máy tính truyền thống và bốn mô hình học sâu phát hiện bất thường một lớp, bao gồm PaDiM, PatchCore, EfficientAD và Reverse Distillation.
+
+Trên phân hoạch cơ sở gồm $36$ video kiểm thử với $4.741$ khung hình, ba phương pháp thị giác máy tính truyền thống đạt độ chính xác cân bằng từ $52{,}28\%$ đến $63{,}13\%$, trong khi bốn mô hình học sâu đạt từ $71{,}31\%$ đến $82{,}76\%$. Trong phạm vi phân hoạch này, các mô hình học sâu đều đạt độ chính xác cân bằng cao hơn các phương pháp truyền thống được khảo sát.
+
+Kết quả kiểm định chéo 5 phần của bốn mô hình học sâu được tổng hợp tại Bảng~\ref{tab:summary_side_results}.
+\begin{table}[H]
   \centering
   \small
-  \caption{Bảng tổng hợp đối sánh toàn diện các phân hệ kiểm định ngoại quan}
+  \caption{Tổng hợp kết quả kiểm định chéo 5 phần của phân hệ thân chai}
+  \label{tab:summary_side_results}
+  \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lcccccc}
+      \toprule
+      \textbf{Mô hình}                                           &
+      \shortstack{\textbf{Độ nhạy}\\(\%)}                        &
+      \shortstack{\textbf{Độ đặc hiệu}\\(\%)}                    &
+      \shortstack{\textbf{F1}\\(\%)}                             &
+      \shortstack{\textbf{Độ chính xác}\\\textbf{cân bằng (\%)}} &
+      \textbf{AUROC}                                             &
+      \shortstack{\textbf{Độ đặc hiệu}\\\textbf{ngoài mẫu (\%)}}   \\
+      \midrule
+      Reverse Distillation                                       &
+      $72{,}28 \pm 4{,}97$                                       &
+      $\mathbf{92{,}29 \pm 6{,}96}$                              &
+      $82{,}29 \pm 1{,}99$                                       &
+      $\mathbf{82{,}29 \pm 1{,}07}$                              &
+      $\mathbf{0{,}8835 \pm 0{,}0156}$                           &
+      \textbf{91,67}                                               \\
+
+      PatchCore                                                  &
+      $72{,}60 \pm 3{,}84$                                       &
+      $88{,}37 \pm 5{,}55$                                       &
+      $81{,}75 \pm 1{,}72$                                       &
+      $80{,}48 \pm 1{,}27$                                       &
+      $0{,}8629 \pm 0{,}0140$                                    &
+      87,21                                                        \\
+
+      PaDiM                                                      &
+      $\mathbf{74{,}18 \pm 3{,}57}$                              &
+      $85{,}80 \pm 5{,}67$                                       &
+      $\mathbf{82{,}34 \pm 1{,}57}$                              &
+      $79{,}99 \pm 1{,}67$                                       &
+      $0{,}8615 \pm 0{,}0171$                                    &
+      88,39                                                        \\
+
+      EfficientAD                                                &
+      $72{,}45 \pm 6{,}97$                                       &
+      $71{,}52 \pm 9{,}53$                                       &
+      $78{,}45 \pm 2{,}96$                                       &
+      $71{,}98 \pm 1{,}30$                                       &
+      $0{,}8271 \pm 0{,}0171$                                    &
+      84,59                                                        \\
+      \bottomrule
+    \end{tabular}}
+
+  \vspace{4pt}
+\end{table}
+
+Trong số bốn mô hình được khảo sát, Reverse Distillation đạt độ chính xác cân bằng và AUROC trung bình cao nhất, lần lượt là $82{,}29\%$ và $0{,}8835$. Mô hình đồng thời đạt AUPRC $0{,}9563 \pm 0{,}0094$ và độ đặc hiệu ngoài mẫu $91{,}67\%$, tương ứng với $2.487$ trên tổng số $2.713$ khung hình thuộc các video mẫu sạch được phân loại đúng.
+
+PaDiM đạt độ nhạy trung bình $74{,}18\%$ và chỉ số F1 trung bình $82{,}34\%$, cao nhất trong bốn mô hình đối với hai chỉ số tương ứng. PatchCore đạt độ chính xác cân bằng $80{,}48\%$ và AUROC $0{,}8629$. EfficientAD đạt độ nhạy trung bình $72{,}45\%$, nhưng có độ đặc hiệu trung bình thấp hơn ba mô hình còn lại, ở mức $71{,}52\%$.
+
+Khi đánh giá riêng trên $32$ video chứa dị vật được giữ cố định qua năm lượt kiểm định, Reverse Distillation đạt độ chính xác cân bằng $82{,}41\% \pm 2{,}39\%$ và AUPRC $0{,}9706 \pm 0{,}0012$. PatchCore đạt độ chính xác cân bằng $80{,}69\% \pm 1{,}07\%$ và AUPRC $0{,}9656 \pm 0{,}0012$, trong khi PaDiM đạt chỉ số F1 $83{,}22\% \pm 1{,}97\%$.
+
+Kết quả đánh giá theo từng nhóm dị vật được tổng hợp tại Bảng~\ref{tab:summary_side_subsets}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Kết quả của các mô hình tiêu biểu theo nhóm dị vật thuộc phân hệ thân chai}
+  \label{tab:summary_side_subsets}
+  \resizebox{\textwidth}{!}{%
+    \begin{tabular}{llcccccc}
+      \toprule
+      \textbf{Nhóm dị vật}                                       &
+      \textbf{Mô hình}                                           &
+      \shortstack{\textbf{Độ nhạy}\\(\%)}                        &
+      \shortstack{\textbf{Độ đặc hiệu}\\(\%)}                    &
+      \shortstack{\textbf{F1}\\(\%)}                             &
+      \shortstack{\textbf{Độ chính xác}\\\textbf{cân bằng (\%)}} &
+      \textbf{AUROC}                                             &
+      \textbf{AUPRC}                                                                                       \\
+      \midrule
+      Vật thể tối màu                                            &
+      Reverse Distillation                                       &
+      73,40                                                      & 96,82 & 83,80 & 85,11 & 0,9066 & 0,9554 \\
+
+      Hạt nhỏ màu đỏ                                             &
+      Reverse Distillation                                       &
+      66,18                                                      & 99,72 & 79,60 & 82,95 & 0,8570 & 0,9761 \\
+
+      Màng nhựa trong suốt                                       &
+      PatchCore                                                  &
+      75,37                                                      & 97,92 & 85,57 & 86,65 & 0,9436 & 0,9895 \\
+
+      Dị vật bám thành chai                                      &
+      Reverse Distillation                                       &
+      83,67                                                      & 81,95 & 89,30 & 82,81 & 0,8912 & 0,9791 \\
+      \bottomrule
+    \end{tabular}}
+
+  \vspace{4pt}
+  \parbox{0.95\textwidth}{\footnotesize
+    \textit{Ghi chú:} Các chỉ số trong bảng là giá trị trung bình qua năm lượt kiểm định.}
+\end{table}
+
+Đối với nhóm vật thể tối màu, PaDiM đạt AUROC $0{,}9205 \pm 0{,}0074$, trong khi Reverse Distillation đạt $0{,}9066 \pm 0{,}0198$. Đối với nhóm hạt nhỏ màu đỏ, PatchCore đạt độ đặc hiệu $100{,}00\% \pm 0{,}00\%$ và AUPRC $0{,}9767 \pm 0{,}0027$.
+
+Trên nhóm màng nhựa trong suốt và nhiều dị vật, PatchCore đạt AUROC $0{,}9436 \pm 0{,}0048$ và AUPRC $0{,}9895 \pm 0{,}0009$. Đối với nhóm dị vật bám thành chai, Reverse Distillation đạt độ nhạy trung bình $83{,}67\%$ và chỉ số F1 trung bình $89{,}30\%$.
+
+Qua phân tích các trường hợp điển hình, cả bốn mô hình đều có trường hợp bỏ sót hạt nhỏ màu đỏ khi dị vật nằm tại vùng chịu ảnh hưởng của hiện tượng khúc xạ. Khi dị vật di chuyển sang vùng có điều kiện quan sát thuận lợi hơn, cả bốn mô hình đều ghi nhận điểm bất thường vượt ngưỡng quyết định.
+
+Các kết quả trên phản ánh khả năng phát hiện bất thường ở cấp độ khung hình. Hiệu năng kiểm định ở cấp độ sản phẩm thông qua việc tổng hợp nhiều khung hình liên tiếp chưa được đánh giá độc lập.
+
+
+\subsection{Phân hệ đáy chai}
+
+Phân hệ đáy chai sử dụng phương pháp kết hợp YOLOv8n-seg để phân đoạn vùng đáy và PatchCore với mạng trích xuất đặc trưng WideResNet-50-2 để phát hiện bất thường.
+
+Tập dữ liệu thực nghiệm gồm $31$ ảnh tĩnh, trong đó có $4$ ảnh mẫu sạch và $27$ ảnh chứa dị vật thuộc các nhóm mảnh thủy tinh, hạt cặn đen và màng nhựa trong suốt.
+
+Mô hình YOLOv8n-seg được huấn luyện trong $50$ chu kỳ với thời gian huấn luyện $66{,}32$ giây trên bộ xử lý đồ họa NVIDIA Tesla T4. Kết quả ghi nhận mAP50 của mặt nạ phân đoạn đạt $0{,}995$ và mAP50-95 đạt $0{,}796$.
+
+Đối với PatchCore, ngân hàng đặc trưng ban đầu gồm $235.200$ vectơ với tổng dung lượng $1.378{,}1$ MB. Nghiên cứu khảo sát bốn tỷ lệ giữ lại mẫu lõi gồm $1\%$, $5\%$, $10\%$ và $20\%$ nhằm đánh giá ảnh hưởng của kích thước ngân hàng đặc trưng đến kết quả phát hiện và chi phí tài nguyên.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Kết quả khảo sát tỷ lệ giữ lại mẫu lõi của phân hệ đáy chai}
+  \label{tab:summary_bottom_coreset}
+  \resizebox{\textwidth}{!}{%
+    \begin{tabular}{ccccccc}
+      \toprule
+      \shortstack{\textbf{Tỷ lệ}\\\textbf{giữ lại}}          &
+      \shortstack{\textbf{Số vectơ}\\\textbf{đặc trưng}}     &
+      \shortstack{\textbf{Dung lượng}\\(MB)}                 &
+      \shortstack{\textbf{Thời gian}\\\textbf{xây dựng (s)}} &
+      \textbf{AUROC (\%)}                                    &
+      \textbf{Độ nhạy (\%)}                                  &
+      \textbf{F1 (\%)}                                                                                            \\
+      \midrule
+      $1\%$                                                  & 2.352  & 13,78  & 132,06   & 88,89 & 96,30 & 94,55 \\
+      $5\%$                                                  & 11.760 & 68,91  & 659,27   & 87,96 & 88,89 & 90,57 \\
+      $10\%$                                                 & 23.520 & 137,81 & 1.317,86 & 85,19 & 88,89 & 90,57 \\
+      $20\%$                                                 & 47.040 & 275,62 & 2.635,03 & 88,89 & 96,30 & 94,55 \\
+      \bottomrule
+    \end{tabular}}
+\end{table}
+
+Hai cấu hình giữ lại $1\%$ và $20\%$ mẫu lõi ghi nhận cùng AUROC $88{,}89\%$, độ nhạy $96{,}30\%$ và chỉ số F1 $94{,}55\%$. Trong khi đó, hai cấu hình giữ lại $5\%$ và $10\%$ mẫu lõi đạt độ nhạy $88{,}89\%$ và chỉ số F1 $90{,}57\%$.
+
+Trên tập đánh giá gồm $31$ ảnh, mô hình phát hiện đúng $26$ trên $27$ ảnh chứa dị vật và phân loại đúng $2$ trên $4$ ảnh mẫu sạch. Từ ma trận nhầm lẫn, độ đặc hiệu đạt $50{,}00\%$ và độ chính xác tổng thể đạt $90{,}32\%$.
+
+Trường hợp bỏ sót được ghi nhận đối với màng nhựa trong suốt mỏng nằm sát đáy chai. Hai trường hợp báo nhầm mẫu sạch có liên quan đến hiện tượng phản xạ ánh sáng tại các gân đáy chai.
+
+Do số lượng mẫu sạch còn hạn chế và thông tin phân hoạch dữ liệu chưa được trình bày đầy đủ, các chỉ số trên cần được xem xét trong phạm vi tập dữ liệu thực nghiệm hiện có.
+
+
+\subsection{Phân hệ mặt nước}
+
+Phân hệ mặt nước sử dụng tập dữ liệu gồm $57$ ảnh gốc, được phân chia thành $9$ ảnh mẫu sạch phục vụ huấn luyện, $24$ ảnh thuộc tập kiểm định và $24$ ảnh thuộc tập kiểm thử độc lập. Tập kiểm định và tập kiểm thử đều gồm $3$ ảnh mẫu sạch và $21$ ảnh chứa dị vật.
+
+Tập dữ liệu huấn luyện được mở rộng từ $9$ ảnh mẫu sạch thành $270$ ảnh thông qua các phép biến đổi hình học và điều chỉnh độ sáng, độ tương phản.
+
+Mô hình YOLOv8n-seg được sử dụng để phân đoạn vùng ngấn nước và được huấn luyện trong $80$ chu kỳ với thời gian huấn luyện $71{,}95$ giây. Theo bảng kết quả trên tập kiểm định, mô hình đạt mAP50 của mặt nạ phân đoạn là $0{,}9950$, mAP50-95 là $0{,}7240$ và độ trễ suy luận là $28{,}2$ ms mỗi ảnh trên NVIDIA Tesla T4.
+
+Sau bước phân đoạn, vùng quan tâm được đưa vào mô hình PatchCore để phát hiện bất thường. Ngân hàng đặc trưng ban đầu gồm $211.680$ vectơ, mỗi vectơ có $1.536$ chiều, với tổng dung lượng $1.240{,}31$ MB.
+
+Nghiên cứu thực hiện đối sánh hai mạng trích xuất đặc trưng ResNet-50 và WideResNet-50-2 qua năm lần thực nghiệm với các giá trị khởi tạo ngẫu nhiên khác nhau.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Kết quả đối sánh mạng trích xuất đặc trưng của phân hệ mặt nước}
+  \label{tab:summary_water_backbone}
+  \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lcccc}
+      \toprule
+      \textbf{Mạng trích xuất đặc trưng} &
+      \textbf{AUROC (\%)}                &
+      \textbf{F1 (\%)}                   &
+      \textbf{Độ trễ (ms)}               &
+      \shortstack{\textbf{Số tham số}\\(triệu)} \\
+      \midrule
+      ResNet-50                          &
+      $96{,}4 \pm 0{,}5$                 &
+      $90{,}8 \pm 0{,}8$                 &
+      38,4                               & 25,6 \\
+
+      WideResNet-50-2                    &
+      $98{,}2 \pm 0{,}3$                 &
+      $93{,}0 \pm 0{,}4$                 &
+      55,0                               & 68,9 \\
+      \bottomrule
+    \end{tabular}}
+\end{table}
+
+Trong phạm vi đối sánh, WideResNet-50-2 ghi nhận AUROC và chỉ số F1 trung bình cao hơn ResNet-50, đồng thời có số lượng tham số và độ trễ suy luận lớn hơn.
+
+Nghiên cứu cũng thực hiện khảo sát chín phương pháp xác định ngưỡng quyết định. Phương pháp Youden được sử dụng để xác định ngưỡng $\tau=2{,}1704$ trên tập kiểm định trước khi tiến hành đánh giá trên tập kiểm thử độc lập.
+
+Trên tập kiểm thử độc lập gồm $24$ ảnh, PatchCore đạt AUROC $0{,}9839$, độ nhạy $95{,}24\%$, chỉ số F1 $93{,}02\%$ và độ đặc hiệu $33{,}33\%$. Chỉ số F2 tính từ ma trận nhầm lẫn đạt $94{,}34\%$.
+
+Trong số $21$ ảnh chứa dị vật, mô hình phát hiện đúng $20$ ảnh. Đối với $3$ ảnh mẫu sạch, mô hình phân loại đúng $1$ ảnh và báo nhầm $2$ ảnh thành mẫu lỗi.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Kết quả phát hiện theo nhóm mẫu của phân hệ mặt nước}
+  \label{tab:summary_water_subsets}
+  \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lcccc}
+      \toprule
+      \textbf{Nhóm mẫu}                                &
+      \shortstack{\textbf{Số}\\\textbf{mẫu}}           &
+      \shortstack{\textbf{Số mẫu}\\\textbf{phát hiện}} &
+      \shortstack{\textbf{Độ nhạy}\\(\%)}              &
+      \shortstack{\textbf{Điểm bất thường}\\\textbf{trung bình}}              \\
+      \midrule
+      Mảnh thủy tinh                                   & 5 & 5 & 100,0 & 3,65 \\
+      Giấy vụn                                         & 4 & 4 & 100,0 & 3,28 \\
+      Băng keo                                         & 4 & 4 & 100,0 & 3,12 \\
+      Góc nghiêng                                      & 4 & 4 & 100,0 & 2,85 \\
+      Sợi chỉ mảnh                                     & 4 & 3 & 75,0  & 2,22 \\
+      \bottomrule
+    \end{tabular}}
+\end{table}
+
+Các mẫu thuộc nhóm mảnh thủy tinh, giấy vụn, băng keo và góc nghiêng đều được phát hiện trong tập kiểm thử hiện có. Đối với nhóm sợi chỉ mảnh, mô hình phát hiện được $3$ trên $4$ mẫu, tương ứng với độ nhạy $75{,}00\%$.
+
+Nhóm sợi chỉ mảnh có điểm bất thường trung bình $2{,}22$, gần với ngưỡng quyết định $2{,}1704$. Hai trường hợp báo nhầm mẫu sạch có liên quan đến bọt khí và sự biến động của vùng ngấn nước.
+
+Kết quả thực nghiệm ghi nhận khả năng phát hiện dị vật tại vùng mặt nước, đồng thời cho thấy cần tiếp tục khảo sát khả năng phân biệt mẫu sạch với các hiện tượng thông thường xuất hiện tại vùng ngấn nước.
+
+
+\subsection{Tổng hợp kết quả giữa ba phân hệ}
+
+Bảng~\ref{tab:summary_segmentation_results} tổng hợp kết quả phân đoạn vùng quan tâm của phân hệ đáy chai và mặt nước.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Tổng hợp kết quả phân đoạn vùng quan tâm}
+  \label{tab:summary_segmentation_results}
+  \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lccccc}
+      \toprule
+      \textbf{Phân hệ}                                         &
+      \shortstack{\textbf{Số chu kỳ}\\\textbf{huấn luyện}}     &
+      \shortstack{\textbf{Thời gian}\\\textbf{huấn luyện (s)}} &
+      \shortstack{\textbf{mAP50}\\\textbf{mặt nạ}}             &
+      \shortstack{\textbf{mAP50-95}\\\textbf{mặt nạ}}          &
+      \shortstack{\textbf{Độ trễ}\\(ms/ảnh)}                                                         \\
+      \midrule
+      Đáy chai                                                 & 50 & 66,32 & 0,9950 & 0,7960 & --   \\
+      Mặt nước                                                 & 80 & 71,95 & 0,9950 & 0,7240 & 28,2 \\
+      \bottomrule
+    \end{tabular}}
+
+  \vspace{4pt}
+  \parbox{0.95\textwidth}{\footnotesize
+    \textit{Ghi chú:} Dấu ``--'' biểu thị chỉ số chưa được cung cấp.}
+\end{table}
+
+Kết quả phát hiện bất thường của các mô hình thuộc ba phân hệ được tổng hợp tại Bảng~\ref{tab:comprehensive_comparison}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Tổng hợp kết quả thực nghiệm của ba phân hệ kiểm định ngoại quan}
   \label{tab:comprehensive_comparison}
-  \begin{tabular}{p{0.24\textwidth} p{0.18\textwidth} p{0.14\textwidth} p{0.14\textwidth} p{0.13\textwidth}}
+  \resizebox{\textwidth}{!}{%
+    \begin{tabular}{llccccc}
+      \toprule
+      \textbf{Phân hệ}                                           &
+      \textbf{Mô hình}                                           &
+      \shortstack{\textbf{Độ nhạy}\\(\%)}                        &
+      \shortstack{\textbf{Độ đặc hiệu}\\(\%)}                    &
+      \shortstack{\textbf{F1}\\(\%)}                             &
+      \shortstack{\textbf{Độ chính xác}\\\textbf{cân bằng (\%)}} &
+      \textbf{AUROC}                                                                                                \\
+      \midrule
+      Thân chai                                                  & Reverse Distillation    &
+      72,28                                                      & 92,29                   & 82,29 & 82,29 & 0,8835 \\
+
+      Thân chai                                                  & PatchCore               &
+      72,60                                                      & 88,37                   & 81,75 & 80,48 & 0,8629 \\
+
+      Thân chai                                                  & PaDiM                   &
+      74,18                                                      & 85,80                   & 82,34 & 79,99 & 0,8615 \\
+
+      Thân chai                                                  & EfficientAD             &
+      72,45                                                      & 71,52                   & 78,45 & 71,98 & 0,8271 \\
+      \midrule
+
+      Đáy chai                                                   & YOLOv8n-seg + PatchCore &
+      96,30                                                      & 50,00                   & 94,55 & 73,15 & 0,8889 \\
+
+      Mặt nước                                                   & YOLOv8n-seg + PatchCore &
+      95,24                                                      & 33,33                   & 93,02 & 64,29 & 0,9839 \\
+      \bottomrule
+    \end{tabular}}
+
+  \vspace{4pt}
+  \parbox{0.95\textwidth}{\footnotesize
+    \textit{Ghi chú:} Các chỉ số của phân hệ thân chai là giá trị trung bình qua kiểm định chéo 5 phần. AUROC của phân hệ đáy chai được lấy từ kết quả khảo sát cấu hình giữ lại $1\%$ và $20\%$ mẫu lõi. Độ chính xác cân bằng của phân hệ đáy chai và mặt nước được tính bổ sung từ ma trận nhầm lẫn.}
+\end{table}
+
+Để làm rõ kết quả phân loại tại ngưỡng quyết định, Bảng~\ref{tab:summary_confusion_matrix} trình bày số lượng mẫu được phân loại đúng và sai của phân hệ đáy chai và mặt nước, cùng các chỉ số được tính từ ma trận nhầm lẫn.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Tổng hợp kết quả phân loại của phân hệ đáy chai và mặt nước}
+  \label{tab:summary_confusion_matrix}
+  \begin{tabular}{lcc}
     \toprule
-    \textbf{Phân hệ quang học} & \textbf{Mô hình thuật toán}   & \textbf{Độ nhạy} & \textbf{F1-score} & \textbf{AUROC}   \\
+    \textbf{Chỉ số}              &
+    \textbf{Đáy chai}            &
+    \textbf{Mặt nước}                            \\
     \midrule
-    Mặt nước                   & YOLOv8-seg + PatchCore        & 95,24\%          & 93,02\%           & 98,39\%          \\
-    Đáy chai                   & YOLOv8-seg + PatchCore        & 96,30\%          & 94,55\%           & 97,80\%          \\
+    Tổng số mẫu đánh giá         & 31    & 24    \\
+    Số mẫu chứa dị vật           & 27    & 21    \\
+    Số mẫu sạch                  & 4     & 3     \\
+    Phát hiện đúng dị vật (TP)   & 26    & 20    \\
+    Bỏ sót dị vật (FN)           & 1     & 1     \\
+    Nhận diện đúng mẫu sạch (TN) & 2     & 1     \\
+    Báo nhầm mẫu sạch (FP)       & 2     & 2     \\
     \midrule
-    Kết hợp hai phân hệ        & Logic tuyển (HOẶC) Multi-View & \textbf{96,30\%} & \textbf{94,55\%}  & \textbf{98,39\%} \\
+    Độ nhạy (\%)                 & 96,30 & 95,24 \\
+    Độ đặc hiệu (\%)             & 50,00 & 33,33 \\
+    Độ chuẩn xác dương (\%)      & 92,86 & 90,91 \\
+    Độ chính xác tổng thể (\%)   & 90,32 & 87,50 \\
+    Độ chính xác cân bằng (\%)   & 73,15 & 64,29 \\
+    Tỷ lệ báo nhầm (\%)          & 50,00 & 66,67 \\
+    F1 (\%)                      & 94,55 & 93,02 \\
+    F2 (\%)                      & 95,59 & 94,34 \\
     \bottomrule
   \end{tabular}
+
+  \vspace{4pt}
+  \parbox{0.95\textwidth}{\footnotesize
+    \textit{Ghi chú:} Các chỉ số trong bảng được xác định từ ma trận nhầm lẫn của từng phân hệ.}
 \end{table}
+
+Kết quả của phân hệ đáy chai và mặt nước ghi nhận độ nhạy lần lượt là $96{,}30\%$ và $95{,}24\%$. Tuy nhiên, độ đặc hiệu của hai phân hệ lần lượt là $50{,}00\%$ và $33{,}33\%$. Do số lượng mẫu sạch còn hạn chế, cần xem xét đồng thời số lượng mẫu đánh giá và các chỉ số phân loại khi phân tích kết quả.
+
+Đối với phân hệ thân chai, độ nhạy trung bình của bốn mô hình nằm trong khoảng từ $72{,}28\%$ đến $74{,}18\%$, trong khi độ đặc hiệu ngoài mẫu nằm trong khoảng từ $84{,}59\%$ đến $91{,}67\%$.
+
+Do sự khác biệt về tập dữ liệu, điều kiện thu nhận và phương thức đánh giá, các chỉ số trên phản ánh kết quả thực nghiệm độc lập của từng phân hệ, không mang ý nghĩa xếp hạng trực tiếp giữa ba vùng quan sát.
+
 
 \section{Vai trò bổ trợ và giới hạn quan sát của từng góc nhìn}
-Phân hệ thân chai đảm nhiệm vùng thể tích chất lỏng chính giữa thân chai, đặc biệt hiệu quả với các dị vật lơ lửng theo dòng chảy, màng nhựa trong suốt và dị vật bám thành chai nhờ cơ chế chuẩn hóa mặt nạ biên. Đồng thời, việc loại trừ $4\%$ vùng ngấn nước phía trên và $14\%$ vùng gân đáy phía dưới giúp phân hệ này tránh nhiễu quang học cố hữu và phân định ranh giới phối hợp rõ ràng với góc nhìn nghiêng mặt nước và góc nhìn đáy chai.
 
-Kiến trúc đa góc nhìn chứng minh tính ưu việt vượt trội so với giải pháp camera đơn truyền thống:
-\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
-  \item \textbf{Phân hệ Thân chai:} Giữ vai trò theo dõi liên tục chuyển động động học của dòng chất lỏng trên băng chuyền.
-  \item \textbf{Phân hệ Đáy chai (Góc nhìn từ trên xuống 4K):} Bắt trọn hoàn toàn các dị vật nặng chìm lắng đọng tại 5 rãnh múi petaloid, nơi góc nhìn ngang thân chai bị che khuất hoàn toàn bởi độ cong đáy chai.
-  \item \textbf{Phân hệ Mặt nước (Góc nhìn ngấn nước 30$^\circ$):} Cô lập mặt thoáng ngấn nước để bắt trọn các dị vật nổi, màng mỏng polymer và mẩu giấy trôi lập lờ, nơi góc nhìn thân chai thường bị lóa sáng bởi mặt phân cách không khí - nước.
+Việc tổ chức hệ thống thành ba phân hệ xuất phát từ sự khác biệt về vị trí xuất hiện của dị vật, đặc điểm hình học của chai và điều kiện quan sát tại từng vùng chất lỏng.
+
+\begin{itemize}[leftmargin=1.5em, itemsep=5pt, parsep=2pt]
+  \item \textbf{Phân hệ thân chai:} Tập trung quan sát vùng chất lỏng chính thông qua chuỗi video khi sản phẩm di chuyển trên băng chuyền. Dữ liệu dạng chuỗi cho phép ghi nhận sự thay đổi vị trí của dị vật theo thời gian. Tuy nhiên, khả năng quan sát có thể bị ảnh hưởng bởi hiện tượng khúc xạ, phản xạ ánh sáng, độ cong của thành chai và vị trí tức thời của dị vật.
+
+  \item \textbf{Phân hệ đáy chai:} Sử dụng góc nhìn từ trên xuống để quan sát các dị vật chìm hoặc lắng đọng tại vùng đáy chai. Góc nhìn này bổ sung thông tin tại khu vực có cấu trúc hình học phức tạp và không nằm trong vùng kiểm định chính của phân hệ thân chai. Những trường hợp phân loại chưa chính xác trong thực nghiệm có liên quan đến phản xạ ánh sáng tại các gân đáy và dị vật trong suốt nằm sát đáy chai.
+
+  \item \textbf{Phân hệ mặt nước:} Sử dụng góc nhìn nghiêng để quan sát vùng mặt thoáng của chất lỏng, tập trung vào các dị vật nổi hoặc nằm gần ngấn nước. Việc phân đoạn vùng quan tâm giúp giới hạn phạm vi xử lý của mô hình phát hiện bất thường. Các yếu tố ảnh hưởng đến kết quả gồm bọt khí, sự biến động của ngấn nước và dị vật dạng sợi có kích thước nhỏ.
 \end{itemize}
 
-\section{Đề xuất kết hợp phán quyết ở cấp sản phẩm}
-Từ đặc tính chuỗi $80$ đến $120$ khung hình liên tiếp của mỗi sản phẩm đi qua cặp máy quay ngang (với $60$ đến $85$ khung hình dương tính điển hình ở các lượt chai lỗi), hệ thống đề xuất kết hợp cơ chế tích lũy phán quyết theo chuỗi thời gian (lấy cực đại phân vị hoặc bỏ phiếu đa số $K$-trên-$N$ khung hình) trên nền điểm dị thường của $\text{Reverse Distillation}$, $\text{PatchCore}$ và $\text{PaDiM}$, sau đó hợp nhất theo quy tắc logic tuyển ($\text{OR}$) cùng phán quyết của phân hệ đáy chai và mặt nước ở cấp độ sản phẩm hoàn chỉnh.
+Trong phân hệ thân chai, mặt nạ kiểm định loại trừ một phần vùng ngấn nước, hai biên thành chai và vùng đáy nhằm hạn chế ảnh hưởng của các thành phần hình học và hiện tượng quang học tại những khu vực này.
 
-Hệ thống tích hợp quy tắc hợp logic cấp quyết định: Sản phẩm được phân loại là Đạt chuẩn (Pass) khi và chỉ khi cả ba phân hệ đồng thời kết luận không có dị vật. Chỉ cần một phân hệ phát hiện điểm bất thường vượt ngưỡng an toàn ($s > \tau$), tín hiệu ngắt (Reject Signal) lập tức được gửi tới bộ điều khiển lập trình PLC.
+Phân hệ đáy chai và mặt nước được bố trí nhằm bổ sung thông tin tại các vùng quan sát tương ứng. Tuy nhiên, mức độ bao phủ của toàn bộ hệ thống và khả năng giảm tỷ lệ bỏ sót khi kết hợp ba phân hệ chưa được xác định thông qua thực nghiệm tích hợp trên cùng một tập sản phẩm.
+
+Vì vậy, vai trò bổ trợ giữa các góc nhìn trong phạm vi nghiên cứu hiện tại được xem xét dựa trên đặc điểm vùng quan sát, phương pháp xử lý và kết quả thực nghiệm độc lập của từng phân hệ. Chưa có kết quả đối sánh định lượng trực tiếp giữa hệ thống đa góc nhìn và hệ thống sử dụng một máy quay.
+
 
 \section{So sánh độ trễ, thông lượng và chi phí tài nguyên}
-Bảng~\ref{tab:side_latency} tổng hợp chi phí tính toán, độ trễ suy luận và thông lượng xử lý của bốn mô hình thuộc phân hệ thân chai đo đạc trên $\text{GPU}$ NVIDIA Tesla T4. Các mô hình đều duy trì thông lượng từ $49{,}2$ đến $67{,}5\text{ FPS}$, đáp ứng yêu cầu xử lý trực tuyến trên dây chuyền thử nghiệm.
+
+\subsection{Phân hệ thân chai}
+
+Bên cạnh các chỉ số phát hiện bất thường, nghiên cứu thực hiện đánh giá khối lượng tính toán, độ trễ suy luận và thông lượng của bốn mô hình học sâu thuộc phân hệ thân chai trên NVIDIA Tesla T4, với kích thước đầu vào $512 \times 256 \times 3$ và phương thức xử lý từng khung hình.
 
 \begin{table}[H]
   \centering
-  \caption{Độ phức tạp tính toán, độ trễ và thông lượng của bốn mô hình phân hệ thân chai trên $\text{GPU}$ NVIDIA Tesla T4.}
+  \small
+  \caption{Khối lượng tính toán, độ trễ và thông lượng của phân hệ thân chai}
   \label{tab:side_latency}
   \resizebox{\textwidth}{!}{%
-    \begin{tabular}{@{}lccc@{}}
+    \begin{tabular}{lccc}
       \toprule
-      \textbf{Mô hình ($\text{ResNet-18}$, $512\times 256$)} & \textbf{Khối lượng tính toán} & \textbf{Độ trễ (ms/khung hình)} & \textbf{Thông lượng (FPS)} \\
+      \textbf{Mô hình}                                              &
+      \shortstack{\textbf{Khối lượng}\\\textbf{tính toán (GFLOPs)}} &
+      \shortstack{\textbf{Độ trễ}\\(ms/khung hình)}                 &
+      \shortstack{\textbf{Thông lượng}\\(khung hình/s)}                                  \\
       \midrule
-      PaDiM ($100$ chiều, lưới $128\times 64$)               & 3,6 GFLOPs                    & 14,80                           & 67,5                       \\
-      EfficientAD ($\text{PDN} + \text{Autoencoder}$)        & 4,2 GFLOPs                    & 17,11                           & 58,4                       \\
-      Reverse Distillation (Nút cổ chai + Giải mã)           & 5,1 GFLOPs                    & 19,00                           & 52,6                       \\
-      PatchCore ($\text{Coreset}$ $10\%$, $8.192$ vectơ)     & 3,8 GFLOPs                    & 20,31                           & 49,2                       \\
+      PaDiM                                                         & 3,6 & 14,80 & 67,5 \\
+      EfficientAD                                                   & 4,2 & 17,11 & 58,4 \\
+      Reverse Distillation                                          & 5,1 & 19,00 & 52,6 \\
+      PatchCore                                                     & 3,8 & 20,31 & 49,2 \\
       \bottomrule
     \end{tabular}}
 \end{table}
 
-\begin{table}[h!]
-  \centering
-  \small
-  \caption{Benchmark độ phức tạp tính toán, độ trễ và thông lượng của phân hệ Mặt nước và Đáy chai trên GPU NVIDIA Tesla T4}
-  \label{tab:latency_benchmark}
-  \begin{tabular}{p{0.27\textwidth} p{0.15\textwidth} p{0.14\textwidth} p{0.14\textwidth} p{0.13\textwidth}}
-    \toprule
-    \textbf{Mô hình thuật toán} & \textbf{Tham số (M)} & \textbf{FLOPs (G)} & \textbf{Độ trễ} & \textbf{FPS} \\
-    \midrule
-    YOLOv8n-seg (Mặt nước ROI)  & 3,26M                & 11,5G              & 28,2 ms         & 35,5         \\
-    PatchCore Coreset 1\%       & 68,9M                & 24,8G              & 20,9 ms         & 47,8         \\
-    PatchCore Coreset 5\%       & 68,9M                & 24,8G              & 35,2 ms         & 28,4         \\
-    PatchCore Coreset 10\%      & 68,9M                & 24,8G              & 55,0 ms         & 18,2         \\
-    PatchCore Coreset 20\%      & 68,9M                & 24,8G              & 81,3 ms         & 12,3         \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+PaDiM có độ trễ suy luận thấp nhất trong bốn mô hình, đạt $14{,}80$ ms mỗi khung hình, tương ứng với thông lượng $67{,}5$ khung hình mỗi giây. EfficientAD và Reverse Distillation đạt thông lượng lần lượt là $58{,}4$ và $52{,}6$ khung hình mỗi giây. PatchCore có độ trễ $20{,}31$ ms mỗi khung hình, tương ứng với thông lượng $49{,}2$ khung hình mỗi giây.
 
-\begin{table}[h!]
-  \centering
-  \small
-  \caption{Đối sánh hai cấu hình triển khai công nghiệp cho phân hệ Mặt nước và Đáy chai: Tối ưu thông lượng vs Tối ưu độ nhạy phát hiện}
-  \label{tab:deployment_configurations}
-  \begin{tabular}{p{0.22\textwidth} p{0.31\textwidth} p{0.31\textwidth}}
-    \toprule
-    \textbf{Chỉ số kỹ thuật}       & \textbf{Tuyến 1: Tối ưu thông lượng}                                 & \textbf{Tuyến 2: Tối ưu độ nhạy}                                        \\
-    \midrule
-    Mô hình trích xuất             & WideResNet-50-2 + Coreset 1\%                                        & WideResNet-50-2 + Coreset 20\%                                          \\
-    Dung lượng Ngân hàng đặc trưng & 2.116 vectors ($\sim 4{,}3$ MB)                                      & 42.336 vectors ($\sim 86{,}7$ MB)                                       \\
-    Độ trễ suy luận (Tesla T4)     & 20,9 ms/ảnh                                                          & 81,3 ms/ảnh                                                             \\
-    Thông lượng xử lý (FPS)        & \textbf{47,8 FPS} (đáp ứng băng tải nhanh)                           & 12,3 FPS (băng tải tốc độ vừa)                                          \\
-    AUROC phát hiện dị vật         & 96,8\%                                                               & \textbf{98,4\%}                                                         \\
-    Recall trên tập kiểm thử       & 90,48\%                                                              & \textbf{95,24\%}                                                        \\
-    Tình huống ứng dụng            & Dây chuyền tốc độ cao ($> 20$ sản phẩm/s), kiểm tra sàng lọc sơ cấp. & Kiểm định chất lượng ngặt nghèo, xuất khẩu đồ uống / dược phẩm cao cấp. \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+Khi xem xét đồng thời các chỉ số phát hiện và chi phí tính toán, Reverse Distillation đạt độ chính xác cân bằng và độ đặc hiệu ngoài mẫu cao nhất, trong khi PaDiM đạt độ nhạy trung bình cao nhất và độ trễ suy luận thấp nhất.
 
-\section{Giới hạn thực nghiệm và khả năng tái lập}
-Các kết quả thực nghiệm hiện tại được thu thập trong môi trường phòng thí nghiệm với điều kiện chiếu sáng đèn nền trắng cố định và tốc độ băng chuyền kiểm soát. Nếu thay đổi nguồn sáng hoặc vị trí lắp đặt máy quay ngoài thực địa, phân phối điểm bất thường có thể dịch chuyển và cần thực hiện bước hiệu chuẩn quang học lại trước khi vận hành. Toàn bộ quy trình đánh giá của phân hệ thân chai đã được chuẩn hóa bằng mã băm $\text{SHA-256}$ và giao thức kiểm định chéo $5\text{-Fold}$ để bảo đảm khả năng tái lập độc lập.
+Đối với nguồn video có tốc độ thu nhận $60$ khung hình mỗi giây, thông lượng suy luận riêng của PaDiM lớn hơn tốc độ thu nhận, trong khi ba mô hình còn lại có thông lượng thấp hơn.
 
-Nghiên cứu công bố minh bạch các giới hạn thực nghiệm:
+Tuy nhiên, thời gian xử lý toàn bộ quy trình còn phụ thuộc vào quá trình đọc video, theo dõi vị trí chai, chuẩn hóa vùng quan tâm, xử lý mặt nạ và tổng hợp kết quả. Do đó, thông lượng suy luận của từng mô hình chưa đủ để xác định khả năng xử lý toàn bộ luồng video theo thời gian thực.
 
-\begin{table}[h!]
-  \centering
-  \small
-  \caption{Phân định rõ ràng giữa bằng chứng đã kiểm chứng và mục tiêu cần mở rộng}
-  \label{tab:verification_status}
-  \begin{tabular}{p{0.43\textwidth} p{0.43\textwidth}}
-    \toprule
-    \textbf{Bằng chứng khoa học đã kiểm chứng}                                                            & \textbf{Ranh giới kỹ thuật cần hoàn thiện}                                              \\
-    \midrule
-    YOLOv8n-seg đạt Mask mAP50 0,9950 trên 24 ảnh ngấn nước, tách ổn định bọt khí bề mặt.                 & Cần kiểm chứng trên môi trường rung chấn thực tế khi băng chuyền vận hành 30 chai/phút. \\
-    PatchCore đạt AUROC 98,39\% và Recall 95,24\% trên tập kiểm thử độc lập 24 ảnh.                       & Tập mẫu sạch kiểm định còn mỏng (3 ảnh), cần mở rộng lên 50 - 100 chai sạch độc lập.    \\
-    Coreset 1\% (phân hệ Mặt nước và Đáy chai) giảm 90\% bộ nhớ, tăng tốc đạt 47,8 FPS trên GPU Tesla T4. & Cần lượng tử hóa mô hình sang TensorRT FP16/INT8 để triển khai trên Jetson Orin Nano.   \\
-    Camera 1 góc nhìn từ trên xuống chụp qua cột chất lỏng 16 cm bắt nét tốt đáy cánh hoa.                & Cần cơ cấu chiếu sáng xuyên tâm chống tán xạ bọt khí khi chai vừa qua máy chiết rót.    \\
-    \bottomrule
-  \end{tabular}
-\end{table}
 
-\section{Định hướng hoàn thiện và thử nghiệm trong điều kiện thực tế}
-Giai đoạn phát triển tiếp theo cho phân hệ thân chai tập trung vào: (i) xây dựng bộ dữ liệu mở rộng có gắn mã định danh chai và phiên chụp độc lập nhằm thẩm định trực tiếp các chỉ tiêu ở cấp sản phẩm (mục tiêu độ nhạy cấp chai đạt từ $99{,}5\%$ trở lên, tỷ lệ báo động sai dưới $1{,}0\%$ và độ trễ toàn trình dưới $40\text{ ms}$); (ii) tối ưu hóa mô hình sang định dạng $\text{TensorRT}$ / $\text{ONNX Runtime}$ để triển khai trên máy tính nhúng công nghiệp kết nối bộ điều khiển $\text{PLC}$; (iii) nghiên cứu tích hợp mạng học sâu không--thời gian để tự động phân biệt quỹ đạo bọt khí với chuyển động của dị vật lơ lửng.
+\subsection{Phân hệ đáy chai}
 
-Nhóm nghiên cứu đã phác thảo thiết kế nguyên mẫu hệ thống kiểm định ngoại quan công nghiệp hoàn chỉnh tích hợp trên băng chuyền:
-\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
-  \item \textbf{Buồng tối quang học (Dark Chamber):} Khung nhôm định hình chống rung, phủ sơn đen mờ hấp thụ quang học để triệt tiêu phản xạ tạp tán từ môi trường nhà xưởng.
-  \item \textbf{Cụm gá đặt camera GigE Vision:} Gá cố định Camera 1 trên đỉnh dầm ngang (25 cm, 4K, $f/2.4$, zoom 1x) và Camera 2 trên tay đòn nghiêng 30 độ (30 cm, 4K, zoom 2.2x).
-  \item \textbf{Tích hợp bộ điều khiển PLC:} Tín hiệu phán quyết nhị phân được truyền qua giao thức Modbus TCP/IP tới PLC Siemens S7-1200 để kích hoạt cơ cấu xi lanh khí nén đẩy chai lỗi vào làn cách ly.
-\end{itemize}
+Ngân hàng đặc trưng ban đầu của PatchCore thuộc phân hệ đáy chai gồm $235.200$ vectơ với tổng dung lượng $1.378{,}1$ MB.
 
-\chapter*{KẾT LUẬN VÀ KIẾN NGHỊ}
-\addcontentsline{toc}{chapter}{KẾT LUẬN VÀ KIẾN NGHỊ}
-\section*{Tổng kết các kết quả nghiên cứu}
-Trong phạm vi phân hệ thân chai (góc nhìn ngang), nghiên cứu đã hoàn thành các nội dung kỹ thuật và thực nghiệm trọng tâm sau:
-\begin{itemize}
-  \item Xây dựng quy trình theo dõi tư thế chai bằng $\text{PCA}$, làm mượt quỹ đạo theo thời gian và tái tạo trực tiếp vùng chất lỏng chuẩn hóa $512 \times 256$ từ siêu dữ liệu hình học video nguồn, kết hợp tối ưu hóa mặt nạ kiểm định với tỷ lệ loại trừ vùng đáy $14\%$ và cơ chế nội suy chuẩn hóa theo mặt nạ.
-  \item Triển khai đối sánh công bằng bốn kiến trúc học sâu một lớp ($\text{PaDiM}$, $\text{PatchCore}$, $\text{EfficientAD}$, $\text{Reverse Distillation}$) cùng ba phương pháp thị giác máy tính cổ điển trên tập $52$ video băng chuyền ($6.934$ khung hình $\text{ROI}$) dưới giao thức kiểm định chéo xoay vòng $5\text{-Fold}$ theo nhóm video và khóa ngưỡng phân vị thứ $99$ theo cụm video.
-  \item Kết quả kiểm định chéo $5\text{-Fold}$ và tốc độ suy luận trên $\text{GPU}$ NVIDIA Tesla T4 của ba mô hình tiêu biểu thuộc phân hệ thân chai được tổng hợp trực quan trong Bảng~\ref{tab:ket_luan_than_chai}.
-\end{itemize}
+Theo kết quả khảo sát tại Bảng~\ref{tab:summary_bottom_coreset}, khi sử dụng tỷ lệ giữ lại $1\%$ mẫu lõi, số lượng vectơ giảm xuống còn $2.352$ và dung lượng giảm xuống còn $13{,}78$ MB. Với tỷ lệ giữ lại $20\%$, ngân hàng đặc trưng gồm $47.040$ vectơ với dung lượng $275{,}62$ MB.
+
+Hai cấu hình trên ghi nhận cùng AUROC, độ nhạy và chỉ số F1 trong phạm vi tập dữ liệu được khảo sát. Tuy nhiên, thời gian xây dựng ngân hàng đặc trưng của cấu hình $1\%$ là $132{,}06$ giây, trong khi cấu hình $20\%$ cần $2.635{,}03$ giây.
+
+Như vậy, cấu hình giữ lại $1\%$ mẫu lõi sử dụng dung lượng ngân hàng đặc trưng nhỏ hơn và thời gian xây dựng thấp hơn cấu hình $20\%$, trong khi các chỉ số phát hiện được ghi nhận không thay đổi.
+
+Các kết quả về thời gian hiện có chủ yếu phản ánh thời gian xây dựng ngân hàng đặc trưng và thời gian huấn luyện mô hình phân đoạn. Chưa có kết quả đo độ trễ suy luận riêng đầy đủ để xác định thông lượng của phân hệ đáy chai.
+
+
+\subsection{Phân hệ mặt nước}
+
+Mô hình YOLOv8n-seg thuộc phân hệ mặt nước có $3{,}26$ triệu tham số và khối lượng tính toán $11{,}5$ GFLOPs, với độ trễ suy luận $28{,}2$ ms mỗi ảnh trên NVIDIA Tesla T4.
+
+Đối với PatchCore, nghiên cứu thực hiện khảo sát bốn tỷ lệ giữ lại mẫu lõi nhằm đánh giá ảnh hưởng của kích thước ngân hàng đặc trưng đến dung lượng lưu trữ, thời gian xây dựng và độ trễ suy luận.
 
 \begin{table}[H]
   \centering
-  \caption{Tổng hợp kết quả kiểm định chéo $5\text{-Fold}$ và tốc độ suy luận của phân hệ thân chai trên $\text{GPU}$ NVIDIA Tesla T4.}
-  \label{tab:ket_luan_than_chai}
+  \small
+  \caption{Dung lượng và thời gian xây dựng ngân hàng đặc trưng của phân hệ mặt nước}
+  \label{tab:deployment_configurations}
   \resizebox{\textwidth}{!}{%
-    \begin{tabular}{@{}lccccccc@{}}
+    \begin{tabular}{ccccc}
       \toprule
-      \textbf{Mô hình}     & \textbf{Balanced Acc (\%)} & \textbf{F1-Score (\%)}    & \textbf{Specificity (\%)} & \textbf{OOF Spec (\%)} & \textbf{AUROC}               & \textbf{AUPRC}               & \textbf{Tốc độ (FPS)} \\
+      \shortstack{\textbf{Tỷ lệ}\\\textbf{giữ lại}}          &
+      \shortstack{\textbf{Số vectơ}\\\textbf{đặc trưng}}     &
+      \shortstack{\textbf{Dung lượng}\\(MB)}                 &
+      \shortstack{\textbf{Thời gian}\\\textbf{xây dựng (s)}} &
+      \shortstack{\textbf{Hệ số}\\\textbf{nén}}                                                        \\
       \midrule
-      Reverse Distillation & \textbf{82,29 $\pm$ 1,07}  & \textbf{82,29 $\pm$ 1,99} & \textbf{92,29 $\pm$ 6,96} & \textbf{91,67}         & \textbf{0,8835 $\pm$ 0,0156} & \textbf{0,9563 $\pm$ 0,0094} & 52,6                  \\
-      PatchCore            & 80,48 $\pm$ 1,27           & 81,75 $\pm$ 1,72          & 88,37 $\pm$ 5,55          & 87,21                  & 0,8629 $\pm$ 0,0140          & --                           & 49,2                  \\
-      PaDiM                & 79,99 $\pm$ 1,67           & 82,34 $\pm$ 1,57          & 85,80 $\pm$ 5,67          & 88,39                  & 0,8615 $\pm$ 0,0171          & --                           & \textbf{67,5}         \\
+      $1\%$                                                  & 2.116  & 12,40  & 106,8   & $100\times$ \\
+      $5\%$                                                  & 10.584 & 62,02  & 533,1   & $20\times$  \\
+      $10\%$                                                 & 21.168 & 124,03 & 1.066,1 & $10\times$  \\
+      $20\%$                                                 & 42.336 & 248,06 & 2.130,5 & $5\times$   \\
       \bottomrule
     \end{tabular}}
 \end{table}
 
-Đề tài đã hoàn thành xuất sắc toàn bộ các mục tiêu nghiên cứu đặt ra:
-\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
-  \item Thiết kế và hiện thực hóa thành công kiến trúc kiểm định ngoại quan ba phân hệ quang học độc lập, giải quyết bài toán phát hiện dị vật trong môi trường chất lỏng phức tạp.
-  \item Huấn luyện mô hình phân đoạn ngấn nước YOLOv8n-seg đạt độ chính xác gần như tuyệt đối (Mask mAP50 đạt 0,9950) với thời gian suy luận chỉ 28,2 ms/ảnh trên GPU Tesla T4.
-  \item Hiện thực hóa mô hình học bất thường PatchCore (WideResNet-50-2); trên tập kiểm thử độc lập mặt nước đạt AUROC 98,39\%, Recall 95,24\% (bắt trọn 20/21 mẫu dị vật), F1 93,02\% và F2 94,34\%.
-  \item Trên phân hệ đáy chai (Góc nhìn từ trên xuống 4K chụp từ miệng chai xuống đáy), mô hình đạt Recall 96,30\% (26/27 mẫu) và F1 94,55\%.
-  \item Hoàn thành nghiên cứu triệt tiêu tỷ lệ nén mẫu lõi Coreset ($1\%$, $5\%$, $10\%$, $20\%$) cho phân hệ Mặt nước và Đáy chai (WideResNet-50-2): xác lập mức 1\% coreset đạt tốc độ 47,8 FPS (20,9 ms/ảnh), giảm 90\% dung lượng bộ nhớ đặc trưng. Riêng phân hệ Thân chai được đánh giá theo giao thức kiểm định chéo 5-Fold trên 4 kiến trúc sử dụng xương sống ResNet-18 (chi tiết tại Bảng~\ref{tab:ket_luan_than_chai} và Bảng~\ref{tab:side_latency}), đạt thông lượng 49,2--67,5 FPS.
-  \item Phân tích trung thực các điểm nghẽn kỹ thuật và đề xuất lộ trình khắc phục khoa học.
-\end{itemize}
+Kết quả phát hiện bất thường và tốc độ suy luận tương ứng với từng tỷ lệ giữ lại mẫu lõi được trình bày tại Bảng~\ref{tab:latency_benchmark}.
 
-\section*{Đánh giá mức độ hoàn thành mục tiêu}
-Các mục tiêu nghiên cứu đề ra cho phân hệ thân chai đã được thực hiện đầy đủ trên tập dữ liệu thực nghiệm có kiểm soát chống rò rỉ dữ liệu ở cấp độ cụm video và khóa truy vết bằng mã băm $\text{SHA-256}$. Kết quả thu được khẳng định tính khả thi của phương pháp học bất thường một lớp có nhận thức mặt nạ đối với bài toán phát hiện dị vật trong chất lỏng chuyển động trên băng chuyền, đồng thời tạo cơ sở định lượng minh bạch để tích hợp với phân hệ đáy chai và mặt nước trong kiến trúc tổng thể.
-
-Đối chiếu với 5 mục tiêu cụ thể đặt ra từ Phần Mở đầu, đề tài đã hoàn thành $100\%$ khối lượng công việc với chất lượng khoa học cao, tuân thủ kỷ luật thực nghiệm Giao thức Không rò rỉ dữ liệu và kiểm định bền vững qua 5 random seeds.
-
-\section*{Kiến nghị và hướng phát triển tiếp theo}
-Đối với phân hệ thân chai, nhóm nghiên cứu kiến nghị các bước phát triển kế tiếp:
-\begin{itemize}
-  \item Mở rộng tập dữ liệu video có gắn mã định danh sản phẩm và phiên chụp độc lập dưới nhiều điều kiện chiếu sáng và tốc độ băng chuyền khác nhau để thẩm định trực tiếp các chỉ tiêu ở cấp sản phẩm chai.
-  \item Tích hợp mô-đun tổng hợp phán quyết đa khung hình trên chuỗi $80$ đến $120$ khung hình của mỗi lượt chai đi qua vùng quan sát và đóng gói sang định dạng suy luận tối ưu ($\text{TensorRT}$ / $\text{ONNX Runtime}$) để kết nối với bộ điều khiển $\text{PLC}$ trong thử nghiệm dây chuyền thực tế.
-\end{itemize}
-
-Nhóm nghiên cứu đề xuất lộ trình bốn ưu tiên kỹ thuật trọng tâm và bộ tiêu chí chấp nhận chất lượng:
-
-\begin{table}[h!]
+\begin{table}[H]
   \centering
   \small
-  \caption{Lộ trình bốn ưu tiên kỹ thuật trọng tâm và tiêu chí nghiệm thu chất lượng}
-  \label{tab:qc_criteria}
-  \begin{tabular}{p{0.22\textwidth} p{0.34\textwidth} p{0.28\textwidth}}
+  \caption{Kết quả phát hiện và tốc độ suy luận của PatchCore thuộc phân hệ mặt nước}
+  \label{tab:latency_benchmark}
+  \resizebox{\textwidth}{!}{%
+    \begin{tabular}{ccccc}
+      \toprule
+      \shortstack{\textbf{Tỷ lệ}\\\textbf{giữ lại}} &
+      \textbf{AUROC (\%)}                           &
+      \textbf{Độ nhạy (\%)}                         &
+      \shortstack{\textbf{Độ trễ}\\(ms/ảnh)}        &
+      \shortstack{\textbf{Thông lượng}\\(ảnh/s)}                                \\
+      \midrule
+      $1\%$                                         & 96,8 & 90,5 & 20,9 & 47,8 \\
+      $5\%$                                         & 97,6 & 95,2 & 35,2 & 28,4 \\
+      $10\%$                                        & 98,2 & 95,2 & 55,0 & 18,2 \\
+      $20\%$                                        & 98,4 & 95,2 & 81,3 & 12,3 \\
+      \bottomrule
+    \end{tabular}}
+\end{table}
+
+Khi tăng tỷ lệ giữ lại mẫu lõi từ $1\%$ lên $5\%$, độ nhạy tăng từ $90{,}5\%$ lên $95{,}2\%$ và AUROC tăng từ $96{,}8\%$ lên $97{,}6\%$.
+
+Khi tiếp tục tăng tỷ lệ giữ lại lên $10\%$ và $20\%$, độ nhạy không thay đổi trong tập dữ liệu khảo sát, trong khi AUROC tăng lần lượt lên $98{,}2\%$ và $98{,}4\%$.
+
+Độ trễ suy luận tăng từ $20{,}9$ ms tại cấu hình $1\%$ lên $81{,}3$ ms tại cấu hình $20\%$. Thông lượng tương ứng giảm từ $47{,}8$ xuống $12{,}3$ ảnh mỗi giây.
+
+Trong phạm vi thực nghiệm, cấu hình giữ lại $1\%$ mẫu lõi có độ trễ và dung lượng ngân hàng đặc trưng thấp nhất. Cấu hình $5\%$ ghi nhận cùng độ nhạy với cấu hình $10\%$ và $20\%$, nhưng có độ trễ thấp hơn. Cấu hình $20\%$ đạt AUROC cao nhất trong bốn tỷ lệ được khảo sát.
+
+Các kết quả này cung cấp thông tin để xem xét việc lựa chọn cấu hình theo yêu cầu về khả năng phát hiện, tốc độ xử lý và tài nguyên lưu trữ.
+
+Cần lưu ý rằng độ trễ được trình bày là kết quả đo riêng của từng mô hình, chưa bao gồm đầy đủ thời gian thu nhận ảnh, tiền xử lý, phân đoạn vùng quan tâm, truyền dữ liệu và tổng hợp quyết định.
+
+
+\section{Đề xuất kết hợp quyết định ở cấp độ sản phẩm}
+
+Kết quả thực nghiệm của phân hệ thân chai được xác định chủ yếu ở cấp độ khung hình, trong khi phân hệ đáy chai và mặt nước được đánh giá ở cấp độ ảnh. Để kết hợp ba phân hệ trong một hệ thống kiểm định thống nhất, cần xây dựng cơ chế tổng hợp kết quả theo từng sản phẩm.
+
+Đối với phân hệ thân chai, mỗi lượt sản phẩm đi qua vùng quan sát được mô tả bằng một chuỗi khoảng $80$ đến $120$ khung hình liên tiếp. Sự thay đổi vị trí dị vật theo thời gian có thể dẫn đến sự thay đổi điểm bất thường giữa các khung hình.
+
+Một phương án được đề xuất là tổng hợp kết quả phân loại dựa trên số lượng khung hình được xác định có bất thường.
+
+Giả sử sản phẩm $C_k$ được biểu diễn bởi chuỗi gồm $N_k$ khung hình. Kết quả phân loại của khung hình thứ $i$ được ký hiệu là $y_{k,i}$, trong đó $y_{k,i}=1$ biểu thị khung hình được xác định có bất thường và $y_{k,i}=0$ biểu thị khung hình không phát hiện bất thường.
+
+Kết quả tổng hợp của phân hệ thân chai được biểu diễn như sau:
+
+\begin{equation}
+  f_{\text{thân}}(C_k)=
+  \begin{cases}
+    1, & \displaystyle\sum_{i=1}^{N_k}y_{k,i}\geq K, \\
+    0, & \text{ngược lại}.
+  \end{cases}
+\end{equation}
+
+Trong đó, $K$ là số lượng khung hình có bất thường tối thiểu để sản phẩm được phân loại là có dị vật. Giá trị $K$ cần được xác định thông qua thực nghiệm ở cấp độ sản phẩm.
+
+Ngoài phương án trên, có thể khảo sát việc tổng hợp dựa trên phân vị của điểm bất thường hoặc tính liên tục của các khung hình được phát hiện có dị vật.
+
+Sau khi xác định kết quả kiểm định của từng phân hệ, quyết định tổng thể đối với sản phẩm $C_k$ được đề xuất theo phép tuyển logic:
+
+\begin{equation}
+  f(C_k)=
+  f_{\text{thân}}(C_k)
+  \lor f_{\text{đáy}}(C_k)
+  \lor f_{\text{mặt}}(C_k).
+\end{equation}
+
+Trong đó, mỗi hàm nhận giá trị $1$ khi phân hệ tương ứng xác định sản phẩm có bất thường và nhận giá trị $0$ trong trường hợp ngược lại.
+
+Theo quy tắc này, sản phẩm được phân loại là có bất thường khi ít nhất một phân hệ phát hiện dị vật. Sản phẩm chỉ được phân loại là không phát hiện bất thường khi cả ba phân hệ cùng đưa ra kết quả tương ứng.
+
+Phương án kết hợp theo phép tuyển logic cho phép sử dụng thông tin từ nhiều vùng quan sát. Tuy nhiên, một kết quả báo nhầm từ bất kỳ phân hệ nào cũng có thể ảnh hưởng đến quyết định chung của hệ thống.
+
+Vấn đề này cần được xem xét khi lựa chọn ngưỡng quyết định, đặc biệt đối với phân hệ đáy chai và mặt nước, nơi thực nghiệm hiện tại ghi nhận độ đặc hiệu lần lượt là $50{,}00\%$ và $33{,}33\%$ trên các tập ảnh đánh giá tương ứng.
+
+Để thực hiện phương án kết hợp, cần bổ sung cơ chế định danh sản phẩm, liên kết dữ liệu giữa các góc quan sát và đồng bộ kết quả dự đoán thuộc cùng một lượt chai.
+
+Các biểu thức trên được trình bày dưới dạng phương án thiết kế. Hiệu năng kiểm định của hệ thống sau khi kết hợp ba phân hệ chưa được xác định bằng thực nghiệm.
+
+
+\section{Giới hạn thực nghiệm và khả năng tái lập}
+
+\subsection{Giới hạn về dữ liệu}
+
+Dữ liệu thực nghiệm tập trung vào mẫu chai dung tích $330$ ml chứa chất lỏng màu đỏ, với điều kiện chiếu sáng và vị trí máy quay được bố trí trong môi trường mô phỏng.
+
+Phạm vi dữ liệu hiện tại chưa phản ánh đầy đủ ảnh hưởng của sự thay đổi hình dạng chai, vật liệu bao bì, màu sắc và độ trong của chất lỏng, tốc độ di chuyển sản phẩm cũng như các điều kiện chiếu sáng khác nhau.
+
+Đối với phân hệ thân chai, $32$ video chứa dị vật được giữ cố định qua năm lượt kiểm định chéo, trong khi các nhóm video mẫu sạch được luân phiên sử dụng cho huấn luyện, hiệu chỉnh ngưỡng và kiểm thử. Vì vậy, các lượt kiểm định không tương ứng với năm tập video chứa dị vật độc lập hoàn toàn.
+
+Đối với phân hệ đáy chai, tập đánh giá chỉ gồm $4$ ảnh mẫu sạch. Đối với phân hệ mặt nước, tập kiểm thử độc lập chỉ gồm $3$ ảnh mẫu sạch. Số lượng mẫu sạch hạn chế khiến độ đặc hiệu và tỷ lệ báo nhầm có thể thay đổi đáng kể khi kết quả phân loại của một số ít mẫu thay đổi.
+
+Ngoài ra, thực nghiệm hiện tại tập trung vào việc đánh giá từng phân hệ riêng biệt, chưa cung cấp kết quả đánh giá tích hợp trên cùng một tập sản phẩm.
+
+
+\subsection{Giới hạn về điều kiện quan sát}
+
+Khả năng phát hiện dị vật chịu ảnh hưởng bởi các yếu tố quang học như phản xạ ánh sáng, khúc xạ qua thành chai, sự thay đổi vị trí dị vật, bọt khí và cấu trúc hình học tại vùng đáy chai.
+
+Đối với phân hệ thân chai, những trường hợp dị vật nhỏ nằm tại vùng có điều kiện quan sát không thuận lợi có thể không được phát hiện trong một số khung hình.
+
+Đối với phân hệ đáy chai, phản xạ ánh sáng tại các gân đáy có thể tạo ra điểm bất thường trên mẫu sạch. Màng nhựa trong suốt nằm sát đáy là trường hợp dị vật bị bỏ sót trong thực nghiệm hiện tại.
+
+Đối với phân hệ mặt nước, bọt khí và sự biến động của ngấn nước có thể dẫn đến báo nhầm. Nhóm sợi chỉ mảnh có độ nhạy thấp hơn các nhóm mẫu còn lại trong tập kiểm thử.
+
+Ảnh hưởng của rung động cơ học, thay đổi tốc độ băng chuyền và điều kiện chiếu sáng trong môi trường sản xuất thực tế chưa được khảo sát đầy đủ.
+
+
+\subsection{Khả năng tái lập kết quả}
+
+Đối với phân hệ thân chai, quy trình đánh giá sử dụng kiểm định chéo 5 phần theo nhóm video. Trong mỗi lượt kiểm định, $12$ video mẫu sạch được sử dụng cho huấn luyện, $4$ video mẫu sạch được sử dụng để hiệu chỉnh ngưỡng và $4$ video mẫu sạch cùng $32$ video chứa dị vật được sử dụng cho kiểm thử.
+
+Thông tin phân hoạch và siêu dữ liệu được quản lý bằng mã băm SHA-256 nhằm hỗ trợ kiểm tra tính nhất quán của dữ liệu và cấu hình thực nghiệm.
+
+Đối với phân hệ mặt nước, dữ liệu được phân chia thành tập huấn luyện, tập kiểm định và tập kiểm thử độc lập. Việc đối sánh hai mạng trích xuất đặc trưng được thực hiện qua năm lần thực nghiệm với các giá trị khởi tạo ngẫu nhiên khác nhau. Ngưỡng quyết định được xác định trên tập kiểm định trước khi đánh giá trên tập kiểm thử.
+
+Đối với phân hệ đáy chai, cần bổ sung thông tin chi tiết về phân hoạch dữ liệu huấn luyện, thành phần tập xây dựng ngân hàng đặc trưng và tập xác định ngưỡng quyết định để hỗ trợ việc tái lập đầy đủ quy trình thực nghiệm.
+
+Bảng~\ref{tab:verification_status} tổng hợp phạm vi kết quả thực nghiệm hiện có và các nội dung cần tiếp tục kiểm chứng.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Phạm vi kết quả thực nghiệm và các nội dung cần tiếp tục kiểm chứng}
+  \label{tab:verification_status}
+  \begin{tabular}{p{0.43\textwidth} p{0.46\textwidth}}
     \toprule
-    \textbf{Ưu tiên kỹ thuật}     & \textbf{Nội dung thực hiện}                                                               & \textbf{Tiêu chí nghiệm thu (QC)}                         \\
+    \textbf{Kết quả thực nghiệm hiện có}                                                                                                                   &
+    \textbf{Nội dung cần tiếp tục kiểm chứng}                                                                                                                \\
     \midrule
-    1. Mở rộng tập kiểm thử       & Thu thập tối thiểu 100 chai chuẩn sạch và 100 chai lỗi độc lập hoàn toàn.                 & AUROC $\ge 98{,}0\%$, FPR $\le 2{,}0\%$.                  \\
-    2. Nâng cấp xử lý quang học   & Tích hợp kính phân cực tròn (CPL) và đèn LED Strobe đồng bộ tốc độ cao.                   & Triệt tiêu hoàn toàn bóng lóa gân đáy và bọt khí li ti.   \\
-    3. Đa dạng hóa dị vật vi mô   & Bổ sung các mẫu dị vật sợi chỉ siêu mảnh ($< 0{,}1$ mm) và màng nhựa trong suốt.          & Độ nhạy phát hiện sợi chỉ tăng từ 75\% lên $\ge 95\%$.    \\
-    4. Tối ưu hóa nhúng phần cứng & Tối ưu hóa quy trình xử lý với TensorRT và kiểm định độ trễ trên NVIDIA Jetson Orin Nano. & Độ trễ toàn hệ thống $< 30$ ms, thông lượng $\ge 35$ FPS. \\
+
+    Phân hệ thân chai được đánh giá bằng kiểm định chéo 5 phần trên tập $52$ video. Reverse Distillation đạt độ chính xác cân bằng trung bình $82{,}29\%$. &
+    Đánh giá hiệu năng ở cấp độ sản phẩm thông qua phương pháp tổng hợp nhiều khung hình và tập video chứa dị vật độc lập.                                   \\
+    \addlinespace
+
+    Phân hệ đáy chai phát hiện đúng $26$ trên $27$ ảnh chứa dị vật và nhận diện đúng $2$ trên $4$ ảnh mẫu sạch.                                            &
+    Mở rộng tập dữ liệu, khảo sát ảnh hưởng của phản xạ ánh sáng và bổ sung thông tin phân hoạch thực nghiệm.                                                \\
+    \addlinespace
+
+    Phân hệ mặt nước đạt AUROC $0{,}9839$, độ nhạy $95{,}24\%$ và độ đặc hiệu $33{,}33\%$ trên tập kiểm thử độc lập.                                       &
+    Mở rộng số lượng mẫu sạch, bổ sung dữ liệu bọt khí, dao động mặt nước và dị vật dạng sợi.                                                                \\
+    \addlinespace
+
+    Phân hệ đáy chai và mặt nước đã được khảo sát với bốn tỷ lệ giữ lại mẫu lõi.                                                                           &
+    Đánh giá khả năng duy trì kết quả phát hiện trên các tập dữ liệu mở rộng.                                                                                \\
+    \addlinespace
+
+    Đã ghi nhận độ trễ suy luận của các mô hình thuộc phân hệ thân chai và mặt nước.                                                                       &
+    Đo độ trễ suy luận riêng của phân hệ đáy chai và độ trễ toàn bộ quy trình xử lý.                                                                         \\
+    \addlinespace
+
+    Ba phân hệ đã được triển khai và đánh giá riêng theo từng vùng quan sát.                                                                               &
+    Tích hợp dữ liệu giữa các góc nhìn và đánh giá hiệu năng kiểm định chung ở cấp độ sản phẩm.                                                              \\
     \bottomrule
   \end{tabular}
 \end{table}
+
+
+\section{Kết luận và định hướng phát triển}
+
+\subsection{Kết luận}
+
+Trong phạm vi nghiên cứu, đề tài đã xây dựng quy trình thu nhận và xử lý dữ liệu, triển khai các mô hình phát hiện bất thường và thực hiện đánh giá độc lập đối với ba phân hệ kiểm định ngoại quan của sản phẩm chai chứa chất lỏng.
+
+Đối với phân hệ thân chai, nghiên cứu đã triển khai quy trình theo dõi tư thế chai, chuẩn hóa vùng chất lỏng và xây dựng mặt nạ kiểm định. Bốn mô hình PaDiM, PatchCore, EfficientAD và Reverse Distillation được đánh giá thông qua kiểm định chéo 5 phần theo nhóm video. Kết quả ghi nhận sự khác biệt giữa các mô hình về độ nhạy, độ đặc hiệu, độ chính xác cân bằng và chi phí tính toán.
+
+Đối với phân hệ đáy chai, nghiên cứu đã triển khai phương pháp kết hợp phân đoạn vùng quan tâm bằng YOLOv8n-seg và phát hiện bất thường bằng PatchCore. Trên tập đánh giá gồm $31$ ảnh, phương pháp ghi nhận độ nhạy $96{,}30\%$ và chỉ số F1 $94{,}55\%$. Việc khảo sát tỷ lệ giữ lại mẫu lõi cung cấp thông tin về ảnh hưởng của kích thước ngân hàng đặc trưng đến kết quả phát hiện và thời gian xây dựng mô hình.
+
+Đối với phân hệ mặt nước, nghiên cứu đã thực hiện phân đoạn vùng ngấn nước, khảo sát mạng trích xuất đặc trưng, tỷ lệ giữ lại mẫu lõi và phương pháp xác định ngưỡng quyết định. Trên tập kiểm thử độc lập gồm $24$ ảnh, PatchCore đạt AUROC $0{,}9839$, độ nhạy $95{,}24\%$ và chỉ số F1 $93{,}02\%$.
+
+Các kết quả thực nghiệm cung cấp thông tin định lượng về khả năng phát hiện dị vật, khả năng nhận diện mẫu sạch, chi phí tài nguyên và những trường hợp phân loại chưa chính xác tại từng vùng quan sát.
+
+Tuy nhiên, số lượng mẫu sạch của phân hệ đáy chai và mặt nước còn hạn chế, trong khi phân hệ thân chai chưa được đánh giá trực tiếp ở cấp độ sản phẩm. Các nội dung liên quan đến đồng bộ dữ liệu đa góc nhìn, tổng hợp quyết định và độ trễ toàn bộ quy trình cần được tiếp tục triển khai.
+
+Do đó, kết quả hiện tại phản ánh phạm vi thực hiện của các nội dung nghiên cứu ở cấp độ từng phân hệ trong môi trường mô phỏng. Khả năng ứng dụng của toàn bộ hệ thống cần được xác định thông qua dữ liệu mở rộng và thực nghiệm tích hợp trong điều kiện vận hành tương ứng.
+
+
+\subsection{Định hướng phát triển}
+
+Từ các kết quả và giới hạn thực nghiệm đã ghi nhận, hướng phát triển tiếp theo tập trung vào những nội dung sau:
+
+\begin{itemize}[leftmargin=1.5em, itemsep=5pt, parsep=2pt]
+  \item \textbf{Mở rộng tập dữ liệu:} Bổ sung các mẫu sản phẩm độc lập, tăng số lượng mẫu sạch và đa dạng hóa các nhóm dị vật theo kích thước, hình dạng, màu sắc, vật liệu và vị trí xuất hiện.
+
+  \item \textbf{Hoàn thiện phân hệ thân chai:} Bổ sung dữ liệu có mã định danh sản phẩm và phiên thu nhận độc lập. Khảo sát các phương pháp tổng hợp kết quả theo chuỗi thời gian, đặc biệt đối với các trường hợp dị vật thay đổi vị trí và chỉ xuất hiện rõ tại một số khung hình.
+
+  \item \textbf{Hoàn thiện phân hệ đáy chai:} Khảo sát điều kiện chiếu sáng nhằm giảm ảnh hưởng của phản xạ tại các gân đáy, bổ sung dữ liệu chứa dị vật trong suốt nằm sát đáy và đánh giá riêng độ trễ suy luận của mô hình.
+
+  \item \textbf{Hoàn thiện phân hệ mặt nước:} Mở rộng tập dữ liệu mẫu sạch trong các điều kiện bọt khí và dao động ngấn nước khác nhau. Bổ sung dữ liệu chứa dị vật dạng sợi và tiếp tục khảo sát các phương pháp xác định ngưỡng quyết định.
+
+  \item \textbf{Tối ưu hóa chi phí tính toán:} Khảo sát ảnh hưởng của kích thước mô hình, dung lượng ngân hàng đặc trưng và cấu hình phần cứng đến độ trễ suy luận và kết quả phát hiện.
+
+  \item \textbf{Tích hợp ba phân hệ:} Xây dựng cơ chế định danh sản phẩm, đồng bộ dữ liệu giữa các góc quan sát và tổng hợp kết quả kiểm định ở cấp độ sản phẩm.
+
+  \item \textbf{Thử nghiệm trong điều kiện thực tế:} Đánh giá ảnh hưởng của tốc độ băng chuyền, rung động, điều kiện chiếu sáng và sự thay đổi đặc điểm sản phẩm đến hiệu năng của hệ thống. Nghiên cứu khả năng kết nối với bộ điều khiển và cơ cấu phân loại sản phẩm.
+\end{itemize}
+
+Các nội dung ưu tiên và phương thức đánh giá trong giai đoạn phát triển tiếp theo được trình bày tại Bảng~\ref{tab:qc_criteria}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Nội dung ưu tiên và phương thức đánh giá trong giai đoạn phát triển tiếp theo}
+  \label{tab:qc_criteria}
+  \begin{tabular}{p{0.22\textwidth} p{0.34\textwidth} p{0.34\textwidth}}
+    \toprule
+    \textbf{Nội dung ưu tiên}                                                                &
+    \textbf{Phương án thực hiện}                                                             &
+    \textbf{Chỉ số đánh giá}                                                                   \\
+    \midrule
+
+    Mở rộng tập dữ liệu                                                                      &
+    Bổ sung mẫu sạch, mẫu chứa dị vật và các phiên thu nhận độc lập.                         &
+    Độ nhạy, độ đặc hiệu, F1, AUROC và tỷ lệ báo nhầm.                                         \\
+    \addlinespace
+
+    Cải thiện điều kiện quan sát                                                             &
+    Khảo sát nguồn sáng, vị trí máy quay và ảnh hưởng của phản xạ.                           &
+    Sự thay đổi kết quả phát hiện trước và sau khi điều chỉnh điều kiện thu nhận.              \\
+    \addlinespace
+
+    Đa dạng hóa dị vật                                                                       &
+    Bổ sung các trường hợp dị vật nhỏ, trong suốt, dạng sợi và có màu sắc gần với chất lỏng. &
+    Độ nhạy và tỷ lệ bỏ sót theo từng nhóm dị vật.                                             \\
+    \addlinespace
+
+    Tối ưu hóa mô hình                                                                       &
+    Khảo sát kích thước mô hình, ngân hàng đặc trưng và nền tảng tính toán.                  &
+    Độ trễ suy luận, thông lượng, dung lượng lưu trữ và kết quả phát hiện.                     \\
+    \addlinespace
+
+    Tích hợp ba phân hệ                                                                      &
+    Đồng bộ dữ liệu, định danh sản phẩm và tổng hợp quyết định.                              &
+    Độ nhạy, độ đặc hiệu, tỷ lệ báo nhầm, độ trễ và thông lượng ở cấp độ sản phẩm.             \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Việc thực hiện các hướng phát triển trên nhằm bổ sung cơ sở thực nghiệm cho quá trình lựa chọn mô hình, xác định cấu hình triển khai và đánh giá khả năng ứng dụng của hệ thống kiểm định ngoại quan đa góc nhìn trong điều kiện sản xuất thực tế.
 
 \renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
 \phantomsection
