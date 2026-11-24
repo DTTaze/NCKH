@@ -264,7 +264,7 @@ Ngành công nghiệp sản xuất đồ uống và nước giải khát đóng 
 \section{Đặc trưng quang học của chai, chất lỏng và dị vật}
 Vỏ chai PET hoạt động như một thấu kính trụ , làm biến dạng hình học của các vật thể bên trong theo phương ngang và gây ra hiện tượng méo ảnh phi tuyến. Khi ánh sáng truyền qua mặt phân cách giữa không khí, vỏ nhựa PET và chất lỏng đỏ bán trong suốt, hiện tượng khúc xạ và tán xạ diễn ra phức tạp tại các gân định hình và vùng rãnh đáy cánh hoa.
 
-Hơn nữa, sự chuyển động của băng chuyền làm xuất hiện các bọt khí động học nổi lên từ đáy hoặc tích tụ tại vùng ngấn nước ngấn nước. Do bọt khí có dạng hình học cầu và độ tương phản quang học cao, chúng thường gây nhiễu nghiêm trọng cho các thuật toán phân lớp thông thường.
+Hơn nữa, sự chuyển động của băng chuyền làm xuất hiện các bọt khí động học nổi lên từ đáy hoặc tích tụ tại vùng ngấn nước. Do bọt khí có dạng hình học cầu và độ tương phản quang học cao, chúng thường gây nhiễu nghiêm trọng cho các thuật toán phân lớp thông thường.
 
 \section{Bài toán xác định vùng quan tâm và phát hiện bất thường}
 Trong kiểm định ngoại quan sản phẩm đóng chai trên băng chuyền, nếu đưa trực tiếp toàn bộ khung hình gốc vào mô hình phát hiện bất thường, các yếu tố ngoại cảnh như nền băng tải, phản xạ vỏ nhựa PET, mép cổ chai hoặc gân định hình sẽ tạo ra sai lệch lớn trong không gian đặc trưng. Do đó, bài toán được tiếp cận theo chiến lược hai giai đoạn:
@@ -549,30 +549,38 @@ Toàn bộ các thực nghiệm huấn luyện và đánh giá được thực h
 \end{itemize}
 
 \section{Giao thức đánh giá và đối sánh kết quả}
-Phân hệ thân chai áp dụng song song hai giao thức đánh giá định lượng: (i) đánh giá trên phân hoạch cơ sở ($36$ video kiểm thử gồm $32$ video chứa dị vật và $4$ video chuẩn sạch độc lập, tổng cộng $4.741$ khung hình) nhằm đối sánh trực tiếp giữa bốn mô hình học sâu và ba phương pháp cổ điển; (ii) kiểm định chéo xoay vòng $5\text{-Fold}$ trên $5$ cụm video sạch (mỗi lượt dùng $12$ video huấn luyện, $4$ video hiệu chỉnh ngưỡng và $4$ video kiểm thử sạch độc lập kết hợp cùng $32$ video chứa dị vật), cho phép báo cáo giá trị trung bình kèm độ lệch chuẩn và tổng hợp đánh giá ngoại mẫu độc lập ($\text{OOF}$) trên toàn bộ $20/20$ video chuẩn sạch. Mọi đánh giá trong phân hệ thân chai được thực hiện ở cấp độ khung hình và tách biệt rõ ràng với bước tổng hợp cấp sản phẩm.
+Do đặc thù dữ liệu và bài toán quan sát khác nhau, đề tài thiết lập giao thức đánh giá định lượng và đối sánh riêng biệt nhưng nhất quán về kỷ luật không rò rỉ dữ liệu cho từng phân hệ:
 
-Hệ thống thiết lập giao thức khảo sát 9 phương pháp toán học để xác định ngưỡng cắt quyết định $\tau$ trên tập kiểm định:
+\begin{itemize}[leftmargin=1.5em, itemsep=5pt, parsep=2pt]
+  \item \textbf{Phân hệ Thân chai (Luồng video băng chuyền):} Áp dụng song song hai giao thức ở cấp độ khung hình (tách biệt với bước tổng hợp cấp sản phẩm): (i) đánh giá trên phân hoạch cơ sở ($36$ video kiểm thử gồm $32$ video chứa dị vật và $4$ video chuẩn sạch độc lập, tổng cộng $4.741$ khung hình) nhằm đối sánh trực tiếp giữa bốn mô hình học sâu (\texttt{PaDiM}, \texttt{PatchCore}, \texttt{EfficientAD}, \texttt{Reverse Distillation}) và ba phương pháp cổ điển; (ii) kiểm định chéo xoay vòng $5\text{-Fold}$ trên $5$ cụm video sạch (mỗi lượt dùng $12$ video huấn luyện, $4$ video hiệu chỉnh ngưỡng theo phân vị thứ $99$ và $4$ video kiểm thử sạch độc lập kết hợp cùng $32$ video chứa dị vật), cho phép báo cáo giá trị trung bình kèm độ lệch chuẩn (\texttt{Balanced Accuracy}, \texttt{F1-Score}, \texttt{Specificity}, \texttt{AUROC}, \texttt{AUPRC}), thông lượng (\texttt{FPS}) và đánh giá ngoại mẫu độc lập ($\text{OOF}$) trên toàn bộ $20/20$ video chuẩn sạch.
+
+  \item \textbf{Phân hệ Đáy chai (Luồng ảnh tĩnh 4K từ trên xuống):} Đánh giá khả năng cô lập vùng đĩa đáy \textit{petaloid} bằng \texttt{YOLOv8-seg} kết hợp phát hiện dị vật chìm bằng \texttt{PatchCore} (\texttt{WideResNet-50-2}) trên tập thực nghiệm $31$ ảnh tĩnh $4\text{K}$ ($4$ ảnh mẫu chuẩn sạch và $27$ ảnh dị vật chìm). Hiệu năng được định lượng qua các chỉ số \texttt{Recall}, \texttt{Precision}, \texttt{F1-score}, \texttt{AUROC} và phân tích chi tiết ma trận nhầm lẫn ($\text{TP}, \text{FP}, \text{FN}, \text{TN}$).
+
+  \item \textbf{Phân hệ Mặt nước (Luồng ảnh tĩnh 4K góc nghiêng):} Đánh giá trên tập phân hoạch $3$ phần độc lập ($9$ ảnh sạch huấn luyện tăng cường $30\times$ lên $270$ ảnh, $24$ ảnh kiểm định và $24$ ảnh kiểm thử niêm phong). Giao thức bao gồm: (i) đo lường độ chính xác phân đoạn ngấn nước của \texttt{YOLOv8n-seg} qua \texttt{Mask mAP50}, \texttt{Mask mAP50-95} và độ trễ; (ii) khảo sát đánh đổi công nghiệp theo $4$ tỷ lệ nén Coreset ($1\%$, $5\%$, $10\%$, $20\%$) trên GPU NVIDIA Tesla T4; và (iii) đối sánh $9$ chiến lược toán học xác định ngưỡng cắt quyết định $\tau$ trên tập Kiểm định (tổng hợp tại Bảng~\ref{tab:threshold_strategies}) trước khi khóa ngưỡng đánh giá trên tập Kiểm thử độc lập qua \texttt{AUROC}, \texttt{Recall}, \texttt{F1} và \texttt{F2}.
+\end{itemize}
 
 \begin{table}[h!]
   \centering
   \small
-  \caption{Tổng hợp 9 chiến lược toán học xác định ngưỡng quyết định $\tau$ trên tập kiểm định}
+  \caption{Tổng hợp 9 chiến lược toán học xác định ngưỡng quyết định $\tau$ trên tập kiểm định (phân hệ Mặt nước)}
   \label{tab:threshold_strategies}
-  \begin{tabular}{p{0.20\textwidth} p{0.16\textwidth} p{0.26\textwidth} p{0.22\textwidth}}
-    \toprule
-    \textbf{Phương pháp}      & \textbf{Nhóm mục tiêu} & \textbf{Công thức / Tiêu chí tối ưu}                      & \textbf{Ý nghĩa công nghiệp}             \\
-    \midrule
-    \texttt{max\_f1}          & Cân bằng F-score       & $\arg\max_\tau F_1(\tau)$                                 & Cân bằng chuẩn giữa Precision và Recall. \\
-    \texttt{max\_f2}          & Ưu tiên an toàn        & $\arg\max_\tau F_2(\tau)$                                 & Tăng trọng số cho Recall ($\beta = 2$).  \\
-    \texttt{youden}           & Cân bằng hai lớp       & $\arg\max_\tau (\text{Recall} + \text{Specificity} - 1)$  & Tối ưu hóa phân định toàn diện.          \\
-    \texttt{min\_cost}        & Tối thiểu chi phí      & $\arg\min_\tau (5 \cdot \text{FN} + \text{FP})$           & Phạt nặng lỗi lọt dị vật (FN).           \\
-    \texttt{normal\_p95}      & Phân vị thống kê       & Phân vị 95\% điểm số mẫu chuẩn                            & Giới hạn tỷ lệ báo giả dưới 5\%.         \\
-    \texttt{normal\_p99}      & Phân vị thống kê       & Phân vị 99\% điểm số mẫu chuẩn                            & Giới hạn tỷ lệ báo giả dưới 1\%.         \\
-    \texttt{roc\_closest\_01} & Hình học ROC           & $\arg\min_\tau \sqrt{(1-\text{Recall})^2 + \text{FPR}^2}$ & Điểm gần góc $(0, 1)$ nhất trên ROC.     \\
-    \texttt{pr\_breakeven}    & Điểm hòa vốn PR        & $\arg\min_\tau |\text{Precision} - \text{Recall}|$        & Đảm bảo Precision và Recall xấp xỉ nhau. \\
-    \texttt{target\_rec\_95}  & Chuẩn an toàn          & $\tau \text{ sao cho Recall} \ge 95\%$                    & Ràng buộc cứng an toàn thực phẩm.        \\
-    \bottomrule
-  \end{tabular}
+  \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}l >{\raggedright\arraybackslash}p{0.16\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth} >{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+      \toprule
+      \textbf{Phương pháp}      & \textbf{Nhóm mục tiêu} & \textbf{Công thức / Tiêu chí tối ưu}                      & \textbf{Ý nghĩa công nghiệp}             \\
+      \midrule
+      \texttt{max\_f1}          & Cân bằng F-score       & $\arg\max_\tau F_1(\tau)$                                 & Cân bằng chuẩn giữa Precision và Recall. \\
+      \texttt{max\_f2}          & Ưu tiên an toàn        & $\arg\max_\tau F_2(\tau)$                                 & Tăng trọng số cho Recall ($\beta = 2$).  \\
+      \texttt{youden}           & Cân bằng hai lớp       & $\arg\max_\tau (\text{Recall} + \text{Specificity} - 1)$  & Tối ưu hóa phân định toàn diện.          \\
+      \texttt{min\_cost}        & Tối thiểu chi phí      & $\arg\min_\tau (5 \cdot \text{FN} + \text{FP})$           & Phạt nặng lỗi lọt dị vật (FN).           \\
+      \texttt{normal\_p95}      & Phân vị thống kê       & Phân vị 95\% điểm số mẫu chuẩn                            & Giới hạn tỷ lệ báo giả dưới 5\%.         \\
+      \texttt{normal\_p99}      & Phân vị thống kê       & Phân vị 99\% điểm số mẫu chuẩn                            & Giới hạn tỷ lệ báo giả dưới 1\%.         \\
+      \texttt{roc\_closest\_01} & Hình học ROC           & $\arg\min_\tau \sqrt{(1-\text{Recall})^2 + \text{FPR}^2}$ & Điểm gần góc $(0, 1)$ nhất trên ROC.     \\
+      \texttt{pr\_breakeven}    & Điểm hòa vốn PR        & $\arg\min_\tau |\text{Precision} - \text{Recall}|$        & Đảm bảo Precision và Recall xấp xỉ nhau. \\
+      \texttt{target\_rec\_95}  & Chuẩn an toàn          & $\tau \text{ sao cho Recall} \ge 95\%$                    & Ràng buộc cứng an toàn thực phẩm.        \\
+      \bottomrule
+    \end{tabular}%
+  }
 \end{table}
 
 \chapter{PHÂN HỆ THÂN CHAI -- GÓC NHÌN NGANG}
@@ -871,10 +879,66 @@ Về tốc độ xử lý trên $\text{GPU}$ NVIDIA Tesla T4 (cỡ lô $1$, đ�
 
 \chapter{PHÂN HỆ ĐÁY CHAI -- GÓC NHÌN ĐÁY}
 \section{Đặc tả bài toán và đặc điểm quang học vùng đáy chai}
-Đáy chai PET 330 ml được thiết kế với cấu trúc 5 múi gân chịu áp lực. Vùng đáy chai là nơi lắng đọng tự nhiên của tất cả các dị vật ngoại lai có khối lượng riêng lớn hơn chất lỏng (như mảnh thủy tinh, hạt cặn đen, mạt kim loại, màng nhựa polymer dày).
-% TODO: Xác minh nhận định "tất cả" dị vật nặng lắng ở đáy; điều này có thể phụ thuộc hình dạng, dòng chảy và thời gian quan sát.
+Đáy chai PET $330\text{ ml}$ được thiết kế với cấu trúc 5 múi gân chịu áp lực (\textit{petaloid}). Vùng đáy chai là nơi lắng đọng tự nhiên của phần lớn các dị vật ngoại lai có khối lượng riêng lớn hơn chất lỏng, như mảnh thủy tinh, hạt cặn đen, mạt kim loại hoặc màng nhựa polymer dày.
 
-Về mặt hình học quang học, việc đặt camera bên dưới băng chuyền chiếu lên gặp trở ngại lớn do cấu trúc cơ khí che chắn của băng tải con lăn và nguy cơ bám bẩn dầu mỡ. Do đó, đề tài thiết kế kiến trúc quang học đột phá: Camera 1 được gá trên dầm ngang cố định ở độ cao 25 cm tính từ mặt băng chuyền, trục quang hướng thẳng đứng 90 độ chiếu từ trên miệng chai xuyên qua 16 cm cột chất lỏng trong suốt màu đỏ xuống đĩa đáy. Ống kính được cấu hình khẩu độ sâu $f/2.4$ để tối ưu hóa độ sâu trường ảnh (Depth of Field - DOF), zoom quang 1x, cảm biến 4K Ultra HD ($3840 \times 2160$), bắt nét rõ ràng từng rãnh múi cánh hoa nơi dị vật lắng đọng.
+Về mặt hình học quang học, việc đặt camera bên dưới băng chuyền chiếu ngược lên gặp trở ngại lớn do kết cấu cơ khí che chắn của băng tải con lăn và nguy cơ bám bẩn dầu mỡ trong môi trường công nghiệp. Do đó, đề tài lựa chọn phương án bố trí camera quan sát từ phía trên miệng chai với các thông số lắp đặt cụ thể:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Vị trí gá đặt:} Camera 1 được gá trên dầm ngang cố định ở độ cao $25\text{ cm}$ tính từ mặt băng chuyền.
+  \item \textbf{Hướng chiếu và cự ly quang học:} Trục quang hướng thẳng đứng $90^\circ$ nhìn từ trên miệng chai, xuyên qua $16\text{ cm}$ cột chất lỏng trong suốt màu đỏ xuống trực tiếp đĩa đáy.
+  \item \textbf{Cấu hình cảm biến và ống kính:} Cảm biến $4\text{K Ultra HD}$ ($3840 \times 2160$ điểm ảnh), mức thu phóng quang học $1\times$ và khẩu độ sâu $f/2{,}4$ nhằm tối ưu hóa độ sâu trường ảnh (Depth of Field -- DOF), bắt nét rõ ràng từng rãnh múi cánh hoa nơi dị vật lắng đọng.
+\end{itemize}
+
+\begin{figure}[h!]
+  \centering
+  \begin{tikzpicture}[scale=0.92, every node/.style={font=\footnotesize}]
+    % Mặt băng chuyền & con lăn
+    \draw[thick, fill=gray!20] (-4.0, -0.35) rectangle (4.0, 0);
+    \foreach \x in {-3.2, -2.4, -1.6, -0.8, 0.0, 0.8, 1.6, 2.4, 3.2} {
+      \draw[fill=gray!45] (\x, -0.175) circle (0.13);
+    }
+    \node[below, font=\scriptsize\bfseries] at (0, -0.42) {Băng tải con lăn (che chắn phía dưới)};
+
+    % Thân chai PET (tỉ lệ 1 đơn vị = 4 cm -> cao 22cm = 5.5, chất lỏng 16cm = 4.0, rộng 5cm = 1.25)
+    \fill[red!20] (-0.625, 0.15) rectangle (0.625, 4.0);
+    \draw[thick, blue!60!black] (-0.625, 0) -- (-0.625, 4.2) -- (-0.28, 5.1) -- (-0.28, 5.5) -- (0.28, 5.5) -- (0.28, 5.1) -- (0.625, 4.2) -- (0.625, 0) -- cycle;
+    % Đáy petaloid
+    \draw[thick, blue!60!black] (-0.625, 0.15) .. controls (-0.3, 0.02) and (0.3, 0.02) .. (0.625, 0.15);
+
+    % Dầm ngang cố định (mặt dưới tại y = 6.25)
+    \draw[very thick, fill=gray!30] (-3.8, 6.25) rectangle (3.8, 6.55);
+    \node[above, font=\scriptsize\bfseries] at (0, 6.6) {Dầm ngang cố định (độ cao $25\text{ cm}$)};
+
+    % Camera 1 gắn dưới dầm ngang
+    \draw[thick, fill=blue!15, rounded corners=2pt] (-0.45, 5.95) rectangle (0.45, 6.35);
+    \draw[thick, fill=black!75] (-0.18, 5.75) rectangle (0.18, 5.95);
+    \draw[->, thin, black!70] (1.35, 5.75) -- (0.5, 6.05);
+    \node[right, align=left, font=\scriptsize] at (1.38, 5.72) {\textbf{Camera 1 ($4\text{K}$ UHD)}\\$f/2{,}4$, Zoom $1\times$};
+
+    % Trục quang 90 độ & nón quan sát
+    \draw[dashed, thick, blue!70!black, ->] (0, 5.75) -- (0, 0.25);
+    \draw[dotted, thick, orange!80!black] (-0.16, 5.75) -- (-0.52, 0.15);
+    \draw[dotted, thick, orange!80!black] (0.16, 5.75) -- (0.52, 0.15);
+    \draw[->, thin, blue!70!black] (1.35, 4.75) -- (0.06, 4.75);
+    \node[right, text=blue!70!black, font=\scriptsize] at (1.38, 4.75) {Trục quang $90^\circ$};
+
+    % Kích thước bên trái
+    \draw[dashed, thin, gray] (-3.0, 6.25) -- (-0.45, 6.25);
+    \draw[<->, thick] (-2.85, 0) -- (-2.85, 6.25) node[midway, fill=white, font=\scriptsize] {$25\text{ cm}$};
+    \draw[dashed, thin, gray] (-1.75, 5.5) -- (-0.28, 5.5);
+    \draw[<->, thick] (-1.6, 0) -- (-1.6, 5.5) node[midway, fill=white, font=\scriptsize] {$22\text{ cm}$};
+
+    % Kích thước cột chất lỏng bên phải
+    \draw[dashed, thin, red!60!black] (0.625, 4.0) -- (1.35, 4.0);
+    \draw[<->, thick, red!70!black] (1.2, 0) -- (1.2, 4.0);
+    \node[right, align=left, text=red!70!black, font=\scriptsize] at (1.35, 2.0) {Cột chất lỏng\\($16\text{ cm}$)};
+
+    % Chú thích đĩa đáy
+    \draw[->, thin, blue!60!black] (1.35, 0.35) -- (0.45, 0.12);
+    \node[right, text=blue!60!black, font=\scriptsize] at (1.38, 0.35) {Đĩa đáy \textit{petaloid}};
+  \end{tikzpicture}
+  \caption{Sơ đồ bố trí vị trí lắp đặt Camera 1 nhìn thẳng đứng từ trên miệng chai xuống đáy chai}
+  \label{fig:bottom_camera_setup}
+\end{figure}
 
 \section{Bộ dữ liệu ảnh đáy chai}
 Tập dữ liệu phân hệ đáy chai gồm 31 ảnh tĩnh độ phân giải cao 4K chụp từ miệng chai nhìn thẳng đứng xuống đáy:
@@ -891,26 +955,159 @@ Tập dữ liệu phân hệ đáy chai gồm 31 ảnh tĩnh độ phân giải 
 \end{figure}
 
 \section{Tiền xử lý và xác định vùng quan tâm đáy chai}
-Ảnh tĩnh 4K đầu vào trước hết được chuẩn hóa không gian hình học. Do trục quang camera hướng thẳng đứng qua miệng chai, miệng tròn của chai tạo thành một viền tròn đồng tâm bên ngoài. Mô hình phân đoạn thể hiện YOLOv8-seg \cite{ultralytics2023} được áp dụng để cô lập chính xác vùng đĩa đáy tròn trung tâm và 5 rãnh múi petaloid, loại bỏ hoàn toàn viền miệng chai và vỏ ngoài, chỉ giữ lại vùng chất lỏng đáy có bán kính $R = 450$ pixel để đưa vào thuật toán phân tích bất thường.
+Do trục quang Camera 1 hướng thẳng đứng từ trên xuống qua miệng chai, ảnh tĩnh $4\text{K}$ thu được luôn chứa đồng thời viền miệng chai, cổ chai, nền băng tải và các quầng phản xạ lóa sáng ngoại biên. Để cô lập sạch vùng đĩa đáy trước khi phát hiện bất thường, quy trình tiền xử lý và trích xuất vùng quan tâm (ROI) được thực hiện tuần tự qua năm bước (minh họa tại Hình~\ref{fig:bottom_preprocessing_flow}):
+
+\begin{enumerate}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Chuyển đổi không gian màu và chuẩn hóa đầu vào phân đoạn:} Chuyển đổi ảnh gốc từ định dạng BGR sang RGB và thu gọn về kích thước $640 \times 640$ điểm ảnh để đưa vào mô hình phân đoạn \texttt{YOLOv8-seg} \cite{ultralytics2023}.
+  \item \textbf{Phân đoạn mặt nạ đa giác và ánh xạ ngược:} \texttt{YOLOv8-seg} dự đoán mặt nạ vùng đĩa đáy tròn trung tâm và $5$ rãnh múi \textit{petaloid}. Mặt nạ thô được nội suy song tuyến tính (\textit{bilinear interpolation}) về lại kích thước ảnh gốc $(h, w)$ và nhị phân hóa tại ngưỡng $0{,}5$.
+  \item \textbf{Cơ chế mặt nạ dự phòng an toàn:} Trong trường hợp khung hình bị mờ hoặc không trích xuất được mặt nạ từ bộ phân đoạn, hệ thống tự động kích hoạt mặt nạ hình tròn đồng tâm tại tâm ảnh làm phương án dự phòng để bảo đảm luồng xử lý liên tục.
+  \item \textbf{Xóa nền, cắt hộp bao và chuẩn hóa kích thước ROI:} Áp dụng phép nhân mặt nạ (\textit{bitwise\_and}) nhằm loại bỏ hoàn toàn viền cổ chai và nền ngoài; sau đó trích xuất hộp bao vuông quanh mặt nạ và nội suy thu nhỏ (\textit{area interpolation}) về kích thước chuẩn $512 \times 512$ điểm ảnh (bao trọn đĩa đáy có bán kính khoảng $R = 450$ pixel trên ảnh gốc).
+  \item \textbf{Chuẩn hóa phân bố điểm ảnh theo ImageNet:} Trước khi đưa ảnh ROI $512 \times 512$ vào mạng trích xuất đặc trưng \texttt{WideResNet-50-2}, giá trị từng kênh màu RGB được chuẩn hóa theo giá trị trung bình $[0{,}485;\, 0{,}456;\, 0{,}406]$ và độ lệch chuẩn $[0{,}229;\, 0{,}224;\, 0{,}225]$ của bộ dữ liệu ImageNet.
+\end{enumerate}
+
+\begin{figure}[h!]
+  \centering
+  \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        node distance=0.45cm,
+        stepbox/.style={rectangle, draw, fill=blue!10, text width=2.7cm, align=center, rounded corners, minimum height=1.25cm, font=\scriptsize},
+        proc/.style={rectangle, draw, fill=orange!14, text width=2.8cm, align=center, rounded corners, minimum height=1.25cm, font=\scriptsize},
+        outbox/.style={rectangle, draw, fill=green!15, text width=2.8cm, align=center, rounded corners, minimum height=1.25cm, font=\scriptsize},
+        line/.style={draw, -latex', thick}
+      ]
+      \node[stepbox] (s1) {\textbf{1. Ảnh gốc 4K}\\Chuyển BGR $\rightarrow$ RGB\\Resize $640 \times 640$};
+      \node[proc, right=of s1] (s2) {\textbf{2. YOLOv8-seg}\\Dự đoán mặt nạ\\Nhị phân hóa ($0{,}5$)};
+      \node[proc, right=of s2] (s3) {\textbf{3. Dự phòng}\\Mặt nạ tròn tâm\\khi mất phát hiện};
+      \node[proc, right=of s3] (s4) {\textbf{4. Xóa nền \& Cắt}\\Bitwise Mask + Crop\\Chuẩn hóa $512 \times 512$};
+      \node[outbox, right=of s4] (s5) {\textbf{5. Chuẩn hóa Tensor}\\Mean/Std ImageNet\\Đầu vào PatchCore};
+
+      \path[line] (s1) -- (s2);
+      \path[line] (s2) -- (s3);
+      \path[line] (s3) -- (s4);
+      \path[line] (s4) -- (s5);
+    \end{tikzpicture}%
+  }
+  \caption{Chuỗi năm bước tiền xử lý và cô lập vùng quan tâm (ROI) cho phân hệ Đáy chai}
+  \label{fig:bottom_preprocessing_flow}
+\end{figure}
 
 \section{Phương pháp phân đoạn và phát hiện bất thường}
 \mbox{}\par
 \subsection{Phân đoạn vùng đáy bằng YOLOv8-seg}
-Mạng YOLOv8-seg \cite{ultralytics2023} được huấn luyện nhằm nhận diện chính xác đường biên hình học của đĩa đáy petaloid. Mặt nạ phân đoạn nhị phân (Binary Mask) được tạo ra với độ chính xác cao, giúp loại trừ hoàn toàn các phản xạ lóa sáng gương xuất hiện ở thành viền cổ chai, đảm bảo thuật toán phát hiện bất thường chỉ tập trung phân tích không gian bên trong lòng đĩa đáy.
+Mạng \texttt{YOLOv8n-seg} \cite{ultralytics2023} được huấn luyện trong $50\text{ epochs}$ trên GPU NVIDIA Tesla T4 (kích thước ảnh đầu vào $640 \times 640$, \textit{batch size} $= 4$, tổng thời gian huấn luyện $66{,}32\text{ giây}$) để phân đoạn đường biên hình học của đĩa đáy \textit{petaloid}. Mặt nạ phân đoạn nhị phân (\textit{Binary Mask}) thu được giúp khoanh vùng không gian bên trong lòng đĩa đáy và hạn chế ảnh hưởng từ các vùng phản xạ lóa sáng xuất hiện ở thành viền cổ chai trước khi đưa vào thuật toán phát hiện bất thường.
+
+Hình~\ref{fig:bottom_yolo_results} minh họa diễn biến hàm mất mát và độ chính xác phân đoạn qua $50\text{ epochs}$ thu từ nhật ký huấn luyện thực tế. Các thành phần mất mát giảm dần và hội tụ rõ rệt từ khoảng epoch $40$ trở đi (\texttt{val/box\_loss} giảm từ $3{,}085$ xuống $0{,}474$; \texttt{train/seg\_loss} giảm từ $4{,}181$ xuống $1{,}588$), đưa chỉ số \texttt{Mask mAP50} đạt $0{,}995$ và \texttt{Mask mAP50-95} đạt $0{,}796$.
+
+\begin{figure}[h!]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+          width=\textwidth,
+          height=5.4cm,
+          xlabel={Epoch},
+          ylabel={Giá trị mất mát (Loss)},
+          xmin=1, xmax=50,
+          ymin=0, ymax=5.3,
+          grid=both,
+          grid style={dashed, gray!30},
+          legend pos=south west,
+          legend style={font=\scriptsize, fill=white, fill opacity=0.85},
+          tick label style={font=\scriptsize},
+          label style={font=\footnotesize},
+          title={\textbf{a) Hàm mất mát huấn luyện \& kiểm định}},
+          title style={font=\footnotesize}
+        ]
+        \addplot[blue, thick] coordinates {
+          (1,1.995) (3,1.844) (5,2.008) (7,2.122) (9,2.056) (11,2.204) (13,1.944) (15,2.095) (17,1.884) (19,2.116) (21,2.208) (23,1.920) (25,1.931) (27,2.329) (29,2.127) (31,2.281) (33,2.125) (35,2.207) (37,1.870) (39,1.475) (41,1.671) (43,1.237) (45,0.764) (47,0.823) (49,0.544) (50,0.908)
+        };
+        \addlegendentry{train/box\_loss}
+
+        \addplot[red, thick] coordinates {
+          (1,4.181) (3,4.594) (5,4.270) (7,3.906) (9,4.027) (11,4.374) (13,4.677) (15,4.343) (17,4.534) (19,4.600) (21,4.427) (23,5.014) (25,4.001) (27,4.680) (29,4.676) (31,4.654) (33,3.995) (35,4.763) (37,4.127) (39,2.652) (41,2.370) (43,2.208) (45,2.020) (47,1.975) (49,1.350) (50,1.588)
+        };
+        \addlegendentry{train/seg\_loss}
+
+        \addplot[green!60!black, thick, dashed] coordinates {
+          (1,3.085) (3,3.085) (5,2.942) (7,2.942) (9,2.942) (11,2.651) (13,2.651) (15,2.543) (17,2.543) (19,2.383) (21,2.383) (23,2.383) (25,2.309) (27,2.309) (29,2.072) (31,2.072) (33,1.813) (35,1.813) (37,1.813) (39,1.352) (41,1.352) (43,0.613) (45,0.613) (47,0.474) (49,0.474) (50,0.474)
+        };
+        \addlegendentry{val/box\_loss}
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+          width=\textwidth,
+          height=5.4cm,
+          xlabel={Epoch},
+          ylabel={Độ chính xác (mAP)},
+          xmin=1, xmax=50,
+          ymin=0, ymax=1.08,
+          grid=both,
+          grid style={dashed, gray!30},
+          legend pos=north west,
+          legend style={font=\scriptsize, fill=white, fill opacity=0.85},
+          tick label style={font=\scriptsize},
+          label style={font=\footnotesize},
+          title={\textbf{b) Độ chính xác phân đoạn đĩa đáy}},
+          title style={font=\footnotesize}
+        ]
+        \addplot[blue, thick] coordinates {
+          (1,0.016) (3,0.016) (5,0.087) (7,0.087) (9,0.087) (11,0.170) (13,0.170) (15,0.070) (17,0.070) (19,0.055) (21,0.055) (23,0.055) (25,0.074) (27,0.074) (29,0.142) (31,0.142) (33,0.320) (35,0.320) (37,0.320) (39,0.493) (41,0.493) (43,0.050) (45,0.050) (47,0.995) (49,0.995) (50,0.995)
+        };
+        \addlegendentry{Mask mAP50}
+
+        \addplot[orange!90!black, thick, dashed] coordinates {
+          (1,0.002) (3,0.002) (5,0.017) (7,0.017) (9,0.017) (11,0.051) (13,0.051) (15,0.027) (17,0.027) (19,0.020) (21,0.020) (23,0.020) (25,0.028) (27,0.028) (29,0.065) (31,0.065) (33,0.109) (35,0.109) (37,0.109) (39,0.073) (41,0.073) (43,0.033) (45,0.033) (47,0.796) (49,0.796) (50,0.796)
+        };
+        \addlegendentry{Mask mAP50-95}
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}
+  \caption{Diễn biến hàm mất mát và độ chính xác phân đoạn đĩa đáy của \texttt{YOLOv8n-seg} qua $50\text{ epochs}$}
+  \label{fig:bottom_yolo_results}
+\end{figure}
 
 \subsection{Phát hiện dị vật bằng PatchCore}
-Sau khi trích xuất vùng quan tâm ROI đáy chai, mạng nơ-ron tích chập WideResNet-50-2 \cite{zagoruyko2016} được dùng để trích xuất đặc trưng sâu tại hai tầng trung gian layer2 và layer3. Không gian đặc trưng vùng ảnh nhỏ (patch features) được so khớp trực tiếp với ngân hàng mẫu chuẩn. Khoảng cách láng giềng gần nhất Euclidean \cite{roth2022} được tính toán:
+Sau khi trích xuất vùng quan tâm ROI đáy chai ($512 \times 512$ điểm ảnh), mạng nơ-ron tích chập \texttt{WideResNet-50-2} \cite{zagoruyko2016} được dùng để trích xuất đặc trưng sâu tại hai tầng trung gian \texttt{layer2} và \texttt{layer3}, kết hợp phép gom cụm cục bộ nhằm bảo toàn thông tin kết cấu tại các rãnh múi \textit{petaloid}. Ngân hàng đặc trưng gốc $\mathcal{M}$ của phân hệ đáy chai chứa $235.200$ vectơ ($1.378{,}1\text{ MB}$), sau đó được nén thành tập mẫu lõi $\mathcal{M}_C$ bằng thuật toán $k$-Center Greedy Coreset Selection.
+
+Khi kiểm tra một ảnh mới $I_{\text{test}}$, mỗi vectơ vùng ảnh $m \in \mathcal{P}(I_{\text{test}})$ được đo khoảng cách láng giềng gần nhất Euclidean tới tập mẫu lõi $\mathcal{M}_C$ \cite{roth2022}:
 \begin{equation}
   d(m, \mathcal{M}_C) = \min_{n \in \mathcal{M}_C} \|m - n\|_2
 \end{equation}
-Vector đặc trưng có khoảng cách cực đại:
+Vectơ đặc trưng có khoảng cách cực đại:
 \begin{equation}
   m^* = \arg\max_{m \in \mathcal{P}(I_{\text{test}})} d(m, \mathcal{M}_C)
 \end{equation}
-được chọn làm điểm bất thường đại diện. Điểm dị thường cấp ảnh $s_{\text{ảnh}}$ được tính bằng trọng số mềm:
+được chọn làm điểm bất thường đại diện. Điểm dị thường cấp ảnh $s_{\text{ảnh}}$ được hiệu chỉnh bằng trọng số mềm dựa trên $k$ láng giềng gần nhất $n_1, \dots, n_k \in \mathcal{M}_C$:
 \begin{equation}
   s_{\text{ảnh}} = \left( 1 - \frac{\exp(\|m^* - n_1\|_2)}{\sum_{i=1}^k \exp(\|m^* - n_i\|_2)} \right) \cdot d(m^*, \mathcal{M}_C)
 \end{equation}
+
+Bảng~\ref{tab:bottom_coreset_ablation} tổng hợp kết quả khảo sát bốn tỷ lệ nén mẫu lõi Coreset ($1\%, 5\%, 10\%, 20\%$) đối với phân hệ đáy chai. Tại mức nén $1\%$ ($2.352$ vectơ, chỉ chiếm $13{,}78\text{ MB}$), mô hình vẫn đạt hiệu năng tương đương mức $20\%$ (\texttt{AUROC} $88{,}89\%$, \texttt{Recall} $96{,}30\%$, \texttt{F1-score} $94{,}55\%$) nhưng giảm thời gian khởi tạo ngân hàng đặc trưng gần $20$ lần ($132{,}06\text{ s}$ so với $2.635{,}03\text{ s}$).
+
+\begin{table}[h!]
+  \centering
+  \small
+  \caption{Khảo sát ảnh hưởng của tỷ lệ nén Coreset trên phân hệ Đáy chai (\texttt{WideResNet-50-2})}
+  \label{tab:bottom_coreset_ablation}
+  \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lcccccc@{}}
+      \toprule
+      \textbf{Tỷ lệ Coreset} & \textbf{Số vectơ lõi} & \textbf{Dung lượng (MB)} & \textbf{Thời gian Fit (s)} & \textbf{AUROC (\%)} & \textbf{Recall (\%)} & \textbf{F1-score (\%)} \\
+      \midrule
+      $1\%$                  & $2.352$               & $13{,}78$                & $132{,}06$                 & $\mathbf{88{,}89}$  & $\mathbf{96{,}30}$   & $\mathbf{94{,}55}$     \\
+      $5\%$                  & $11.760$              & $68{,}91$                & $659{,}27$                 & $87{,}96$           & $88{,}89$            & $90{,}57$              \\
+      $10\%$                 & $23.520$              & $137{,}81$               & $1.317{,}86$               & $85{,}19$           & $88{,}89$            & $90{,}57$              \\
+      $20\%$                 & $47.040$              & $275{,}62$               & $2.635{,}03$               & $\mathbf{88{,}89}$  & $\mathbf{96{,}30}$   & $\mathbf{94{,}55}$     \\
+      \bottomrule
+    \end{tabular}%
+  }
+\end{table}
 
 \section{Thiết kế thực nghiệm và chỉ số đánh giá}
 Thực nghiệm phân hệ đáy chai được đánh giá độc lập trên toàn bộ 31 ảnh tĩnh 4K. Các chỉ số đo lường bao gồm: Độ nhạy (Recall), Độ đặc hiệu (Specificity), Độ chính xác (Precision), Điểm F1-score và ma trận nhầm lẫn nhị phân. Ngưỡng quyết định tối ưu được thiết lập nhằm bảo vệ tối đa độ nhạy, hạn chế tối đa nguy cơ lọt lưới dị vật nặng ra thị trường.
@@ -969,22 +1166,74 @@ Trên tập dữ liệu 31 ảnh tĩnh 4K, mô hình kết hợp YOLOv8-seg và 
 Thuật toán đã phát hiện chính xác 26/27 mẫu có dị vật, đạt độ nhạy $96{,}30\%$ và điểm F1-score đạt $94{,}55\%$.
 
 \subsection{Trực quan hóa ROI và bản đồ nhiệt dị thường}
-Bản đồ nhiệt bất thường (Anomaly Bản đồ nhiệt) tái tạo vị trí không gian của dị vật cho thấy mô hình tập trung khoanh vùng chính xác các mảnh thủy tinh và hạt cặn đen tại các rãnh múi petaloid. Cường độ điểm bất thường tại các vị trí chứa dị vật đạt từ $3{,}2$ đến $4{,}1$, vượt xa mức nền trung bình của mẫu sạch ($1{,}8$).
+Bản đồ nhiệt bất thường tái tạo vị trí không gian của dị vật cho thấy mô hình tập trung khoanh vùng chính xác các mảnh thủy tinh và hạt cặn đen tại các rãnh múi petaloid. Cường độ điểm bất thường tại các vị trí chứa dị vật đạt từ $3{,}2$ đến $4{,}1$, vượt xa mức nền trung bình của mẫu sạch ($1{,}8$).
 
 \section{Thảo luận và giới hạn của phân hệ đáy chai}
 Thực nghiệm phân hệ đáy chai cho thấy hai phát hiện kỹ thuật quan trọng:
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
-  \item \textbf{Hiện tượng bỏ sót dị vật (01 trường hợp FN):} Dị vật duy nhất bị bỏ sót là một màng nhựa polymer trong suốt chìm sát đáy. Do chiết suất quang học của màng nhựa gần tương đồng với dung dịch đường ($n \approx 1{,}34$) và bị chìm dưới cột chất lỏng đỏ sâu 16 cm, độ tương phản gradient của màng nhựa quá yếu để kích hoạt ngưỡng phát hiện.
+  \item \textbf{Hiện tượng bỏ sót dị vật (01 trường hợp âm tính giả):} Trường hợp bị bỏ sót là một mảnh màng nhựa mỏng trong suốt nằm chìm sát đáy chai. Do đặc tính cho ánh sáng đi qua và độ mỏng của màng nhựa khi nằm dưới cột chất lỏng trong suốt màu đỏ sâu $16\text{ cm}$, sự chênh lệch cường độ sáng và độ tương phản đường biên của dị vật so với nền đáy chai quá yếu để vượt qua ngưỡng phát hiện.
   \item \textbf{Hiện tượng báo động sai (02 trường hợp FP):} Hai mẫu chuẩn bị báo động nhầm do tia sáng chiếu góc vô tình tạo ra phản xạ lóa sáng gương cục bộ tại đỉnh gân cánh hoa petaloid, khiến mô hình nhầm lẫn là mảnh thủy tinh sắc nhọn.
 \end{itemize}
 Để khắc phục hoàn toàn hai hạn chế trên, giải pháp đề xuất là tích hợp kính lọc phân cực tròn (CPL Filter) trước ống kính Camera 1 và sử dụng nguồn sáng LED vòng khuếch tán đồng nhất.
 
 \chapter{PHÂN HỆ MẶT NƯỚC -- GÓC NHÌN NGHIÊNG}
 \section{Đặc tả bài toán và đặc điểm quang học ngấn nước}
-Ngấn nước ngấn nước là ranh giới tiếp xúc ba pha giữa vỏ chai PET, dung dịch chất lỏng và không khí. Vùng mặt nước ngấn nước có độ cong hình học đặc thù do lực căng bề mặt và thường xuyên dao động khi chai di chuyển trên băng tải. Đây là nơi tập trung của các dị vật có khối lượng riêng nhỏ hơn hoặc xấp xỉ nước (như giấy vụn, màng băng keo, sợi chỉ dệt, mẩu côn trùng).
+Ngấn nước là ranh giới tiếp xúc ba pha giữa vỏ chai PET, dung dịch chất lỏng và không khí. Vùng mặt nước có độ cong hình học đặc thù do lực căng bề mặt và thường xuyên dao động khi chai di chuyển trên băng tải. Đây là nơi tập trung của các dị vật có khối lượng riêng nhỏ hơn hoặc xấp xỉ nước (như giấy vụn, màng băng keo, sợi chỉ dệt, mẩu côn trùng).
 % TODO: Xác minh cơ chế quang học và nhóm dị vật tập trung ở ngấn nước; không gán nguồn phương pháp học máy cho nhận định này.
 
-Về mặt quang học, việc chiếu sáng trực diện từ phía trước sẽ gây phản xạ lóa gương nghiêm trọng. Do đó, Camera 2 được gá trên tay đòn có khớp xoay điều chỉnh nghiêng 30 độ so với phương thẳng đứng, cách tâm chai 30 cm, cao 30 cm, zoom quang 2.2x ở độ phân giải 4K, hướng ống kính xiên qua miệng chai để bắt trọn toàn bộ mặt thoáng ngấn nước.
+Về mặt quang học, việc chiếu sáng trực diện từ phía trước sẽ gây phản xạ lóa gương nghiêm trọng tại mặt thoáng. Do đó, đề tài lựa chọn phương án bố trí Camera 2 quan sát xiên qua miệng chai với các thông số lắp đặt cụ thể:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Vị trí gá đặt:} Camera 2 được gá trên tay đòn có khớp xoay ở độ cao $30\text{ cm}$ tính từ mặt băng chuyền, khoảng cách ngang từ tâm đáy chai tới chân đường cao là $30\text{ cm}$.
+  \item \textbf{Hướng chiếu:} Trục quang điều chỉnh nghiêng $30^\circ$ so với phương thẳng đứng, hướng xiên qua miệng chai để bao quát toàn bộ mặt thoáng ngấn nước.
+  \item \textbf{Cấu hình cảm biến và ống kính:} Cảm biến $4\text{K Ultra HD}$ ($3840 \times 2160$ điểm ảnh), khẩu độ $f/2{,}8$ lấy nét phẳng ranh giới bề mặt chất lỏng và mức thu phóng quang học $2{,}2\times$.
+\end{itemize}
+
+\begin{figure}[h!]
+  \centering
+  \begin{tikzpicture}[scale=0.88, every node/.style={font=\footnotesize}]
+    % Mặt băng chuyền & con lăn
+    \draw[thick, fill=gray!20] (-2.2, -0.35) rectangle (5.2, 0);
+    \foreach \x in {-1.6, -0.8, 0.0, 0.8, 1.6, 2.4, 3.2, 4.0, 4.8} {
+      \draw[fill=gray!45] (\x, -0.175) circle (0.13);
+    }
+    \node[below, font=\scriptsize\bfseries] at (-1.3, -0.42) {Mặt băng chuyền};
+
+    % Chai PET 330 ml (cao 22 cm = 4.4, chất lỏng 16 cm = 3.2, rộng 1.1)
+    \fill[red!20] (-0.55, 0.12) rectangle (0.55, 3.2);
+    \draw[thick, blue!60!black] (-0.55, 0) -- (-0.55, 3.4) -- (-0.25, 4.1) -- (-0.25, 4.4) -- (0.25, 4.4) -- (0.25, 4.1) -- (0.55, 3.4) -- (0.55, 0) -- cycle;
+    \draw[thick, red!75!black] (-0.55, 3.2) -- (0.55, 3.2);
+
+    % Chú thích bên trái chai
+    \draw[->, thin, red!75!black] (-1.3, 3.2) -- (-0.6, 3.2);
+    \node[left, align=right, text=red!75!black, font=\scriptsize] at (-1.35, 3.2) {Vùng ngấn nước\\($16\text{ cm}$)};
+    \draw[->, thin, blue!60!black] (-1.3, 4.4) -- (-0.3, 4.4);
+    \node[left, align=right, text=blue!60!black, font=\scriptsize] at (-1.35, 4.4) {Chai PET $330\text{ ml}$\\(cao $22\text{ cm}$)};
+
+    % Trụ & tay đòn gá Camera 2
+    \draw[very thick, gray!60!black] (4.0, 0) -- (4.0, 5.8) -- (2.5, 5.8);
+    \draw[thick, fill=blue!15, rounded corners=2pt, rotate around={-46:(2.5,5.8)}] (2.1, 5.55) rectangle (2.9, 6.05);
+    \node[above, align=center, font=\scriptsize] at (2.5, 6.2) {\textbf{Camera 2 ($4\text{K}$ UHD)}\\$f/2{,}8$, Zoom $2{,}2\times$};
+
+    % Đường thẳng đứng tham chiếu & góc 30 độ
+    \draw[dashed, thin, gray] (2.5, 5.8) -- (2.5, 3.4);
+    \draw[dashed, thick, blue!70!black, ->] (2.5, 5.8) -- (0.05, 3.25);
+    \draw[dotted, thick, orange!80!black] (2.4, 5.65) -- (-0.45, 3.2);
+    \draw[dotted, thick, orange!80!black] (2.6, 5.65) -- (0.45, 3.2);
+    \draw[thick, blue!70!black] (2.5, 4.6) arc (-90:-134:1.2);
+    \node[below left, text=blue!70!black, font=\scriptsize\bfseries] at (2.45, 4.55) {$30^\circ$};
+
+    % Đường kích thước cao 30 cm bên phải
+    \draw[dashed, thin, gray] (4.0, 5.8) -- (4.85, 5.8);
+    \draw[<->, thick] (4.7, 0) -- (4.7, 5.8) node[midway, fill=white, font=\scriptsize] {$30\text{ cm}$};
+
+    % Đường kích thước ngang 30 cm phía dưới
+    \draw[dashed, thin, gray] (0, 0) -- (0, -1.2);
+    \draw[dashed, thin, gray] (2.5, 3.4) -- (2.5, -1.2);
+    \draw[<->, thick] (0, -1.05) -- (2.5, -1.05) node[midway, fill=white, font=\scriptsize] {$30\text{ cm}$};
+  \end{tikzpicture}
+  \caption{Sơ đồ bố trí vị trí lắp đặt Camera 2 góc nghiêng $30^\circ$ quan sát vùng ngấn nước}
+  \label{fig:water_camera_setup}
+\end{figure}
 
 \section{Bộ dữ liệu ảnh mặt nước và các nhóm dị vật}
 Tập dữ liệu phân hệ mặt nước gồm 57 ảnh gốc độ phân giải cao thu nhận từ Camera 2:
@@ -996,18 +1245,111 @@ Tập dữ liệu phân hệ mặt nước gồm 57 ảnh gốc độ phân gi�
 Tập dị vật kiểm thử bao gồm 5 nhóm hình thái đa dạng: Mảnh thủy tinh (5 mẫu), Giấy vụn (4 mẫu), Băng keo polymer (4 mẫu), Góc nghiêng lệch ngấn nước (4 mẫu) và Sợi chỉ dệt mỏng (4 mẫu).
 
 \section{Tiền xử lý và tăng cường dữ liệu}
-Do số lượng ảnh chuẩn ban đầu ở vùng ngấn nước còn hạn chế (9 ảnh huấn luyện), nhóm nghiên cứu đã thiết kế module tăng cường hình học bảo toàn cấu trúc vật lý (Water Surface Augmentation Quy trình xử lý):
+Quy trình xử lý đầu vào cho phân hệ mặt nước gồm hai bước nối tiếp là tiền xử lý chuẩn hóa và tăng cường dữ liệu huấn luyện:
+
+\noindent\textbf{Tiền xử lý dữ liệu:}
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
-  \item Phép biến đổi Affine ngẫu nhiên với góc xoay nhỏ [-5, +5 độ] nhằm mô phỏng dao động nghiêng của chai trên băng tải.
-  \item Co giãn tỷ lệ nhẹ [0.95, 1.05] và dịch chuyển trục ngang [-10, +10 pixel].
-  \item Biến thiên độ tương phản và độ sáng cục bộ nhẹ [0.9, 1.1] để mô phỏng sự nhấp nháy của nguồn đèn LED.
+  \item \textbf{Chuẩn hóa kích thước cho bộ phân đoạn:} Chuyển đổi ảnh RGB $4\text{K}$ đầu vào về kích thước $640 \times 640$ điểm ảnh trước khi đưa vào mô hình \texttt{YOLOv8n-seg}.
+  \item \textbf{Loại bỏ nền và chuẩn hóa vùng quan tâm (ROI):} Áp dụng mặt nạ phân đoạn nhị phân từ \texttt{YOLOv8n-seg} để loại bỏ phần cổ chai và nền ngoài, cắt và chuẩn hóa vùng ngấn nước về kích thước thống nhất $1080 \times 300\text{ pixel}$.
+  \item \textbf{Chuẩn hóa giá trị điểm ảnh:} Đưa giá trị cường độ điểm ảnh về phân bố chuẩn theo thống kê ImageNet tương thích với mạng xương sống tiền huấn luyện \texttt{WideResNet-50-2} trước khi trích xuất đặc trưng cho \texttt{PatchCore}.
 \end{itemize}
-Mỗi ảnh chuẩn gốc được tăng cường 30 lần, nâng tổng số ảnh huấn luyện lên 270 ảnh, tạo ra 211.680 patch vectors đặc trưng đa dạng và bền vững cho Ngân hàng đặc trưng.
+
+\noindent\textbf{Tăng cường dữ liệu:}
+Do số lượng ảnh chuẩn ban đầu ở vùng ngấn nước còn hạn chế ($9$ ảnh huấn luyện), nhóm nghiên cứu áp dụng mô-đun tăng cường hình học bảo toàn cấu trúc vật lý bề mặt nước:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item Phép biến đổi Affine ngẫu nhiên với góc xoay nhỏ $[-5^\circ, +5^\circ]$ nhằm mô phỏng dao động nghiêng của chai trên băng tải.
+  \item Co giãn tỷ lệ nhẹ $[0{,}95;\, 1{,}05]$ và dịch chuyển trục ngang $[-10, +10\text{ pixel}]$.
+  \item Biến thiên độ tương phản và độ sáng cục bộ nhẹ $[0{,}9;\, 1{,}1]$ để mô phỏng sự nhấp nháy của nguồn đèn LED.
+\end{itemize}
+Mỗi ảnh chuẩn gốc được tăng cường $30$ lần, nâng tổng số ảnh huấn luyện lên $270$ ảnh, tạo ra $211.680$ vectơ đặc trưng cục bộ phục vụ xây dựng ngân hàng đặc trưng.
 
 \section{Phân đoạn ngấn nước và xác định ROI}
 \mbox{}\par
 \subsection{Huấn luyện mô hình YOLOv8n-seg}
-Mô hình YOLOv8n-seg \cite{ultralytics2023} được huấn luyện 80 epochs trên phần cứng NVIDIA Tesla T4 (PyTorch 2.11.0, CUDA 12.8). Bộ tối ưu hóa sử dụng SGD với learning rate khởi tạo 0.01, momentum 0.937, weight decay 0.0005. Kích thước ảnh đầu vào 640x640, batch size 16. Kỹ thuật Mixed Precision (AMP) được kích hoạt để tăng tốc tính toán và tối ưu bộ nhớ VRAM.
+Để cô lập chính xác đường biên mặt thoáng ngấn nước mà vẫn đáp ứng yêu cầu độ trễ thấp trên dây chuyền, đề tài lựa chọn biến thể nhẹ \texttt{YOLOv8n-seg} \cite{ultralytics2023} ($3{,}26\text{M}$ tham số, $11{,}5\text{ GFLOPs}$). Quy trình huấn luyện được thiết kế bài bản theo các bước và cấu hình kỹ thuật sau:
+
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Mục tiêu học và hàm mất mát:} Mô hình \texttt{YOLOv8n-seg} thực hiện học đa tác vụ đồng thời, bao gồm định vị hộp bao vùng ngấn nước, phân lớp đối tượng và dự đoán mặt nạ phân đoạn mức điểm ảnh. Hàm mất mát tổng hợp kết hợp mất mát hồi quy hộp bao (CIoU kết hợp Distribution Focal Loss), mất mát phân lớp nhị phân (BCE) và mất mát phân đoạn mặt nạ theo từng vùng quan tâm.
+  \item \textbf{Thuật toán tối ưu và lịch trình huấn luyện:} Mô hình được huấn luyện trong $80\text{ epochs}$ sử dụng bộ tối ưu hóa \texttt{SGD} với tốc độ học khởi tạo $0{,}01$, hệ số động lượng (\textit{momentum}) $0{,}937$ và suy giảm trọng số (\textit{weight decay}) $0{,}0005$ nhằm ổn định quá trình hội tụ và hạn chế hiện tượng quá khớp trên tập dữ liệu kích thước nhỏ.
+  \item \textbf{Cấu hình tính toán và tăng tốc phần cứng:} Thực nghiệm chạy trên GPU NVIDIA Tesla T4 (\texttt{PyTorch 2.11.0}, \texttt{CUDA 12.8}) với kích thước ảnh đầu vào $640 \times 640$, kích thước lô (\textit{batch size}) bằng $4$ và tắt tăng cường Mosaic ở $10\text{ epochs}$ cuối (\texttt{close\_mosaic=10}). Kỹ thuật độ chính xác hỗn hợp tự động (\texttt{AMP}) được kích hoạt để tối ưu hóa bộ nhớ VRAM và tăng tốc độ tính toán; toàn bộ $80\text{ epochs}$ hoàn tất trong khoảng $71{,}95\text{ giây}$.
+  \item \textbf{Giám sát hội tụ và chọn mô hình tối ưu:} Sau mỗi chu kỳ huấn luyện, mô hình được đánh giá trên tập Kiểm định ($24$ ảnh) thông qua hai chỉ số \texttt{Mask mAP50} và \texttt{Mask mAP50-95}. Bộ trọng số đạt hiệu năng cao nhất trên tập Kiểm định được lưu giữ và đóng băng để trích xuất ROI cho giai đoạn phát hiện bất thường, bảo đảm tập Kiểm thử độc lập hoàn toàn không tham gia vào quá trình huấn luyện bộ phân đoạn.
+\end{itemize}
+
+Hình~\ref{fig:water_yolo_results} minh họa diễn biến các hàm mất mát chính và độ chính xác phân đoạn qua $80\text{ epochs}$ được vẽ trực tiếp từ log thực nghiệm trên Kaggle. Trong $45\text{ epochs}$ đầu, giá trị mất mát còn dao động khi mô hình học đặc trưng vùng ngấn nước; từ khoảng epoch $50$ trở đi, các hàm mất mát giảm sâu và hội tụ ổn định (\texttt{train/box\_loss} giảm từ $1{,}871$ xuống $0{,}401$; \texttt{train/seg\_loss} giảm từ $2{,}749$ xuống $0{,}244$; \texttt{val/box\_loss} giảm từ $1{,}972$ xuống $0{,}511$), đồng thời \texttt{Mask mAP50} hội tụ về $0{,}995$.
+
+\begin{figure}[h!]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+          width=\textwidth,
+          height=5.6cm,
+          xlabel={Epoch},
+          ylabel={Giá trị mất mát (Loss)},
+          xmin=1, xmax=80,
+          ymin=0, ymax=3.3,
+          grid=both,
+          grid style={dashed, gray!30},
+          legend pos=north east,
+          legend style={font=\scriptsize, fill=white, fill opacity=0.85},
+          tick label style={font=\scriptsize},
+          label style={font=\footnotesize},
+          title={\textbf{a) Hàm mất mát huấn luyện \& kiểm định}},
+          title style={font=\footnotesize}
+        ]
+        \addplot[blue, thick] coordinates {
+          (1,1.871) (3,1.645) (5,1.357) (7,1.580) (9,1.569) (11,1.746) (13,1.769) (15,1.345) (17,1.715) (19,1.622) (21,1.715) (23,1.558) (25,1.772) (27,1.910) (29,1.502) (31,1.529) (33,1.687) (35,1.612) (37,1.573) (39,1.537) (41,1.328) (43,1.484) (45,1.451) (47,1.636) (49,1.450) (51,1.324) (53,1.557) (55,1.399) (57,1.345) (59,1.108) (61,1.050) (63,0.854) (65,0.739) (67,0.824) (69,0.703) (71,0.460) (73,0.555) (75,0.551) (77,0.531) (79,0.449) (80,0.401)
+        };
+        \addlegendentry{train/box\_loss}
+
+        \addplot[red, thick] coordinates {
+          (1,2.749) (3,2.413) (5,2.446) (7,3.002) (9,2.323) (11,2.984) (13,2.626) (15,2.335) (17,2.851) (19,2.475) (21,3.048) (23,2.449) (25,3.047) (27,2.588) (29,2.240) (31,2.850) (33,2.771) (35,3.023) (37,2.827) (39,1.920) (41,2.282) (43,1.806) (45,2.522) (47,1.892) (49,1.338) (51,0.965) (53,1.106) (55,0.671) (57,0.962) (59,0.705) (61,1.095) (63,0.424) (65,0.385) (67,0.447) (69,0.378) (71,0.338) (73,0.372) (75,0.543) (77,0.322) (79,0.268) (80,0.244)
+        };
+        \addlegendentry{train/seg\_loss}
+
+        \addplot[green!60!black, thick, dashed] coordinates {
+          (1,1.972) (3,1.972) (5,1.972) (7,1.082) (9,1.082) (11,1.147) (13,1.147) (15,1.147) (17,1.197) (19,1.197) (21,1.197) (23,1.450) (25,1.450) (27,1.740) (29,1.740) (31,1.740) (33,1.961) (35,1.961) (37,1.961) (39,1.642) (41,1.642) (43,2.429) (45,2.429) (47,2.429) (49,1.492) (51,1.492) (53,1.492) (55,1.160) (57,1.160) (59,1.019) (61,1.019) (63,1.019) (65,0.583) (67,0.583) (69,0.583) (71,0.477) (73,0.477) (75,0.511) (77,0.511) (79,0.511) (80,0.511)
+        };
+        \addlegendentry{val/box\_loss}
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+          width=\textwidth,
+          height=5.6cm,
+          xlabel={Epoch},
+          ylabel={Độ chính xác (mAP)},
+          xmin=1, xmax=80,
+          ymin=0, ymax=1.08,
+          grid=both,
+          grid style={dashed, gray!30},
+          legend pos=south east,
+          legend style={font=\scriptsize, fill=white, fill opacity=0.85},
+          tick label style={font=\scriptsize},
+          label style={font=\footnotesize},
+          title={\textbf{b) Độ chính xác phân đoạn mặt nạ}},
+          title style={font=\footnotesize}
+        ]
+        \addplot[blue, thick] coordinates {
+          (1,0.000) (3,0.000) (5,0.000) (7,0.005) (9,0.005) (11,0.060) (13,0.060) (15,0.060) (17,0.080) (19,0.080) (21,0.080) (23,0.095) (25,0.095) (27,0.124) (29,0.124) (31,0.124) (33,0.142) (35,0.142) (37,0.142) (39,0.000) (41,0.000) (43,0.009) (45,0.009) (47,0.009) (49,0.995) (51,0.995) (53,0.995) (55,0.995) (57,0.995) (59,0.995) (61,0.995) (63,0.995) (65,0.995) (67,0.995) (69,0.995) (71,0.995) (73,0.995) (75,0.995) (77,0.995) (79,0.995) (80,0.995)
+        };
+        \addlegendentry{Mask mAP50}
+
+        \addplot[orange!90!black, thick, dashed] coordinates {
+          (1,0.000) (3,0.000) (5,0.000) (7,0.004) (9,0.004) (11,0.011) (13,0.011) (15,0.011) (17,0.036) (19,0.036) (21,0.036) (23,0.059) (25,0.059) (27,0.051) (29,0.051) (31,0.051) (33,0.058) (35,0.058) (37,0.058) (39,0.000) (41,0.000) (43,0.003) (45,0.003) (47,0.003) (49,0.300) (51,0.300) (53,0.300) (55,0.995) (57,0.995) (59,0.945) (61,0.945) (63,0.945) (65,0.995) (67,0.995) (69,0.995) (71,0.995) (73,0.995) (75,0.995) (77,0.995) (79,0.995) (80,0.995)
+        };
+        \addlegendentry{Mask mAP50-95}
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}
+  \caption{Diễn biến hàm mất mát và độ chính xác phân đoạn của \texttt{YOLOv8n-seg} qua $80\text{ epochs}$ trên phân hệ Mặt nước}
+  \label{fig:water_yolo_results}
+\end{figure}
 
 \subsection{Trích xuất ROI từ mặt nạ phân đoạn}
 Mặt nạ nhị phân xuất ra từ YOLOv8n-seg được dùng để cắt chuẩn xác vùng quan tâm ROI ngấn nước với kích thước chuẩn hóa $1080 \times 300$ pixel, loại bỏ hoàn toàn cổ chai và nền ngoài.
@@ -1037,37 +1379,167 @@ Mặt nạ nhị phân xuất ra từ YOLOv8n-seg được dùng để cắt chu
     \path [line] (coreset) -- (knn);
     \path [line] (knn) -- (decision);
   \end{tikzpicture}
-  \caption{Quy trình phân đoạn tự động ngấn nước ngấn nước và trích xuất đặc trưng phát hiện bất thường PatchCore}
+  \caption{Quy trình phân đoạn tự động vùng ngấn nước và trích xuất đặc trưng phát hiện bất thường PatchCore}
   \label{fig:ngấn nước_quy trình xử lý}
 \end{figure}
 
 \section{Phát hiện bất thường bằng PatchCore}
 \mbox{}\par
 \subsection{Trích xuất đặc trưng và xây dựng Ngân hàng đặc trưng}
-Mô hình PatchCore \cite{roth2022} trích xuất các bản đồ đặc trưng từ hai tầng trung gian layer2 và layer3 của mạng mạng xương sống WideResNet-50-2 \cite{zagoruyko2016}. Các bản đồ đặc trưng được xử lý qua phép gom cụm thích ứng (adaptive average pooling) với kernel 3x3 và stride 1 để tích hợp thông tin ngữ cảnh không gian cục bộ. Các vector đặc trưng từ hai tầng được nối lại tạo thành vector có số chiều $d = 1536$. Tổng số patch vectors trích xuất từ 270 ảnh huấn luyện chuẩn là 211.680 vectors (tương đương 1.240,31 MB dữ liệu thô).
+Mô hình \texttt{PatchCore} \cite{roth2022} khai thác biểu diễn đặc trưng sâu đa tỉ lệ từ hai tầng trung gian \texttt{layer2} và \texttt{layer3} của mạng xương sống \texttt{WideResNet-50-2} \cite{zagoruyko2016} (đã tiền huấn luyện trên ImageNet và đóng băng toàn bộ trọng số). Khác với các tầng sâu nhất vốn thiên về ngữ nghĩa toàn cục, hai tầng trung gian này bảo toàn tốt cấu trúc hình học cục bộ và độ nhạy cao với các dị vật kích thước nhỏ trên mặt thoáng ngấn nước.
+
+Để tăng cường khả năng chống nhiễu khi vùng ngấn nước dao động nhẹ, các bản đồ đặc trưng sau khi trích xuất được đưa qua phép gom cụm trung bình thích ứng (\textit{adaptive average pooling}) với cửa sổ trượt $3 \times 3$, bước nhảy $1$, giúp mỗi vectơ đặc trưng mang thông tin ngữ cảnh của vùng lân cận cục bộ. Sau đó, đặc trưng từ hai tầng được nội suy đồng bộ kích thước không gian và nối kênh lại thành vectơ có số chiều $d = 1536$. Từ $270$ ảnh huấn luyện chuẩn sạch (kích thước ROI $1080 \times 300\text{ pixel}$), hệ thống trích xuất tổng cộng $211.680$ vectơ đặc trưng cục bộ, tạo thành Ngân hàng đặc trưng gốc $\mathcal{M}$ với thông số chi tiết như Bảng~\ref{tab:patchcore_memory_specs}.
+
+\begin{table}[h!]
+  \centering
+  \small
+  \caption{Thông số kỹ thuật cấu trúc Ngân hàng đặc trưng gốc của \texttt{PatchCore} trên phân hệ Mặt nước}
+  \label{tab:patchcore_memory_specs}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.38\textwidth} >{\raggedright\arraybackslash}p{0.48\textwidth}}
+    \toprule
+    \textbf{Thành phần / Thông số}         & \textbf{Giá trị cấu hình thực nghiệm}                                 \\
+    \midrule
+    Mạng xương sống trích xuất             & \texttt{WideResNet-50-2} ($68{,}9\text{M}$ tham số, đóng băng trọng số) \\
+    Tầng đặc trưng sử dụng                 & \texttt{layer2} + \texttt{layer3} (kết hợp đa tỉ lệ)                  \\
+    Gom cụm ngữ cảnh cục bộ                & \textit{Adaptive Average Pooling} (kernel $3 \times 3$, stride $1$)   \\
+    Số chiều vectơ đặc trưng ($d$)         & $1536$ chiều / vectơ vùng ảnh                                         \\
+    Tổng số vectơ gốc ($|\mathcal{M}|$)    & $211.680$ vectơ (từ $270$ ảnh chuẩn sạch)                             \\
+    Dung lượng bộ nhớ thô                  & $1.240{,}31\text{ MB}$                                                \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \subsection{Lựa chọn mẫu lõi Coreset và tính điểm dị thường}
-Với 211.680 vector đặc trưng trong Ngân hàng đặc trưng gốc $\mathcal{M}$, PatchCore \cite{roth2022} áp dụng thuật toán chọn mẫu lõi k-Center Greedy Coreset Selection:
+Việc lưu trữ và truy vấn trực tiếp toàn bộ $211.680$ vectơ đặc trưng ($1.240{,}31\text{ MB}$) gây tốn kém bộ nhớ và làm tăng độ trễ suy luận. Do đó, \texttt{PatchCore} \cite{roth2022} áp dụng thuật toán chọn mẫu lõi tham lam \textit{k-Center Greedy Coreset Selection} để nén ngân hàng đặc trưng gốc $\mathcal{M}$ thành tập mẫu lõi $\mathcal{M}_C \subset \mathcal{M}$:
 \begin{equation}
   x^* = \arg\max_{x \in \mathcal{M}} \min_{y \in \mathcal{M}_C} \|\psi(x) - \psi(y)\|_2
 \end{equation}
-trong đó $\psi$ là phép chiếu ngẫu nhiên giảm chiều Johnson--Lindenstrauss. Thuật toán đảm bảo phân bố của tập mẫu lõi $\mathcal{M}_C$ bao phủ tối đa không gian hình thái của sản phẩm chuẩn với sai số bán kính nhỏ nhất.
+trong đó $\psi(\cdot)$ là phép chiếu ngẫu nhiên giảm chiều Johnson--Lindenstrauss giúp tăng tốc phép tính khoảng cách trong không gian cao chiều. Thuật toán lựa chọn tuần tự các điểm đặc trưng nằm xa tập đã chọn nhất để tập mẫu lõi $\mathcal{M}_C$ bao phủ tối đa không gian hình thái của sản phẩm chuẩn với sai số bán kính nhỏ nhất.
 
-Điểm dị thường cấp ảnh $s_{\text{ảnh}}$ được tính bằng khoảng cách láng giềng gần nhất có trọng số mềm:
+Trong giai đoạn suy luận, điểm dị thường cấp ảnh $s_{\text{ảnh}}$ được xác định dựa trên vectơ vùng ảnh $m^*$ có khoảng cách tới láng giềng gần nhất lớn nhất trong $\mathcal{M}_C$, kết hợp hệ số hiệu chỉnh trọng số mềm từ $k$ láng giềng gần nhất ($k=3$):
 \begin{equation}
   s_{\text{ảnh}} = \left( 1 - \frac{\exp(\|m^* - n_1\|_2)}{\sum_{i=1}^k \exp(\|m^* - n_i\|_2)} \right) \cdot d(m^*, \mathcal{M}_C)
 \end{equation}
+trong đó $n_1, \dots, n_k \in \mathcal{M}_C$ là $k$ vectơ gần $m^*$ nhất và $d(m^*, \mathcal{M}_C) = \|m^* - n_1\|_2$. Hình~\ref{fig:patchcore_coreset_memory} minh họa mức độ nén dung lượng bộ nhớ và chi phí thời gian khởi tạo ngân hàng đặc trưng tương ứng với bốn tỷ lệ lấy mẫu lõi ($1\%, 5\%, 10\%, 20\%$) đo đạc thực nghiệm.
+
+\begin{figure}[h!]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+          ybar,
+          width=\textwidth,
+          height=5.4cm,
+          symbolic x coords={Gốc (100\%), 20\%, 10\%, 5\%, 1\%},
+          xtick=data,
+          ylabel={Dung lượng (MB)},
+          ymin=0, ymax=1420,
+          bar width=16pt,
+          nodes near coords,
+          nodes near coords style={font=\tiny},
+          grid=major,
+          grid style={dashed, gray!30},
+          tick label style={font=\scriptsize},
+          label style={font=\footnotesize},
+          title={\textbf{a) Mức nén dung lượng Ngân hàng đặc trưng}},
+          title style={font=\footnotesize}
+        ]
+        \addplot[fill=blue!45, draw=blue!70!black] coordinates {
+          (Gốc (100\%), 1240.3) (20\%, 248.1) (10\%, 124.0) (5\%, 62.0) (1\%, 12.4)
+        };
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+          ybar,
+          width=\textwidth,
+          height=5.4cm,
+          symbolic x coords={20\%, 10\%, 5\%, 1\%},
+          xtick=data,
+          ylabel={Thời gian Fit (giây)},
+          ymin=0, ymax=2450,
+          bar width=18pt,
+          nodes near coords,
+          nodes near coords style={font=\tiny},
+          grid=major,
+          grid style={dashed, gray!30},
+          tick label style={font=\scriptsize},
+          label style={font=\footnotesize},
+          title={\textbf{b) Thời gian xây dựng tập mẫu lõi}},
+          title style={font=\footnotesize}
+        ]
+        \addplot[fill=orange!60, draw=orange!80!black] coordinates {
+          (20\%, 2130.5) (10\%, 1066.1) (5\%, 533.1) (1\%, 106.8)
+        };
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}
+  \caption{Hiệu quả nén bộ nhớ và chi phí thời gian xây dựng tập mẫu lõi Coreset của \texttt{PatchCore} theo tỷ lệ lấy mẫu}
+  \label{fig:patchcore_coreset_memory}
+\end{figure}
 
 \section{Thiết kế thực nghiệm và đối sánh}
-\mbox{}\par
+Để đánh giá toàn diện tính khả thi của phân hệ mặt nước trong điều kiện sản xuất công nghiệp, các thực nghiệm được thiết kế theo ba trục đối sánh có kiểm soát: mức độ nén bộ nhớ đặc trưng, lựa chọn mạng xương sống trích xuất và chiến lược hiệu chỉnh ngưỡng quyết định.
+
 \subsection{Khảo sát tỷ lệ nén mẫu lõi Coreset}
-Thiết lập nghiên cứu triệt tiêu hệ thống trên 4 tỷ lệ coreset subsampling: $1\%$ (2.116 vectors), $5\%$ (10.584 vectors), $10\%$ (21.168 vectors) và $20\%$ (42.336 vectors).
+Nhằm lượng hóa bài toán đánh đổi giữa dung lượng lưu trữ, tốc độ suy luận và khả năng bảo toàn độ nhạy phát hiện, nghiên cứu thiết lập thực nghiệm triệt tiêu trên bốn tỷ lệ lấy mẫu lõi Coreset: $1\%$, $5\%$, $10\%$ và $20\%$ so với Ngân hàng đặc trưng gốc ($211.680$ vectơ, $1.240{,}31\text{ MB}$). Bảng~\ref{tab:coreset_design_matrix} và Hình~\ref{fig:coreset_design_chart} tổng hợp quy mô tập mẫu lõi và hệ số nén bộ nhớ của bốn cấu hình khảo sát.
+
+\begin{table}[h!]
+  \centering
+  \small
+  \caption{Ma trận thiết kế bốn cấu hình tỷ lệ nén mẫu lõi Coreset trên phân hệ Mặt nước}
+  \label{tab:coreset_design_matrix}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.20\textwidth} >{\centering\arraybackslash}p{0.22\textwidth} >{\centering\arraybackslash}p{0.22\textwidth} >{\centering\arraybackslash}p{0.22\textwidth}}
+    \toprule
+    \textbf{Tỷ lệ Coreset} & \textbf{Số vectơ lõi ($|\mathcal{M}_C|$)} & \textbf{Dung lượng (MB)} & \textbf{Hệ số nén bộ nhớ} \\
+    \midrule
+    $1\%$                  & $2.116$                                  & $12{,}40$                & $100\times$               \\
+    $5\%$                  & $10.584$                                 & $62{,}02$                & $20\times$                \\
+    $10\%$                 & $21.168$                                 & $124{,}03$               & $10\times$                \\
+    $20\%$                 & $42.336$                                 & $248{,}06$               & $5\times$                 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        ybar,
+        width=0.78\textwidth,
+        height=5.0cm,
+        symbolic x coords={1\%, 5\%, 10\%, 20\%},
+        xtick=data,
+        xlabel={Tỷ lệ lấy mẫu lõi Coreset},
+        ylabel={Số lượng vectơ lõi (nghìn vectơ)},
+        ymin=0, ymax=50,
+        bar width=24pt,
+        nodes near coords,
+        nodes near coords style={font=\scriptsize},
+        grid=major,
+        grid style={dashed, gray!30},
+        tick label style={font=\footnotesize},
+        label style={font=\footnotesize}
+      ]
+      \addplot[fill=teal!55, draw=teal!80!black] coordinates {
+        (1\%, 2.12) (5\%, 10.58) (10\%, 21.17) (20\%, 42.34)
+      };
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Quy mô số lượng vectơ đặc trưng trong tập mẫu lõi $\mathcal{M}_C$ theo bốn mức nén Coreset}
+  \label{fig:coreset_design_chart}
+\end{figure}
 
 \subsection{Đối sánh mạng xương sống và các lần khởi tạo}
-Khảo sát đối sánh giữa hai kiến trúc mạng nơ-ron nền tảng: ResNet-50 tiêu chuẩn (25,6M tham số) và WideResNet-50-2 mở rộng chiều rộng kênh (68,9M tham số) qua 5 random seeds khác nhau.
+Do thuật toán giảm chiều ngẫu nhiên Johnson--Lindenstrauss và quá trình khởi tạo chọn mẫu lõi $k$-Center Greedy mang tính ngẫu nhiên, một cấu hình đơn lẻ có thể chịu sai số thống kê. Vì vậy, đề tài thực hiện đối sánh giữa hai kiến trúc mạng nơ-ron nền tảng là \texttt{ResNet-50} tiêu chuẩn ($25{,}6\text{M}$ tham số) và \texttt{WideResNet-50-2} mở rộng chiều rộng kênh ($68{,}9\text{M}$ tham số), lặp lại độc lập qua $5$ hạt giống ngẫu nhiên (\textit{random seeds}) khác nhau để đo lường giá trị trung bình và độ lệch chuẩn ($\mu \pm \sigma$) về độ ổn định hiệu năng.
 
 \subsection{Lựa chọn ngưỡng quyết định}
-Quy tắc phán quyết nhị phân theo ngưỡng $\tau$ được biểu diễn:
+Tuân thủ nghiêm ngặt nguyên tắc không rò rỉ dữ liệu, toàn bộ việc khảo sát $9$ chiến lược toán học xác định ngưỡng (đã trình bày tại Bảng~\ref{tab:threshold_strategies}) được thực hiện độc lập trên tập Kiểm định ($24$ ảnh). Quy tắc phán quyết nhị phân theo ngưỡng $\tau$ được biểu diễn như sau:
 \begin{equation}
   \hat{y} =
   \begin{cases}
@@ -1075,7 +1547,30 @@ Quy tắc phán quyết nhị phân theo ngưỡng $\tau$ được biểu diễn
     0, & \text{nếu } s_{\text{ảnh}} < \tau \quad (\text{đạt tiêu chuẩn, chấp nhận})
   \end{cases}
 \end{equation}
-Trong thực nghiệm, ngưỡng tối ưu $\tau = 2{,}1704$ được xác lập trên tập kiểm định theo tiêu chí cân bằng Youden \cite{youden1950} và bảo vệ độ nhạy.
+Trong thực nghiệm, ngưỡng tối ưu $\tau = 2{,}1704$ được xác lập trên tập Kiểm định theo tiêu chí cân bằng Youden \cite{youden1950} và ưu tiên bảo vệ độ nhạy phát hiện dị vật, sau đó khóa cố định trước khi đánh giá một lần duy nhất trên tập Kiểm thử độc lập (minh họa luồng phán quyết tại Hình~\ref{fig:water_decision_flow}).
+
+\begin{figure}[h!]
+  \centering
+  \begin{tikzpicture}[
+      node distance=0.8cm,
+      box/.style={rectangle, draw, fill=blue!10, text width=3.0cm, align=center, rounded corners, minimum height=0.95cm, font=\scriptsize},
+      cond/.style={diamond, draw, fill=orange!15, aspect=2.2, align=center, font=\scriptsize, inner sep=1pt},
+      pass/.style={rectangle, draw, fill=green!18, text width=2.6cm, align=center, rounded corners, minimum height=0.9cm, font=\scriptsize},
+      fail/.style={rectangle, draw, fill=red!18, text width=2.6cm, align=center, rounded corners, minimum height=0.9cm, font=\scriptsize},
+      line/.style={draw, -latex', thick}
+    ]
+    \node[box] (score) {\textbf{Tính điểm dị thường}\\$s_{\text{ảnh}}$ từ $k$-NN ($k=3$)};
+    \node[cond, right=0.9cm of score] (cmp) {$s_{\text{ảnh}} \ge 2{,}1704$?};
+    \node[fail, above right=0.35cm and 1.1cm of cmp] (rej) {\textbf{Bất thường ($\hat{y}=1$)}\\Loại bỏ sản phẩm};
+    \node[pass, below right=0.35cm and 1.1cm of cmp] (acc) {\textbf{Đạt chuẩn ($\hat{y}=0$)}\\Cho qua băng chuyền};
+
+    \path[line] (score) -- (cmp);
+    \path[line] (cmp) |- node[above, pos=0.75, font=\scriptsize\bfseries] {Đúng} (rej.west);
+    \path[line] (cmp) |- node[below, pos=0.75, font=\scriptsize\bfseries] {Sai} (acc.west);
+  \end{tikzpicture}
+  \caption{Sơ đồ luồng phán quyết nhị phân theo ngưỡng tối ưu $\tau = 2{,}1704$ trên phân hệ Mặt nước}
+  \label{fig:water_decision_flow}
+\end{figure}
 
 \section{Kết quả thực nghiệm và phân tích}
 \mbox{}\par

@@ -30,6 +30,7 @@ data/
 │   └── README.md                     # Tài liệu đặc tả tập dữ liệu băng chuyền
 │
 ├── archive_heic/                     # 📦 Lưu trữ toàn bộ 73 ảnh gốc .HEIC từ iPhone (117 MB)
+├── external/                         # 🌐 6 dataset công khai từ Kaggle (MVTec Bottle, Liquid Level, Bottle Defects,...)
 └── README.md                         # Hướng dẫn tổng quan quản lý dữ liệu
 ```
 
@@ -42,6 +43,7 @@ data/
 | **Kiểm định Đáy chai** | [`data/bottle_bottom_inspection/`](file:///D:/PARA%20Method/Project/NCKH/data/bottle_bottom_inspection) | Đáy chai Sting đỏ, phân đoạn đĩa đáy, phát hiện dị vật chìm (giấy, vải, cặn) | Góc 1 (Trên xuống) | `.jpg` RGB 98, COCO JSON |
 | **Kiểm định Mặt nước** | [`data/conveyor_belt_inspection/water_surface_segmentation/`](file:///D:/PARA%20Method/Project/NCKH/data/conveyor_belt_inspection/water_surface_segmentation) | Phân đoạn đa giác ngấn nước và phát hiện dị vật nổi tại miệng chai | Góc 2 (Xiên miệng chai) | `.jpg` RGB 95, COCO JSON |
 | **Kiểm định Băng chuyền** | [`data/conveyor_belt_inspection/`](file:///D:/PARA%20Method/Project/NCKH/data/conveyor_belt_inspection) | Bám vết thân chai di chuyển, phân tích quang lưu Farneback, dị vật kéo trên băng tải | Góc 2 (Xiên) & Góc 3 (Ngang) | `.MOV` 4K 60fps, `.jpg` RGB 95 |
+| **Dữ liệu Kaggle Mở rộng** | [`data/external/`](file:///D:/PARA%20Method/Project/NCKH/data/external/README.md) | 6 dataset công khai từ Kaggle (MVTec AD Bottle, Liquid Level, Industrial Bottle, Bottle Defects) | Đa góc nhìn & Benchmark | `.jpg`, `.png`, YOLO/VOC/LabelMe |
 
 ---
 
