@@ -1,3 +1,4 @@
+% !TeX program = xelatex
 % BAO CAO NGHIEN CUU KHOA HOC -- GOP BA PHAN HE (GIU NGUYEN CAU TRUC KHUNG)
 % Bien dich bang XeLaTeX.
 \documentclass[12pt,a4paper,oneside]{report}
@@ -62,6 +63,12 @@
 
 % 3.2. Trang bìa phụ (Mẫu 3.3)
 \begin{titlepage}
+  \begin{tikzpicture}[remember picture, overlay]
+    \draw[line width=1.5pt]
+    ($(current page.north west) + (2.5cm,-1.8cm)$)
+    rectangle
+    ($(current page.south east) + (-1.8cm,1.8cm)$);
+  \end{tikzpicture}
   \centering
   {\bfseries HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG\par}
   {\bfseries KHOA CÔNG NGHỆ THÔNG TIN 2\par}
@@ -79,7 +86,7 @@
     1. Đặng Thành Tài (Chủ trì) -- Nam; Dân tộc: Kinh. MSSV: N23DCCN120; Lớp: E23CQCN01-N; Khoa CNTT 2; năm thứ 4/4,5; ngành Công nghệ Thông tin.\\[4pt]
     2. Hoàng Thiên Bảo (Thành viên) -- Nam; Dân tộc: Kinh. MSSV: N23DCCN073; Lớp: E23CQCN01-N; Khoa CNTT 2; năm thứ 4/4,5; ngành Công nghệ Thông tin.\\[4pt]
     3. Lê Trung Kiên (Thành viên) -- Nam; Dân tộc: Kinh. MSSV: N23DCAT037; Lớp: E23CQCN01-N; Khoa CNTT 2; năm thứ 4/4,5; ngành Công nghệ Thông tin.\\[10pt]
-    \textbf{Người hướng dẫn:} TS. Nguyễn Hồng Sơn -- Giảng viên Khoa CNTT 2, Học viện Công nghệ Bưu chính Viễn thông.
+    \textbf{Người hướng dẫn:} TS. Nguyễn Hồng Sơn -- Giảng viên Khoa CNTT 2, Học viện Công nghệ Bưu chính Viễn thông - Cơ sở tại Thành phố Hồ Chí Minh.
   \end{flushleft}
   \vfill
   {\bfseries TP. HỒ CHÍ MINH, 2026\par}
@@ -260,26 +267,12 @@ Vỏ chai PET hoạt động như một thấu kính trụ , làm biến dạng 
 Hơn nữa, sự chuyển động của băng chuyền làm xuất hiện các bọt khí động học nổi lên từ đáy hoặc tích tụ tại vùng ngấn nước ngấn nước. Do bọt khí có dạng hình học cầu và độ tương phản quang học cao, chúng thường gây nhiễu nghiêm trọng cho các thuật toán phân lớp thông thường.
 
 \section{Bài toán xác định vùng quan tâm và phát hiện bất thường}
-Trong thị giác máy tính công nghiệp, bài toán kiểm định có thể tiếp cận ở ba cấp độ biểu diễn hình học:
+Trong kiểm định ngoại quan sản phẩm đóng chai trên băng chuyền, nếu đưa trực tiếp toàn bộ khung hình gốc vào mô hình phát hiện bất thường, các yếu tố ngoại cảnh như nền băng tải, phản xạ vỏ nhựa PET, mép cổ chai hoặc gân định hình sẽ tạo ra sai lệch lớn trong không gian đặc trưng. Do đó, bài toán được tiếp cận theo chiến lược hai giai đoạn:
 
-\begin{table}[h!]
-  \centering
-  \small
-  \caption{So sánh đặc tính kỹ thuật ba cấp độ bài toán thị giác máy tính trong kiểm định đồ uống}
-  \label{tab:three_levels}
-  \begin{tabular}{p{0.15\textwidth} p{0.20\textwidth} p{0.24\textwidth} p{0.12\textwidth} p{0.13\textwidth}}
-    \toprule
-    \textbf{Cấp độ}        & \textbf{Đầu vào}                  & \textbf{Biểu diễn đầu ra}                    & \textbf{Độ trễ}           & \textbf{Ứng dụng trong đề tài}            \\
-    \midrule
-    1. Phân loại ảnh       & Ảnh toàn cảnh miệng chai hoặc đáy & Nhãn nhị phân ($0$: Đạt chuẩn, $1$: Dị vật)  & Cực nhanh ($< 10$ ms)     & Sàng lọc sơ bộ cấp sản phẩm toàn chai.    \\
-    2. Phát hiện đối tượng & Khung hình chứa dị vật            & Hộp bao tọa độ $(x, y, w, h)$                & Trung bình ($15 - 25$ ms) & Định vị sơ bộ vùng dị vật kích thước lớn. \\
-    3. Phân đoạn thể hiện  & Ảnh quang học độ phân giải cao    & Mặt nạ điểm ảnh chính xác (Pixel-level Mask) & Phức tạp ($25 - 40$ ms)   & YOLOv8n-seg cô lập ngấn nước và đĩa đáy.  \\
-    % TODO: Xác minh các khoảng độ trễ <10, 15--25, 25--40 ms; chưa thấy nguồn hoặc phép đo tương ứng.
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-Đề tài áp dụng chiến lược kết hợp hai giai đoạn: Giai đoạn 1 sử dụng mạng nơ-ron phân đoạn thể hiện để trích xuất chuẩn xác vùng quan tâm (ROI), loại bỏ các thành phần nhiễu ngoại cảnh; Giai đoạn 2 áp dụng mô hình học bất thường bán giám sát trên không gian ROI đã chuẩn hóa để phát hiện dị vật ngoại lai \cite{ultralytics2023,roth2022}.
+\begin{enumerate}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Giai đoạn 1 -- Xác định và cô lập vùng quan tâm (ROI):} Trích xuất chính xác vùng chất lỏng cần kiểm tra và loại bỏ nhiễu nền. Đối với \textbf{phân hệ thân chai}, hệ thống theo dõi tư thế chai bằng phân tích thành phần chính (PCA), làm mượt quỹ đạo theo thời gian và chuẩn hóa vùng chất lỏng về kích thước $512 \times 256$ kèm mặt nạ loại trừ vùng đáy và ngấn nước. Đối với \textbf{phân hệ đáy chai và mặt nước}, hệ thống áp dụng mô hình phân đoạn thể hiện (Instance Segmentation) \texttt{YOLOv8n-seg} \cite{ultralytics2023} để tạo mặt nạ mức điểm ảnh, cô lập chuẩn xác đĩa đáy và vùng mặt thoáng ngấn nước.
+  \item \textbf{Giai đoạn 2 -- Phát hiện bất thường bán giám sát:} Trên không gian ROI đã được chuẩn hóa ở Giai đoạn 1, các mô hình học bất thường chỉ huấn luyện trên dữ liệu chai đạt chuẩn (như \texttt{PatchCore}, \texttt{PaDiM}, \texttt{EfficientAD}, \texttt{Reverse Distillation}) được sử dụng để phát hiện dị vật ngoại lai \cite{roth2022,defard2021,batzner2024,deng2022} mà không phụ thuộc vào việc thu thập đầy đủ mọi chủng loại dị vật hiếm gặp.
+\end{enumerate}
 
 \section{Các phương pháp xử lý ảnh và phát hiện bất thường}
 \mbox{}\par
@@ -437,36 +430,59 @@ nghĩa là chỉ cần một trong ba phân hệ quang học phát hiện dấu 
 \end{figure}
 
 \section{Bố trí các góc camera và hệ thống chiếu sáng}
-Đối với luồng quan sát ngang thân chai, hệ thống sử dụng cặp máy quay bố trí đối xứng qua mặt phẳng trung trực vuông góc với băng chuyền để thu nhận đồng bộ từ hai góc xiên ngang phía sau sản phẩm. Hệ tọa độ quy chiếu đặt gốc $O(0,0,0)$ tại tâm đáy chai ở vị trí chuẩn, trục $Ox$ song song với hướng di chuyển của băng chuyền (chai di chuyển từ phải sang trái theo chiều âm), trục $Oy$ hướng ra phía sau băng chuyền và trục $Oz$ hướng thẳng đứng lên trên. Điểm nhắm quy ước cho cặp máy quay ngang là điểm giữa thân chai ở độ cao $11\text{ cm}$ tính từ đáy.
+Hệ thống thu nhận hình ảnh được thiết kế gồm bốn máy quay bố trí đồng bộ quanh băng chuyền để bao phủ đồng thời ba vùng quan sát độc lập: thân chai, đáy chai và mặt nước.
 
-Cụ thể, máy quay ngang thứ nhất đặt ở phía hạ lưu tại tọa độ $(-20,\, 50,\, 3)\text{ cm}$ (lệch trái $20\text{ cm}$, lùi sau $50\text{ cm}$, cao $3\text{ cm}$ so với mặt băng chuyền) với góc lệch phương vị $21{,}80^\circ$ về phía dương của trục băng chuyền. Máy quay ngang thứ hai đặt đối xứng ở phía thượng lưu tại tọa độ $(20,\, 50,\, 3)\text{ cm}$ với góc lệch phương vị $21{,}80^\circ$ về phía ngược lại. Hai trục ngắm hội tụ về tâm thân chai ở khoảng cách không gian $54{,}44\text{ cm}$ (khoảng cách nằm ngang $53{,}85\text{ cm}$), tạo góc ngẩng $8{,}45^\circ$ so với mặt phẳng ngang và góc hợp bởi hai hướng quan sát trong không gian đạt $43{,}11^\circ$ ($43{,}60^\circ$ trên hình chiếu ngang).
+\begin{itemize}[leftmargin=1.5em, itemsep=6pt, parsep=2pt]
+  \item \textbf{Phân hệ Thân chai (Cặp máy quay ngang đối xứng):} Hệ thống sử dụng cặp máy quay bố trí đối xứng qua mặt phẳng trung trực vuông góc với băng chuyền để thu nhận đồng bộ từ hai góc xiên ngang phía sau sản phẩm. Hệ tọa độ quy chiếu đặt gốc $O(0,0,0)$ tại tâm đáy chai ở vị trí chuẩn, trục $Ox$ song song với hướng di chuyển của băng chuyền (chai di chuyển từ phải sang trái theo chiều âm), trục $Oy$ hướng ra phía sau băng chuyền và trục $Oz$ hướng thẳng đứng lên trên. Điểm nhắm quy ước cho cặp máy quay ngang là điểm giữa thân chai ở độ cao $11\text{ cm}$ tính từ đáy.
 
-Cả hai máy quay ngang sử dụng cảm biến $48\text{ MP}$, khẩu độ $f/1{,}6$, mức thu phóng quang học $1{,}5\times$ (tương đương tiêu cự quy đổi $39\text{ mm}$), quay theo khung ngang tỷ lệ $16:9$ ở độ phân giải $4\text{K UHD}$ ($3840 \times 2160$ điểm ảnh), tốc độ $60\text{ FPS}$ với chuẩn mã hóa $\text{HEVC/H.265}$. Tại mặt phẳng vuông góc với trục ngắm đi qua tâm thân chai, mỗi máy quay bao quát vùng nhìn lý thuyết $50{,}25 \times 28{,}27\text{ cm}$ (góc nhìn ước lượng $49{,}6^\circ$ ngang $\times 29{,}1^\circ$ dọc). Hệ thống chiếu sáng sử dụng đèn nền ánh sáng trắng bố trí phía sau thân chai ở khoảng cách $10\text{ cm}$ nhằm tạo độ tương phản rõ nét giữa cột chất lỏng truyền sáng và các dị vật bên trong.
+  Máy quay ngang thứ nhất đặt ở phía hạ lưu tại tọa độ $(-20,\, 50,\, 3)\text{ cm}$ (lệch trái $20\text{ cm}$, lùi sau $50\text{ cm}$, cao $3\text{ cm}$ so với mặt băng chuyền) với góc lệch phương vị $21{,}80^\circ$ về phía dương của trục băng chuyền. Máy quay ngang thứ hai đặt đối xứng ở phía thượng lưu tại tọa độ $(20,\, 50,\, 3)\text{ cm}$ với góc lệch phương vị $21{,}80^\circ$ về phía ngược lại. Hai trục ngắm hội tụ về tâm thân chai ở khoảng cách không gian $54{,}44\text{ cm}$ (khoảng cách nằm ngang $53{,}85\text{ cm}$), tạo góc ngẩng $8{,}45^\circ$ so với mặt phẳng ngang và góc hợp bởi hai hướng quan sát trong không gian đạt $43{,}11^\circ$ ($43{,}60^\circ$ trên hình chiếu ngang). Cả hai máy quay ngang sử dụng cảm biến $48\text{ MP}$, khẩu độ $f/1{,}6$, mức thu phóng quang học $1{,}5\times$ (tương đương tiêu cự quy đổi $39\text{ mm}$), quay theo khung ngang tỷ lệ $16:9$ ở độ phân giải $4\text{K UHD}$ ($3840 \times 2160$ điểm ảnh), tốc độ $60\text{ FPS}$ với chuẩn mã hóa $\text{HEVC/H.265}$. Tại mặt phẳng vuông góc với trục ngắm đi qua tâm thân chai, mỗi máy quay bao quát vùng nhìn lý thuyết $50{,}25 \times 28{,}27\text{ cm}$ (góc nhìn ước lượng $49{,}6^\circ$ ngang $\times 29{,}1^\circ$ dọc).
 
-Hệ thống bố trí trắc địa cụm camera công nghiệp và nguồn sáng chuyên dụng:
-\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
-  \item \textbf{Camera 1 (Phân hệ Đáy chai - Góc nhìn từ trên xuống):} Đặt trên dầm ngang cố định ở độ cao 25 cm tính từ mặt băng chuyền, trục quang hướng thẳng đứng 90 độ chiếu từ miệng chai xuyên qua dung dịch 16 cm xuống đáy chai, khẩu độ mở $f/2.4$ lấy nét sâu bao trọn cấu trúc đĩa đáy gân cánh hoa petaloid, zoom quang 1x, cảm biến 4K Ultra HD ($3840 \times 2160$).
-  \item \textbf{Camera 2 (Phân hệ Mặt nước - Góc nhìn nghiêng):} Đặt trên tay đòn có khớp điều chỉnh góc nghiêng 30 độ so với phương thẳng đứng, khoảng cách từ tâm đáy chai tới chân đường cao là 30 cm, cao 30 cm, zoom quang 2.2x ở độ phân giải 4K bắt trọn vi mô ranh giới mặt nước ngấn nước.
-  \item \textbf{Camera 3 \& 4 (Phân hệ Thân chai - Góc nhìn ngang):} Đặt nằm ngang quan sát trực diện vùng thân chai trên băng chuyền.
-  \item \textbf{Hệ thống chiếu sáng công nghiệp:} Đèn LED chiếu sáng phẳng khuếch tán đồng nhất đặt đối diện các camera và nguồn sáng vòng hỗ trợ camera mặt nước triệt tiêu phản xạ tạp tán.
+  \item \textbf{Phân hệ Đáy chai (Camera 1 -- Góc nhìn thẳng đứng từ trên xuống):} Do việc đặt camera bên dưới băng chuyền chiếu lên gặp trở ngại bởi kết cấu cơ khí của băng tải con lăn và nguy cơ bám bẩn dầu mỡ, hệ thống bố trí Camera 1 trên dầm ngang cố định phía trên ở độ cao $25\text{ cm}$ tính từ mặt băng chuyền. Trục quang hướng thẳng đứng $90^\circ$ nhìn từ miệng chai xuyên qua $16\text{ cm}$ cột chất lỏng xuống trực tiếp vùng đĩa đáy. Ống kính sử dụng cảm biến $4\text{K Ultra HD}$ ($3840 \times 2160$ điểm ảnh), zoom quang $1\times$ và khẩu độ mở $f/2{,}4$ nhằm tối ưu hóa độ sâu trường ảnh (DOF), lấy nét rõ nét toàn bộ cấu trúc đĩa đáy 5 rãnh múi cánh hoa (\textit{petaloid}) nơi các dị vật nặng thường lắng đọng.
+
+  \item \textbf{Phân hệ Mặt nước (Camera 2 -- Góc nhìn nghiêng qua miệng chai):} Nhằm tránh hiện tượng phản xạ lóa gương nghiêm trọng khi quan sát trực diện mặt phân cách không khí -- chất lỏng, Camera 2 được gá trên tay đòn có khớp xoay điều chỉnh góc nghiêng $30^\circ$ so với phương thẳng đứng, với khoảng cách ngang từ tâm đáy chai tới chân đường cao là $30\text{ cm}$ và độ cao lắp đặt $30\text{ cm}$. Camera sử dụng cảm biến $4\text{K Ultra HD}$ ($3840 \times 2160$ điểm ảnh), khẩu độ $f/2{,}8$ để lấy nét phẳng vùng ranh giới bề mặt chất lỏng, kết hợp mức thu phóng quang học $2{,}2\times$ để phóng đại và bắt trọn các dị vật nổi hoặc màng mỏng tại vùng ngấn nước.
+
+  \item \textbf{Hệ thống chiếu sáng đồng bộ:} Đối với phân hệ thân chai, đèn nền ánh sáng trắng khuếch tán phẳng được bố trí phía sau thân chai ở khoảng cách $10\text{ cm}$ nhằm tạo độ tương phản rõ nét giữa cột chất lỏng truyền sáng và dị vật bên trong. Đối với phân hệ đáy chai và mặt nước, hệ thống kết hợp đèn LED chiếu sáng phẳng khuếch tán đồng nhất và nguồn sáng vòng chuyên dụng để triệt tiêu phản xạ tạp tán tại mặt thoáng và gân đáy cánh hoa.
 \end{itemize}
 
 \section{Quy trình thu thập và tổ chức dữ liệu}
-Đối với phân hệ thân chai, dữ liệu được ghi hình trực tiếp trên mô hình băng chuyền bằng cặp máy quay ngang thứ nhất và thứ hai ở độ phân giải $4\text{K UHD}$, tốc độ $60\text{ FPS}$. Toàn bộ tập dữ liệu của phân hệ này gồm $52$ chuỗi video với $6.934$ khung hình vùng quan tâm đạt chuẩn kiểm soát hình học:
-\begin{itemize}
-  \item $20$ video mẫu chai chuẩn sạch ($2.713$ khung hình vùng quan tâm);
-  \item $32$ video mẫu chai chứa dị vật nhân tạo ($4.112$ khung hình được gán nhãn chi tiết), phân bổ vào bốn nhóm hình thái: dị vật hạt nhỏ màu đỏ ($8$ video), màng nhựa trong suốt và nhiều dị vật ($5$ video), vật thể tối màu ($8$ video) và dị vật bám sát thành chai ($11$ video).
+Tập dữ liệu thực nghiệm được thu thập trực tiếp trong phòng thí nghiệm trên mẫu sản phẩm chứa chất lỏng trong suốt màu đỏ đóng chai PET $330\text{ ml}$ (chiều cao $22\text{ cm}$, cột chất lỏng $16\text{ cm}$), tổ chức độc lập theo ba phân hệ quan sát:
+
+\begin{itemize}[leftmargin=1.5em, itemsep=5pt, parsep=2pt]
+  \item \textbf{Phân hệ Thân chai (Luồng video băng chuyền):} Dữ liệu được ghi hình trực tiếp trên mô hình băng chuyền bằng cặp máy quay ngang đối xứng ở độ phân giải $4\text{K UHD}$ ($3840 \times 2160$), tốc độ $60\text{ FPS}$, chuẩn mã hóa $\text{HEVC/H.265}$. Toàn bộ tập dữ liệu gồm $52$ chuỗi video với $6.934$ khung hình vùng quan tâm đạt chuẩn kiểm soát hình học:
+  \begin{itemize}
+    \item $20$ video mẫu chai chuẩn sạch ($2.713$ khung hình vùng quan tâm);
+    \item $32$ video mẫu chai chứa dị vật nhân tạo ($4.112$ khung hình được gán nhãn chi tiết), phân bổ vào bốn nhóm hình thái: dị vật hạt nhỏ màu đỏ ($8$ video), màng nhựa trong suốt và nhiều dị vật ($5$ video), vật thể tối màu ($8$ video) và dị vật bám sát thành chai ($11$ video).
+  \end{itemize}
+
+  \item \textbf{Phân hệ Đáy chai (Luồng ảnh tĩnh 4K từ trên xuống):} Thu nhận bằng Camera 1 đặt trên dầm ngang ở độ cao $25\text{ cm}$ với độ phân giải $4\text{K Ultra HD}$ ($3840 \times 2160$). Tập dữ liệu gồm $31$ ảnh tĩnh thực nghiệm:
+  \begin{itemize}
+    \item $4$ ảnh mẫu chuẩn sạch (không chứa bất kỳ dị vật nào);
+    \item $27$ ảnh mẫu chứa các dạng dị vật chìm lắng đọng tại rãnh đáy cánh hoa (\textit{petaloid}), bao gồm mảnh thủy tinh sắc nhọn, hạt cặn đen kích thước khác nhau và màng nhựa trong suốt.
+  \end{itemize}
+
+  \item \textbf{Phân hệ Mặt nước (Luồng ảnh tĩnh 4K góc nghiêng):} Thu nhận bằng Camera 2 ở góc nghiêng $30^\circ$, zoom quang $2{,}2\times$, độ phân giải $4\text{K Ultra HD}$ ($3840 \times 2160$). Tập dữ liệu gồm $57$ ảnh gốc:
+  \begin{itemize}
+    \item $9$ ảnh chuẩn sạch gốc dùng cho huấn luyện (được tăng cường hình học $30$ lần lên $270$ ảnh);
+    \item $24$ ảnh kiểm định ($3$ ảnh sạch và $21$ ảnh chứa dị vật) dùng để tối ưu ngưỡng quyết định;
+    \item $24$ ảnh kiểm thử độc lập ($3$ ảnh sạch và $21$ ảnh chứa dị vật) phân bổ qua $5$ nhóm hình thái: mảnh thủy tinh ($5$ mẫu), giấy vụn ($4$ mẫu), băng keo polymer ($4$ mẫu), góc nghiêng lệch ngấn nước ($4$ mẫu) và sợi chỉ dệt mỏng ($4$ mẫu).
+  \end{itemize}
 \end{itemize}
 
-Tập dữ liệu thực nghiệm được thu thập trực tiếp trong phòng thí nghiệm trên mẫu sản phẩm nước ngọt Sting dâu đỏ đóng chai PET 330 ml. Toàn bộ ảnh và video được lưu trữ theo cấu trúc thư mục phân cấp chuẩn hóa:
+Toàn bộ ảnh và video được lưu trữ theo cấu trúc thư mục phân cấp chuẩn hóa:
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
-  \item Thư mục gốc chia tách độc lập thành ba nhánh: `side\_view/`, `bottom\_view/`, `ngấn nước\_view/`.
-  \item Trong mỗi nhánh phân hệ, dữ liệu được phân chia nghiêm ngặt thành hai phân lớp nhị phân: `normal/` (ảnh sản phẩm đạt chuẩn, không có dị vật) và `anomaly/` (ảnh sản phẩm chứa các dị vật ngoại lai).
-  \item Định dạng dữ liệu: Ảnh tĩnh lưu dưới dạng PNG/JPG không nén độ phân giải cao; chuỗi video lưu ở định dạng MP4 độ phân giải 1080p với tốc độ 30 FPS.
+  \item Thư mục gốc chia tách độc lập thành ba nhánh: \texttt{side\_view/} (thân chai), \texttt{bottom\_view/} (đáy chai) và \texttt{water\_surface\_view/} (mặt nước).
+  \item Trong mỗi nhánh phân hệ, dữ liệu được phân chia nghiêm ngặt thành hai phân lớp nhị phân: \texttt{normal/} (mẫu đạt chuẩn, không có dị vật) và \texttt{anomaly/} (mẫu chứa dị vật ngoại lai).
+  \item Định dạng lưu trữ: Ảnh tĩnh độ phân giải cao định dạng PNG/JPG cho phân hệ đáy chai và mặt nước; chuỗi video độ phân giải $4\text{K UHD}$ ($60\text{ FPS}$, MP4/HEVC) cho phân hệ thân chai.
 \end{itemize}
 
 \section{Nguyên tắc gán nhãn, chuẩn hóa và kiểm soát rò rỉ dữ liệu}
-Trong phân hệ thân chai, $32$ video chứa dị vật được gán nhãn nhị phân chi tiết tới từng khung hình theo sự hiện diện thực tế của dị vật trong vùng chất lỏng ($3.288$ khung hình có dị vật và $824$ khung hình sạch trước hoặc sau khi dị vật đi vào vùng quan sát). Để loại trừ hoàn toàn hiện tượng rò rỉ dữ liệu giữa các khung hình liên tiếp có độ tương đồng cao, việc phân chia tập huấn luyện, tập hiệu chỉnh ngưỡng và tập kiểm thử được khóa chặt ở cấp độ cụm video: mỗi chai video chỉ thuộc về một tập duy nhất trong từng lượt đánh giá. Toàn bộ mã băm $\text{SHA-256}$ của video nguồn, tệp siêu dữ liệu hình học và danh mục phân chia được lưu vết tự động.
+Quy trình gán nhãn, chuẩn hóa vùng quan tâm và kiểm soát rò rỉ dữ liệu được thiết lập thống nhất nhưng tùy biến theo đặc thù từng phân hệ:
+
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Phân hệ Thân chai:} $32$ video chứa dị vật được gán nhãn nhị phân chi tiết tới từng khung hình theo sự hiện diện thực tế của dị vật trong vùng chất lỏng ($3.288$ khung hình có dị vật và $824$ khung hình sạch trước hoặc sau khi dị vật đi vào vùng quan sát), đồng thời chuẩn hóa vùng chất lỏng về kích thước $512 \times 256$. Để loại trừ hoàn toàn hiện tượng rò rỉ dữ liệu giữa các khung hình liên tiếp có độ tương đồng cao, việc phân chia tập huấn luyện, tập hiệu chỉnh ngưỡng và tập kiểm thử được khóa chặt ở cấp độ cụm video theo giao thức kiểm định chéo $5\text{-Fold}$: mỗi chai video chỉ thuộc về một tập duy nhất trong từng lượt đánh giá. Toàn bộ mã băm $\text{SHA-256}$ của video nguồn, tệp siêu dữ liệu hình học và danh mục phân chia được lưu vết tự động.
+  \item \textbf{Phân hệ Đáy chai:} $31$ ảnh tĩnh $4\text{K}$ được gán nhãn nhị phân ở cấp độ ảnh ($4$ ảnh chuẩn sạch và $27$ ảnh dị vật chìm), sau đó chuẩn hóa không gian bằng mặt nạ phân đoạn thể hiện \texttt{YOLOv8-seg} để cô lập đĩa đáy tròn trung tâm bán kính $R = 450$ pixel.
+  \item \textbf{Phân hệ Mặt nước:} $57$ ảnh gốc $4\text{K}$ được gán nhãn nhị phân ở cấp độ ảnh và tách biệt nghiêm ngặt thành $3$ tập độc lập: $9$ ảnh sạch huấn luyện (tăng cường hình học $30\times$ lên $270$ ảnh), $24$ ảnh Kiểm định (dùng tối ưu ngưỡng $\tau = 2{,}1704$ và tỷ lệ Coreset) và $24$ ảnh Kiểm thử niêm phong độc lập, kết hợp \texttt{YOLOv8n-seg} chuẩn hóa ROI kích thước $1080 \times 300$ pixel.
+\end{itemize}
 
 Nguyên tắc cốt lõi của đề tài là thiết lập và bảo toàn kỷ luật khoa học nghiêm ngặt theo giao thức không rò rỉ thông tin:
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
@@ -477,40 +493,49 @@ Nguyên tắc cốt lõi của đề tài là thiết lập và bảo toàn kỷ
 
 \begin{figure}[h!]
   \centering
-  \begin{tikzpicture}[
-      node distance=1.1cm,
-      auto,
-      block/.style={rectangle, draw, fill=blue!10, text width=3.4cm, text centered, rounded corners, minimum height=1.1cm, font=\footnotesize},
-      block_green/.style={rectangle, draw, fill=green!15, text width=3.4cm, text centered, rounded corners, minimum height=1.1cm, font=\footnotesize},
-      block_orange/.style={rectangle, draw, fill=orange!15, text width=3.4cm, text centered, rounded corners, minimum height=1.1cm, font=\footnotesize},
-      block_red/.style={rectangle, draw, fill=red!15, text width=3.4cm, text centered, rounded corners, minimum height=1.1cm, font=\footnotesize},
-      line/.style={draw, -latex', thick}
-    ]
-    % Cột Mặt nước
-    \node [block] (raw_water) {\textbf{Phân hệ Mặt nước}\\57 ảnh gốc 1080p};
-    \node [block_green, below=0.7cm of raw_water] (train_water) {\textbf{Tập Huấn luyện}\\9 ảnh chuẩn sạch gốc\\$\rightarrow$ Augment 270 ảnh\\Trích xuất 211.680 vectors};
-    \node [block_orange, below=0.7cm of train_water] (val_water) {\textbf{Tập Kiểm định (Val)}\\24 ảnh (3 sạch, 21 dị vật)\\Chọn ngưỡng tối ưu $\tau = 2{,}1704$};
-    \node [block_red, below=0.7cm of val_water] (test_water) {\textbf{Tập Kiểm thử (Test)}\\24 ảnh độc lập (3 sạch, 21 dị vật)\\Chỉ đánh giá cuối cùng};
+  \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        block/.style={rectangle, draw, fill=blue!10, text width=4.1cm, align=center, rounded corners, minimum height=1.2cm, font=\footnotesize},
+        block_green/.style={rectangle, draw, fill=green!15, text width=4.1cm, align=center, rounded corners, minimum height=2.2cm, font=\footnotesize},
+        block_orange/.style={rectangle, draw, fill=orange!15, text width=4.1cm, align=center, rounded corners, minimum height=2.2cm, font=\footnotesize},
+        block_red/.style={rectangle, draw, fill=red!15, text width=4.1cm, align=center, rounded corners, minimum height=2.1cm, font=\footnotesize},
+        line/.style={draw, -latex', thick}
+      ]
+      % Cột 1: Thân chai (x = 0)
+      \node [block] (raw_side) at (0, 0) {\textbf{Phân hệ Thân chai}\\52 video 4K (6.934 ROI)};
+      \node [block_green] (prep_side) at (0, -2.4) {\textbf{Chuẩn hóa ROI}\\Khung $512 \times 256$, loại 14\% đáy\\Lưu vết mã băm SHA-256};
+      \node [block_orange] (cv_side) at (0, -5.4) {\textbf{5-Fold Group CV}\\Khóa chặt theo cụm video\\Train 100\% video sạch};
+      \node [block_red] (eval_side) at (0, -8.3) {\textbf{Đánh giá OOF \& Test}\\Ngưỡng phân vị thứ 99\\Không rò rỉ khung hình};
 
-    % Cột Đáy chai
-    \node [block, right=2.0cm of raw_water] (raw_bottom) {\textbf{Phân hệ Đáy chai}\\31 ảnh tĩnh 4K};
-    \node [block_green, below=0.7cm of raw_bottom] (train_bottom) {\textbf{Chuẩn hóa Vùng đáy}\\Cô lập đĩa đáy \& 5 cánh hoa\\YOLOv8-seg Masking};
-    \node [block_orange, below=0.7cm of train_bottom] (val_bottom) {\textbf{Tập Đánh giá Đáy}\\4 ảnh chuẩn sạch\\27 ảnh dị vật chìm};
-    \node [block_red, below=0.7cm of val_bottom] (eval_bottom) {\textbf{Đánh giá Hiệu năng}\\Recall: 96,30\%\\Precision: 92,86\%};
+      % Cột 2: Mặt nước (x = 5.0)
+      \node [block] (raw_water) at (5.0, 0) {\textbf{Phân hệ Mặt nước}\\57 ảnh gốc 4K};
+      \node [block_green] (train_water) at (5.0, -2.4) {\textbf{Tập Huấn luyện}\\9 ảnh sạch $\rightarrow$ Augment 270\\Trích xuất 211.680 vectors};
+      \node [block_orange] (val_water) at (5.0, -5.4) {\textbf{Tập Kiểm định (Val)}\\24 ảnh (3 sạch, 21 dị vật)\\Chọn ngưỡng $\tau = 2{,}1704$};
+      \node [block_red] (test_water) at (5.0, -8.3) {\textbf{Tập Kiểm thử (Test)}\\24 ảnh (3 sạch, 21 dị vật)\\Chỉ đánh giá cuối cùng};
 
-    % Mũi tên
-    \path [line] (raw_water) -- (train_water);
-    \path [line] (train_water) -- (val_water);
-    \path [line] (val_water) -- (test_water);
-    \path [line] (raw_bottom) -- (train_bottom);
-    \path [line] (train_bottom) -- (val_bottom);
-    \path [line] (val_bottom) -- (eval_bottom);
+      % Cột 3: Đáy chai (x = 10.0)
+      \node [block] (raw_bottom) at (10.0, 0) {\textbf{Phân hệ Đáy chai}\\31 ảnh tĩnh 4K};
+      \node [block_green] (train_bottom) at (10.0, -2.4) {\textbf{Chuẩn hóa Vùng đáy}\\Cô lập đĩa đáy \& 5 cánh hoa\\YOLOv8-seg Masking};
+      \node [block_orange] (val_bottom) at (10.0, -5.4) {\textbf{Tập Đánh giá Đáy}\\4 ảnh chuẩn sạch\\27 ảnh dị vật chìm};
+      \node [block_red] (eval_bottom) at (10.0, -8.3) {\textbf{Đánh giá Hiệu năng}\\Recall: 96,30\%\\Precision: 92,86\%};
 
-    % Hộp Zero Leakage bao quanh
-    \draw[dashed, red, thick] ($(val_water.north west)+(-0.25,0.25)$) rectangle ($(test_water.south east)+(4.4,-0.25)$);
-    \node[red, font=\bfseries\footnotesize, anchor=north east] at ($(test_water.south east)+(4.4,-0.25)$) {Zero Leakage: Tập Test không tham gia chọn ngưỡng $\tau$ và Coreset};
-  \end{tikzpicture}
-  \caption{Sơ đồ phân hoạch dữ liệu và nguyên tắc cách ly dữ liệu độc lập trên hai phân hệ Đáy chai và Mặt nước}
+      % Mũi tên
+      \path [line] (raw_side) -- (prep_side);
+      \path [line] (prep_side) -- (cv_side);
+      \path [line] (cv_side) -- (eval_side);
+      \path [line] (raw_water) -- (train_water);
+      \path [line] (train_water) -- (val_water);
+      \path [line] (val_water) -- (test_water);
+      \path [line] (raw_bottom) -- (train_bottom);
+      \path [line] (train_bottom) -- (val_bottom);
+      \path [line] (val_bottom) -- (eval_bottom);
+
+      % Hộp Zero Leakage bao quanh
+      \draw[dashed, red, thick] (-2.4, -3.95) rectangle (12.4, -9.65);
+      \node[red, font=\bfseries\footnotesize, anchor=north east] at (12.4, -9.75) {Zero Leakage: Tập Test/Đánh giá độc lập không tham gia huấn luyện, chọn ngưỡng $\tau$ và Coreset};
+    \end{tikzpicture}%
+  }
+  \caption{Sơ đồ phân hoạch dữ liệu và nguyên tắc cách ly dữ liệu độc lập trên ba phân hệ Thân chai, Mặt nước và Đáy chai}
   \label{fig:data_partitioning}
 \end{figure}
 
@@ -849,7 +874,7 @@ Về tốc độ xử lý trên $\text{GPU}$ NVIDIA Tesla T4 (cỡ lô $1$, đ�
 Đáy chai PET 330 ml được thiết kế với cấu trúc 5 múi gân chịu áp lực. Vùng đáy chai là nơi lắng đọng tự nhiên của tất cả các dị vật ngoại lai có khối lượng riêng lớn hơn chất lỏng (như mảnh thủy tinh, hạt cặn đen, mạt kim loại, màng nhựa polymer dày).
 % TODO: Xác minh nhận định "tất cả" dị vật nặng lắng ở đáy; điều này có thể phụ thuộc hình dạng, dòng chảy và thời gian quan sát.
 
-Về mặt hình học quang học, việc đặt camera bên dưới băng chuyền chiếu lên gặp trở ngại lớn do cấu trúc cơ khí che chắn của băng tải con lăn và nguy cơ bám bẩn dầu mỡ. Do đó, đề tài thiết kế kiến trúc quang học đột phá: Camera 1 được gá trên dầm ngang cố định ở độ cao 25 cm tính từ mặt băng chuyền, trục quang hướng thẳng đứng 90 độ chiếu từ trên miệng chai xuyên qua 16 cm cột chất lỏng Sting dâu đỏ xuống đĩa đáy. Ống kính được cấu hình khẩu độ sâu $f/2.4$ để tối ưu hóa độ sâu trường ảnh (Depth of Field - DOF), zoom quang 1x, cảm biến 4K Ultra HD ($3840 \times 2160$), bắt nét rõ ràng từng rãnh múi cánh hoa nơi dị vật lắng đọng.
+Về mặt hình học quang học, việc đặt camera bên dưới băng chuyền chiếu lên gặp trở ngại lớn do cấu trúc cơ khí che chắn của băng tải con lăn và nguy cơ bám bẩn dầu mỡ. Do đó, đề tài thiết kế kiến trúc quang học đột phá: Camera 1 được gá trên dầm ngang cố định ở độ cao 25 cm tính từ mặt băng chuyền, trục quang hướng thẳng đứng 90 độ chiếu từ trên miệng chai xuyên qua 16 cm cột chất lỏng trong suốt màu đỏ xuống đĩa đáy. Ống kính được cấu hình khẩu độ sâu $f/2.4$ để tối ưu hóa độ sâu trường ảnh (Depth of Field - DOF), zoom quang 1x, cảm biến 4K Ultra HD ($3840 \times 2160$), bắt nét rõ ràng từng rãnh múi cánh hoa nơi dị vật lắng đọng.
 
 \section{Bộ dữ liệu ảnh đáy chai}
 Tập dữ liệu phân hệ đáy chai gồm 31 ảnh tĩnh độ phân giải cao 4K chụp từ miệng chai nhìn thẳng đứng xuống đáy:
@@ -861,7 +886,7 @@ Tập dữ liệu phân hệ đáy chai gồm 31 ảnh tĩnh độ phân giải 
 \begin{figure}[h!]
   \centering
   \includegraphics[width=0.88\textwidth]{images/bottom_samples.png}
-  \caption{Ảnh thực nghiệm thu nhận từ Camera 1 tại phân hệ đáy chai (chụp từ miệng chai nhìn thẳng đứng xuống đáy chai xuyên qua cột chất lỏng Sting đỏ sâu 16 cm): Minh họa mẫu chuẩn sạch và các dạng dị vật chìm (mảnh thủy tinh, hạt cặn đen, màng nhựa) lắng đọng trên gân định hình petaloid}
+  \caption{Ảnh thực nghiệm thu nhận từ Camera 1 tại phân hệ đáy chai (chụp từ miệng chai nhìn thẳng đứng xuống đáy chai xuyên qua cột chất lỏng trong suốt màu đỏ sâu 16 cm): Minh họa mẫu chuẩn sạch và các dạng dị vật chìm (mảnh thủy tinh, hạt cặn đen, màng nhựa) lắng đọng trên gân định hình petaloid}
   \label{fig:bottom_samples}
 \end{figure}
 
@@ -1381,7 +1406,7 @@ Bảng~\ref{tab:side_latency} tổng hợp chi phí tính toán, độ trễ suy
 \begin{table}[h!]
   \centering
   \small
-  \caption{Benchmark độ phức tạp tính toán, độ trễ và thông lượng trên GPU NVIDIA Tesla T4}
+  \caption{Benchmark độ phức tạp tính toán, độ trễ và thông lượng của phân hệ Mặt nước và Đáy chai trên GPU NVIDIA Tesla T4}
   \label{tab:latency_benchmark}
   \begin{tabular}{p{0.27\textwidth} p{0.15\textwidth} p{0.14\textwidth} p{0.14\textwidth} p{0.13\textwidth}}
     \toprule
@@ -1399,7 +1424,7 @@ Bảng~\ref{tab:side_latency} tổng hợp chi phí tính toán, độ trễ suy
 \begin{table}[h!]
   \centering
   \small
-  \caption{Đối sánh hai cấu hình triển khai công nghiệp: Tối ưu thông lượng vs Tối ưu độ nhạy phát hiện}
+  \caption{Đối sánh hai cấu hình triển khai công nghiệp cho phân hệ Mặt nước và Đáy chai: Tối ưu thông lượng vs Tối ưu độ nhạy phát hiện}
   \label{tab:deployment_configurations}
   \begin{tabular}{p{0.22\textwidth} p{0.31\textwidth} p{0.31\textwidth}}
     \toprule
@@ -1432,7 +1457,7 @@ Nghiên cứu công bố minh bạch các giới hạn thực nghiệm:
     \midrule
     YOLOv8n-seg đạt Mask mAP50 0,9950 trên 24 ảnh ngấn nước, tách ổn định bọt khí bề mặt.  & Cần kiểm chứng trên môi trường rung chấn thực tế khi băng chuyền vận hành 30 chai/phút. \\
     PatchCore đạt AUROC 98,39\% và Recall 95,24\% trên tập kiểm thử độc lập 24 ảnh.        & Tập mẫu sạch kiểm định còn mỏng (3 ảnh), cần mở rộng lên 50 - 100 chai sạch độc lập.    \\
-    Coreset 1\% giảm 90\% bộ nhớ, tăng tốc đạt 47,8 FPS trên GPU Tesla T4.                 & Cần lượng tử hóa mô hình sang TensorRT FP16/INT8 để triển khai trên Jetson Orin Nano.   \\
+    Coreset 1\% (phân hệ Mặt nước và Đáy chai) giảm 90\% bộ nhớ, tăng tốc đạt 47,8 FPS trên GPU Tesla T4. & Cần lượng tử hóa mô hình sang TensorRT FP16/INT8 để triển khai trên Jetson Orin Nano.   \\
     Camera 1 góc nhìn từ trên xuống chụp qua cột chất lỏng 16 cm bắt nét tốt đáy cánh hoa. & Cần cơ cấu chiếu sáng xuyên tâm chống tán xạ bọt khí khi chai vừa qua máy chiết rót.    \\
     \bottomrule
   \end{tabular}
@@ -1480,7 +1505,7 @@ Trong phạm vi phân hệ thân chai (góc nhìn ngang), nghiên cứu đã ho�
   \item Huấn luyện mô hình phân đoạn ngấn nước YOLOv8n-seg đạt độ chính xác gần như tuyệt đối (Mask mAP50 đạt 0,9950) với thời gian suy luận chỉ 28,2 ms/ảnh trên GPU Tesla T4.
   \item Hiện thực hóa mô hình học bất thường PatchCore (WideResNet-50-2); trên tập kiểm thử độc lập mặt nước đạt AUROC 98,39\%, Recall 95,24\% (bắt trọn 20/21 mẫu dị vật), F1 93,02\% và F2 94,34\%.
   \item Trên phân hệ đáy chai (Góc nhìn từ trên xuống 4K chụp từ miệng chai xuống đáy), mô hình đạt Recall 96,30\% (26/27 mẫu) và F1 94,55\%.
-  \item Hoàn thành nghiên cứu triệt tiêu tỷ lệ nén mẫu lõi Coreset: xác lập mức 1\% coreset đạt tốc độ siêu tốc 47,8 FPS (20,9 ms/ảnh), giảm 90\% dung lượng bộ nhớ đặc trưng.
+  \item Hoàn thành nghiên cứu triệt tiêu tỷ lệ nén mẫu lõi Coreset ($1\%$, $5\%$, $10\%$, $20\%$) cho phân hệ Mặt nước và Đáy chai (WideResNet-50-2): xác lập mức 1\% coreset đạt tốc độ 47,8 FPS (20,9 ms/ảnh), giảm 90\% dung lượng bộ nhớ đặc trưng. Riêng phân hệ Thân chai được đánh giá theo giao thức kiểm định chéo 5-Fold trên 4 kiến trúc sử dụng xương sống ResNet-18 (chi tiết tại Bảng~\ref{tab:ket_luan_than_chai} và Bảng~\ref{tab:side_latency}), đạt thông lượng 49,2--67,5 FPS.
   \item Phân tích trung thực các điểm nghẽn kỹ thuật và đề xuất lộ trình khắc phục khoa học.
 \end{itemize}
 
@@ -1598,7 +1623,7 @@ Tên đề tài: NGHIÊN CỨU PHƯƠNG PHÁP PHÁT HIỆN SẢN PHẨM LỖI S�
 Mục tiêu đề tài: Nghiên cứu ứng dụng thị giác máy tính và học sâu phát hiện bất thường bán giám sát nhằm tự động phát hiện sản phẩm chai nước lỗi và dị vật ngoại lai trên dây chuyền sản xuất đồ uống.
 
 \section{Tính mới và đóng góp}
-Kiến trúc quang học đa góc nhìn đồng bộ tối ưu cho bài toán kiểm tra chất lỏng có màu (Sting dâu): Camera 1 nhìn thẳng từ miệng chai xuống đáy chai (độ cao 25 cm, zoom 1x, khẩu độ $f/2.4$, cảm biến 4K) và Camera 2 nhìn xiên qua miệng chai (cách chân máy 30 cm, cao 30 cm, góc nghiêng 30 độ, zoom 2.2x, cảm biến 4K), khắc phục hiện tượng khúc xạ và lóa sáng gân cánh hoa; kết hợp phân đoạn hình học chính xác bằng YOLOv8-seg với mạng học bất thường PatchCore (WideResNet-50-2); tối ưu hóa bộ nhớ đặc trưng bằng lấy mẫu lõi Coreset đa tỷ lệ ($1\%$, $5\%$, $10\%$, $20\%$); và quy trình đánh giá thực nghiệm kỷ luật với các ranh giới kỹ thuật minh bạch.
+Kiến trúc quang học đa góc nhìn đồng bộ tối ưu cho bài toán kiểm tra chất lỏng trong suốt màu đỏ: Camera 1 nhìn thẳng từ miệng chai xuống đáy chai (độ cao 25 cm, zoom 1x, khẩu độ $f/2.4$, cảm biến 4K) và Camera 2 nhìn xiên qua miệng chai (cách chân máy 30 cm, cao 30 cm, góc nghiêng 30 độ, zoom 2.2x, cảm biến 4K), khắc phục hiện tượng khúc xạ và lóa sáng gân cánh hoa; kết hợp phân đoạn hình học chính xác bằng YOLOv8-seg với mạng học bất thường PatchCore (WideResNet-50-2); tối ưu hóa bộ nhớ đặc trưng bằng lấy mẫu lõi Coreset đa tỷ lệ ($1\%$, $5\%$, $10\%$, $20\%$); và quy trình đánh giá thực nghiệm kỷ luật với các ranh giới kỹ thuật minh bạch.
 
 \section{Các tài liệu, minh chứng và mã nguồn liên quan}
 Bản thảo bài báo khoa học: “Multi-View Anomaly Detection and Visual Inspection for Bottled Liquid Products using Instance Segmentation and Coreset Ngân hàng đặc trưng” (nhóm tác giả: Đặng Thành Tài, Hoàng Thiên Bảo, Lê Trung Kiên, TS. Nguyễn Hồng Sơn).
