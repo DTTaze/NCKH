@@ -191,45 +191,61 @@ Nghiên cứu, thiết kế và đánh giá hệ thống thị giác máy tính 
 \section*{Cách tiếp cận và bố cục báo cáo}
 Đề tài áp dụng cách tiếp cận thực nghiệm có kiểm soát chặt chẽ và kỷ luật khoa học cao:
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
-  \item \textbf{Tiếp cận kiến trúc đa phân hệ độc lập:} Tách biệt bài toán kiểm tra thành ba không gian quang học riêng biệt nhằm tối ưu hóa từng thuật toán chuyên biệt cho từng vùng hình học (thân chai dùng video-based PaDiM, ngấn nước và đáy chai dùng segmentation-guided PatchCore).
+  \item \textbf{Tiếp cận kiến trúc đa phân hệ độc lập:} Tách biệt bài toán kiểm tra thành ba không gian quang học riêng biệt nhằm tối ưu hóa từng thuật toán chuyên biệt cho từng vùng hình học .
   \item \textbf{Nguyên tắc phân hoạch không rò rỉ:} Toàn bộ việc lựa chọn mô hình, tối ưu ngưỡng quyết định ($\tau$) và tỷ lệ coreset đều được thực hiện độc lập trên tập Kiểm định; tập Kiểm thử độc lập hoàn toàn không tham gia vào bất kỳ khâu huấn luyện hay tinh chỉnh siêu tham số nào.
   \item \textbf{Thẩm định độ bền vững đa nhân tố:} Đánh giá độ phân tán qua 5 random seeds khác nhau, phân tích chi tiết ma trận nhầm lẫn theo từng nhóm dị vật cụ thể và công bố trung thực các kết quả âm tính (các trường hợp bỏ sót và báo giả) nhằm phản ánh đúng bản chất công nghệ.
 \end{itemize}
+\noindent
+Báo cáo Tổng kết được tổ chức thành sáu chương chính,
+bên cạnh phần Mở đầu, Kết luận và Kiến nghị,
+Tài liệu tham khảo và Phụ lục. Nội dung cụ thể như sau:
 
-\begin{table}[h!]
-  \centering
-  \small
-  \caption{Cấu trúc tổng thể các chương của Báo cáo Tổng kết theo khung ba phân hệ}
-  \label{tab:report_structure}
-  \begin{tabular}{p{0.14\textwidth} p{0.24\textwidth} p{0.32\textwidth} p{0.20\textwidth}}
-    \toprule
-    \textbf{Chương} & \textbf{Tiêu đề chương} & \textbf{Trọng tâm phân hệ Đáy chai \& Mặt nước}                                 & \textbf{Ghi chú phân công}        \\
-    \midrule
-    Mở đầu          & Bối cảnh \& Phạm vi     & Đặt bài toán kiểm tra chất lỏng Sting đỏ tại ngấn nước và đáy chai.             & Khung tổng thể đề tài             \\
-    Chương 1        & Cơ sở khoa học          & Lý thuyết PatchCore, nén mẫu lõi Coreset, mạng phân đoạn YOLOv8-seg.            & Cơ sở khoa học chung              \\
-    Chương 2        & Thiết kế hệ thống       & Bố trí camera Top-down 4K, giao thức Zero-Leakage và chọn ngưỡng.               & Thiết kế thực nghiệm chung        \\
-    Chương 3        & Phân hệ Thân chai       & Góc nhìn ngang Góc nhìn ngang trên 52 chuỗi video băng chuyền.                  & Thành viên chuyên trách thân chai \\
-    Chương 4        & Phân hệ Đáy chai        & Góc nhìn từ trên xuống 4K, YOLOv8-seg đĩa đáy, PatchCore phát hiện dị vật chìm. & Báo cáo chuyên sâu của tác giả    \\
-    Chương 5        & Phân hệ Mặt nước        & Góc nhìn ngấn nước 30$^\circ$, trích xuất ROI ngấn nước, khảo sát 9 ngưỡng cắt. & Báo cáo chuyên sâu của tác giả    \\
-    Chương 6        & Tổng hợp \& Thảo luận   & Hợp nhất quyết định OR-logic, benchmark GPU Tesla T4 và nguyên mẫu.             & Tổng hợp toàn hệ thống            \\
-    Kết luận        & Kết luận \& Kiến nghị   & Đánh giá hoàn thành mục tiêu, 4 ưu tiên nghiệm thu và tiêu chuẩn QC.            & Kết luận chung đề tài             \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-Bố cục của Báo cáo Tổng kết được tổ chức chuẩn hóa theo đúng khung ba phân hệ:
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
-  \item \textbf{Mở đầu:} Trình bày bối cảnh, khoảng trống nghiên cứu, mục tiêu, đối tượng và phạm vi đề tài.
-  \item \textbf{Chương 1 (Tổng quan và cơ sở khoa học):} Tổng quan về kiểm định ngoại quan, khúc xạ quang học chất lỏng, các kiến trúc học sâu (PaDiM, PatchCore), phân đoạn YOLOv8-seg và các chỉ số công nghiệp.
-  \item \textbf{Chương 2 (Thiết kế hệ thống và quy trình thực nghiệm chung):} Kiến trúc tích hợp ba phân hệ, bố trí cụm camera, quy trình thu thập dữ liệu và nguyên tắc Zero-Leakage Protocol.
-  \item \textbf{Chương 3 (Phân hệ Thân chai - Góc nhìn ngang):} Trình bày cấu trúc bài toán, bộ dữ liệu video và phương pháp cho vùng thân chai (do thành viên phụ trách thân chai đảm nhiệm).
-  \item \textbf{Chương 4 (Phân hệ Đáy chai - Góc nhìn đáy):} Trình bày chi tiết nghiên cứu chuyên sâu của tác giả đối với vùng đáy chai với góc chụp thẳng đứng từ miệng chai xuống đáy, phân đoạn đĩa đáy và phát hiện dị vật bằng PatchCore.
-  \item \textbf{Chương 5 (Phân hệ Mặt nước - Góc nhìn ngấn nước):} Trình bày chi tiết nghiên cứu chuyên sâu của tác giả đối với vùng ngấn nước, mô hình phân đoạn YOLOv8n-seg, ngân hàng đặc trưng Coreset, khảo sát 9 phương pháp chọn ngưỡng và các phân tích triệt tiêu.
-  \item \textbf{Chương 6 (Tổng hợp, thảo luận và khả năng ứng dụng):} Bảng đối sánh toàn diện ba phân hệ, cơ chế phán quyết đa góc nhìn, benchmark thông lượng trên GPU Tesla T4 và thiết kế nguyên mẫu công nghiệp.
-  \item \textbf{Kết luận và Kiến nghị:} Tổng kết các đóng góp chính và đề xuất lộ trình hoàn thiện tiếp theo.
-  \item \textbf{Tài liệu tham khảo và Phụ lục thông tin kết quả nghiên cứu.}
-\end{itemize}
 
+  \item \textbf{Mở đầu:}
+        Trình bày bối cảnh, tính cấp thiết, mục tiêu,
+        đối tượng và phạm vi nghiên cứu của đề tài.
+
+  \item \textbf{Chương 1 -- Tổng quan và cơ sở khoa học:}
+        Trình bày cơ sở lý thuyết về thị giác máy tính,
+        các phương pháp phát hiện bất thường và những
+        nghiên cứu liên quan đến kiểm tra chất lượng
+        sản phẩm đóng chai.
+
+  \item \textbf{Chương 2 -- Thiết kế hệ thống và quy trình thực nghiệm:}
+        Mô tả kiến trúc tổng thể của hệ thống ba phân hệ,
+        cách bố trí camera, quy trình thu thập và xử lý
+        dữ liệu, cùng phương pháp tổ chức thực nghiệm.
+
+  \item \textbf{Chương 3 -- Phân hệ Thân chai:}
+        Trình bày phương pháp phát hiện dị vật trong
+        vùng thân chai từ video ghi hình ngang,
+        quá trình xây dựng mô hình và đánh giá kết quả.
+
+  \item \textbf{Chương 4 -- Phân hệ Đáy chai:}
+        Trình bày phương pháp xác định vùng đáy chai,
+        phát hiện dị vật tại đáy và đánh giá hiệu quả
+        của mô hình trên dữ liệu thực nghiệm.
+
+  \item \textbf{Chương 5 -- Phân hệ Mặt nước:}
+        Trình bày phương pháp xác định vùng ngấn nước,
+        phát hiện bất thường tại khu vực mặt nước
+        và phân tích kết quả thực nghiệm.
+
+  \item \textbf{Chương 6 -- Tổng hợp và thảo luận:}
+        Tổng hợp kết quả của ba phân hệ, phân tích
+        khả năng kết hợp các quyết định phát hiện
+        và đánh giá khả năng ứng dụng thực tế.
+
+  \item \textbf{Kết luận và Kiến nghị:}
+        Tổng kết kết quả đạt được, những hạn chế
+        và đề xuất hướng phát triển tiếp theo.
+
+  \item \textbf{Tài liệu tham khảo và Phụ lục:}
+        Cung cấp các nguồn tài liệu được sử dụng
+        và thông tin bổ sung phục vụ nghiên cứu.
+
+\end{itemize}
 \chapter{TỔNG QUAN VÀ CƠ SỞ KHOA HỌC}
 \section{Kiểm định ngoại quan sản phẩm đồ uống đóng chai}
 Ngành công nghiệp sản xuất đồ uống và nước giải khát đóng chai vận hành với công suất cực lớn, đạt hàng chục nghìn sản phẩm mỗi giờ trên mỗi dây chuyền. Trong điều kiện vận hành tốc độ cao, các rủi ro phát sinh lỗi ngoại quan và nhiễm bẩn vật lý luôn thường trực. Tiêu chuẩn quốc tế ISO 22000 về hệ thống quản lý an toàn thực phẩm quy định nghiêm ngặt việc kiểm soát mối nguy vật lý tại các điểm kiểm soát tới hạn (Critical Control Points - CCP). Do đó, hệ thống kiểm định ngoại quan tự động (Automated Visual Inspection - AVI) giữ vai trò là chốt chặn kỹ thuật bắt buộc nhằm bảo vệ an toàn cho người tiêu dùng và thương hiệu nhà sản xuất.
