@@ -1,0 +1,489 @@
+% BAO CAO NGHIEN CUU KHOA HOC -- PHAN HE THAN CHAI (GOC NHIN NGANG)
+% Bien dich bang XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX).
+% !TeX program = xelatex
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[vietnamese]{babel}
+\usepackage{geometry}
+\geometry{left=3cm,right=2.3cm,top=2.5cm,bottom=2.5cm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{array}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Bao cao NCKH - Phan he Than chai}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+\begin{document}
+\begin{titlepage}
+  \centering
+  {\bfseries HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG\par}
+  {\bfseries KHOA CÔNG NGHỆ THÔNG TIN 2\par}
+  \vspace{3.5cm}
+  {\Large\bfseries BÁO CÁO TỔNG KẾT\par}
+  {\large ĐỀ TÀI NGHIÊN CỨU KHOA HỌC CỦA SINH VIÊN -- NĂM 2026\par}
+  \vspace{1.5cm}
+  {\Large\bfseries NGHIÊN CỨU PHƯƠNG PHÁP PHÁT HIỆN SẢN PHẨM LỖI SỬ DỤNG AI\par}
+  \vspace{0.75cm}
+  {Mã số đề tài: 33-SV-2026-CNTT2\par}
+  \vfill
+  {TP. HỒ CHÍ MINH -- 2026\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% CAC CHUONG CHUNG
+\chapter*{MỞ ĐẦU}
+\addcontentsline{toc}{chapter}{MỞ ĐẦU}
+\section*{Bối cảnh và lý do lựa chọn đề tài}
+\mbox{}\par
+\section*{Vấn đề nghiên cứu và khoảng trống cần giải quyết}
+\mbox{}\par
+\section*{Mục tiêu nghiên cứu}
+Trong phạm vi phân hệ thân chai (góc nhìn ngang), mục tiêu của đề tài là thiết kế và kiểm chứng một quy trình thị giác máy tính kết hợp học sâu phát hiện bất thường một lớp trên chuỗi video băng chuyền, bao gồm các nhiệm vụ trọng tâm sau:
+\begin{itemize}
+  \item Thiết kế cơ chế theo dõi, ổn định quỹ đạo và tái tạo vùng chất lỏng động trực tiếp từ siêu dữ liệu hình học video nguồn (chuẩn hóa kích thước $512 \times 256$ điểm ảnh, tối ưu hóa mặt nạ kiểm định với tỷ lệ loại trừ vùng đáy chai $14\%$).
+  \item Triển khai và đối sánh công bằng bốn kiến trúc học sâu phát hiện bất thường một lớp ($\text{PaDiM}$, $\text{PatchCore}$, $\text{EfficientAD}$ và $\text{Reverse Distillation}$) cùng ba phương pháp thị giác máy tính cổ điển trên cùng mặt nạ kiểm định và quy tắc hiệu chỉnh ngưỡng theo cụm video.
+  \item Thẩm định độ ổn định của các mô hình theo giao thức kiểm định chéo xoay vòng $5\text{-Fold}$ theo nhóm video, đánh giá ngoại mẫu độc lập trên tập video sạch, phân tích chi tiết theo từng nhóm hình thái dị vật kèm bản đồ nhiệt và đo đạc thông lượng suy luận trên $\text{GPU}$.
+\end{itemize}
+
+\section*{Đối tượng và phạm vi nghiên cứu}
+Đối với phân hệ thân chai, đối tượng nghiên cứu là các phương pháp phát hiện bất thường một lớp ứng dụng trên chuỗi video ghi hình ngang sản phẩm chai chứa chất lỏng trong suốt màu đỏ dung tích $330\text{ ml}$ di chuyển trên băng chuyền. Tập dữ liệu chuyên biệt của phân hệ gồm $52$ chuỗi video ($6.934$ khung hình vùng quan tâm đạt chuẩn hình học), bao gồm $20$ video mẫu sạch và $32$ video chứa dị vật thuộc $4$ nhóm hình thái.
+
+Phạm vi nghiên cứu của phân hệ thân chai tập trung vào đánh giá hiệu năng phát hiện lỗi ở cấp độ khung hình và phân tích đặc tính động học theo chuỗi thời gian trong môi trường phòng thí nghiệm mô phỏng băng chuyền; đề tài chưa đi sâu vào chế tạo phần cứng cơ khí hay bộ truyền động gạt sản phẩm trên dây chuyền công nghiệp thực tế.
+\section*{Cách tiếp cận và bố cục báo cáo}
+\mbox{}\par
+
+\chapter{TỔNG QUAN VÀ CƠ SỞ KHOA HỌC}
+\section{Kiểm định ngoại quan sản phẩm đồ uống đóng chai}
+\mbox{}\par
+\section{Đặc trưng quang học của chai, chất lỏng và dị vật}
+\mbox{}\par
+\section{Bài toán xác định vùng quan tâm và phát hiện bất thường}
+\mbox{}\par
+\section{Các phương pháp xử lý ảnh và phát hiện bất thường}
+\mbox{}\par
+\subsection{Các phương pháp thị giác máy tính cổ điển}
+Đối với phân hệ thân chai, ba phương pháp thị giác máy tính cổ điển được sử dụng làm mốc đối chứng nhờ chi phí tính toán nhẹ và không cần huấn luyện mạng nơ-ron:
+\begin{itemize}
+  \item \textbf{Đối sánh mẫu tham chiếu thống kê bền vững:} Xây dựng bản đồ tham chiếu nền từ trung vị cường độ sáng và độ lệch tuyệt đối trung vị của các khung hình sạch, sau đó đo mức độ sai khác chuẩn hóa của từng điểm ảnh trong mặt nạ kiểm định.
+  \item \textbf{Phân tích biên độ đạo hàm không gian:} Tính toán độ lớn gradient cường độ ảnh nhằm phát hiện các cạnh sắc nét phát sinh từ dị vật rắn hoặc tối màu bên trong cột chất lỏng.
+  \item \textbf{Bộ lọc hiệu hai phân phối Gaussian đa tỉ lệ:} Làm nổi bật các cấu trúc dị vật cục bộ có kích thước nhỏ thông qua phép trừ giữa hai ảnh làm mịn ở các mức độ lệch chuẩn khác nhau.
+\end{itemize}
+Hạn chế chung của nhóm phương pháp dựa trên đặc trưng mức điểm ảnh thô là dễ bị ảnh hưởng bởi biến thiên ánh sáng khúc xạ và dao động bề mặt chất lỏng khi chai di chuyển trên băng chuyền.
+
+\subsection{Các mô hình phát hiện bất thường dựa trên đặc trưng sâu}
+Để khắc phục giới hạn của đặc trưng thô, phân hệ thân chai khai thác biểu diễn đặc trưng phân cấp từ mạng xương sống $\text{ResNet-18}$ tiền huấn luyện (sử dụng ba tầng tích chập trung gian) làm nền chung cho bốn kiến trúc phát hiện bất thường một lớp:
+\begin{itemize}
+  \item \textbf{PaDiM:} Mô hình hóa phân phối đặc trưng bình thường tại từng tọa độ vùng cục bộ $(i,j)$ bằng phân phối chuẩn đa biến $\mathcal{N}(\mu_{ij}, \Sigma_{ij})$ có điều chuẩn ma trận hiệp phương sai; điểm dị thường được xác định qua khoảng cách Mahalanobis.
+  \item \textbf{PatchCore:} Xây dựng ngân hàng đặc trưng từ các vectơ vùng cục bộ có ngữ cảnh lân cận và nén tập mẫu bằng thuật toán chọn mẫu lõi tham lam nhằm giảm chi phí bộ nhớ trong khi bảo toàn độ phủ không gian đặc trưng; điểm dị thường được tính bằng khoảng cách $k$ láng giềng gần nhất ($k\text{-NN}$).
+  \item \textbf{EfficientAD:} Kết hợp mạng mô tả cục bộ tốc độ cao học chưng cất từ mạng $\text{Teacher}$ đóng băng thông qua cơ chế khai thác mẫu khó trực tuyến với một nhánh $\text{Autoencoder}$ toàn cục nắm bắt tính nhất quán của toàn bộ cột chất lỏng.
+  \item \textbf{Reverse Distillation:} Sử dụng bộ mã hóa đa tỉ lệ đóng băng kết hợp nút cổ chai nhúng một lớp để nén thông tin chuẩn trước khi khôi phục ngược lại kim tự tháp đặc trưng qua mạng giải mã đối xứng; khoảng cách cosine đa tỉ lệ giúp làm nổi bật các vùng sai lệch ngoại lai.
+\end{itemize}
+\section{Phân đoạn vùng quan tâm bằng mô hình học sâu}
+\mbox{}\par
+\section{Các chỉ số đánh giá và nguyên tắc thực nghiệm}
+Trong phân hệ thân chai, hiệu năng phân loại ở cấp độ khung hình được đánh giá bằng hệ thống chỉ số chuẩn cho dữ liệu mất cân bằng: độ nhạy ($\text{Recall}$), độ đặc hiệu ($\text{Specificity}$), độ chuẩn xác ($\text{Precision}$), độ chính xác cân bằng, điểm điều hòa $F_\beta\text{-Score}$, diện tích dưới đường cong $\text{AUROC}$ và diện tích dưới đường cong $\text{AUPRC}$:
+\begin{equation}
+  \text{Balanced Accuracy} = \frac{\text{Recall} + \text{Specificity}}{2}, \qquad
+  F_\beta = (1 + \beta^2)\,\frac{P \cdot R}{\beta^2 P + R} \quad (\beta \in \{1,\, 2\}),
+\end{equation}
+trong đó $P$ là độ chuẩn xác và $R$ là độ nhạy.
+
+Do tập hiệu chỉnh của phân hệ thân chai chỉ chứa các video chuẩn sạch, ngưỡng quyết định $\tau$ được xác định theo quy tắc trung bình phân vị thứ $99$ theo cụm video:
+\begin{equation}
+  \tau = \frac{1}{|V_{\text{cal}}|} \sum_{v \in V_{\text{cal}}} Q_{0{,}99}\!\left(\{s_{v,t}\}_t\right),
+\end{equation}
+với $V_{\text{cal}}$ là tập các video sạch dùng để hiệu chỉnh ngưỡng và $s_{v,t}$ là điểm dị thường tại khung hình thứ $t$ của video $v$. Để bảo đảm khả năng tái lập, toàn bộ cấu hình tiền xử lý, danh mục phân hoạch dữ liệu theo cụm video và trọng số mô hình đều được khóa kiểm chứng bằng mã băm mật mã $\text{SHA-256}$.
+
+\chapter{THIẾT KẾ HỆ THỐNG VÀ QUY TRÌNH THỰC NGHIỆM CHUNG}
+\section{Kiến trúc tổng thể ba phân hệ kiểm định}
+Trong kiến trúc kiểm định ngoại quan đa góc nhìn của đề tài, mỗi sản phẩm chai $C_k$ khi đi qua hệ thống thu nhận được mô tả thông qua dữ liệu từ ba phân hệ độc lập tương ứng với ba vùng quang học: thân chai góc nhìn ngang ($I_{\text{thân}}$), đáy chai ($I_{\text{đáy}}$) và mặt nước ($I_{\text{mặt}}$). Phán quyết tổng thể của hệ thống được thiết lập theo quy tắc hợp logic tuyển:
+\begin{equation}
+  f(X_k) = f_{\text{thân}}(I_{\text{thân}}) \lor f_{\text{đáy}}(I_{\text{đáy}}) \lor f_{\text{mặt}}(I_{\text{mặt}}),
+\end{equation}
+trong đó giá trị $1$ biểu thị sản phẩm có dấu hiệu chứa dị vật và $0$ biểu thị sản phẩm đạt chuẩn. Trong báo cáo này, phần thiết kế và thực nghiệm tập trung chuyên biệt vào luồng xử lý của phân hệ thân chai ($f_{\text{thân}}$), tiếp nhận chuỗi video từ cặp máy quay ngang và thực hiện theo dõi tư thế, tái tạo vùng chất lỏng chuẩn hóa $512 \times 256$ kèm mặt nạ loại trừ vùng nhiễu trước khi đưa qua các mô hình phát hiện bất thường một lớp.
+\section{Bố trí các góc camera và hệ thống chiếu sáng}
+Đối với luồng quan sát ngang thân chai, hệ thống sử dụng cặp máy quay bố trí đối xứng qua mặt phẳng trung trực vuông góc với băng chuyền để thu nhận đồng bộ từ hai góc xiên ngang phía sau sản phẩm. Hệ tọa độ quy chiếu đặt gốc $O(0,0,0)$ tại tâm đáy chai ở vị trí chuẩn, trục $Ox$ song song với hướng di chuyển của băng chuyền (chai di chuyển từ phải sang trái theo chiều âm), trục $Oy$ hướng ra phía sau băng chuyền và trục $Oz$ hướng thẳng đứng lên trên. Điểm nhắm quy ước cho cặp máy quay ngang là điểm giữa thân chai ở độ cao $11\text{ cm}$ tính từ đáy.
+
+Cụ thể, máy quay ngang thứ nhất đặt ở phía hạ lưu tại tọa độ $(-20,\, 50,\, 3)\text{ cm}$ (lệch trái $20\text{ cm}$, lùi sau $50\text{ cm}$, cao $3\text{ cm}$ so với mặt băng chuyền) với góc lệch phương vị $21{,}80^\circ$ về phía dương của trục băng chuyền. Máy quay ngang thứ hai đặt đối xứng ở phía thượng lưu tại tọa độ $(20,\, 50,\, 3)\text{ cm}$ với góc lệch phương vị $21{,}80^\circ$ về phía ngược lại. Hai trục ngắm hội tụ về tâm thân chai ở khoảng cách không gian $54{,}44\text{ cm}$ (khoảng cách nằm ngang $53{,}85\text{ cm}$), tạo góc ngẩng $8{,}45^\circ$ so với mặt phẳng ngang và góc hợp bởi hai hướng quan sát trong không gian đạt $43{,}11^\circ$ ($43{,}60^\circ$ trên hình chiếu ngang).
+
+Cả hai máy quay ngang sử dụng cảm biến $48\text{ MP}$, khẩu độ $f/1{,}6$, mức thu phóng quang học $1{,}5\times$ (tương đương tiêu cự quy đổi $39\text{ mm}$), quay theo khung ngang tỷ lệ $16:9$ ở độ phân giải $4\text{K UHD}$ ($3840 \times 2160$ điểm ảnh), tốc độ $60\text{ FPS}$ với chuẩn mã hóa $\text{HEVC/H.265}$. Tại mặt phẳng vuông góc với trục ngắm đi qua tâm thân chai, mỗi máy quay bao quát vùng nhìn lý thuyết $50{,}25 \times 28{,}27\text{ cm}$ (góc nhìn ước lượng $49{,}6^\circ$ ngang $\times 29{,}1^\circ$ dọc). Hệ thống chiếu sáng sử dụng đèn nền ánh sáng trắng bố trí phía sau thân chai ở khoảng cách $10\text{ cm}$ nhằm tạo độ tương phản rõ nét giữa cột chất lỏng truyền sáng và các dị vật bên trong.
+
+\section{Quy trình thu thập và tổ chức dữ liệu}
+Đối với phân hệ thân chai, dữ liệu được ghi hình trực tiếp trên mô hình băng chuyền bằng cặp máy quay ngang thứ nhất và thứ hai ở độ phân giải $4\text{K UHD}$, tốc độ $60\text{ FPS}$. Toàn bộ tập dữ liệu của phân hệ này gồm $52$ chuỗi video với $6.934$ khung hình vùng quan tâm đạt chuẩn kiểm soát hình học:
+\begin{itemize}
+  \item $20$ video mẫu chai chuẩn sạch ($2.713$ khung hình vùng quan tâm);
+  \item $32$ video mẫu chai chứa dị vật nhân tạo ($4.112$ khung hình được gán nhãn chi tiết), phân bổ vào bốn nhóm hình thái: dị vật hạt nhỏ màu đỏ ($8$ video), màng nhựa trong suốt và nhiều dị vật ($5$ video), vật thể tối màu ($8$ video) và dị vật bám sát thành chai ($11$ video).
+\end{itemize}
+
+\section{Nguyên tắc gán nhãn, chuẩn hóa và kiểm soát rò rỉ dữ liệu}
+Trong phân hệ thân chai, $32$ video chứa dị vật được gán nhãn nhị phân chi tiết tới từng khung hình theo sự hiện diện thực tế của dị vật trong vùng chất lỏng ($3.288$ khung hình có dị vật và $824$ khung hình sạch trước hoặc sau khi dị vật đi vào vùng quan sát). Để loại trừ hoàn toàn hiện tượng rò rỉ dữ liệu giữa các khung hình liên tiếp có độ tương đồng cao, việc phân chia tập huấn luyện, tập hiệu chỉnh ngưỡng và tập kiểm thử được khóa chặt ở cấp độ cụm video: mỗi chai video chỉ thuộc về một tập duy nhất trong từng lượt đánh giá. Toàn bộ mã băm $\text{SHA-256}$ của video nguồn, tệp siêu dữ liệu hình học và danh mục phân chia được lưu vết tự động.
+
+\section{Môi trường phần mềm, phần cứng thực nghiệm}
+Toàn bộ quá trình tiền xử lý siêu dữ liệu, huấn luyện, hiệu chỉnh ngưỡng và đo đạc thông lượng của phân hệ thân chai được thực thi đồng nhất trên máy chủ trang bị $\text{GPU}$ NVIDIA Tesla T4 ($16\text{ GB}$ bộ nhớ đồ họa), nền tảng $\text{CUDA}$ phiên bản $12.8$ và thư viện học sâu $\text{PyTorch}$ phiên bản $2.11.0$.
+
+\section{Giao thức đánh giá và đối sánh kết quả}
+Phân hệ thân chai áp dụng song song hai giao thức đánh giá định lượng: (i) đánh giá trên phân hoạch cơ sở ($36$ video kiểm thử gồm $32$ video chứa dị vật và $4$ video chuẩn sạch độc lập, tổng cộng $4.741$ khung hình) nhằm đối sánh trực tiếp giữa bốn mô hình học sâu và ba phương pháp cổ điển; (ii) kiểm định chéo xoay vòng $5\text{-Fold}$ trên $5$ cụm video sạch (mỗi lượt dùng $12$ video huấn luyện, $4$ video hiệu chỉnh ngưỡng và $4$ video kiểm thử sạch độc lập kết hợp cùng $32$ video chứa dị vật), cho phép báo cáo giá trị trung bình kèm độ lệch chuẩn và tổng hợp đánh giá ngoại mẫu độc lập ($\text{OOF}$) trên toàn bộ $20/20$ video chuẩn sạch. Mọi đánh giá trong phân hệ thân chai được thực hiện ở cấp độ khung hình và tách biệt rõ ràng với bước tổng hợp cấp sản phẩm.
+
+% BA PHAN HE DOC LAP
+\chapter{PHÂN HỆ THÂN CHAI -- GÓC NHÌN NGANG}
+
+\section{Đặc tả bài toán và đặc điểm quan sát thân chai}
+Đối tượng kiểm định của phân hệ thân chai là sản phẩm chai chứa chất lỏng trong suốt màu đỏ dung tích $330\text{ ml}$, chiều cao tổng thể $22\text{ cm}$, độ cao mực chất lỏng tính từ đáy $16\text{ cm}$ và đường kính thân chai lớn nhất đạt $5\text{ cm}$. Chai có hình dạng gần hình trụ với các đường cong và gân định hình dọc thân, được đặt đứng thẳng trên băng chuyền chuyển động liên tục.
+
+Trong điều kiện quan sát từ góc ngang, cột chất lỏng đóng vai trò như một môi trường truyền sáng có chiết suất khác biệt với không khí, đồng thời thành vỏ nhựa đóng vai trò tương tự một thấu kính trụ. Điều này tạo ra ba thách thức quang học đặc thù: (i) hiện tượng khúc xạ mạnh và dải phản xạ gương dọc hai mép thành chai hình trụ; (ii) vùng tán sắc phức tạp tại khu vực gân gia cường ở đáy chai khi sản phẩm di chuyển và rung động; (iii) độ tương phản suy giảm đối với các dị vật nhỏ có sắc độ gần với chất lỏng màu đỏ hoặc các mảnh màng nhựa mỏng bán trong suốt, bên cạnh sự xuất hiện tự nhiên của bọt khí động học. Do đó, bài toán đặt ra là trích xuất ổn định vùng chất lỏng chuẩn hóa từ chuỗi video băng chuyền và phân tách chính xác các bất thường ngoại lai dựa trên học biểu diễn một lớp từ dữ liệu chai sạch.
+
+\section{Bộ dữ liệu video thân chai}
+\subsection{Nguồn dữ liệu và các nhóm mẫu}
+Tập dữ liệu của phân hệ thân chai gồm tổng cộng $52$ chuỗi video ghi hình sản phẩm di chuyển trên băng chuyền ở góc nhìn ngang, cung cấp $6.934$ khung hình vùng quan tâm ($\text{ROI}$) đạt chuẩn cổng kiểm soát chất lượng hình học. Dữ liệu được phân loại và xác minh chi tiết theo $5$ nhóm:
+\begin{itemize}
+  \item \textbf{Nhóm mẫu chuẩn sạch:} Gồm $20$ video ($2.713$ khung hình $\text{ROI}$ chuẩn hóa) ghi hình các chai chất lỏng đạt chuẩn, không chứa dị vật.
+  \item \textbf{Bốn nhóm mẫu chứa dị vật:} Gồm $32$ video với $4.112$ khung hình được gán nhãn chi tiết tới từng khung hình (bao gồm $3.288$ khung hình có dị vật hiện diện trong vùng quan sát và $824$ khung hình sạch trước hoặc sau khi dị vật đi vào vùng nhìn), phân bổ theo $4$ nhóm hình thái:
+  \begin{enumerate}
+    \item Dị vật hạt nhỏ màu đỏ: $8$ video ($1.002$ khung hình);
+    \item Màng nhựa trong suốt và nhiều dị vật: $5$ video ($659$ khung hình);
+    \item Vật thể tối màu: $8$ video ($817$ khung hình);
+    \item Dị vật bám sát thành chai: $11$ video ($1.634$ khung hình).
+  \end{enumerate}
+\end{itemize}
+
+\subsection{Phân hoạch dữ liệu theo video}
+Để bảo đảm tính khách quan và ngăn ngừa hiện tượng rò rỉ dữ liệu do mức độ tương đồng cao giữa các khung hình liền kề, toàn bộ quy trình chia tập dữ liệu được thực hiện nghiêm ngặt ở cấp độ cụm video. Mọi cấu hình tiền xử lý, danh mục dữ liệu và trọng số mô hình đều được kiểm chứng tính toàn vẹn thông qua mã băm mật mã $\text{SHA-256}$.
+
+Cụ thể, $20$ video chuẩn sạch được chia thành $5$ nhóm rời nhau (mỗi nhóm $4$ video) để thực hiện giao thức kiểm định chéo xoay vòng $5\text{-Fold}$:
+\begin{itemize}
+  \item Ở mỗi lượt kiểm định ($k \in \{1,\dots,5\}$), mô hình chỉ sử dụng $3$ nhóm ($12$ video chuẩn sạch, trích mẫu cách khoảng tối thiểu $100\text{ ms}$ và tối đa $40$ khung hình mỗi video, thu được $249$ đến $299$ vùng quan tâm) cho giai đoạn huấn luyện.
+  \item Nhóm thứ tư ($4$ video chuẩn sạch, gồm $425$ đến $782$ khung hình) được dùng độc lập cho bước hiệu chỉnh ngưỡng quyết định.
+  \item Nhóm chuẩn sạch còn lại ($4$ video độc lập) kết hợp cùng toàn bộ $32$ video chứa dị vật ($4.112$ khung hình) tạo thành tập kiểm thử gồm $36$ video ở mỗi lượt (riêng lượt kiểm định cơ sở thứ nhất có tổng cộng $4.741$ khung hình, gồm $3.288$ khung hình lỗi và $1.453$ khung hình sạch).
+  \item Khi xoay vòng đủ $5$ lượt, toàn bộ $20/20$ video chuẩn sạch ($2.713$ khung hình) đều được đánh giá ngoại mẫu độc lập ($\text{OOF}$).
+\end{itemize}
+
+\section{Tiền xử lý và xác định vùng quan tâm}
+\subsection{Theo dõi, căn chỉnh tư thế chai và trích xuất ROI động}
+Khi chai nước di chuyển liên tục trên băng chuyền, vị trí và góc nghiêng trục chính của thân chai biến thiên qua từng khung hình. Quy trình trích xuất vùng quan tâm động gồm các bước sau:
+\begin{enumerate}
+  \item \textbf{Phân đoạn nền và ước lượng tư thế:} Tách mặt nạ nhị phân toàn bộ thân chai trên nền đèn chiếu ngược sáng kết hợp lọc hình thái học, sau đó áp dụng thuật toán phân tích thành phần chính ($\text{PCA}$) trên biên chai với hai thành phần vectơ riêng chính $(v_x, v_y)$ để xác định góc nghiêng trục chính $\theta_t$ quy về khoảng $[-90^\circ,\, 90^\circ)$ nhằm tránh bước nhảy góc tại biên $180^\circ$:
+  \begin{equation}
+    \theta_t = \operatorname{wrap}_{90}\!\left(\frac{180}{\pi}\operatorname{atan2}(v_x,\, -v_y)\right).
+  \end{equation}
+  \item \textbf{Làm mượt quỹ đạo theo thời gian:} Áp dụng bộ lọc trung bình trượt hàm mũ với hệ số làm mượt $0{,}7$ cho tọa độ tâm $c_t$ và $0{,}3$ cho góc nghiêng $\theta_t$ để giảm dao động tức thời giữa các khung hình liên tiếp:
+  \begin{equation}
+    \hat{c}_t = 0{,}7\,c_t + 0{,}3\,\hat{c}_{t-1}, \qquad
+    \hat{\theta}_t = \operatorname{wrap}_{90}\!\left(\hat{\theta}_{t-1} + 0{,}3\,\operatorname{wrap}_{90}(\theta_t - \hat{\theta}_{t-1})\right).
+  \end{equation}
+  \item \textbf{Cổng kiểm soát chất lượng hình học:} Chỉ tiếp nhận các khung hình mà thân chai nằm trọn trong vùng quan sát với tỷ lệ hiển thị đạt tối thiểu $95\%$ và độ tin cậy bám vết đạt tối thiểu $0{,}35$.
+  \item \textbf{Biến đổi Affine và tái tạo từ video nguồn:} Với tâm đã làm mượt $(c_x, c_y)$, góc xoay $\varphi_t = \frac{\pi}{180}\hat{\theta}_t$ và kích thước vùng cắt sau cộng biên $(w_c, h_c)$, tọa độ chuẩn hóa $(u, v)$ trên lưới đầu ra $512 \times 256$ (cao $\times$ rộng, giữ đúng tỷ lệ hình học $2:1$) được xác định qua phép xoay và co giãn:
+  \begin{equation}
+    x_r = \cos\varphi_t\,(x - c_x) + \sin\varphi_t\,(y - c_y), \quad
+    y_r = -\sin\varphi_t\,(x - c_x) + \cos\varphi_t\,(y - c_y),
+  \end{equation}
+  \begin{equation}
+    u = 256\left(\frac{x_r}{w_c} + \frac{1}{2}\right), \qquad
+    v = 512\left(\frac{y_r}{h_c} + \frac{1}{2}\right).
+  \end{equation}
+  Toàn bộ thông số hình học, ma trận biến đổi và mặt nạ được lưu dưới dạng siêu dữ liệu để tái tạo trực tiếp vùng quan tâm từ video nguồn trong lúc huấn luyện và suy luận, bảo toàn trung thực giá trị điểm ảnh mà không cần lưu trữ tệp ảnh trung gian.
+\end{enumerate}
+
+\subsection{Xây dựng mặt nạ vùng chất lỏng và loại trừ vùng nhiễu}
+Trên khung hình thân chai chuẩn hóa $512 \times 256$, hệ thống xác định cao độ mặt thoáng chất lỏng và áp dụng mặt nạ kiểm định hợp lệ nhằm loại trừ có kiểm soát các khu vực biên dễ phát sinh nhiễu quang học:
+\begin{itemize}
+  \item \textbf{Loại trừ biên trên mặt thoáng ($4\%$ chiều cao cột chất lỏng):} Tránh vùng dao động gợn sóng tại ngấn nước vốn thuộc phạm vi quan sát của góc nhìn nghiêng.
+  \item \textbf{Loại trừ viền thành trụ hai bên ($8\%$ bề rộng mỗi bên):} Giảm thiểu ảnh hưởng của dải khúc xạ dày và lóa sáng dọc mép ngoài vỏ chai hình trụ.
+  \item \textbf{Tối ưu hóa loại trừ vùng đáy chai ($14\%$ chiều cao tính từ đáy):} Nâng tỷ lệ loại trừ vùng đáy từ mức $8\%$ ban đầu lên $14\%$ nhằm cô lập vùng gân gia cường đáy chai có phản xạ tán sắc phức tạp khi di chuyển trên băng chuyền, đồng thời giữ lại phần cột chất lỏng thuần khiết phía trên. Các vùng điểm ảnh nằm ngoài mặt nạ kiểm định đều được gán giá trị nền đen trước khi đưa vào mô hình.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{hinh_anh_luong_quay_ngang/Hinh_3_3_quy_trinh_ROI_mat_na_14_mau_sach_TN.png}
+  \caption{Minh họa quy trình trích xuất khung hình gốc, vùng $\text{ROI}$ chuẩn hóa $512\times 256$, mặt nạ kiểm định cắt vùng đáy $14\%$ và bản đồ nhiệt của bốn mô hình học sâu trên một mẫu chai chuẩn sạch điển hình (cả bốn mô hình đều nhận diện đúng trạng thái sạch).}
+  \label{fig:side_roi_process}
+\end{figure}
+
+\section{Các phương pháp phát hiện bất thường thân chai}
+\subsection{Nhóm phương pháp thị giác máy tính cổ điển}
+Ba phương pháp xử lý ảnh cổ điển không dùng mạng học sâu được triển khai làm mốc đối chứng trên cùng vùng kiểm định hợp lệ, bao gồm: (i) đối sánh mẫu tham chiếu bền vững dựa trên trung vị cường độ sáng và độ lệch tuyệt đối trung vị; (ii) phân tích sai khác biên độ đạo hàm không gian; (iii) bộ lọc hiệu hai phân phối Gaussian đa tỉ lệ nhằm phát hiện các điểm dị thường có kích thước cục bộ.
+
+\subsection{PaDiM, PatchCore, EfficientAD và Reverse Distillation}
+Bốn kiến trúc phát hiện bất thường một lớp hiện đại được triển khai thống nhất trên cùng mạng xương sống $\text{ResNet-18}$ tiền huấn luyện với đầu vào $512 \times 256 \times 3$ và tích hợp cơ chế nhận thức mặt nạ kiểm định:
+\begin{itemize}
+  \item \textbf{PaDiM có nhận thức mặt nạ:} Trích xuất đặc trưng ghép nối từ ba tầng tích chập đầu tiên trên lưới $128 \times 64$, giảm chiều ngẫu nhiên xuống $100$ chiều và chỉ ước lượng kỳ vọng $\mu_{ij}$ cùng ma trận hiệp phương sai điều chuẩn $\Sigma_{ij}$ tại các vị trí cục bộ có tỷ lệ điểm ảnh hợp lệ từ $50\%$ trở lên; điểm bất thường tại vị trí $(i,j)$ được đo bằng khoảng cách Mahalanobis:
+  \begin{equation}
+    D_M(x_{ij}) = \sqrt{(x_{ij} - \mu_{ij})^{\mathsf{T}}\,\Sigma_{ij}^{-1}\,(x_{ij} - \mu_{ij})}.
+  \end{equation}
+  \item \textbf{PatchCore có nhận thức mặt nạ:} Trích xuất đặc trưng cục bộ có gom cụm lân cận $3 \times 3$ từ tầng trung gian thứ hai và thứ ba ($384$ chiều trên lưới $64 \times 32$), lọc giữ các vectơ thuộc mặt nạ hợp lệ trong ngân hàng gốc $\mathcal{M}$ rồi nén bằng thuật toán chọn mẫu lõi tham lam xuống tập mẫu lõi $\mathcal{M}_C$ (tối đa $8.192$ vectơ, tỷ lệ nén $10\%$) theo quy tắc:
+  \begin{equation}
+    x^* = \arg\max_{x \in \mathcal{M}} \min_{y \in \mathcal{M}_C} \|\psi(x) - \psi(y)\|_2.
+  \end{equation}
+  Với mỗi vectơ đặc trưng $m$ trên khung hình kiểm thử, khoảng cách tới tập mẫu lõi là $d(m, \mathcal{M}_C) = \min_{n \in \mathcal{M}_C}\|m - n\|_2$; điểm dị thường cấp khung hình được tính tại vectơ đại diện $m^* = \arg\max_{m} d(m, \mathcal{M}_C)$ kết hợp hiệu chỉnh trọng số mật độ mềm dựa trên $k=9$ láng giềng gần nhất $n_1, \dots, n_k \in \mathcal{M}_C$:
+  \begin{equation}
+    s_{\text{khung hình}} = \left(1 - \frac{\exp\|m^* - n_1\|_2}{\sum_{i=1}^{k} \exp\|m^* - n_i\|_2}\right) d(m^*, \mathcal{M}_C).
+  \end{equation}
+  \item \textbf{EfficientAD có nhận thức mặt nạ:} Kết hợp mạng học sinh cục bộ và mạng $\text{Autoencoder}$ toàn cục (chiều tiềm ẩn $128$) học tái tạo đặc trưng từ mạng $\text{Teacher}$ đóng băng ($192$ kênh trên lưới $64 \times 32$) với cơ chế khai thác mẫu khó trực tuyến tại phân vị $0{,}99$ trong $1.200$ bước cập nhật; hai bản đồ sai khác được chuẩn hóa nội bộ theo phân vị $0{,}90$ và $0{,}995$ ước lượng trên $3$ video sạch tách rời từ tập huấn luyện.
+  \item \textbf{Reverse Distillation có nhận thức mặt nạ:} Kết hợp bộ mã hóa đa tỉ lệ đóng băng (các lưới $128 \times 64$, $64 \times 32$, $32 \times 16$), nút cổ chai nhúng một lớp ($256$ kênh) và mạng giải mã đối xứng khôi phục ngược. Mô hình sử dụng hàm mất mát khoảng cách cosine có mặt nạ đa tỉ lệ và quy trình huấn luyện hai pha: xác định số chu kỳ tối ưu trên tập giám sát nội bộ tách rời theo video, sau đó huấn luyện lại trên toàn bộ $12/12$ video chuẩn sạch của lượt huấn luyện.
+\end{itemize}
+
+Ngoài ra, để khắc phục hiện tượng nền đen ngoài mặt nạ làm suy giảm tín hiệu dị vật nằm sát mép biên thành chai khi phóng đại bản đồ nhiệt về $512 \times 256$ và làm mịn Gaussian ($\sigma = 2{,}0$), toàn bộ bốn mô hình đều áp dụng phép nội suy song tuyến tính và làm mịn có chuẩn hóa trọng số theo mặt nạ hợp lệ.
+
+\section{Thiết kế huấn luyện và đánh giá}
+\subsection{Kiểm định chéo 5-Fold theo nhóm video}
+Giao thức kiểm định chéo xoay vòng $5\text{-Fold}$ phân bổ $20$ video chuẩn sạch thành $5$ cụm đều nhau, bảo đảm mỗi video sạch xuất hiện đúng $3$ lần trong tập huấn luyện ($12$ video), $1$ lần trong tập hiệu chỉnh ngưỡng ($4$ video) và $1$ lần trong tập kiểm thử độc lập ($4$ video). Toàn bộ $32$ video chứa dị vật được giữ cố định làm tập kiểm thử lỗi ở cả $5$ lượt. Nhờ đó, hiệu năng trung bình và độ lệch chuẩn qua $5$ lượt phản ánh khách quan tính ổn định của mô hình trước sự biến thiên giữa các chai chuẩn khác nhau.
+
+\subsection{Hiệu chỉnh ngưỡng và các thước đo đánh giá}
+Do tập hiệu chỉnh của phân hệ thân chai chỉ gồm các video chuẩn sạch (học một lớp), ngưỡng quyết định $\tau$ được khóa bằng quy tắc trung bình phân vị thứ $99$ theo cụm video: với mỗi khung hình, điểm dị thường được lấy theo giá trị cực đại trên bản đồ nhiệt đã chuẩn hóa mặt nạ; tính phân vị thứ $99$ của chuỗi điểm trên từng video sạch thuộc tập hiệu chỉnh rồi lấy trung bình cộng qua $4$ video. Cách làm này hạn chế hiện tượng một video đơn lẻ có dao động ánh sáng mạnh làm lệch ngưỡng toàn cục.
+
+Hệ thống chỉ số đánh giá gồm: độ nhạy ($\text{Recall}$), độ đặc hiệu ($\text{Specificity}$), độ chuẩn xác ($\text{Precision}$), điểm điều hòa $\text{F1-Score}$, độ chính xác cân bằng ($\text{Balanced Accuracy}$), diện tích dưới đường cong $\text{AUROC}$ và diện tích dưới đường cong $\text{AUPRC}$.
+
+\section{Kết quả thực nghiệm và phân tích}
+\subsection{Đối sánh định lượng giữa các phương pháp}
+Bảng~\ref{tab:side_fold1} trình bày kết quả đối sánh giữa ba phương pháp cổ điển và bốn mô hình học sâu trên phân hoạch cơ sở (lượt kiểm định thứ nhất gồm $36$ video kiểm thử, tổng cộng $4.741$ khung hình: $3.288$ khung hình lỗi và $1.453$ khung hình sạch). Kết quả cho thấy các phương pháp xử lý ảnh cổ điển bị giới hạn rõ rệt trước biến thiên khúc xạ chất lỏng động ($\text{AUROC}$ đạt $0{,}5774$ đến $0{,}6544$; $\text{F1-Score}$ đạt $37{,}19\%$ đến $65{,}57\%$). Ngược lại, cả bốn mô hình học sâu một lớp đều tạo ra mức cải thiện rõ rệt: $\text{PaDiM}$ ($\text{TP}=2.412$, $\text{FP}=114$, $\text{FN}=876$, $\text{TN}=1.339$) đạt $\text{F1-Score}$ $82{,}97\%$ và $\text{AUROC}$ $0{,}8846$; $\text{Reverse Distillation}$ ($\text{TP}=2.280$, $\text{FP}=73$, $\text{FN}=1.008$, $\text{TN}=1.380$) đạt độ đặc hiệu cao nhất ($94{,}98\%$, độ chuẩn xác $96{,}90\%$, độ nhạy tại mức độ đặc hiệu $99\%$ đạt $62{,}26\%$) và $\text{AUPRC}$ dẫn đầu ($0{,}9506$); $\text{PatchCore}$ ($\text{TP}=2.302$, $\text{FP}=130$, $\text{FN}=986$, $\text{TN}=1.323$) đạt độ nhạy tại mức độ đặc hiệu $99\%$ là $60{,}52\%$; còn $\text{EfficientAD}$ ($\text{TP}=2.422$, $\text{FP}=451$, $\text{FN}=866$, $\text{TN}=1.002$) đạt độ nhạy $73{,}66\%$.
+
+\begin{table}[H]
+  \centering
+  \caption{Kết quả đối sánh trên phân hoạch cơ sở ($36$ video kiểm thử, $4.741$ khung hình).}
+  \label{tab:side_fold1}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \textbf{Mô hình} & \textbf{Ngưỡng $\tau$} & \textbf{Recall (\%)} & \textbf{Specificity (\%)} & \textbf{F1-Score (\%)} & \textbf{Balanced Acc (\%)} & \textbf{AUROC / AUPRC} \\
+    \midrule
+    Tham chiếu trung vị & -- & 23,08 & 98,49 & 37,19 & 60,78 & 0,6432 / 0,8308 \\
+    Biên độ đạo hàm & -- & -- & -- & 52,34 & -- & 0,5774 / -- \\
+    Lọc hiệu Gaussian đa tỉ lệ & -- & -- & -- & 65,57 & -- & 0,6544 / -- \\
+    \midrule
+    PaDiM & 16,9183 & 73,36 & 92,15 & \textbf{82,97} & \textbf{82,76} & \textbf{0,8846} / 0,9475 \\
+    Reverse Distillation & 0,2305 & 69,34 & \textbf{94,98} & 80,84 & 82,16 & 0,8759 / \textbf{0,9506} \\
+    PatchCore & 3,1259 & 70,01 & 91,05 & 80,49 & 80,53 & 0,8643 / 0,9459 \\
+    EfficientAD & 0,6294 & \textbf{73,66} & 68,96 & 78,62 & 71,31 & 0,8357 / 0,9274 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+Khi mở rộng đánh giá trên toàn bộ quy trình kiểm định chéo $5\text{-Fold}$ (Bảng~\ref{tab:side_5fold} và Hình~\ref{fig:side_5fold_plot}), trên tập $36$ video mỗi lượt, $\text{Reverse Distillation}$ đạt hiệu năng cân bằng và ổn định nhất với $\text{Balanced Accuracy}$ đạt $82{,}29\% \pm 1{,}07\%$, $\text{Specificity}$ đạt $92{,}29\% \pm 6{,}96\%$, $\text{AUROC}$ đạt $0{,}8835 \pm 0{,}0156$ và $\text{AUPRC}$ đạt $0{,}9563 \pm 0{,}0094$. $\text{PatchCore}$ xếp thứ hai với $\text{Balanced Accuracy}$ $80{,}48\% \pm 1{,}27\%$, trong khi $\text{PaDiM}$ đạt độ nhạy trung bình cao nhất ($74{,}18\% \pm 3{,}57\%$) và $\text{F1-Score}$ $82{,}34\% \pm 1{,}57\%$. Khi đánh giá riêng trên $32$ video chứa dị vật cố định qua $5$ lượt ($4.112$ khung hình mỗi lượt gồm $3.288$ khung hình lỗi và $824$ khung hình sạch nội tại), $\text{Reverse Distillation}$ tiếp tục dẫn đầu về $\text{Balanced Accuracy}$ ($82{,}41\% \pm 2{,}39\%$) và $\text{AUPRC}$ ($0{,}9706 \pm 0{,}0012$), theo sau là $\text{PatchCore}$ ($80{,}69\% \pm 1{,}07\%$ và $0{,}9656 \pm 0{,}0012$) và $\text{PaDiM}$ ($\text{F1-Score}$ $83{,}22\% \pm 1{,}97\%$). Khi tổng hợp đánh giá ngoại mẫu độc lập ($\text{OOF}$) trên toàn bộ $20/20$ video chuẩn sạch ($2.713$ khung hình), $\text{Reverse Distillation}$ đạt độ đặc hiệu $91{,}67\%$ ($2.487/2.713$ khung hình nhận diện đúng), cao hơn so với $\text{PaDiM}$ ($88{,}39\%$) và $\text{PatchCore}$ ($87{,}21\%$).
+
+\begin{table}[H]
+  \centering
+  \caption{Kết quả kiểm định chéo $5\text{-Fold}$ ($36$ video/lượt) và đánh giá ngoại mẫu $\text{OOF}$ ($20$ video sạch).}
+  \label{tab:side_5fold}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \textbf{Mô hình} & \textbf{Recall (\%)} & \textbf{Specificity (\%)} & \textbf{F1-Score (\%)} & \textbf{Balanced Acc (\%)} & \textbf{AUROC} & \textbf{OOF Spec (\%)} \\
+    \midrule
+    Reverse Distillation & 72,28 $\pm$ 4,97 & \textbf{92,29 $\pm$ 6,96} & 82,29 $\pm$ 1,99 & \textbf{82,29 $\pm$ 1,07} & \textbf{0,8835 $\pm$ 0,0156} & \textbf{91,67} \\
+    PatchCore & 72,60 $\pm$ 3,84 & 88,37 $\pm$ 5,55 & 81,75 $\pm$ 1,72 & 80,48 $\pm$ 1,27 & 0,8629 $\pm$ 0,0140 & 87,21 \\
+    PaDiM & \textbf{74,18 $\pm$ 3,57} & 85,80 $\pm$ 5,67 & \textbf{82,34 $\pm$ 1,57} & 79,99 $\pm$ 1,67 & 0,8615 $\pm$ 0,0171 & 88,39 \\
+    EfficientAD & 72,45 $\pm$ 6,97 & 71,52 $\pm$ 9,53 & 78,45 $\pm$ 2,96 & 71,98 $\pm$ 1,30 & 0,8271 $\pm$ 0,0171 & -- \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{hinh_anh_luong_quay_ngang/Hinh_4_5_bieu_do_kiem_dinh_cheo_5_Fold_OOF.png}
+  \caption{Biểu đồ đối sánh hiệu năng kiểm định chéo $5\text{-Fold}$ trên $32$ video dị vật cố định, $36$ video kiểm thử đầy đủ, độ ổn định qua $5$ lượt và độ đặc hiệu ngoại mẫu $\text{OOF}$ trên $20/20$ video chuẩn sạch của bốn mô hình học sâu.}
+  \label{fig:side_5fold_plot}
+\end{figure}
+
+\subsection{Đánh giá theo từng nhóm dị vật}
+Phân tích sâu theo từng nhóm hình thái dị vật qua $5$ lượt kiểm định chéo (Bảng~\ref{tab:side_subsets}) cho thấy ưu thế bổ trợ rõ rệt giữa các mô hình:
+\begin{itemize}
+  \item \textbf{Vật thể tối màu ($8$ video, $817$ khung hình):} $\text{Reverse Distillation}$ đạt $\text{Balanced Accuracy}$ $85{,}11\% \pm 2{,}50\%$, $\text{F1-Score}$ $83{,}80\% \pm 1{,}12\%$ và $\text{AUROC}$ $0{,}9066 \pm 0{,}0198$ (trong khi $\text{PaDiM}$ đạt $\text{AUROC}$ $0{,}9205 \pm 0{,}0074$).
+  \item \textbf{Dị vật hạt nhỏ màu đỏ ($8$ video, $1.002$ khung hình):} $\text{Reverse Distillation}$ đạt $\text{Balanced Accuracy}$ $82{,}95\% \pm 1{,}11\%$ và $\text{Specificity}$ $99{,}72\% \pm 0{,}62\%$; $\text{PatchCore}$ đạt $\text{Specificity}$ $100{,}00\% \pm 0{,}00\%$ trên các khung hình sạch nội tại của nhóm này với $\text{AUPRC}$ $0{,}9767 \pm 0{,}0027$.
+  \item \textbf{Màng nhựa trong suốt và nhiều dị vật ($5$ video, $659$ khung hình):} $\text{PatchCore}$ dẫn đầu rõ rệt nhờ không giả định phân phối chuẩn đơn đỉnh, đạt $\text{Balanced Accuracy}$ $86{,}65\% \pm 2{,}33\%$, $\text{F1-Score}$ $85{,}57\% \pm 4{,}76\%$, $\text{AUROC}$ $0{,}9436 \pm 0{,}0048$ và $\text{AUPRC}$ $0{,}9895 \pm 0{,}0009$.
+  \item \textbf{Dị vật bám sát thành chai ($11$ video, $1.634$ khung hình):} Nhờ nội suy chuẩn hóa theo mặt nạ, $\text{Reverse Distillation}$ đạt $\text{Recall}$ $83{,}67\% \pm 4{,}23\%$, $\text{F1-Score}$ $89{,}30\% \pm 0{,}88\%$ và $\text{AUPRC}$ $0{,}9791 \pm 0{,}0021$.
+\end{itemize}
+
+\begin{table}[H]
+  \centering
+  \caption{Hiệu năng tiêu biểu theo bốn nhóm hình thái dị vật qua kiểm định chéo $5\text{-Fold}$.}
+  \label{tab:side_subsets}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    \textbf{Nhóm dị vật} & \textbf{Mô hình tiêu biểu} & \textbf{Recall (\%)} & \textbf{Specificity (\%)} & \textbf{F1-Score (\%)} & \textbf{Balanced Acc (\%)} & \textbf{AUROC / AUPRC} \\
+    \midrule
+    Vật thể tối màu & Reverse Distillation & 73,40 $\pm$ 0,80 & 96,82 $\pm$ 5,61 & 83,80 $\pm$ 1,12 & 85,11 $\pm$ 2,50 & 0,9066 / 0,9554 \\
+    Hạt nhỏ màu đỏ & Reverse Distillation & 66,18 $\pm$ 2,68 & 99,72 $\pm$ 0,62 & 79,60 $\pm$ 1,89 & 82,95 $\pm$ 1,11 & 0,8570 / 0,9761 \\
+    Màng nhựa trong suốt & PatchCore & 75,37 $\pm$ 8,09 & 97,92 $\pm$ 4,13 & 85,57 $\pm$ 4,76 & 86,65 $\pm$ 2,33 & 0,9436 / 0,9895 \\
+    Dị vật bám thành chai & Reverse Distillation & 83,67 $\pm$ 4,23 & 81,95 $\pm$ 19,10 & 89,30 $\pm$ 0,88 & 82,81 $\pm$ 7,54 & 0,8912 / 0,9791 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Trực quan hóa ROI, mặt nạ và bản đồ nhiệt dị thường}
+Hình~\ref{fig:side_4cat} đối sánh trực quan khung hình gốc, vùng $\text{ROI}$ $512\times 256$, mặt nạ kiểm định cắt đáy $14\%$ và bản đồ nhiệt chuẩn hóa của bốn mô hình trên bốn nhóm mẫu đặc trưng. Ở trường hợp chai sạch, toàn bộ cột chất lỏng giữ mức năng lượng thấp đồng nhất (điểm số lần lượt là $10{,}618 < 16{,}918$ với $\text{PaDiM}$; $2{,}691 < 3{,}126$ với $\text{PatchCore}$; $0{,}567 < 0{,}629$ với $\text{EfficientAD}$; $0{,}148 < 0{,}230$ với $\text{Reverse Distillation}$). Trên các mẫu chứa dị vật (vật thể đen lơ lửng, hạt nhỏ màu đỏ và màng nhựa trong suốt), vùng nhiệt đỏ tập trung sắc nét tại đúng tọa độ dị vật.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{hinh_anh_luong_quay_ngang/Hinh_4_6_bang_doi_sanh_4_nhom_mau_dac_trung.png}
+  \caption{Đối sánh trực quan khung hình gốc, vùng $\text{ROI}$ $512\times 256$, mặt nạ kiểm định (cắt đáy $14\%$) và bản đồ nhiệt của bốn mô hình học sâu trên $4$ nhóm mẫu đặc trưng.}
+  \label{fig:side_4cat}
+\end{figure}
+
+Đặc biệt, Hình~\ref{fig:side_wall} minh họa trường hợp dị vật bám sát mép biên trái thành chai. Dù mô hình phân phối theo vị trí ($\text{PaDiM}$) có điểm số giảm nhẹ xuống $16{,}266$ (sát dưới ngưỡng $16{,}918$), ba mô hình còn lại là $\text{Reverse Distillation}$ ($0{,}296 > 0{,}230$), $\text{PatchCore}$ ($3{,}161 > 3{,}126$) và $\text{EfficientAD}$ ($0{,}654 > 0{,}629$) vẫn định vị chính xác đỉnh dị vật ngay sát ranh giới mặt nạ nhờ cơ chế nội suy chuẩn hóa theo mặt nạ.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{hinh_anh_luong_quay_ngang/Hinh_4_7_di_vat_sat_bien_thanh_chai_TP.png}
+  \caption{Minh họa trường hợp dị vật bám sát biên mặt nạ thành chai: $\text{Reverse Distillation}$, $\text{PatchCore}$ và $\text{EfficientAD}$ định vị chính xác đỉnh dị vật sát biên nhờ cơ chế nội suy chuẩn hóa theo mặt nạ.}
+  \label{fig:side_wall}
+\end{figure}
+
+\section{Thảo luận và giới hạn của phân hệ thân chai}
+Trên chuỗi video băng chuyền góc nhìn ngang, tỷ lệ phát hiện đúng ở cấp khung hình đơn lẻ đạt $72{,}28\%$ đến $74{,}18\%$ cùng độ đặc hiệu ngoại mẫu trên $20$ video sạch đạt $87{,}21\%$ đến $91{,}67\%$. Phần khung hình chưa vượt ngưỡng cục bộ phản ánh đặc tính vật lý tự nhiên của chuyển động xoáy $3$ chiều trong thân chai hình trụ: tại một số thời điểm ngắn, dị vật có thể xoay vào vùng khuất khúc xạ ở sát thành chai rồi nhanh chóng di chuyển ra vùng quan sát thuận lợi ở các khung hình kế tiếp.
+
+Hiện tượng này được minh họa trực quan trên cùng một chuỗi video dị vật hạt nhỏ màu đỏ ở Hình~\ref{fig:side_vortex}: tại khung hình khuất khúc xạ, điểm số của cả bốn mô hình tạm thời nằm dưới ngưỡng ($\text{PaDiM}$ $10{,}945$; $\text{PatchCore}$ $2{,}361$; $\text{EfficientAD}$ $0{,}567$; $\text{Reverse Distillation}$ $0{,}148$), nhưng ở khung hình khi dị vật xoay ra vùng sáng trong chính lượt chai đó, cả bốn mô hình đồng loạt phát hiện rõ nét với điểm số vượt xa ngưỡng ($\text{PaDiM}$ $29{,}493$; $\text{PatchCore}$ $4{,}365$; $\text{EfficientAD}$ $0{,}821$; $\text{Reverse Distillation}$ $0{,}369$). Vì mỗi chai nước đi qua vùng quan sát được ghi nhận liên tục qua $80$ đến $120$ khung hình (trung bình xuất hiện $60$ đến $85$ khung hình dương tính rõ nét ở các lượt chai lỗi), việc kết hợp cơ chế tích lũy phán quyết theo chuỗi thời gian ở cấp sản phẩm là giải pháp phù hợp để nâng cao độ tin cậy phát hiện.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{hinh_anh_luong_quay_ngang/Hinh_5_2_quy_dao_xoay_3D_IMG_0971_FN_vs_TP.png}
+  \caption{Minh họa quỹ đạo chuyển động xoáy $3$ chiều trên cùng một sản phẩm lỗi: dị vật tạm thời khuất tại vùng khúc xạ thành trụ ở một thời điểm và được cả bốn mô hình phát hiện rõ nét khi xoay ra vùng quan sát thuận lợi.}
+  \label{fig:side_vortex}
+\end{figure}
+
+Về tốc độ xử lý trên $\text{GPU}$ NVIDIA Tesla T4 (cỡ lô $1$, đầu vào $512 \times 256 \times 3$), cả bốn mô hình của phân hệ thân chai đều đạt thông lượng đáp ứng nhu cầu thời gian thực: $\text{PaDiM}$ đạt $67{,}5\text{ FPS}$ ($14{,}80\text{ ms/khung hình}$, $3{,}6\text{ GFLOPs}$), $\text{EfficientAD}$ đạt $58{,}4\text{ FPS}$ ($17{,}11\text{ ms}$, $4{,}2\text{ GFLOPs}$), $\text{Reverse Distillation}$ đạt $52{,}6\text{ FPS}$ ($19{,}00\text{ ms}$, $5{,}1\text{ GFLOPs}$) và $\text{PatchCore}$ nén $10\%$ đạt $49{,}2\text{ FPS}$ ($20{,}31\text{ ms}$, $3{,}8\text{ GFLOPs}$). Giới hạn khách quan hiện tại của phân hệ là dữ liệu được thu thập dưới cấu hình chiếu sáng cố định và bộ đánh giá chủ yếu đo lường ở cấp khung hình đơn lẻ; việc kiểm chứng trên bộ dữ liệu mở rộng có gắn mã định danh chai độc lập và tích hợp bộ tổng hợp đa khung hình là bước cần thiết tiếp theo.
+
+\chapter{PHÂN HỆ ĐÁY CHAI -- GÓC NHÌN ĐÁY}
+\section{Đặc tả bài toán và đặc điểm quang học vùng đáy chai}
+\mbox{}\par
+\section{Bộ dữ liệu ảnh đáy chai}
+\mbox{}\par
+\section{Tiền xử lý và xác định vùng quan tâm đáy chai}
+\mbox{}\par
+\section{Phương pháp phân đoạn và phát hiện bất thường}
+\mbox{}\par
+\subsection{Phân đoạn vùng đáy bằng YOLOv8-seg}
+\mbox{}\par
+\subsection{Phát hiện dị vật bằng PatchCore}
+\mbox{}\par
+\section{Thiết kế thực nghiệm và chỉ số đánh giá}
+\mbox{}\par
+\section{Kết quả thực nghiệm và phân tích}
+\mbox{}\par
+\subsection{Kết quả định lượng và ma trận nhầm lẫn}
+\mbox{}\par
+\subsection{Trực quan hóa ROI và bản đồ nhiệt dị thường}
+\mbox{}\par
+\section{Thảo luận và giới hạn của phân hệ đáy chai}
+\mbox{}\par
+
+\chapter{PHÂN HỆ MẶT NƯỚC -- GÓC NHÌN NGHIÊNG}
+\section{Đặc tả bài toán và đặc điểm quang học ngấn nước}
+\mbox{}\par
+\section{Bộ dữ liệu ảnh mặt nước và các nhóm dị vật}
+\mbox{}\par
+\section{Tiền xử lý và tăng cường dữ liệu}
+\mbox{}\par
+\section{Phân đoạn ngấn nước và xác định ROI}
+\mbox{}\par
+\subsection{Huấn luyện mô hình YOLOv8n-seg}
+\mbox{}\par
+\subsection{Trích xuất ROI từ mặt nạ phân đoạn}
+\mbox{}\par
+\section{Phát hiện bất thường bằng PatchCore}
+\mbox{}\par
+\subsection{Trích xuất đặc trưng và xây dựng Memory Bank}
+\mbox{}\par
+\subsection{Lựa chọn mẫu lõi Coreset và tính điểm dị thường}
+\mbox{}\par
+\section{Thiết kế thực nghiệm và đối sánh}
+\mbox{}\par
+\subsection{Khảo sát tỷ lệ Coreset Subsampling}
+\mbox{}\par
+\subsection{Đối sánh backbone và các lần khởi tạo}
+\mbox{}\par
+\subsection{Lựa chọn ngưỡng quyết định}
+\mbox{}\par
+\section{Kết quả thực nghiệm và phân tích}
+\mbox{}\par
+\subsection{Kết quả phân đoạn YOLOv8n-seg}
+\mbox{}\par
+\subsection{Hiệu quả phát hiện dị vật và ma trận nhầm lẫn}
+\mbox{}\par
+\subsection{Nghiên cứu triệt tiêu và đánh đổi tốc độ -- độ chính xác}
+\mbox{}\par
+\subsection{Phân tích theo nhóm dị vật và bản đồ nhiệt}
+\mbox{}\par
+\section{Thảo luận và giới hạn của phân hệ mặt nước}
+\mbox{}\par
+
+% PHAN TONG HOP CHUNG
+\chapter{TỔNG HỢP, THẢO LUẬN VÀ KHẢ NĂNG ỨNG DỤNG}
+\section{Tổng hợp kết quả thực nghiệm của ba phân hệ}
+Đối với phân hệ thân chai góc nhìn ngang ($52$ video, $6.934$ khung hình vùng quan tâm chuẩn hóa $512 \times 256$ với tỷ lệ loại trừ vùng đáy $14\%$), kết quả kiểm định chéo $5\text{-Fold}$ xác lập $\text{Reverse Distillation}$ đạt $\text{Balanced Accuracy}$ $82{,}29\% \pm 1{,}07\%$, $\text{F1-Score}$ $82{,}29\% \pm 1{,}99\%$, $\text{AUROC}$ $0{,}8835 \pm 0{,}0156$, $\text{AUPRC}$ $0{,}9563 \pm 0{,}0094$ và độ đặc hiệu ngoại mẫu trên $20/20$ video sạch đạt $91{,}67\%$; $\text{PatchCore}$ và $\text{PaDiM}$ đạt lần lượt $80{,}48\%$ và $79{,}99\%$ $\text{Balanced Accuracy}$ ($\text{F1-Score}$ $81{,}75\%$ và $82{,}34\%$). Các kết quả của phân hệ đáy chai và mặt nước sẽ được tích hợp bổ sung đồng bộ trong bảng tổng hợp chung của nhóm nghiên cứu.
+
+\section{Vai trò bổ trợ và giới hạn quan sát của từng góc nhìn}
+Phân hệ thân chai đảm nhiệm vùng thể tích chất lỏng chính giữa thân chai, đặc biệt hiệu quả với các dị vật lơ lửng theo dòng chảy, màng nhựa trong suốt và dị vật bám thành chai nhờ cơ chế chuẩn hóa mặt nạ biên. Đồng thời, việc loại trừ $4\%$ vùng ngấn nước phía trên và $14\%$ vùng gân đáy phía dưới giúp phân hệ này tránh nhiễu quang học cố hữu và phân định ranh giới phối hợp rõ ràng với góc nhìn nghiêng mặt nước và góc nhìn đáy chai.
+
+\section{Đề xuất kết hợp phán quyết ở cấp sản phẩm}
+Từ đặc tính chuỗi $80$ đến $120$ khung hình liên tiếp của mỗi sản phẩm đi qua cặp máy quay ngang (với $60$ đến $85$ khung hình dương tính điển hình ở các lượt chai lỗi), hệ thống đề xuất kết hợp cơ chế tích lũy phán quyết theo chuỗi thời gian (lấy cực đại phân vị hoặc bỏ phiếu đa số $K$-trên-$N$ khung hình) trên nền điểm dị thường của $\text{Reverse Distillation}$, $\text{PatchCore}$ và $\text{PaDiM}$, sau đó hợp nhất theo quy tắc logic tuyển ($\text{OR}$) cùng phán quyết của phân hệ đáy chai và mặt nước ở cấp độ sản phẩm hoàn chỉnh.
+
+\section{So sánh độ trễ, thông lượng và chi phí tài nguyên}
+Bảng~\ref{tab:side_latency} tổng hợp chi phí tính toán, độ trễ suy luận và thông lượng xử lý của bốn mô hình thuộc phân hệ thân chai đo đạc trên $\text{GPU}$ NVIDIA Tesla T4. Các mô hình đều duy trì thông lượng từ $49{,}2$ đến $67{,}5\text{ FPS}$, đáp ứng yêu cầu xử lý trực tuyến trên dây chuyền thử nghiệm.
+
+\begin{table}[H]
+  \centering
+  \caption{Độ phức tạp tính toán, độ trễ và thông lượng của bốn mô hình phân hệ thân chai trên $\text{GPU}$ NVIDIA Tesla T4.}
+  \label{tab:side_latency}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Mô hình ($\text{ResNet-18}$, $512\times 256$)} & \textbf{Khối lượng tính toán} & \textbf{Độ trễ (ms/khung hình)} & \textbf{Thông lượng (FPS)} \\
+    \midrule
+    PaDiM ($100$ chiều, lưới $128\times 64$) & 3,6 GFLOPs & 14,80 & 67,5 \\
+    EfficientAD ($\text{PDN} + \text{Autoencoder}$) & 4,2 GFLOPs & 17,11 & 58,4 \\
+    Reverse Distillation (Nút cổ chai + Giải mã) & 5,1 GFLOPs & 19,00 & 52,6 \\
+    PatchCore ($\text{Coreset}$ $10\%$, $8.192$ vectơ) & 3,8 GFLOPs & 20,31 & 49,2 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\section{Giới hạn thực nghiệm và khả năng tái lập}
+Các kết quả thực nghiệm hiện tại được thu thập trong môi trường phòng thí nghiệm với điều kiện chiếu sáng đèn nền trắng cố định và tốc độ băng chuyền kiểm soát. Nếu thay đổi nguồn sáng hoặc vị trí lắp đặt máy quay ngoài thực địa, phân phối điểm bất thường có thể dịch chuyển và cần thực hiện bước hiệu chuẩn quang học lại trước khi vận hành. Toàn bộ quy trình đánh giá của phân hệ thân chai đã được chuẩn hóa bằng mã băm $\text{SHA-256}$ và giao thức kiểm định chéo $5\text{-Fold}$ để bảo đảm khả năng tái lập độc lập.
+
+\section{Định hướng hoàn thiện và thử nghiệm trong điều kiện thực tế}
+Giai đoạn phát triển tiếp theo cho phân hệ thân chai tập trung vào: (i) xây dựng bộ dữ liệu mở rộng có gắn mã định danh chai và phiên chụp độc lập nhằm thẩm định trực tiếp các chỉ tiêu ở cấp sản phẩm (mục tiêu độ nhạy cấp chai đạt từ $99{,}5\%$ trở lên, tỷ lệ báo động sai dưới $1{,}0\%$ và độ trễ toàn trình dưới $40\text{ ms}$); (ii) tối ưu hóa mô hình sang định dạng $\text{TensorRT}$ / $\text{ONNX Runtime}$ để triển khai trên máy tính nhúng công nghiệp kết nối bộ điều khiển $\text{PLC}$; (iii) nghiên cứu tích hợp mạng học sâu không--thời gian để tự động phân biệt quỹ đạo bọt khí với chuyển động của dị vật lơ lửng.
+
+\chapter*{KẾT LUẬN VÀ KIẾN NGHỊ}
+\addcontentsline{toc}{chapter}{KẾT LUẬN VÀ KIẾN NGHỊ}
+\section*{Tổng kết các kết quả nghiên cứu}
+Trong phạm vi phân hệ thân chai (góc nhìn ngang), nghiên cứu đã hoàn thành các nội dung kỹ thuật và thực nghiệm trọng tâm sau:
+\begin{itemize}
+  \item Xây dựng quy trình theo dõi tư thế chai bằng $\text{PCA}$, làm mượt quỹ đạo theo thời gian và tái tạo trực tiếp vùng chất lỏng chuẩn hóa $512 \times 256$ từ siêu dữ liệu hình học video nguồn, kết hợp tối ưu hóa mặt nạ kiểm định với tỷ lệ loại trừ vùng đáy $14\%$ và cơ chế nội suy chuẩn hóa theo mặt nạ.
+  \item Triển khai đối sánh công bằng bốn kiến trúc học sâu một lớp ($\text{PaDiM}$, $\text{PatchCore}$, $\text{EfficientAD}$, $\text{Reverse Distillation}$) cùng ba phương pháp thị giác máy tính cổ điển trên tập $52$ video băng chuyền ($6.934$ khung hình $\text{ROI}$) dưới giao thức kiểm định chéo xoay vòng $5\text{-Fold}$ theo nhóm video và khóa ngưỡng phân vị thứ $99$ theo cụm video.
+  \item Kết quả kiểm định chéo $5\text{-Fold}$ xác lập $\text{Reverse Distillation}$ đạt $\text{Balanced Accuracy}$ $82{,}29\% \pm 1{,}07\%$, $\text{F1-Score}$ $82{,}29\% \pm 1{,}99\%$, $\text{Specificity}$ $92{,}29\% \pm 6{,}96\%$ (độ đặc hiệu ngoại mẫu trên $20/20$ video sạch đạt $91{,}67\%$), $\text{AUROC}$ $0{,}8835 \pm 0{,}0156$ và $\text{AUPRC}$ $0{,}9563 \pm 0{,}0094$; $\text{PatchCore}$ và $\text{PaDiM}$ đạt hiệu năng ổn định lần lượt $80{,}48\%$ và $79{,}99\%$ $\text{Balanced Accuracy}$, với tốc độ suy luận từ $49{,}2$ đến $67{,}5\text{ FPS}$ trên $\text{GPU}$ NVIDIA Tesla T4.
+\end{itemize}
+
+\section*{Đánh giá mức độ hoàn thành mục tiêu}
+Các mục tiêu nghiên cứu đề ra cho phân hệ thân chai đã được thực hiện đầy đủ trên tập dữ liệu thực nghiệm có kiểm soát chống rò rỉ dữ liệu ở cấp độ cụm video và khóa truy vết bằng mã băm $\text{SHA-256}$. Kết quả thu được khẳng định tính khả thi của phương pháp học bất thường một lớp có nhận thức mặt nạ đối với bài toán phát hiện dị vật trong chất lỏng chuyển động trên băng chuyền, đồng thời tạo cơ sở định lượng minh bạch để tích hợp với phân hệ đáy chai và mặt nước trong kiến trúc tổng thể.
+
+\section*{Kiến nghị và hướng phát triển tiếp theo}
+Đối với phân hệ thân chai, nhóm nghiên cứu kiến nghị các bước phát triển kế tiếp:
+\begin{itemize}
+  \item Mở rộng tập dữ liệu video có gắn mã định danh sản phẩm và phiên chụp độc lập dưới nhiều điều kiện chiếu sáng và tốc độ băng chuyền khác nhau để thẩm định trực tiếp các chỉ tiêu ở cấp sản phẩm chai.
+  \item Tích hợp mô-đun tổng hợp phán quyết đa khung hình trên chuỗi $80$ đến $120$ khung hình của mỗi lượt chai đi qua vùng quan sát và đóng gói sang định dạng suy luận tối ưu ($\text{TensorRT}$ / $\text{ONNX Runtime}$) để kết nối với bộ điều khiển $\text{PLC}$ trong thử nghiệm dây chuyền thực tế.
+\end{itemize}
+
+% MUC TAI LIEU THAM KHAO -- CHUA CO NOI DUNG
+\chapter*{TÀI LIỆU THAM KHẢO}
+\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+
+% PHU LUC
+\appendix
+\chapter{THÔNG TIN KẾT QUẢ NGHIÊN CỨU}
+\section{Thông tin chung và mục tiêu đề tài}
+\mbox{}\par
+\section{Tính mới và đóng góp}
+\mbox{}\par
+\section{Các tài liệu, minh chứng và mã nguồn liên quan}
+\mbox{}\par
+\end{document}

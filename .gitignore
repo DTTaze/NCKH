@@ -71,5 +71,18 @@ canonical_liquid_roi/
 .DS_Store
 Thumbs.db
 *.log
+~$*
+
+# LaTeX build artifacts (giữ lại .tex và .pdf)
+*.aux
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
 
 .paper/
