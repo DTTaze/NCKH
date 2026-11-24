@@ -995,13 +995,13 @@ Về tốc độ xử lý trên $\text{GPU}$ NVIDIA Tesla T4 (cỡ lô $1$, đ�
 
 \chapter{PHÂN HỆ ĐÁY CHAI -- GÓC NHÌN ĐÁY}
 \section{Đặc tả bài toán và đặc điểm quang học vùng đáy chai}
-Đáy chai PET $330\text{ ml}$ được thiết kế với cấu trúc 5 múi gân chịu áp lực (\textit{petaloid}). Vùng đáy chai là nơi lắng đọng tự nhiên của phần lớn các dị vật ngoại lai có khối lượng riêng lớn hơn chất lỏng, như mảnh thủy tinh, hạt cặn đen, mạt kim loại hoặc màng nhựa polymer dày.
+Đáy chai PET $330\text{ ml}$ được thiết kế với cấu trúc 5 múi gân chịu áp lực (\textit{petaloid}). Trong điều kiện tĩnh hoặc chuyển động chậm trên băng chuyền, vùng đáy chai thường là nơi lắng đọng của các dị vật có khối lượng riêng lớn hơn chất lỏng, như mảnh thủy tinh, hạt cặn đen, mạt kim loại hoặc màng nhựa dày.
 
-Về mặt hình học quang học, việc đặt camera bên dưới băng chuyền chiếu ngược lên gặp trở ngại lớn do kết cấu cơ khí che chắn của băng tải con lăn và nguy cơ bám bẩn dầu mỡ trong môi trường công nghiệp. Do đó, đề tài lựa chọn phương án bố trí camera quan sát từ phía trên miệng chai với các thông số lắp đặt cụ thể:
+Về mặt hình học quang học, việc đặt camera bên dưới băng chuyền chiếu ngược lên gặp trở ngại do kết cấu cơ khí che chắn của băng tải con lăn và nguy cơ bám bẩn dầu mỡ trong môi trường công nghiệp. Do đó, đề tài lựa chọn phương án bố trí camera quan sát từ phía trên miệng chai với các thông số lắp đặt cụ thể:
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
   \item \textbf{Vị trí gá đặt:} Camera 1 được gá trên dầm ngang cố định ở độ cao $25\text{ cm}$ tính từ mặt băng chuyền.
   \item \textbf{Hướng chiếu và cự ly quang học:} Trục quang hướng thẳng đứng $90^\circ$ nhìn từ trên miệng chai, xuyên qua $16\text{ cm}$ cột chất lỏng trong suốt màu đỏ xuống trực tiếp đĩa đáy.
-  \item \textbf{Cấu hình cảm biến và ống kính:} Cảm biến $4\text{K Ultra HD}$ ($3840 \times 2160$ điểm ảnh), mức thu phóng quang học $1\times$ và khẩu độ sâu $f/2{,}4$ nhằm tối ưu hóa độ sâu trường ảnh (Depth of Field -- DOF), bắt nét rõ ràng từng rãnh múi cánh hoa nơi dị vật lắng đọng.
+  \item \textbf{Cấu hình cảm biến và ống kính:} Cảm biến $4\text{K Ultra HD}$ ($3840 \times 2160$ điểm ảnh), mức thu phóng quang học $1\times$ và khẩu độ $f/2{,}4$ nhằm tăng độ sâu trường ảnh (Depth of Field -- DOF) để thu nhận hình ảnh vùng rãnh múi cánh hoa nơi dị vật lắng đọng.
 \end{itemize}
 
 \begin{figure}[h!]
@@ -1071,13 +1071,13 @@ Tập dữ liệu phân hệ đáy chai gồm 31 ảnh tĩnh độ phân giải 
 \end{figure}
 
 \section{Tiền xử lý và xác định vùng quan tâm đáy chai}
-Do trục quang Camera 1 hướng thẳng đứng từ trên xuống qua miệng chai, ảnh tĩnh $4\text{K}$ thu được luôn chứa đồng thời viền miệng chai, cổ chai, nền băng tải và các quầng phản xạ lóa sáng ngoại biên. Để cô lập sạch vùng đĩa đáy trước khi phát hiện bất thường, quy trình tiền xử lý và trích xuất vùng quan tâm (ROI) được thực hiện tuần tự qua năm bước (minh họa tại Hình~\ref{fig:bottom_preprocessing_flow}):
+Do trục quang Camera 1 hướng thẳng đứng từ trên xuống qua miệng chai, ảnh tĩnh $4\text{K}$ thu được luôn chứa đồng thời viền miệng chai, cổ chai, nền băng tải và các quầng phản xạ lóa sáng ngoại biên. Để khoanh vùng đĩa đáy trước khi phát hiện bất thường, quy trình tiền xử lý và trích xuất vùng quan tâm (ROI) được thực hiện tuần tự qua năm bước (minh họa tại Hình~\ref{fig:bottom_preprocessing_flow}):
 
 \begin{enumerate}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
   \item \textbf{Chuyển đổi không gian màu và chuẩn hóa đầu vào phân đoạn:} Chuyển đổi ảnh gốc từ định dạng BGR sang RGB và thu gọn về kích thước $640 \times 640$ điểm ảnh để đưa vào mô hình phân đoạn \texttt{YOLOv8-seg} \cite{ultralytics2023}.
   \item \textbf{Phân đoạn mặt nạ đa giác và ánh xạ ngược:} \texttt{YOLOv8-seg} dự đoán mặt nạ vùng đĩa đáy tròn trung tâm và $5$ rãnh múi \textit{petaloid}. Mặt nạ thô được nội suy song tuyến tính (\textit{bilinear interpolation}) về lại kích thước ảnh gốc $(h, w)$ và nhị phân hóa tại ngưỡng $0{,}5$.
   \item \textbf{Cơ chế mặt nạ dự phòng an toàn:} Trong trường hợp khung hình bị mờ hoặc không trích xuất được mặt nạ từ bộ phân đoạn, hệ thống tự động kích hoạt mặt nạ hình tròn đồng tâm tại tâm ảnh làm phương án dự phòng để bảo đảm luồng xử lý liên tục.
-  \item \textbf{Xóa nền, cắt hộp bao và chuẩn hóa kích thước ROI:} Áp dụng phép nhân mặt nạ (\textit{bitwise\_and}) nhằm loại bỏ hoàn toàn viền cổ chai và nền ngoài; sau đó trích xuất hộp bao vuông quanh mặt nạ và nội suy thu nhỏ (\textit{area interpolation}) về kích thước chuẩn $512 \times 512$ điểm ảnh (bao trọn đĩa đáy có bán kính khoảng $R = 450$ pixel trên ảnh gốc).
+  \item \textbf{Xóa nền, cắt hộp bao và chuẩn hóa kích thước ROI:} Áp dụng phép nhân mặt nạ (\textit{bitwise\_and}) nhằm loại bỏ phần lớn viền cổ chai và nền ngoài; sau đó trích xuất hộp bao vuông quanh mặt nạ và nội suy thu nhỏ (\textit{area interpolation}) về kích thước chuẩn $512 \times 512$ điểm ảnh (bao trọn đĩa đáy có bán kính khoảng $R = 450$ pixel trên ảnh gốc).
   \item \textbf{Chuẩn hóa phân bố điểm ảnh theo ImageNet:} Trước khi đưa ảnh ROI $512 \times 512$ vào mạng trích xuất đặc trưng \texttt{WideResNet-50-2}, giá trị từng kênh màu RGB được chuẩn hóa theo giá trị trung bình $[0{,}485;\, 0{,}456;\, 0{,}406]$ và độ lệch chuẩn $[0{,}229;\, 0{,}224;\, 0{,}225]$ của bộ dữ liệu ImageNet.
 \end{enumerate}
 
@@ -1226,12 +1226,12 @@ Bảng~\ref{tab:bottom_coreset_ablation} tổng hợp kết quả khảo sát b�
 \end{table}
 
 \section{Thiết kế thực nghiệm và chỉ số đánh giá}
-Thực nghiệm phân hệ đáy chai được đánh giá độc lập trên toàn bộ 31 ảnh tĩnh 4K. Các chỉ số đo lường bao gồm: Độ nhạy (Recall), Độ đặc hiệu (Specificity), Độ chính xác (Precision), Điểm F1-score và ma trận nhầm lẫn nhị phân. Ngưỡng quyết định tối ưu được thiết lập nhằm bảo vệ tối đa độ nhạy, hạn chế tối đa nguy cơ lọt lưới dị vật nặng ra thị trường.
+Thực nghiệm phân hệ đáy chai được đánh giá độc lập trên toàn bộ $31$ ảnh tĩnh $4\text{K}$. Các chỉ số đo lường bao gồm: Độ nhạy (Recall), Độ đặc hiệu (Specificity), Độ chính xác (Precision), Điểm F1-score và ma trận nhầm lẫn nhị phân. Ngưỡng quyết định được xác lập trên tập kiểm định theo tiêu chí tối ưu chỉ số $F_2$ nhằm ưu tiên độ nhạy phát hiện dị vật.
 
 \section{Kết quả thực nghiệm và phân tích}
 \mbox{}\par
 \subsection{Kết quả định lượng và ma trận nhầm lẫn}
-Trên tập dữ liệu 31 ảnh tĩnh 4K, mô hình kết hợp YOLOv8-seg và PatchCore đạt hiệu năng xuất sắc:
+Trên tập dữ liệu $31$ ảnh tĩnh $4\text{K}$, kết quả kiểm định của mô hình kết hợp \texttt{YOLOv8-seg} và \texttt{PatchCore} được tổng hợp tại Bảng~\ref{tab:bottom_results}:
 
 \begin{table}[h!]
   \centering
@@ -1282,15 +1282,24 @@ Trên tập dữ liệu 31 ảnh tĩnh 4K, mô hình kết hợp YOLOv8-seg và 
 Thuật toán đã phát hiện chính xác 26/27 mẫu có dị vật, đạt độ nhạy $96{,}30\%$ và điểm F1-score đạt $94{,}55\%$.
 
 \subsection{Trực quan hóa ROI và bản đồ nhiệt dị thường}
-Bản đồ nhiệt bất thường tái tạo vị trí không gian của dị vật cho thấy mô hình tập trung khoanh vùng chính xác các mảnh thủy tinh và hạt cặn đen tại các rãnh múi petaloid. Cường độ điểm bất thường tại các vị trí chứa dị vật đạt từ $3{,}2$ đến $4{,}1$, vượt xa mức nền trung bình của mẫu sạch ($1{,}8$).
+Bản đồ nhiệt bất thường tái tạo phân bố không gian của điểm dị thường trên từng vùng ảnh cho thấy mô hình tập trung khoanh vùng các vị trí có dị vật tại rãnh múi \textit{petaloid} và vùng trung tâm đĩa đáy.
+
+Hình~\ref{fig:bottom_heatmap} minh họa kết quả định vị dị vật qua bản đồ nhiệt của \texttt{PatchCore} trên một số mẫu kiểm thử thuộc nhóm dị vật đáy chai. Trong mỗi hàng: cột trái hiển thị ảnh vùng đĩa đáy đã cắt nền bằng \texttt{YOLOv8-seg}; cột giữa biểu diễn bản đồ nhiệt mức điểm ảnh (\textit{Anomaly Map}) với vùng màu đỏ đậm thể hiện điểm bất thường vượt ngưỡng $\tau = 2{,}296$ (đạt từ $2{,}520$ đến $2{,}903$ trên các mẫu minh họa); cột phải phủ chồng bản đồ nhiệt lên ảnh ROI để đối chiếu trực tiếp vị trí dị vật lắng đọng trên đĩa đáy.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.92\textwidth]{images/bottom_heatmap.png}
+  \caption{Minh họa bản đồ nhiệt định vị vị trí dị vật bằng \texttt{PatchCore} trên phân hệ Đáy chai (Cột trái: ảnh ROI cắt từ \texttt{YOLOv8-seg}; Cột giữa: bản đồ nhiệt bất thường; Cột phải: ảnh phủ chồng định vị)}
+  \label{fig:bottom_heatmap}
+\end{figure}
 
 \section{Thảo luận và giới hạn của phân hệ đáy chai}
-Thực nghiệm phân hệ đáy chai cho thấy hai phát hiện kỹ thuật quan trọng:
+Phân tích các trường hợp phân loại sai trên tập kiểm định của phân hệ đáy chai ghi nhận hai hạn chế chính:
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
   \item \textbf{Hiện tượng bỏ sót dị vật (01 trường hợp âm tính giả):} Trường hợp bị bỏ sót là một mảnh màng nhựa mỏng trong suốt nằm chìm sát đáy chai. Do đặc tính cho ánh sáng đi qua và độ mỏng của màng nhựa khi nằm dưới cột chất lỏng trong suốt màu đỏ sâu $16\text{ cm}$, sự chênh lệch cường độ sáng và độ tương phản đường biên của dị vật so với nền đáy chai quá yếu để vượt qua ngưỡng phát hiện.
-  \item \textbf{Hiện tượng báo động sai (02 trường hợp FP):} Hai mẫu chuẩn bị báo động nhầm do tia sáng chiếu góc vô tình tạo ra phản xạ lóa sáng gương cục bộ tại đỉnh gân cánh hoa petaloid, khiến mô hình nhầm lẫn là mảnh thủy tinh sắc nhọn.
+  \item \textbf{Hiện tượng báo động sai (02 trường hợp dương tính giả):} Hai mẫu chuẩn bị phân loại nhầm thành dị vật tương ứng với hiện tượng phản xạ sáng cục bộ tại vùng gân cánh hoa \textit{petaloid}, làm giá trị điểm bất thường vượt quá ngưỡng quyết định.
 \end{itemize}
-Để khắc phục hoàn toàn hai hạn chế trên, giải pháp đề xuất là tích hợp kính lọc phân cực tròn (CPL Filter) trước ống kính Camera 1 và sử dụng nguồn sáng LED vòng khuếch tán đồng nhất.
+Để giảm thiểu hai hạn chế trên, hướng khắc phục đề xuất là thử nghiệm tích hợp kính lọc phân cực tròn (CPL Filter) trước ống kính Camera 1 và sử dụng nguồn sáng LED vòng khuếch tán đồng nhất.
 
 \chapter{PHÂN HỆ MẶT NƯỚC -- GÓC NHÌN NGHIÊNG}
 \section{Đặc tả bài toán và đặc điểm quang học ngấn nước}
@@ -1691,7 +1700,7 @@ Trong thực nghiệm, ngưỡng tối ưu $\tau = 2{,}1704$ được xác lập
 \section{Kết quả thực nghiệm và phân tích}
 \mbox{}\par
 \subsection{Kết quả phân đoạn YOLOv8n-seg}
-Mô hình phân đoạn ngấn nước đạt độ chính xác gần như hoàn hảo trên tập Kiểm định:
+Kết quả phân đoạn ngấn nước trên tập Kiểm định ($24$ ảnh) được tổng hợp tại Bảng~\ref{tab:yolo_performance}:
 
 \begin{table}[h!]
   \centering
@@ -1894,6 +1903,15 @@ Hiệu năng phát hiện chi tiết trên 5 nhóm hình thái dị vật kiểm
   \label{fig:subset_breakdown}
 \end{figure}
 
+Hình~\ref{fig:water_heatmap} minh họa trực quan bản đồ nhiệt bất thường của \texttt{PatchCore} trên các mẫu dị vật nhóm giấy vụn tại phân hệ mặt nước. Cột trái là vùng quan tâm ngấn nước trích xuất từ \texttt{YOLOv8n-seg}; cột giữa là bản đồ nhiệt mức điểm ảnh với vùng đỏ đậm tập trung tại vị trí dị vật (điểm số đạt từ $2{,}431$ đến $2{,}697$, vượt ngưỡng quyết định $\tau = 2{,}170$); cột phải là ảnh phủ chồng cho thấy mô hình định vị đúng vị trí dị vật trôi nổi trên mặt thoáng và bám sát thành cổ chai.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.92\textwidth]{images/water_heatmap.png}
+  \caption{Minh họa bản đồ nhiệt định vị vị trí dị vật bằng \texttt{PatchCore} trên phân hệ Mặt nước (Cột trái: ROI mặt nước; Cột giữa: bản đồ nhiệt bất thường; Cột phải: ảnh phủ chồng định vị)}
+  \label{fig:water_heatmap}
+\end{figure}
+
 \begin{table}[h!]
   \centering
   \small
@@ -1950,10 +1968,10 @@ Hiệu năng phát hiện chi tiết trên 5 nhóm hình thái dị vật kiểm
 \end{figure}
 
 \section{Thảo luận và giới hạn của phân hệ mặt nước}
-Phân hệ mặt nước chứng minh khả năng phát hiện tuyệt đối ($100\%$) đối với 4 nhóm dị vật: Mảnh thủy tinh, Giấy vụn, Băng keo và Góc nghiêng. Tuy nhiên, hai điểm nghẽn kỹ thuật được chỉ rõ:
+Trên tập kiểm thử độc lập hiện tại ($24$ ảnh), phân hệ mặt nước đạt độ nhạy $100\%$ trên $4$ nhóm dị vật: Mảnh thủy tinh ($5/5$), Giấy vụn ($4/4$), Băng keo ($4/4$) và Góc nghiêng ($4/4$). Tuy nhiên, phân tích các trường hợp phân loại sai ghi nhận hai giới hạn kỹ thuật chính:
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
-  \item \textbf{Cơ chế bỏ sót sợi chỉ mỏng (01 mẫu FN):} Sợi chỉ dệt mỏng có bề ngang dưới 0,2 mm. Khi ảnh được đưa qua phép gom cụm thích ứng stride 1 kernel 3x3 của WideResNet, tín hiệu đặc trưng của sợi chỉ bị làm mịn (smoothing effect) hòa lẫn vào nền dung dịch, khiến điểm số dị thường ($2{,}22$) tiệm cận sát ngưỡng quyết định ($2{,}1704$).
-  \item \textbf{Báo động giả do bọt khí vỡ (02 mẫu FP):} Trên mẫu chuẩn, sự vỡ ra của các cụm bọt khí li ti tạo nên các vi sóng gợn trên mặt ngấn nước, dẫn đến vector đặc trưng cục bộ bị biến động đột ngột so với các ảnh sạch tĩnh ban đầu.
+  \item \textbf{Cơ chế bỏ sót sợi chỉ mỏng (01 mẫu âm tính giả):} Sợi chỉ dệt mỏng có kích thước tiết diện rất nhỏ. Khi ảnh được đưa qua phép gom cụm thích ứng stride $1$, kernel $3 \times 3$ của \texttt{WideResNet-50-2}, tín hiệu đặc trưng của sợi chỉ dễ bị làm mịn và hòa lẫn vào nền dung dịch, khiến điểm số trung bình của nhóm sợi chỉ ($2{,}22$) tiệm cận sát ngưỡng quyết định ($2{,}1704$) và có $1/4$ mẫu rơi xuống dưới ngưỡng.
+  \item \textbf{Báo động giả trên mẫu chuẩn (02 mẫu dương tính giả):} Trên $2/3$ mẫu chuẩn kiểm thử, sự xuất hiện của bọt khí hoặc biến động cục bộ trên mặt ngấn nước làm thay đổi đặc trưng so với tập $9$ ảnh sạch huấn luyện ban đầu, dẫn đến điểm bất thường vượt ngưỡng và gây ra báo động giả. Điều này cho thấy cần mở rộng tập mẫu sạch huấn luyện và kiểm định để ổn định hơn phân bố nền.
 \end{itemize}
 
 \chapter{TỔNG HỢP, THẢO LUẬN VÀ KHẢ NĂNG ỨNG DỤNG}
