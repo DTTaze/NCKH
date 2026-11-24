@@ -705,6 +705,102 @@ Do đặc thù dữ liệu và bài toán quan sát khác nhau, đề tài thi�
 
 Trong điều kiện quan sát từ góc ngang, cột chất lỏng đóng vai trò như một môi trường truyền sáng có chiết suất khác biệt với không khí, đồng thời thành vỏ nhựa đóng vai trò tương tự một thấu kính trụ. Điều này tạo ra ba thách thức quang học đặc thù: (i) hiện tượng khúc xạ mạnh và dải phản xạ gương dọc hai mép thành chai hình trụ; (ii) vùng tán sắc phức tạp tại khu vực gân gia cường ở đáy chai khi sản phẩm di chuyển và rung động; (iii) độ tương phản suy giảm đối với các dị vật nhỏ có sắc độ gần với chất lỏng màu đỏ hoặc các mảnh màng nhựa mỏng bán trong suốt, bên cạnh sự xuất hiện tự nhiên của bọt khí động học. Do đó, bài toán đặt ra là trích xuất ổn định vùng chất lỏng chuẩn hóa từ chuỗi video băng chuyền và phân tách chính xác các bất thường ngoại lai dựa trên học biểu diễn một lớp từ dữ liệu chai sạch.
 
+Để bảo đảm quan sát rõ nét vùng chất lỏng giữa thân chai và hạn chế che khuất do đường cong, gân định hình trên vỏ chai, phân hệ thân chai bố trí cặp camera ngang đối xứng kết hợp chiếu sáng nền theo các thông số từ Mục~2.2.3:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Vị trí gá đặt đối xứng:} Camera 3 (phía hạ lưu) và Camera 4 (phía thượng lưu) được đặt đối xứng qua mặt phẳng $Oyz$ tại tọa độ lần lượt là $C_3(-20,\, 50,\, 3)\text{ cm}$ và $C_4(20,\, 50,\, 3)\text{ cm}$, cùng ở độ cao $3\text{ cm}$ so với mặt băng chuyền và cách trục tâm chai $50\text{ cm}$ theo phương $Oy$.
+  \item \textbf{Hướng chiếu, cự ly và chiếu sáng:} Hai trục quang học cùng hướng về điểm giữa thân chai $B(0,\, 0,\, 11)\text{ cm}$ với khoảng cách không gian $54{,}44\text{ cm}$ (khoảng cách nằm ngang $53{,}85\text{ cm}$), tạo góc ngẩng $8{,}45^\circ$ so với mặt phẳng ngang và góc lệch phương vị $21{,}80^\circ$ mỗi bên so với hướng $-Oy$ (góc hợp giữa hai hướng quan sát trong không gian đạt $43{,}11^\circ$). Nguồn đèn nền ánh sáng trắng đặt thẳng đứng phía sau chai ở khoảng cách $10\text{ cm}$ tại $M(0,-10,0)$.
+  \item \textbf{Cấu hình cảm biến và ống kính:} Cảm biến $4\text{K UHD}$ ($3840 \times 2160$ điểm ảnh, khung ngang $16:9$, tốc độ $60\text{ FPS}$), mức thu phóng quang học $1{,}5\times$ (tiêu cự quy đổi ước lượng $39\text{ mm}$), bao quát vùng nhìn lý thuyết $50{,}25 \times 28{,}27\text{ cm}$ tại mặt phẳng qua điểm ngắm $B$.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.66, every node/.style={font=\scriptsize}]
+      % Băng chuyền (Ox): y = -0.65 .. 0.55
+      \draw[thick, fill=gray!15] (-3.2, -0.65) rectangle (3.2, 0.55);
+      \draw[->, thick, black!75] (2.5, -0.45) -- (-2.5, -0.45);
+      \node[below, font=\scriptsize] at (0, -0.70) {Chiều băng chuyền ($-Ox$)};
+
+      % Đèn nền trắng ở y = -10 cm -> y = -1.55 (đẩy xuống để nhường chỗ cho nhãn chiều băng chuyền)
+      \draw[very thick, fill=yellow!25] (-2.2, -1.65) rectangle (2.2, -1.45);
+      \node[below, font=\scriptsize] at (0, -1.70) {Đèn nền trắng ($10\text{ cm}$ sau chai)};
+
+      % Chai tại O(0,0) (đường kính 5 cm)
+      \fill[red!25] (0,0) circle (0.30);
+      \draw[thick, blue!60!black] (0,0) circle (0.30);
+      \node[left, font=\scriptsize\bfseries] at (-0.32, 0.0) {$O$};
+
+      % Đường trục Oyz
+      \draw[dashed, thin, gray] (0, -1.45) -- (0, 5.2);
+
+      % Camera 3 (-20, 50) -> (-2.0, 4.5) & Camera 4 (20, 50) -> (2.0, 4.5)
+      \draw[thick, fill=blue!15, rounded corners=2pt, rotate around={22:(-2.0,4.5)}] (-2.45, 4.25) rectangle (-1.55, 4.75);
+      \node[above, align=center, font=\scriptsize] at (-2.0, 4.88) {\textbf{Camera 3}\\$(-20, 50, 3)$};
+
+      \draw[thick, fill=blue!15, rounded corners=2pt, rotate around={-22:(2.0,4.5)}] (1.55, 4.25) rectangle (2.45, 4.75);
+      \node[above, align=center, font=\scriptsize] at (2.0, 4.88) {\textbf{Camera 4}\\$(20, 50, 3)$};
+
+      % Tia ngắm hội tụ về O
+      \draw[dashed, thick, blue!70!black, ->] (-1.85, 4.22) -- (-0.18, 0.25);
+      \draw[dashed, thick, blue!70!black, ->] (1.85, 4.22) -- (0.18, 0.25);
+
+      % Cung góc phương vị 43.60 độ
+      \draw[thick, orange!80!black] (-0.52, 1.18) arc (112:68:1.25);
+      \node[above, text=orange!80!black, font=\scriptsize\bfseries, fill=white, inner sep=1pt] at (0, 1.38) {$43{,}60^\circ$};
+
+      % Nhãn khoảng cách 50 cm nằm hẳn bên phải, không chạm nhãn Camera 4
+      \draw[dashed, thin, gray] (2.55, 4.5) -- (3.65, 4.5);
+      \draw[dashed, thin, gray] (0.35, 0) -- (3.65, 0);
+      \draw[<->, thin, gray!80!black] (3.5, 0) -- (3.5, 4.5) node[midway, right, font=\scriptsize] {$50\text{ cm}$};
+    \end{tikzpicture}
+    \\[4pt]
+    {\small (a) Mặt bằng bố trí cặp camera ($Oxy$)}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.66, every node/.style={font=\scriptsize}]
+      % Mặt băng chuyền (kéo dài sang trái đủ chứa đèn nền tách biệt)
+      \draw[thick, fill=gray!20] (-2.9, -0.35) rectangle (4.9, 0);
+      \foreach \x in {-2.4, -1.6, -0.8, 0.0, 0.8, 1.6, 2.4, 3.2, 4.0} {
+        \draw[fill=gray!45] (\x, -0.175) circle (0.12);
+      }
+      \node[below, font=\scriptsize\bfseries] at (1.0, -0.42) {Mặt băng chuyền};
+
+      % Đèn nền trắng lùi sang trái (x = -2.45 .. -2.25) để chừa khoảng trống rộng cho B(0,0,11)
+      \draw[very thick, fill=yellow!25] (-2.45, 0) rectangle (-2.25, 3.8);
+      \node[above, align=center, font=\scriptsize] at (-2.35, 3.85) {Đèn nền\\($10\text{ cm}$)};
+
+      % Chai PET 330 ml (cao 22 cm = 3.52, chất lỏng 16 cm = 2.56, điểm B ở 11 cm = 1.76)
+      \fill[red!20] (-0.4, 0.1) rectangle (0.4, 2.56);
+      \draw[thick, blue!60!black] (-0.4, 0) -- (-0.4, 2.7) -- (-0.18, 3.25) -- (-0.18, 3.52) -- (0.18, 3.52) -- (0.18, 3.25) -- (0.4, 2.7) -- (0.4, 0) -- cycle;
+      \fill[blue!70!black] (0, 1.76) circle (0.07);
+      \draw[->, thin, blue!70!black] (1.05, 2.45) -- (0.08, 1.82);
+      \node[above right, font=\scriptsize\bfseries, text=blue!70!black] at (0.95, 2.42) {$B(0,0,11)$};
+
+      % Trụ & Camera 3/4 ở khoảng cách ngang 53.85 cm -> x = 4.2, cao 3 cm -> y = 0.48
+      \draw[very thick, gray!60!black] (4.2, 0) -- (4.2, 0.48);
+      \draw[thick, fill=blue!15, rounded corners=2pt, rotate around={-8.45:(4.2,0.55)}] (3.75, 0.35) rectangle (4.65, 0.75);
+      \node[above, align=center, font=\scriptsize] at (4.25, 1.05) {\textbf{Cam 3 / Cam 4}\\Zoom $1{,}5\times$};
+
+      % Trục ngắm ngẩng 8.45 độ tới B(0, 1.76)
+      \draw[dashed, thick, blue!70!black, ->] (3.75, 0.6) -- (0.08, 1.74);
+      \draw[dotted, thin, gray] (3.75, 0.6) -- (1.1, 0.6);
+      \draw[thick, orange!80!black] (2.45, 0.6) arc (180:162:1.3);
+      \node[above left, text=orange!80!black, font=\scriptsize\bfseries, fill=white, inner sep=1pt] at (2.42, 0.68) {$8{,}45^\circ$};
+
+      % Kích thước khoảng cách 54.44 cm và cao 3 cm
+      \node[above, rotate=-17, font=\scriptsize, text=blue!70!black, fill=white, inner sep=1pt] at (1.75, 1.48) {$54{,}44\text{ cm}$};
+      \draw[<->, thin] (4.85, 0) -- (4.85, 0.55) node[midway, right, font=\scriptsize] {$3\text{ cm}$};
+    \end{tikzpicture}
+    \\[4pt]
+    {\small (b) Mặt cắt đứng theo trục ngắm tới điểm $B$}
+  \end{minipage}
+  \caption{Sơ đồ mô phỏng bố trí cặp Camera 3 và Camera 4 quan sát ngang thân chai kèm nguồn chiếu sáng nền trắng.}
+  \label{fig:side_camera_setup}
+\end{figure}
+
 \section{Bộ dữ liệu video thân chai}
 \mbox{}\par
 \subsection{Nguồn dữ liệu và các nhóm mẫu}
@@ -789,24 +885,31 @@ Trên khung hình thân chai chuẩn hóa $512 \times 256$, hệ thống xác đ
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=0.95]
-    % Khung ROI 256 x 512 (ty le 1 : 2 -> rong 3.2cm, cao 6.4cm)
-    \fill[black!85] (0,0) rectangle (3.2,6.4);
+    % Khung ROI 256 x 512 (ty le 1 : 2 -> rong 3.8cm, cao 7.6cm)
+    \fill[black!85] (0,0) rectangle (3.8,7.6);
     % Vung hop le (loai 8% trai/phai, 14% day, 4% tren)
-    \fill[red!18] (0.256, 0.896) rectangle (2.944, 6.144);
-    \draw[thick, white] (0.256, 0.896) rectangle (2.944, 6.144);
-    \draw[thick] (0,0) rectangle (3.2,6.4);
-    % Nhan ben trong
-    \node[align=center, font=\bfseries\small] at (1.6, 3.6) {Vùng kiểm định\\hợp lệ\\($84\%$ rộng $\times$ $82\%$ cao)};
+    \fill[red!18] (0.304, 1.064) rectangle (3.496, 7.296);
+    \draw[thick, white] (0.304, 1.064) rectangle (3.496, 7.296);
+    \draw[thick] (0,0) rectangle (3.8,7.6);
+    % Nhan ben trong (can vua khit ben trong vung hong)
+    \node[align=center, text width=2.9cm, font=\bfseries\footnotesize] at (1.9, 4.2) {Vùng kiểm định\\hợp lệ\\($84\%$ rộng $\times$ $82\%$ cao)};
     % Chu thich cac vung loai tru
-    \draw[<-, thick] (1.6, 6.27) -- (4.0, 6.27) node[right, font=\small] {Loại trừ $4\%$ trên (vùng ngấn nước)};
-    \draw[<-, thick] (2.944, 4.7) -- (4.0, 4.7) node[right, font=\small] {Loại trừ $8\%$ mỗi bên (khúc xạ thành trụ)};
-    \draw[<-, thick] (1.6, 0.45) -- (4.0, 0.45) node[right, font=\small] {Loại trừ $14\%$ đáy (gân gia cường đáy chai)};
+    \draw[<-, thick] (1.9, 7.45) -- (4.4, 7.45) node[right, font=\small] {Loại trừ $4\%$ trên (vùng ngấn nước)};
+    \draw[<-, thick] (3.496, 5.5) -- (4.4, 5.5) node[right, font=\small] {Loại trừ $8\%$ mỗi bên (khúc xạ thành trụ)};
+    \draw[<-, thick] (1.9, 0.53) -- (4.4, 0.53) node[right, font=\small] {Loại trừ $14\%$ đáy (gân gia cường đáy chai)};
     % Kich thuoc
-    \draw[<->, thick] (-0.35, 0) -- (-0.35, 6.4) node[midway, left, font=\small] {512 px};
-    \draw[<->, thick] (0, -0.35) -- (3.2, -0.35) node[midway, below, font=\small] {256 px};
+    \draw[<->, thick] (-0.35, 0) -- (-0.35, 7.6) node[midway, left, font=\small] {512 px};
+    \draw[<->, thick] (0, -0.35) -- (3.8, -0.35) node[midway, below, font=\small] {256 px};
   \end{tikzpicture}
   \caption{Sơ đồ cấu trúc mặt nạ kiểm định vùng chất lỏng chuẩn hóa $512\times 256$ với tỷ lệ loại trừ vùng đáy $14\%$ và các vùng biên nhiễu quang học.}
   \label{fig:side_roi_process}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{hinh_anh_luong_quay_ngang/Hinh_3_3_quy_trinh_ROI_mat_na_14_mau_sach_TN.png}
+  \caption{Minh họa trực quan khung hình gốc, vùng $\text{ROI}$ chuẩn hóa $512\times 256$, mặt nạ kiểm định cắt vùng đáy $14\%$ và bản đồ nhiệt của bốn mô hình học sâu trên một mẫu chai chuẩn sạch điển hình (cả bốn mô hình đều nhận diện đúng trạng thái sạch).}
+  \label{fig:side_roi_clean_example}
 \end{figure}
 
 \section{Các phương pháp phát hiện bất thường thân chai}
@@ -848,7 +951,7 @@ Hệ thống chỉ số đánh giá gồm: độ nhạy ($\text{Recall}$), độ
 \section{Kết quả thực nghiệm và phân tích}
 \mbox{}\par
 \subsection{Đối sánh định lượng giữa các phương pháp}
-Bảng~\ref{tab:side_fold1} trình bày kết quả đối sánh giữa ba phương pháp cổ điển và bốn mô hình học sâu trên phân hoạch cơ sở (lượt kiểm định thứ nhất gồm $36$ video kiểm thử, tổng cộng $4.741$ khung hình: $3.288$ khung hình lỗi và $1.453$ khung hình sạch). Kết quả cho thấy các phương pháp xử lý ảnh cổ điển bị giới hạn rõ rệt trước biến thiên khúc xạ chất lỏng động ($\text{AUROC}$ đạt $0{,}5774$ đến $0{,}6544$; $\text{F1-Score}$ đạt $37{,}19\%$ đến $65{,}57\%$). Ngược lại, cả bốn mô hình học sâu một lớp đều tạo ra mức cải thiện rõ rệt: $\text{PaDiM}$ ($\text{TP}=2.412$, $\text{FP}=114$, $\text{FN}=876$, $\text{TN}=1.339$) đạt $\text{F1-Score}$ $82{,}97\%$ và $\text{AUROC}$ $0{,}8846$; $\text{Reverse Distillation}$ ($\text{TP}=2.280$, $\text{FP}=73$, $\text{FN}=1.008$, $\text{TN}=1.380$) đạt độ đặc hiệu cao nhất ($94{,}98\%$, độ chuẩn xác $96{,}90\%$, độ nhạy tại mức độ đặc hiệu $99\%$ đạt $62{,}26\%$) và $\text{AUPRC}$ dẫn đầu ($0{,}9506$); $\text{PatchCore}$ ($\text{TP}=2.302$, $\text{FP}=130$, $\text{FN}=986$, $\text{TN}=1.323$) đạt độ nhạy tại mức độ đặc hiệu $99\%$ là $60{,}52\%$; còn $\text{EfficientAD}$ ($\text{TP}=2.422$, $\text{FP}=451$, $\text{FN}=866$, $\text{TN}=1.002$) đạt độ nhạy $73{,}66\%$.
+Để đối chứng với các phương pháp thị giác máy tính cổ điển vốn chỉ được chạy tham chiếu trên phân hoạch cơ sở (lượt kiểm định đầu tiên — Fold 1 gồm $36$ video kiểm thử, $4.741$ khung hình: $3.288$ khung hình lỗi và $1.453$ khung hình sạch), Bảng~\ref{tab:side_fold1} trình bày kết quả sơ bộ trên lượt kiểm định này. Số liệu cho thấy các phương pháp cổ điển bị giới hạn rõ rệt trước biến thiên khúc xạ chất lỏng động ($\text{AUROC}$ đạt $0{,}5774$ đến $0{,}6544$; $\text{F1-Score}$ đạt $37{,}19\%$ đến $65{,}57\%$), trong khi cả bốn mô hình học sâu một lớp đều cải thiện vượt trội ($\text{F1-Score}$ từ $78{,}62\%$ đến $82{,}97\%$; $\text{AUROC}$ đạt $0{,}8357$ đến $0{,}8846$ và $\text{AUPRC}$ đạt tới $0{,}9506$). Kết quả đánh giá chính thức của nghiên cứu được tổng hợp đầy đủ trên toàn bộ $5$ lượt kiểm định chéo tại Bảng~\ref{tab:side_5fold} ngay bên dưới.
 
 \begin{table}[H]
   \centering
@@ -859,9 +962,9 @@ Bảng~\ref{tab:side_fold1} trình bày kết quả đối sánh giữa ba phư�
       \toprule
       \textbf{Mô hình}           & \textbf{Ngưỡng $\tau$} & \textbf{Recall (\%)} & \textbf{Specificity (\%)} & \textbf{F1-Score (\%)} & \textbf{Balanced Acc (\%)} & \textbf{AUROC / AUPRC}   \\
       \midrule
-      Tham chiếu trung vị        & --                     & 23,08                & 98,49                     & 37,19                  & 60,78                      & 0,6432 / 0,8308          \\
-      Biên độ đạo hàm            & --                     & --                   & --                        & 52,34                  & --                         & 0,5774 / --              \\
-      Lọc hiệu Gaussian đa tỉ lệ & --                     & --                   & --                        & 65,57                  & --                         & 0,6544 / --              \\
+      Tham chiếu trung vị        & 20,9092                & 22,99                & 98,49                     & 37,19                  & 60,74                      & 0,6432 / 0,8308          \\
+      Biên độ đạo hàm            & 117,4918               & 41,18                & 63,39                     & 52,34                  & 52,28                      & 0,5774 / 0,7305          \\
+      Lọc hiệu Gaussian đa tỉ lệ & 14,0248                & 54,96                & 71,30                     & 65,57                  & 63,13                      & 0,6544 / 0,7725          \\
       \midrule
       PaDiM                      & 16,9183                & 73,36                & 92,15                     & \textbf{82,97}         & \textbf{82,76}             & \textbf{0,8846} / 0,9475 \\
       Reverse Distillation       & 0,2305                 & 69,34                & \textbf{94,98}            & 80,84                  & 82,16                      & 0,8759 / \textbf{0,9506} \\
@@ -871,7 +974,7 @@ Bảng~\ref{tab:side_fold1} trình bày kết quả đối sánh giữa ba phư�
     \end{tabular}}
 \end{table}
 
-Khi mở rộng đánh giá trên toàn bộ quy trình kiểm định chéo $5\text{-Fold}$ (Bảng~\ref{tab:side_5fold} và Hình~\ref{fig:side_5fold_plot}), trên tập $36$ video mỗi lượt, $\text{Reverse Distillation}$ đạt hiệu năng cân bằng và ổn định nhất với $\text{Balanced Accuracy}$ đạt $82{,}29\% \pm 1{,}07\%$, $\text{Specificity}$ đạt $92{,}29\% \pm 6{,}96\%$, $\text{AUROC}$ đạt $0{,}8835 \pm 0{,}0156$ và $\text{AUPRC}$ đạt $0{,}9563 \pm 0{,}0094$. $\text{PatchCore}$ xếp thứ hai với $\text{Balanced Accuracy}$ $80{,}48\% \pm 1{,}27\%$, trong khi $\text{PaDiM}$ đạt độ nhạy trung bình cao nhất ($74{,}18\% \pm 3{,}57\%$) và $\text{F1-Score}$ $82{,}34\% \pm 1{,}57\%$. Khi đánh giá riêng trên $32$ video chứa dị vật cố định qua $5$ lượt ($4.112$ khung hình mỗi lượt gồm $3.288$ khung hình lỗi và $824$ khung hình sạch nội tại), $\text{Reverse Distillation}$ tiếp tục dẫn đầu về $\text{Balanced Accuracy}$ ($82{,}41\% \pm 2{,}39\%$) và $\text{AUPRC}$ ($0{,}9706 \pm 0{,}0012$), theo sau là $\text{PatchCore}$ ($80{,}69\% \pm 1{,}07\%$ và $0{,}9656 \pm 0{,}0012$) và $\text{PaDiM}$ ($\text{F1-Score}$ $83{,}22\% \pm 1{,}97\%$). Khi tổng hợp đánh giá ngoại mẫu độc lập ($\text{OOF}$) trên toàn bộ $20/20$ video chuẩn sạch ($2.713$ khung hình), $\text{Reverse Distillation}$ đạt độ đặc hiệu $91{,}67\%$ ($2.487/2.713$ khung hình nhận diện đúng), cao hơn so với $\text{PaDiM}$ ($88{,}39\%$) và $\text{PatchCore}$ ($87{,}21\%$).
+Khi mở rộng đánh giá trên toàn bộ quy trình kiểm định chéo $5\text{-Fold}$ (Bảng~\ref{tab:side_5fold} và Hình~\ref{fig:side_5fold_plot}), trên tập $36$ video mỗi lượt, $\text{Reverse Distillation}$ đạt hiệu năng cân bằng và ổn định nhất với $\text{Balanced Accuracy}$ đạt $82{,}29\% \pm 1{,}07\%$, $\text{Specificity}$ đạt $92{,}29\% \pm 6{,}96\%$, $\text{AUROC}$ đạt $0{,}8835 \pm 0{,}0156$ và $\text{AUPRC}$ đạt $0{,}9563 \pm 0{,}0094$. $\text{PatchCore}$ xếp thứ hai với $\text{Balanced Accuracy}$ $80{,}48\% \pm 1{,}27\%$, trong khi $\text{PaDiM}$ đạt độ nhạy trung bình cao nhất ($74{,}18\% \pm 3{,}57\%$) và $\text{F1-Score}$ $82{,}34\% \pm 1{,}57\%$. Khi đánh giá riêng trên $32$ video chứa dị vật cố định qua $5$ lượt ($4.112$ khung hình mỗi lượt gồm $3.288$ khung hình lỗi và $824$ khung hình sạch nội tại), $\text{Reverse Distillation}$ tiếp tục dẫn đầu về $\text{Balanced Accuracy}$ ($82{,}41\% \pm 2{,}39\%$) và $\text{AUPRC}$ ($0{,}9706 \pm 0{,}0012$), theo sau là $\text{PatchCore}$ ($80{,}69\% \pm 1{,}07\%$ và $0{,}9656 \pm 0{,}0012$) và $\text{PaDiM}$ ($\text{F1-Score}$ $83{,}22\% \pm 1{,}97\%$). Khi tổng hợp đánh giá ngoại mẫu độc lập ($\text{OOF}$) trên toàn bộ $20/20$ video chuẩn sạch ($2.713$ khung hình), $\text{Reverse Distillation}$ đạt độ đặc hiệu $91{,}67\%$ ($2.487/2.713$ khung hình nhận diện đúng), cao hơn so với $\text{PaDiM}$ ($88{,}39\%$), $\text{PatchCore}$ ($87{,}21\%$) và $\text{EfficientAD}$ ($84{,}59\%$).
 
 \begin{table}[H]
   \centering
@@ -885,7 +988,7 @@ Khi mở rộng đánh giá trên toàn bộ quy trình kiểm định chéo $5\
       Reverse Distillation & 72,28 $\pm$ 4,97          & \textbf{92,29 $\pm$ 6,96} & 82,29 $\pm$ 1,99          & \textbf{82,29 $\pm$ 1,07}  & \textbf{0,8835 $\pm$ 0,0156} & \textbf{91,67}         \\
       PatchCore            & 72,60 $\pm$ 3,84          & 88,37 $\pm$ 5,55          & 81,75 $\pm$ 1,72          & 80,48 $\pm$ 1,27           & 0,8629 $\pm$ 0,0140          & 87,21                  \\
       PaDiM                & \textbf{74,18 $\pm$ 3,57} & 85,80 $\pm$ 5,67          & \textbf{82,34 $\pm$ 1,57} & 79,99 $\pm$ 1,67           & 0,8615 $\pm$ 0,0171          & 88,39                  \\
-      EfficientAD          & 72,45 $\pm$ 6,97          & 71,52 $\pm$ 9,53          & 78,45 $\pm$ 2,96          & 71,98 $\pm$ 1,30           & 0,8271 $\pm$ 0,0171          & --                     \\
+      EfficientAD          & 72,45 $\pm$ 6,97          & 71,52 $\pm$ 9,53          & 78,45 $\pm$ 2,96          & 71,98 $\pm$ 1,30           & 0,8271 $\pm$ 0,0171          & 84,59                  \\
       \bottomrule
     \end{tabular}}
 \end{table}
@@ -947,7 +1050,7 @@ Phân tích sâu theo từng nhóm hình thái dị vật qua $5$ lượt kiểm
 \end{table}
 
 \subsection{Trực quan hóa ROI, mặt nạ và bản đồ nhiệt dị thường}
-Bảng~\ref{tab:side_case_scores} tổng hợp và đối chiếu điểm dị thường của bốn mô hình học sâu (so với ngưỡng quyết định $\tau$ của từng mô hình) trên các trường hợp mẫu điển hình sau khi áp dụng vùng $\text{ROI}$ $512\times 256$ và mặt nạ cắt đáy $14\%$:
+Bảng~\ref{tab:side_case_scores} cùng Hình~\ref{fig:side_4cat} và Hình~\ref{fig:side_wall} tổng hợp và đối chiếu điểm dị thường của bốn mô hình học sâu (so với ngưỡng quyết định $\tau$ của từng mô hình) trên các trường hợp mẫu điển hình sau khi áp dụng vùng $\text{ROI}$ $512\times 256$ và mặt nạ cắt đáy $14\%$:
 \begin{itemize}
   \item \textbf{Mẫu chai chuẩn sạch:} Toàn bộ cột chất lỏng giữ mức năng lượng thấp đồng nhất; cả bốn mô hình đều cho điểm dưới ngưỡng và kết luận đúng trạng thái sạch.
   \item \textbf{Dị vật bám sát mép biên trái thành chai:} Mô hình phân phối theo vị trí ($\text{PaDiM}$) có điểm số giảm nhẹ xuống $16{,}266$ (sát dưới ngưỡng $16{,}918$), trong khi ba mô hình còn lại ($\text{Reverse Distillation}$, $\text{PatchCore}$ và $\text{EfficientAD}$) đều vượt ngưỡng và định vị chính xác đỉnh dị vật ngay sát ranh giới mặt nạ nhờ cơ chế nội suy chuẩn hóa theo mặt nạ.
@@ -971,8 +1074,29 @@ Bảng~\ref{tab:side_case_scores} tổng hợp và đối chiếu điểm dị t
     \end{tabular}}
 \end{table}
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{hinh_anh_luong_quay_ngang/Hinh_4_6_bang_doi_sanh_4_nhom_mau_dac_trung.png}
+  \caption{Đối sánh trực quan khung hình gốc, vùng $\text{ROI}$ $512\times 256$, mặt nạ kiểm định (cắt đáy $14\%$) và bản đồ nhiệt của bốn mô hình học sâu trên $4$ nhóm mẫu đặc trưng.}
+  \label{fig:side_4cat}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{hinh_anh_luong_quay_ngang/Hinh_4_7_di_vat_sat_bien_thanh_chai_TP.png}
+  \caption{Minh họa trường hợp dị vật bám sát biên mặt nạ thành chai: $\text{Reverse Distillation}$, $\text{PatchCore}$ và $\text{EfficientAD}$ định vị chính xác đỉnh dị vật sát biên nhờ cơ chế nội suy chuẩn hóa theo mặt nạ.}
+  \label{fig:side_wall}
+\end{figure}
+
 \section{Thảo luận và giới hạn của phân hệ thân chai}
-Trên chuỗi video băng chuyền góc nhìn ngang, tỷ lệ phát hiện đúng ở cấp khung hình đơn lẻ đạt $72{,}28\%$ đến $74{,}18\%$ cùng độ đặc hiệu ngoại mẫu trên $20$ video sạch đạt $87{,}21\%$ đến $91{,}67\%$. Phần khung hình chưa vượt ngưỡng cục bộ phản ánh đặc tính vật lý tự nhiên của chuyển động xoáy $3$ chiều trong thân chai hình trụ: tại một số thời điểm ngắn, dị vật có thể xoay vào vùng khuất khúc xạ ở sát thành chai rồi nhanh chóng di chuyển ra vùng quan sát thuận lợi ở các khung hình kế tiếp (như thể hiện qua hai trạng thái điểm số của cùng một chuỗi video hạt nhỏ màu đỏ tại Bảng~\ref{tab:side_case_scores}). Vì mỗi chai nước đi qua vùng quan sát được ghi nhận liên tục qua $80$ đến $120$ khung hình (trung bình xuất hiện $60$ đến $85$ khung hình dương tính rõ nét ở các lượt chai lỗi), việc kết hợp cơ chế tích lũy phán quyết theo chuỗi thời gian ở cấp sản phẩm là giải pháp phù hợp để nâng cao độ tin cậy phát hiện.
+Trên chuỗi video băng chuyền góc nhìn ngang, tỷ lệ phát hiện đúng ở cấp khung hình đơn lẻ đạt $72{,}28\%$ đến $74{,}18\%$ cùng độ đặc hiệu ngoại mẫu trên $20$ video sạch đạt $87{,}21\%$ đến $91{,}67\%$. Phần khung hình chưa vượt ngưỡng cục bộ phản ánh đặc tính vật lý tự nhiên của chuyển động xoáy $3$ chiều trong thân chai hình trụ: tại một số thời điểm ngắn, dị vật có thể xoay vào vùng khuất khúc xạ ở sát thành chai rồi nhanh chóng di chuyển ra vùng quan sát thuận lợi ở các khung hình kế tiếp (như thể hiện qua hai trạng thái điểm số của cùng một chuỗi video hạt nhỏ màu đỏ tại Bảng~\ref{tab:side_case_scores} và Hình~\ref{fig:side_vortex}). Vì mỗi chai nước đi qua vùng quan sát được ghi nhận liên tục qua $80$ đến $120$ khung hình (trung bình xuất hiện $60$ đến $85$ khung hình dương tính rõ nét ở các lượt chai lỗi), việc kết hợp cơ chế tích lũy phán quyết theo chuỗi thời gian ở cấp sản phẩm là giải pháp phù hợp để nâng cao độ tin cậy phát hiện.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{hinh_anh_luong_quay_ngang/Hinh_5_2_quy_dao_xoay_3D_IMG_0971_FN_vs_TP.png}
+  \caption{Minh họa quỹ đạo chuyển động xoáy $3$ chiều trên cùng một sản phẩm lỗi: dị vật tạm thời khuất tại vùng khúc xạ thành trụ ở một thời điểm và được cả bốn mô hình phát hiện rõ nét khi xoay ra vùng quan sát thuận lợi.}
+  \label{fig:side_vortex}
+\end{figure}
 
 Về tốc độ xử lý trên $\text{GPU}$ NVIDIA Tesla T4 (cỡ lô $1$, đầu vào $512 \times 256 \times 3$), cả bốn mô hình đều đạt thông lượng đáp ứng nhu cầu thời gian thực từ $49{,}2$ đến $67{,}5\text{ FPS}$ (chi tiết tại Bảng~\ref{tab:side_runtime}). Giới hạn khách quan hiện tại của phân hệ là dữ liệu được thu thập dưới cấu hình chiếu sáng cố định và bộ đánh giá chủ yếu đo lường ở cấp khung hình đơn lẻ; việc kiểm chứng trên bộ dữ liệu mở rộng có gắn mã định danh chai độc lập và tích hợp bộ tổng hợp đa khung hình là bước cần thiết tiếp theo.
 
