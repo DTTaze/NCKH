@@ -146,6 +146,63 @@ def heuristic_roi_anomaly(crop_rgb: np.ndarray) -> Tuple[float, np.ndarray]:
     return score, heatmap
 
 
+def render_anomaly_heatmap(
+    crop_rgb: np.ndarray,
+    heatmap: Optional[np.ndarray],
+    threshold: float = 0.55,
+    is_abnormal: bool = False,
+    size: int = 256,
+) -> np.ndarray:
+    """
+    Vẽ heatmap dị vật có chọn lọc (nền bình thường trong suốt để giữ nguyên ảnh gốc,
+    chỉ tô nổi vùng bất thường và khoanh viền/tâm điểm vị trí dị vật).
+    """
+    crop_resized = cv2.resize(crop_rgb, (size, size), interpolation=cv2.INTER_AREA)
+    crop_bgr = cv2.cvtColor(crop_resized, cv2.COLOR_RGB2BGR)
+
+    if heatmap is None or heatmap.size == 0:
+        return crop_resized
+
+    hm = cv2.resize(heatmap.astype(np.float32), (size, size), interpolation=cv2.INTER_LINEAR)
+    hm_max = float(hm.max())
+    if hm_max <= 1e-6:
+        return crop_resized
+
+    # Giữ trong suốt vùng nền bình thường; chỉ tô màu từ ngưỡng kích hoạt trở lên
+    low_cut = min(hm_max * 0.50, threshold * 0.68) if threshold > 0 else hm_max * 0.45
+    high_cut = max(hm_max, threshold * 1.15, low_cut + 1e-4)
+    norm = np.clip((hm - low_cut) / (high_cut - low_cut), 0.0, 1.0)
+    alpha = (norm ** 0.85) * 0.80  # 0 ở nền, tối đa 0.80 ở tâm dị vật
+
+    heat_u8 = (norm * 255.0).astype(np.uint8)
+    heat_color = cv2.applyColorMap(heat_u8, cv2.COLORMAP_TURBO)
+
+    alpha_3 = alpha[..., None]
+    blended = (crop_bgr.astype(np.float32) * (1.0 - alpha_3) + heat_color.astype(np.float32) * alpha_3).astype(
+        np.uint8
+    )
+
+    # Khoanh vùng & đánh dấu vị trí dị vật khi vượt ngưỡng
+    if is_abnormal or hm_max >= threshold:
+        hot_thresh = max(threshold * 0.90, hm_max * 0.62)
+        hot_mask = (hm >= hot_thresh).astype(np.uint8) * 255
+        contours, _ = cv2.findContours(hot_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        min_area = max(9.0, (size * size) * 0.0005)
+        valid_contours = [c for c in contours if cv2.contourArea(c) >= min_area]
+        if valid_contours:
+            cv2.drawContours(blended, valid_contours, -1, (0, 255, 255), 2)
+            largest = max(valid_contours, key=cv2.contourArea)
+            hx, hy, hw, hh = cv2.boundingRect(largest)
+            cv2.rectangle(blended, (hx, hy), (hx + hw, hy + hh), (0, 0, 255), 2)
+
+        # Đánh dấu điểm cực đại (tâm dị vật)
+        _, _, _, max_loc = cv2.minMaxLoc(hm)
+        px, py = int(max_loc[0]), int(max_loc[1])
+        cv2.drawMarker(blended, (px, py), (0, 255, 255), markerType=cv2.MARKER_CROSS, markerSize=14, thickness=2)
+
+    return cv2.cvtColor(blended, cv2.COLOR_BGR2RGB)
+
+
 class SweetSpotInspector:
     """
     Bộ kiểm định 2 tầng (Sweet-Spot Virtual Trigger + Multi-Frame PatchCore Fusion)
@@ -253,6 +310,7 @@ class SweetSpotInspector:
         self,
         rep: CandidateFrame,
         is_abnormal: bool,
+        threshold: float = 0.55,
     ) -> Tuple[np.ndarray, np.ndarray]:
         frame_bgr = rep.frame_bgr
         h, w = frame_bgr.shape[:2]
@@ -289,14 +347,219 @@ class SweetSpotInspector:
         x1, y1, x2, y2 = rep.bbox
         cv2.rectangle(vis, (int(x1 * sx), int(y1 * sy)), (int(x2 * sx), int(y2 * sy)), color, 2)
 
-        # Heatmap overlay
-        heatmap = rep.heatmap if rep.heatmap is not None else np.zeros((224, 224), dtype=np.float32)
-        heat_norm = cv2.normalize(heatmap, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
-        heat_color = cv2.applyColorMap(cv2.resize(heat_norm, (256, 256)), cv2.COLORMAP_JET)
-        crop_bgr = cv2.resize(cv2.cvtColor(rep.crop_rgb, cv2.COLOR_RGB2BGR), (256, 256))
-        heat_overlay = cv2.addWeighted(crop_bgr, 0.58, heat_color, 0.42, 0)
+        heat_rgb = render_anomaly_heatmap(
+            crop_rgb=rep.crop_rgb,
+            heatmap=rep.heatmap,
+            threshold=threshold,
+            is_abnormal=is_abnormal,
+            size=320,
+        )
+        return cv2.cvtColor(vis, cv2.COLOR_BGR2RGB), heat_rgb
 
-        return cv2.cvtColor(vis, cv2.COLOR_BGR2RGB), cv2.cvtColor(heat_overlay, cv2.COLOR_BGR2RGB)
+    def process_single_frame(
+        self,
+        frame_idx: int,
+        frame_bgr: np.ndarray,
+        yolo_model: Any,
+        device: str = "cpu",
+        roi_extractor: Optional[Callable[..., Dict[str, Any]]] = None,
+    ) -> Optional[CandidateFrame]:
+        """Quét 1 frame bằng YOLOv8-seg và đánh giá vị trí Sweet-Spot + độ sắc nét."""
+        extractor = roi_extractor or extract_roi_from_frame
+        h, w = frame_bgr.shape[:2]
+        frame_area = float(max(h * w, 1))
+        roi = extractor(frame_bgr, yolo_model, device=device, conf_thresh=self.min_conf)
+
+        if yolo_model is None and not roi["has_detection"]:
+            sharp = compute_sharpness(roi["crop_rgb"], roi["crop_mask"])
+            return CandidateFrame(
+                frame_idx=frame_idx,
+                frame_bgr=frame_bgr,
+                crop_rgb=roi["crop_rgb"],
+                crop_mask=roi["crop_mask"],
+                mask_u8=roi["mask_u8"],
+                bbox=roi["bbox"],
+                seg_conf=1.0,
+                center_xy=(w / 2.0, h / 2.0),
+                center_dist=0.0,
+                sharpness=sharp,
+                in_sweet_spot=True,
+            )
+
+        if not roi["has_detection"] or roi["seg_conf"] < self.min_conf:
+            return None
+
+        x1, y1, x2, y2 = roi["bbox"]
+        area_ratio = float((x2 - x1) * (y2 - y1)) / frame_area
+        if not (self.min_area_ratio <= area_ratio <= self.max_area_ratio):
+            return None
+
+        in_zone, center_xy, center_dist = self.is_in_sweet_spot(roi["bbox"], frame_bgr.shape[:2])
+        sharp = compute_sharpness(roi["crop_rgb"], roi["crop_mask"])
+        return CandidateFrame(
+            frame_idx=frame_idx,
+            frame_bgr=frame_bgr,
+            crop_rgb=roi["crop_rgb"],
+            crop_mask=roi["crop_mask"],
+            mask_u8=roi["mask_u8"],
+            bbox=roi["bbox"],
+            seg_conf=roi["seg_conf"],
+            center_xy=center_xy,
+            center_dist=center_dist,
+            sharpness=sharp,
+            in_sweet_spot=in_zone,
+        )
+
+    def draw_live_frame(
+        self,
+        frame_bgr: np.ndarray,
+        cand: Optional[CandidateFrame],
+        captured_count: int,
+        verdict_text: Optional[str] = None,
+        is_abnormal: Optional[bool] = None,
+        display_width: int = 540,
+    ) -> np.ndarray:
+        """Vẽ khung Sweet-Spot Zone, contour YOLO và trạng thái thu nhận lên frame phát trực tiếp."""
+        h, w = frame_bgr.shape[:2]
+        vis = cv2.resize(frame_bgr, (display_width, int(display_width * h / max(w, 1))))
+        vh, vw = vis.shape[:2]
+        sx, sy = vw / max(w, 1), vh / max(h, 1)
+
+        zx1 = int(self.sweet_spot_x[0] * vw)
+        zx2 = int(self.sweet_spot_x[1] * vw)
+        zy1 = int(self.sweet_spot_y[0] * vh)
+        zy2 = int(self.sweet_spot_y[1] * vh)
+
+        in_zone = cand is not None and cand.in_sweet_spot
+        zone_color = (0, 230, 100) if in_zone else (0, 210, 255)
+        cv2.rectangle(vis, (zx1, zy1), (zx2, zy2), zone_color, 2)
+
+        if cand is not None:
+            if cand.mask_u8 is not None:
+                contours, _ = cv2.findContours(
+                    cv2.resize(cand.mask_u8, (vw, vh)), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
+                )
+                cv2.drawContours(vis, contours, -1, (255, 220, 0), 2)
+            x1, y1, x2, y2 = cand.bbox
+            box_color = (0, 230, 100) if in_zone else (255, 180, 0)
+            cv2.rectangle(vis, (int(x1 * sx), int(y1 * sy)), (int(x2 * sx), int(y2 * sy)), box_color, 2)
+            cx, cy = int(cand.center_xy[0] * sx), int(cand.center_xy[1] * sy)
+            cv2.circle(vis, (cx, cy), 5, box_color, -1)
+
+        if verdict_text:
+            bg_color = (0, 0, 210) if is_abnormal else (0, 160, 60)
+            status_label = verdict_text
+        elif in_zone:
+            bg_color = (0, 150, 60)
+            status_label = f"IN CAPTURE ZONE ({captured_count}f)"
+        elif cand is not None:
+            bg_color = (180, 110, 0)
+            status_label = f"TRACKING -> ZONE ({captured_count}f)"
+        else:
+            bg_color = (50, 50, 50)
+            status_label = f"SCANNING CONVEYOR ({captured_count}f)"
+
+        cv2.rectangle(vis, (0, 0), (vw, 34), bg_color, -1)
+        cv2.putText(vis, status_label, (10, 23), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2, cv2.LINE_AA)
+        return cv2.cvtColor(vis, cv2.COLOR_BGR2RGB)
+
+    def finalize_candidates(
+        self,
+        total_frames: int,
+        in_zone_candidates: List[CandidateFrame],
+        all_detected_candidates: List[CandidateFrame],
+        patchcore_model: Optional[Any],
+        t0: float,
+        fallback_frame_bgr: Optional[np.ndarray] = None,
+    ) -> Dict[str, Any]:
+        """Chọn Top-K frame đẹp nhất, chạy PatchCore & tổng hợp phán quyết."""
+        fallback_outside_zone = False
+        pool = in_zone_candidates
+        if not pool:
+            if all_detected_candidates:
+                pool = all_detected_candidates
+                fallback_outside_zone = True
+            else:
+                latency_ms = (time.perf_counter() - t0) * 1000.0
+                mid_vis = (
+                    cv2.cvtColor(fallback_frame_bgr, cv2.COLOR_BGR2RGB) if fallback_frame_bgr is not None else None
+                )
+                return {
+                    "status": "NO_DETECTION",
+                    "is_abnormal": False,
+                    "score": 0.0,
+                    "threshold": float(patchcore_model.threshold) if patchcore_model is not None else 0.55,
+                    "seg_conf": 0.0,
+                    "latency_ms": round(latency_ms, 1),
+                    "engine": f"SweetSpot (0/{total_frames} frames)",
+                    "vis_rgb": mid_vis,
+                    "heat_rgb": None,
+                    "detail": f"Quét {total_frames}f nhưng không phát hiện chai trong khung hình.",
+                    "selected_cards": [],
+                }
+
+        selected = self._select_top_k(pool)
+
+        scores: List[float] = []
+        threshold = float(patchcore_model.threshold) if patchcore_model is not None else 0.55
+        engine_name = (
+            "SweetSpot YOLOv8-seg + PatchCore"
+            if patchcore_model is not None
+            else "SweetSpot YOLOv8-seg + ROI Fallback"
+        )
+
+        selected_cards: List[Dict[str, Any]] = []
+        for cand in selected:
+            if patchcore_model is not None:
+                sc, hm = patchcore_model.predict(cand.crop_rgb, crop_mask=cand.crop_mask)
+            else:
+                sc, hm = heuristic_roi_anomaly(cand.crop_rgb)
+            cand.anomaly_score = float(sc)
+            cand.heatmap = hm
+            scores.append(float(sc))
+
+            card_overlay = render_anomaly_heatmap(
+                crop_rgb=cand.crop_rgb,
+                heatmap=hm,
+                threshold=threshold,
+                is_abnormal=float(sc) >= threshold,
+                size=180,
+            )
+            selected_cards.append(
+                {
+                    "frame_idx": cand.frame_idx,
+                    "score": round(float(sc), 3),
+                    "sharpness": round(cand.sharpness, 1),
+                    "seg_conf": round(cand.seg_conf, 2),
+                    "overlay_rgb": card_overlay,
+                }
+            )
+
+        agg_score, is_abnormal, votes = self._aggregate_scores(scores, threshold)
+        rep = max(selected, key=lambda c: c.anomaly_score) if is_abnormal else max(selected, key=lambda c: c.quality_score)
+        vis_rgb, heat_rgb = self._render_visuals(rep, is_abnormal, threshold=threshold)
+        latency_ms = (time.perf_counter() - t0) * 1000.0
+
+        zone_note = " (fallback ngoài Sweet-Spot)" if fallback_outside_zone else ""
+        agg_rule = "Median" if self.view_type == "bottom" else "Top-2"
+        detail = (
+            f"Quét {total_frames}f → {len(in_zone_candidates)}f trong Sweet-Spot → "
+            f"Top-{len(selected)}{zone_note} | Votes: {votes}/{len(selected)} | {agg_rule}: {agg_score:.3f}"
+        )
+
+        return {
+            "status": "DEFECTIVE" if is_abnormal else "PASSED",
+            "is_abnormal": is_abnormal,
+            "score": round(agg_score, 3),
+            "threshold": round(threshold, 3),
+            "seg_conf": round(rep.seg_conf, 2),
+            "latency_ms": round(latency_ms, 1),
+            "engine": f"{engine_name} (Top-{len(selected)})",
+            "vis_rgb": vis_rgb,
+            "heat_rgb": heat_rgb,
+            "detail": detail,
+            "selected_cards": selected_cards,
+        }
 
     def inspect_frames(
         self,
@@ -325,150 +588,22 @@ class SweetSpotInspector:
                 "selected_cards": [],
             }
 
-        extractor = roi_extractor or extract_roi_from_frame
         in_zone_candidates: List[CandidateFrame] = []
         all_detected_candidates: List[CandidateFrame] = []
 
-        # TẦNG 1: Quét nhẹ bằng YOLO-seg & lọc Sweet-Spot
         for idx, frame_bgr in enumerate(frames_bgr):
-            h, w = frame_bgr.shape[:2]
-            frame_area = float(max(h * w, 1))
-            roi = extractor(frame_bgr, yolo_model, device=device, conf_thresh=self.min_conf)
-
-            # Nếu không có YOLO model, coi toàn khung là 1 candidate tại tâm
-            if yolo_model is None and not roi["has_detection"]:
-                sharp = compute_sharpness(roi["crop_rgb"], roi["crop_mask"])
-                cand = CandidateFrame(
-                    frame_idx=idx,
-                    frame_bgr=frame_bgr,
-                    crop_rgb=roi["crop_rgb"],
-                    crop_mask=roi["crop_mask"],
-                    mask_u8=roi["mask_u8"],
-                    bbox=roi["bbox"],
-                    seg_conf=1.0,
-                    center_xy=(w / 2.0, h / 2.0),
-                    center_dist=0.0,
-                    sharpness=sharp,
-                    in_sweet_spot=True,
-                )
-                in_zone_candidates.append(cand)
-                all_detected_candidates.append(cand)
+            cand = self.process_single_frame(idx, frame_bgr, yolo_model, device=device, roi_extractor=roi_extractor)
+            if cand is None:
                 continue
-
-            if not roi["has_detection"] or roi["seg_conf"] < self.min_conf:
-                continue
-
-            x1, y1, x2, y2 = roi["bbox"]
-            area_ratio = float((x2 - x1) * (y2 - y1)) / frame_area
-            if not (self.min_area_ratio <= area_ratio <= self.max_area_ratio):
-                continue
-
-            in_zone, center_xy, center_dist = self.is_in_sweet_spot(roi["bbox"], frame_bgr.shape[:2])
-            sharp = compute_sharpness(roi["crop_rgb"], roi["crop_mask"])
-            cand = CandidateFrame(
-                frame_idx=idx,
-                frame_bgr=frame_bgr,
-                crop_rgb=roi["crop_rgb"],
-                crop_mask=roi["crop_mask"],
-                mask_u8=roi["mask_u8"],
-                bbox=roi["bbox"],
-                seg_conf=roi["seg_conf"],
-                center_xy=center_xy,
-                center_dist=center_dist,
-                sharpness=sharp,
-                in_sweet_spot=in_zone,
-            )
             all_detected_candidates.append(cand)
-            if in_zone:
+            if cand.in_sweet_spot:
                 in_zone_candidates.append(cand)
 
-        # TẦNG 2: Quality Gate & Top-K Selection
-        fallback_outside_zone = False
-        pool = in_zone_candidates
-        if not pool:
-            if all_detected_candidates:
-                pool = all_detected_candidates
-                fallback_outside_zone = True
-            else:
-                latency_ms = (time.perf_counter() - t0) * 1000.0
-                mid_vis = cv2.cvtColor(frames_bgr[len(frames_bgr) // 2], cv2.COLOR_BGR2RGB)
-                return {
-                    "status": "NO_DETECTION",
-                    "is_abnormal": False,
-                    "score": 0.0,
-                    "threshold": float(patchcore_model.threshold) if patchcore_model is not None else 0.55,
-                    "seg_conf": 0.0,
-                    "latency_ms": round(latency_ms, 1),
-                    "engine": f"SweetSpot (0/{len(frames_bgr)} frames)",
-                    "vis_rgb": mid_vis,
-                    "heat_rgb": None,
-                    "detail": f"Quét {len(frames_bgr)}f nhưng không phát hiện chai trong khung hình.",
-                    "selected_cards": [],
-                }
-
-        selected = self._select_top_k(pool)
-
-        # TẦNG 3: Chỉ chạy PatchCore trên K frame tốt nhất & Tổng hợp
-        scores: List[float] = []
-        threshold = float(patchcore_model.threshold) if patchcore_model is not None else 0.55
-        engine_name = (
-            "SweetSpot YOLOv8-seg + PatchCore"
-            if patchcore_model is not None
-            else "SweetSpot YOLOv8-seg + ROI Fallback"
+        return self.finalize_candidates(
+            total_frames=len(frames_bgr),
+            in_zone_candidates=in_zone_candidates,
+            all_detected_candidates=all_detected_candidates,
+            patchcore_model=patchcore_model,
+            t0=t0,
+            fallback_frame_bgr=frames_bgr[len(frames_bgr) // 2],
         )
-
-        selected_cards: List[Dict[str, Any]] = []
-        for cand in selected:
-            if patchcore_model is not None:
-                sc, hm = patchcore_model.predict(cand.crop_rgb, crop_mask=cand.crop_mask)
-            else:
-                sc, hm = heuristic_roi_anomaly(cand.crop_rgb)
-            cand.anomaly_score = float(sc)
-            cand.heatmap = hm
-            scores.append(float(sc))
-
-            heat_norm = cv2.normalize(hm, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
-            heat_color = cv2.applyColorMap(cv2.resize(heat_norm, (160, 160)), cv2.COLORMAP_JET)
-            crop_bgr = cv2.resize(cv2.cvtColor(cand.crop_rgb, cv2.COLOR_RGB2BGR), (160, 160))
-            card_overlay = cv2.cvtColor(cv2.addWeighted(crop_bgr, 0.58, heat_color, 0.42, 0), cv2.COLOR_BGR2RGB)
-            selected_cards.append(
-                {
-                    "frame_idx": cand.frame_idx,
-                    "score": round(float(sc), 3),
-                    "sharpness": round(cand.sharpness, 1),
-                    "seg_conf": round(cand.seg_conf, 2),
-                    "overlay_rgb": card_overlay,
-                }
-            )
-
-        agg_score, is_abnormal, votes = self._aggregate_scores(scores, threshold)
-
-        # Chọn frame đại diện để hiển thị to
-        if is_abnormal:
-            rep = max(selected, key=lambda c: c.anomaly_score)
-        else:
-            rep = max(selected, key=lambda c: c.quality_score)
-
-        vis_rgb, heat_rgb = self._render_visuals(rep, is_abnormal)
-        latency_ms = (time.perf_counter() - t0) * 1000.0
-
-        zone_note = " (fallback ngoài Sweet-Spot)" if fallback_outside_zone else ""
-        agg_rule = "Median" if self.view_type == "bottom" else "Top-2"
-        detail = (
-            f"Quét {len(frames_bgr)}f → {len(in_zone_candidates)}f trong Sweet-Spot → "
-            f"Top-{len(selected)}{zone_note} | Votes: {votes}/{len(selected)} | {agg_rule}: {agg_score:.3f}"
-        )
-
-        return {
-            "status": "DEFECTIVE" if is_abnormal else "PASSED",
-            "is_abnormal": is_abnormal,
-            "score": round(agg_score, 3),
-            "threshold": round(threshold, 3),
-            "seg_conf": round(rep.seg_conf, 2),
-            "latency_ms": round(latency_ms, 1),
-            "engine": f"{engine_name} (Top-{len(selected)})",
-            "vis_rgb": vis_rgb,
-            "heat_rgb": heat_rgb,
-            "detail": detail,
-            "selected_cards": selected_cards,
-        }

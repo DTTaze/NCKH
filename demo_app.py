@@ -1,6 +1,9 @@
 """
-Demo Nghiệm Thu NCKH 2026: Hệ thống Kiểm định Dị vật Chai Nước 4 Góc Camera.
-Thiết kế tối ưu cho 1 điện thoại (DroidCam USB) quay tuần tự 4 góc trên máy GPU local.
+Demo Nghiệm Thu NCKH 2026: Hệ thống Kiểm định Dị vật Chai Nước (Đầu vào Video).
+Tập trung vào 2 luồng chính:
+    1. Luồng Đáy chai (Cam 1 - Top-down): YOLOv8-seg + Sweet-Spot Top-3 + Mask-Aware PatchCore
+    2. Luồng Mặt nước (Cam 2 - Angled 25°): YOLOv8-seg + Sweet-Spot Top-5 + Mask-Aware PatchCore
+(Luồng thân chai / hông chai do nhóm khác xử lý riêng.)
 
 Chạy ứng dụng:
     streamlit run demo_app.py
@@ -8,9 +11,8 @@ Chạy ứng dụng:
 
 from __future__ import annotations
 
-import threading
+import tempfile
 import time
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -31,17 +33,13 @@ try:
 except ImportError:
     YOLO = None  # type: ignore
 
-from src.models.kinematic_detector import KinematicOpticalFlowDetector
-from src.models.sweet_spot_inspector import (
-    SweetSpotInspector,
-    extract_roi_from_frame,
-    heuristic_roi_anomaly,
-)
+from src.models.sweet_spot_inspector import CandidateFrame, SweetSpotInspector
 
 ROOT = Path(__file__).resolve().parent
 WEIGHTS_DIR = ROOT / "weights"
+DEMO_VIDEOS_DIR = ROOT / "data" / "demo_videos"
+VIDEO_EXTS = (".mov", ".mp4", ".avi", ".mkv")
 
-# Đường dẫn mặc định tới weights và dữ liệu mẫu fallback
 DEFAULT_PATHS = {
     "bottom_yolo": WEIGHTS_DIR / "bottle_bottom_yolov8n_seg.pt",
     "bottom_patchcore": WEIGHTS_DIR / "bottle_bottom_patchcore.pt",
@@ -50,46 +48,30 @@ DEFAULT_PATHS = {
     "external_yolo": ROOT / "data" / "external" / "industrial_plastic_bottle" / "benchmarks" / "weights" / "best.pt",
 }
 
-CAMERAS: Dict[str, Dict[str, Any]] = {
+STREAMS: Dict[str, Dict[str, Any]] = {
     "cam1": {
-        "title": "Camera 1 — Đáy chai (Top-down)",
-        "subtitle": "Góc thẳng đứng từ trên xuống • Băng chuyền Sweet-Spot Top-3 hoặc Ảnh chụp",
-        "mode": "hybrid",
+        "title": "Luồng 1 — Đáy chai (Top-down)",
+        "subtitle": "Góc thẳng đứng từ trên xuống • Vùng chụp Sweet-Spot + Top-3 PatchCore",
         "view_type": "bottom",
-        "portrait": True,
-        "sample_dir": ROOT / "data" / "bottle_bottom_inspection" / "dataset",
-        "sample_exts": (".jpg", ".jpeg", ".png", ".mov", ".mp4", ".avi"),
+        "default_top_k": 3,
+        "yolo_key": "bottom_yolo",
+        "patchcore_key": "bottom_patchcore",
+        "fallback_dir": ROOT / "data" / "conveyor_belt_inspection" / "top_down_view",
     },
     "cam2": {
-        "title": "Camera 2 — Mặt nước (Angled 25°)",
-        "subtitle": "Góc nghiêng 25° vào miệng chai • Băng chuyền Sweet-Spot Top-5 hoặc Ảnh chụp",
-        "mode": "hybrid",
+        "title": "Luồng 2 — Mặt nước (Angled 25°)",
+        "subtitle": "Góc nghiêng 25° vào miệng chai • Vùng chụp Sweet-Spot + Top-5 PatchCore",
         "view_type": "water_surface",
-        "portrait": True,
-        "sample_dir": ROOT / "data" / "conveyor_belt_inspection" / "angled_view",
-        "sample_exts": (".jpg", ".jpeg", ".png", ".mov", ".mp4", ".avi"),
-    },
-    "cam3": {
-        "title": "Camera 3 — Thân chai Trái (Side-Left)",
-        "subtitle": "Góc xiên ngang trái • Tỷ lệ 16:9 • Clip ngắn 2s",
-        "mode": "video",
-        "portrait": False,
-        "sample_dir": ROOT / "data" / "conveyor_belt_inspection" / "horizontal_view",
-        "sample_exts": (".mov", ".mp4", ".avi"),
-    },
-    "cam4": {
-        "title": "Camera 4 — Thân chai Phải (Side-Right)",
-        "subtitle": "Góc xiên ngang phải (đối xứng Cam 3) • Tỷ lệ 16:9 • Clip ngắn 2s",
-        "mode": "video",
-        "portrait": False,
-        "sample_dir": ROOT / "data" / "conveyor_belt_inspection" / "horizontal_view",
-        "sample_exts": (".mov", ".mp4", ".avi"),
+        "default_top_k": 5,
+        "yolo_key": "water_yolo",
+        "patchcore_key": "water_patchcore",
+        "fallback_dir": ROOT / "data" / "conveyor_belt_inspection" / "angled_view",
     },
 }
 
 
 # ---------------------------------------------------------------------------
-# PatchCore Inference (tương thích checkpoint từ notebook & infer_bottle_bottom_video.py)
+# PatchCore Inference
 # ---------------------------------------------------------------------------
 class PatchCoreAdapter:
     def __init__(self, checkpoint_path: Path, device: str):
@@ -140,7 +122,7 @@ class PatchCoreAdapter:
             return score, heatmap
 
 
-@st.cache_resource(show_spinner="Đang nạp mô hình lên GPU...")
+@st.cache_resource(show_spinner="Đang nạp mô hình...")
 def load_models() -> Dict[str, Any]:
     device = "cuda" if (torch is not None and torch.cuda.is_available()) else "cpu"
     loaded: Dict[str, Any] = {"device": device, "notes": []}
@@ -148,7 +130,6 @@ def load_models() -> Dict[str, Any]:
     if YOLO is not None:
         if DEFAULT_PATHS["bottom_yolo"].exists():
             m = YOLO(str(DEFAULT_PATHS["bottom_yolo"]))
-            # Warm-up 1 frame giả để CUDA khởi tạo trước
             m.predict(np.zeros((640, 640, 3), dtype=np.uint8), imgsz=640, device=device, verbose=False)
             loaded["bottom_yolo"] = m
         else:
@@ -161,236 +142,32 @@ def load_models() -> Dict[str, Any]:
         elif DEFAULT_PATHS["external_yolo"].exists():
             m = YOLO(str(DEFAULT_PATHS["external_yolo"]))
             loaded["water_yolo"] = m
-            loaded["notes"].append("Cam 2 dùng tạm weights/best.pt (chưa có water_surface_yolov8n_seg.pt)")
+            loaded["notes"].append("Mặt nước dùng tạm weights/best.pt (chưa có water_surface_yolov8n_seg.pt)")
 
     if torch is not None:
         if DEFAULT_PATHS["bottom_patchcore"].exists():
             loaded["bottom_patchcore"] = PatchCoreAdapter(DEFAULT_PATHS["bottom_patchcore"], device)
         else:
-            loaded["notes"].append("Cam 1 chưa có bottle_bottom_patchcore.pt → dùng bộ chấm điểm ROI cục bộ")
+            loaded["notes"].append("Đáy chai chưa có bottle_bottom_patchcore.pt → dùng bộ chấm điểm ROI cục bộ")
 
         if DEFAULT_PATHS["water_patchcore"].exists():
             loaded["water_patchcore"] = PatchCoreAdapter(DEFAULT_PATHS["water_patchcore"], device)
         else:
-            loaded["notes"].append("Cam 2 chưa có water_surface_patchcore.pt → dùng bộ chấm điểm ROI cục bộ")
+            loaded["notes"].append("Mặt nước chưa có water_surface_patchcore.pt → dùng bộ chấm điểm ROI cục bộ")
 
     return loaded
 
 
 # ---------------------------------------------------------------------------
-# Tiện ích Camera (DroidCam USB / IP Webcam) & Xoay khung hình
+# Tiện ích đọc & quản lý Video đầu vào
 # ---------------------------------------------------------------------------
-def orient_frame(frame_bgr: np.ndarray, want_portrait: bool, rotate_cw: bool) -> np.ndarray:
-    h, w = frame_bgr.shape[:2]
-    is_portrait = h > w
-    if want_portrait != is_portrait:
-        code = cv2.ROTATE_90_CLOCKWISE if rotate_cw else cv2.ROTATE_90_COUNTERCLOCKWISE
-        return cv2.rotate(frame_bgr, code)
-    return frame_bgr
-
-
-def normalize_droidcam_url(raw: str) -> str:
-    s = raw.strip()
-    if s.startswith("http://") or s.startswith("https://") or s.startswith("rtsp://"):
-        return s
-    if ":" in s:
-        return f"http://{s}/video"
-    return f"http://{s}:4747/video"
-
-
-class LiveCameraManager:
-    """Giữ kết nối camera liên tục trên luồng nền để luôn xem live và chụp tức thời."""
-
-    def __init__(self) -> None:
-        self._lock = threading.Lock()
-        self._cap: Optional[cv2.VideoCapture] = None
-        self._thread: Optional[threading.Thread] = None
-        self._running = False
-        self._latest_frame: Optional[np.ndarray] = None
-        self._frame_seq = 0
-        self._source_label: str = ""
-        self._last_error: str = ""
-
-    def is_connected(self) -> bool:
-        with self._lock:
-            return self._running and self._cap is not None and self._cap.isOpened()
-
-    @property
-    def source_label(self) -> str:
-        return self._source_label
-
-    @property
-    def last_error(self) -> str:
-        return self._last_error
-
-    def connect(self, source: Any, width: int = 1280, height: int = 720) -> bool:
-        self.disconnect()
-        backend = cv2.CAP_DSHOW if isinstance(source, int) else cv2.CAP_FFMPEG
-        cap = cv2.VideoCapture(source, backend)
-        if not cap.isOpened():
-            cap = cv2.VideoCapture(source)
-        if not cap.isOpened():
-            self._last_error = f"Không mở được camera: {source}"
-            return False
-        cap.set(cv2.CAP_PROP_FRAME_WIDTH, width)
-        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, height)
-        cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
-
-        with self._lock:
-            self._source_raw = source
-            self._cap = cap
-            self._running = True
-            self._latest_frame = None
-            self._frame_seq = 0
-            self._source_label = str(source)
-            self._last_error = ""
-            self._want_portrait = False
-            self._rotate_cw = True
-
-        self._thread = threading.Thread(target=self._reader_loop, daemon=True)
-        self._thread.start()
-        return True
-
-    def set_preview_orientation(self, want_portrait: bool, rotate_cw: bool) -> None:
-        self._want_portrait = want_portrait
-        self._rotate_cw = rotate_cw
-
-    def _reader_loop(self) -> None:
-        fail_count = 0
-        while True:
-            with self._lock:
-                if not self._running or self._cap is None:
-                    break
-                cap = self._cap
-            ok, frame = cap.read()
-            if ok and frame is not None:
-                fail_count = 0
-                with self._lock:
-                    self._latest_frame = frame
-                    self._frame_seq += 1
-            else:
-                fail_count += 1
-                time.sleep(0.03)
-                # Tự động reconnect nếu luồng DroidCam IP tạm rớt quá ~1.5s
-                if fail_count >= 50:
-                    fail_count = 0
-                    with self._lock:
-                        if not self._running:
-                            break
-                        src = getattr(self, "_source_raw", None)
-                        old_cap = self._cap
-                    if old_cap is not None:
-                        old_cap.release()
-                    if src is not None:
-                        backend = cv2.CAP_DSHOW if isinstance(src, int) else cv2.CAP_FFMPEG
-                        new_cap = cv2.VideoCapture(src, backend)
-                        if new_cap.isOpened():
-                            new_cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
-                            with self._lock:
-                                self._cap = new_cap
-
-    def get_preview_jpeg(self) -> Optional[bytes]:
-        frame = self.get_latest_frame(
-            getattr(self, "_want_portrait", False),
-            getattr(self, "_rotate_cw", True),
-        )
-        if frame is None:
-            return None
-        h, w = frame.shape[:2]
-        max_w = 540
-        if w > max_w:
-            frame = cv2.resize(frame, (max_w, int(h * max_w / w)), interpolation=cv2.INTER_AREA)
-        ok, buf = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 75])
-        return buf.tobytes() if ok else None
-
-    def disconnect(self) -> None:
-        with self._lock:
-            self._running = False
-            cap = self._cap
-            self._cap = None
-            self._latest_frame = None
-        if self._thread is not None and self._thread.is_alive():
-            self._thread.join(timeout=1.0)
-        self._thread = None
-        if cap is not None:
-            cap.release()
-
-    def get_latest_frame(self, want_portrait: bool, rotate_cw: bool) -> Optional[np.ndarray]:
-        with self._lock:
-            frame = None if self._latest_frame is None else self._latest_frame.copy()
-        if frame is None:
-            return None
-        return orient_frame(frame, want_portrait, rotate_cw)
-
-    def record_clip(
-        self,
-        duration_sec: float,
-        stride: int,
-        want_portrait: bool,
-        rotate_cw: bool,
-    ) -> List[np.ndarray]:
-        frames: List[np.ndarray] = []
-        t0 = time.perf_counter()
-        last_seq = -1
-        step = 0
-        while (time.perf_counter() - t0) < duration_sec:
-            with self._lock:
-                seq = self._frame_seq
-                frame = None if self._latest_frame is None else self._latest_frame.copy()
-                running = self._running
-            if not running:
-                break
-            if frame is not None and seq != last_seq:
-                last_seq = seq
-                if step % max(1, stride) == 0:
-                    frames.append(orient_frame(frame, want_portrait, rotate_cw))
-                step += 1
-            else:
-                time.sleep(0.01)
-        return frames
-
-
-@st.cache_resource
-def get_camera_manager() -> LiveCameraManager:
-    return LiveCameraManager()
-
-
-@st.cache_resource
-def start_mjpeg_server(_cam_mgr: LiveCameraManager) -> int:
-    """Chạy MJPEG HTTP server nội bộ để stream live 25fps không nhấp nháy trên Streamlit."""
-
-    class _Handler(BaseHTTPRequestHandler):
-        def do_GET(self) -> None:
-            if not self.path.startswith("/stream.mjpg"):
-                self.send_response(404)
-                self.end_headers()
-                return
-            self.send_response(200)
-            self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=frame")
-            self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
-            self.end_headers()
-            try:
-                while _cam_mgr.is_connected():
-                    jpg = _cam_mgr.get_preview_jpeg()
-                    if jpg is None:
-                        time.sleep(0.03)
-                        continue
-                    self.wfile.write(b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + jpg + b"\r\n")
-                    time.sleep(0.04)
-            except (BrokenPipeError, ConnectionResetError, OSError):
-                pass
-
-        def log_message(self, format: str, *args: Any) -> None:
-            return
-
-    server = ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
-    port = int(server.server_address[1])
-    t = threading.Thread(target=server.serve_forever, daemon=True)
-    t.start()
-    return port
-
-
-def load_video_frames(video_path: Path, stride: int = 3, max_frames: int = 120) -> List[np.ndarray]:
+def load_video_frames(
+    video_path: Path,
+    stride: int = 3,
+    max_frames: int = 120,
+    max_side: int = 960,
+) -> List[np.ndarray]:
+    """Đọc các khung hình từ video theo stride và giới hạn cạnh dài để phát mượt."""
     cap = cv2.VideoCapture(str(video_path))
     if not cap.isOpened():
         return []
@@ -402,6 +179,15 @@ def load_video_frames(video_path: Path, stride: int = 3, max_frames: int = 120) 
             if not ok or frame is None:
                 break
             if idx % max(1, stride) == 0:
+                h, w = frame.shape[:2]
+                long_side = max(h, w)
+                if max_side > 0 and long_side > max_side:
+                    scale = max_side / float(long_side)
+                    frame = cv2.resize(
+                        frame,
+                        (int(round(w * scale)), int(round(h * scale))),
+                        interpolation=cv2.INTER_AREA,
+                    )
                 frames.append(frame)
             idx += 1
     finally:
@@ -409,78 +195,31 @@ def load_video_frames(video_path: Path, stride: int = 3, max_frames: int = 120) 
     return frames
 
 
-VIDEO_EXTS = {".mov", ".mp4", ".avi", ".mkv"}
+@st.cache_data(show_spinner=False)
+def list_demo_bottles() -> List[str]:
+    if not DEMO_VIDEOS_DIR.exists():
+        return []
+    return sorted([p.name for p in DEMO_VIDEOS_DIR.iterdir() if p.is_dir()])
 
 
 @st.cache_data(show_spinner=False)
-def list_samples(sample_dir_str: str, exts: Tuple[str, ...]) -> List[str]:
-    sample_dir = Path(sample_dir_str)
-    if not sample_dir.exists():
-        return []
-    files = [str(p) for p in sample_dir.rglob("*") if p.is_file() and p.suffix.lower() in exts]
-    return sorted(files)[:30]
+def list_videos_for_stream(bottle_name: str, cam_id: str) -> List[str]:
+    search_dirs: List[Path] = []
+    if bottle_name:
+        cam_dir = DEMO_VIDEOS_DIR / bottle_name / cam_id
+        if cam_dir.exists():
+            search_dirs.append(cam_dir)
+    if not search_dirs:
+        fb = STREAMS[cam_id]["fallback_dir"]
+        if fb.exists():
+            search_dirs.append(fb)
 
-
-# ---------------------------------------------------------------------------
-# Hàm Suy Luận cho từng Góc Camera
-# ---------------------------------------------------------------------------
-def infer_image_view(
-    frame_bgr: np.ndarray,
-    yolo_model: Any,
-    patchcore_model: Optional[PatchCoreAdapter],
-    device: str,
-) -> Dict[str, Any]:
-    t0 = time.perf_counter()
-    h, w = frame_bgr.shape[:2]
-    vis = cv2.resize(frame_bgr, (640, int(640 * h / max(w, 1))))
-    sx, sy = vis.shape[1] / max(w, 1), vis.shape[0] / max(h, 1)
-
-    roi = extract_roi_from_frame(frame_bgr, yolo_model, device=device, conf_thresh=0.30)
-    crop_rgb = roi["crop_rgb"]
-    crop_mask = roi["crop_mask"]
-    mask_u8 = roi["mask_u8"]
-    bbox = roi["bbox"]
-    seg_conf = roi["seg_conf"]
-
-    if mask_u8 is not None:
-        contours, _ = cv2.findContours(
-            cv2.resize(mask_u8, (vis.shape[1], vis.shape[0])), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
-        )
-        cv2.drawContours(vis, contours, -1, (255, 220, 0), 2)
-
-    if patchcore_model is not None:
-        score, heatmap = patchcore_model.predict(crop_rgb, crop_mask=crop_mask)
-        threshold = patchcore_model.threshold
-        is_abnormal = score >= threshold
-        engine_label = "YOLOv8-seg + Mask-Aware PatchCore"
-    else:
-        score, heatmap = heuristic_roi_anomaly(crop_rgb)
-        threshold = 0.55
-        is_abnormal = score >= threshold
-        engine_label = "YOLOv8-seg + ROI Fallback"
-
-    color = (0, 0, 255) if is_abnormal else (0, 200, 0)
-    x1, y1, x2, y2 = bbox
-    cv2.rectangle(vis, (int(x1 * sx), int(y1 * sy)), (int(x2 * sx), int(y2 * sy)), color, 2)
-
-    # Tạo ảnh heatmap overlay bên cạnh
-    heat_norm = cv2.normalize(heatmap, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
-    heat_color = cv2.applyColorMap(cv2.resize(heat_norm, (256, 256)), cv2.COLORMAP_JET)
-    crop_bgr = cv2.resize(cv2.cvtColor(crop_rgb, cv2.COLOR_RGB2BGR), (256, 256))
-    heat_overlay = cv2.addWeighted(crop_bgr, 0.58, heat_color, 0.42, 0)
-
-    latency_ms = (time.perf_counter() - t0) * 1000.0
-    return {
-        "status": "DEFECTIVE" if is_abnormal else "PASSED",
-        "is_abnormal": is_abnormal,
-        "score": round(score, 3),
-        "threshold": round(threshold, 3),
-        "seg_conf": round(seg_conf, 2),
-        "latency_ms": round(latency_ms, 1),
-        "engine": engine_label,
-        "vis_rgb": cv2.cvtColor(vis, cv2.COLOR_BGR2RGB),
-        "heat_rgb": cv2.cvtColor(heat_overlay, cv2.COLOR_BGR2RGB),
-    }
+    files: List[str] = []
+    for d in search_dirs:
+        for p in sorted(d.rglob("*")):
+            if p.is_file() and p.suffix.lower() in VIDEO_EXTS:
+                files.append(str(p))
+    return files
 
 
 def infer_sweet_spot_video_view(
@@ -507,302 +246,355 @@ def infer_sweet_spot_video_view(
     )
 
 
-def infer_video_view(frames_bgr: List[np.ndarray]) -> Dict[str, Any]:
-    t0 = time.perf_counter()
-    if len(frames_bgr) < 2:
-        return {
-            "status": "ERROR",
-            "is_abnormal": False,
-            "score": 0.0,
-            "threshold": 0.60,
-            "latency_ms": 0.0,
-            "engine": "KinematicOpticalFlow",
-            "vis_rgb": None,
-            "heat_rgb": None,
-            "detail": "Không đủ khung hình (< 2 frame).",
+def save_uploaded_video(uploaded_file: Any, cam_id: str) -> Path:
+    ext = Path(uploaded_file.name).suffix.lower() or ".mp4"
+    tmp_dir = Path(tempfile.gettempdir()) / "nckh_demo_uploads"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    out_path = tmp_dir / f"{cam_id}_{uploaded_file.name}"
+    if not out_path.name.lower().endswith(ext):
+        out_path = out_path.with_suffix(ext)
+    out_path.write_bytes(uploaded_file.getvalue())
+    return out_path
+
+
+# ---------------------------------------------------------------------------
+# Hiển thị Kết quả & Phát Video Liên Tục Theo Băng Chuyền
+# ---------------------------------------------------------------------------
+def render_result_card(container: Any, cam_id: str, res: Optional[Dict[str, Any]]) -> None:
+    with container.container(border=True):
+        st.markdown(f"**{STREAMS[cam_id]['title']}**")
+        if res is None:
+            st.caption("Chờ kết quả phân tích...")
+            return
+
+        if res.get("status") == "ERROR":
+            badge = "**ERROR**"
+        elif res["is_abnormal"]:
+            badge = "**DEFECTIVE (CÓ DỊ VẬT)**"
+        else:
+            badge = "**PASSED (ĐẠT CHUẨN)**"
+
+        st.markdown(
+            f"{badge} | Score: `{res['score']}` (ngưỡng `{res['threshold']}`) | `{res['latency_ms']} ms`"
+        )
+        vid_tag = f"Video: `{res['video_name']}` • " if res.get("video_name") else ""
+        st.caption(vid_tag + f"{res['engine']}" + (f" • {res['detail']}" if "detail" in res else ""))
+
+        c_img1, c_img2 = st.columns(2)
+        if res.get("vis_rgb") is not None:
+            c_img1.image(res["vis_rgb"], caption="Khung hình vùng chụp (Sweet-Spot)", use_container_width=True)
+        if res.get("heat_rgb") is not None:
+            c_img2.image(res["heat_rgb"], caption="Heatmap Định vị Dị vật", use_container_width=True)
+
+        cards = res.get("selected_cards") or []
+        if cards:
+            with st.expander(f"Xem Top-{len(cards)} khung hình Sweet-Spot đã chọn", expanded=False):
+                card_cols = st.columns(len(cards))
+                for c_col, card in zip(card_cols, cards):
+                    c_col.image(
+                        card["overlay_rgb"],
+                        caption=f"f#{card['frame_idx']} | s={card['score']}",
+                        use_container_width=True,
+                    )
+
+
+def render_overall_banner(banner_slot: Any, results: Dict[str, Dict[str, Any]]) -> None:
+    if not results:
+        banner_slot.empty()
+        return
+    any_defect = any(r.get("is_abnormal") for r in results.values())
+    done_count = len(results)
+    if any_defect:
+        banner_slot.error(f"KẾT LUẬN: **DEFECTIVE (PHÁT HIỆN DỊ VẬT)** — Đã kiểm tra {done_count}/2 luồng")
+    elif done_count == 2:
+        banner_slot.success("KẾT LUẬN: **PASSED (ĐẠT CHUẨN 2/2 LUỒNG)**")
+    else:
+        banner_slot.warning(f"Đang kiểm tra ({done_count}/2 luồng đã có kết quả, chưa phát hiện dị vật).")
+
+
+def stream_and_inspect(
+    cam_ids: List[str],
+    selected_paths: Dict[str, Optional[Path]],
+    models_bundle: Dict[str, Any],
+    live_slots: Dict[str, Any],
+    live_status_slots: Dict[str, Any],
+    result_slots: Dict[str, Any],
+    banner_slot: Any,
+    stride: int,
+    max_frames: int,
+    max_side: int,
+    sweet_spot_x: Tuple[float, float],
+    sweet_spot_y: Tuple[float, float],
+    top_k_bottom: int,
+    top_k_water: int,
+    frame_delay: float,
+) -> None:
+    """Phát video liên tục qua băng chuyền, vẽ vùng chụp Sweet-Spot live và trả kết quả ngay khi chai đi qua."""
+    states: Dict[str, Dict[str, Any]] = {}
+    for cid in cam_ids:
+        vp = selected_paths[cid]
+        if vp is None or not vp.exists():
+            continue
+        frames = load_video_frames(vp, stride=stride, max_frames=max_frames, max_side=max_side)
+        if not frames:
+            res = {
+                "status": "ERROR",
+                "is_abnormal": False,
+                "score": 0.0,
+                "threshold": 0.55,
+                "seg_conf": 0.0,
+                "latency_ms": 0.0,
+                "engine": "SweetSpotInspector",
+                "vis_rgb": None,
+                "heat_rgb": None,
+                "detail": f"Không đọc được khung hình từ video: {vp.name}",
+                "video_name": vp.name,
+            }
+            st.session_state["results"][cid] = res
+            render_result_card(result_slots[cid], cid, res)
+            continue
+
+        cfg = STREAMS[cid]
+        tk = top_k_bottom if cid == "cam1" else top_k_water
+        states[cid] = {
+            "video_name": vp.name,
+            "frames": frames,
+            "inspector": SweetSpotInspector(
+                view_type=cfg["view_type"],
+                sweet_spot_x=sweet_spot_x,
+                sweet_spot_y=sweet_spot_y,
+                top_k=tk,
+            ),
+            "yolo": models_bundle.get(cfg["yolo_key"]),
+            "patchcore": models_bundle.get(cfg["patchcore_key"]),
+            "in_zone": [],
+            "all_cands": [],
+            "entered_zone": False,
+            "exited_streak": 0,
+            "finalized": False,
+            "t0": time.perf_counter(),
         }
 
-    # Resize chuẩn tốc độ cao trước khi chạy Farneback Optical Flow trên CPU
-    resized = [cv2.resize(f, (480, 270), interpolation=cv2.INTER_AREA) for f in frames_bgr]
-    detector = KinematicOpticalFlowDetector(min_track_length=3)
-    res = detector.process_video_frames(resized)
+    if not states:
+        return
 
-    is_abnormal = res["prediction"] == "ABNORMAL"
-    vis = resized[len(resized) // 2].copy()
-    cand = res["candidate"]
-    if cand["w"] > 0 and cand["h"] > 0:
-        color = (0, 0, 255) if is_abnormal else (0, 180, 255)
-        cv2.rectangle(vis, (cand["x"], cand["y"]), (cand["x"] + cand["w"], cand["y"] + cand["h"]), color, 2)
+    max_len = max(len(s["frames"]) for s in states.values())
+    device = models_bundle["device"]
 
-    # Tạo bản đồ quang lưu từ cặp frame giữa clip
-    mid = len(resized) // 2
-    g_prev = detector.preprocess_frame(resized[max(0, mid - 1)])
-    g_curr = detector.preprocess_frame(resized[mid])
-    _, _, flow_mag, _ = detector.extract_candidates(g_curr, g_prev)
-    flow_vis = cv2.normalize(flow_mag, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
-    flow_color = cv2.applyColorMap(flow_vis, cv2.COLORMAP_INFERNO)
+    for idx in range(max_len):
+        for cid, s in states.items():
+            frames = s["frames"]
+            if idx >= len(frames):
+                continue
 
-    latency_ms = (time.perf_counter() - t0) * 1000.0
-    return {
-        "status": "DEFECTIVE" if is_abnormal else "PASSED",
-        "is_abnormal": is_abnormal,
-        "score": float(res["score"]),
-        "threshold": 0.60,
-        "latency_ms": round(latency_ms, 1),
-        "engine": f"KinematicOpticalFlow ({len(resized)} frames)",
-        "vis_rgb": cv2.cvtColor(vis, cv2.COLOR_BGR2RGB),
-        "heat_rgb": cv2.cvtColor(flow_color, cv2.COLOR_BGR2RGB),
-        "detail": (
-            f"Tracks xác nhận: {res['confirmed_tracks_count']} | "
-            f"Bọt khí đã lọc: {res['rejected_bubbles_count']} | "
-            f"Lóa sáng đã lọc: {res['rejected_glares_count']}"
-        ),
-    }
+            frame_bgr = frames[idx]
+            inspector: SweetSpotInspector = s["inspector"]
+
+            if not s["finalized"]:
+                cand: Optional[CandidateFrame] = inspector.process_single_frame(
+                    idx, frame_bgr, s["yolo"], device=device
+                )
+                if cand is not None:
+                    s["all_cands"].append(cand)
+                    if cand.in_sweet_spot:
+                        s["in_zone"].append(cand)
+                        s["entered_zone"] = True
+                        s["exited_streak"] = 0
+                    elif s["entered_zone"]:
+                        s["exited_streak"] += 1
+                elif s["entered_zone"]:
+                    s["exited_streak"] += 1
+
+                # Khi chai đã đi qua vùng chụp (thu đủ Top-K và rời khỏi vùng chụp) -> Chấm điểm ngay!
+                should_finalize = (
+                    s["entered_zone"]
+                    and len(s["in_zone"]) >= inspector.top_k
+                    and s["exited_streak"] >= 2
+                ) or (idx == len(frames) - 1)
+
+                if should_finalize:
+                    res = inspector.finalize_candidates(
+                        total_frames=idx + 1,
+                        in_zone_candidates=s["in_zone"],
+                        all_detected_candidates=s["all_cands"],
+                        patchcore_model=s["patchcore"],
+                        t0=s["t0"],
+                        fallback_frame_bgr=frames[len(frames) // 2],
+                    )
+                    res["video_name"] = s["video_name"]
+                    s["finalized"] = True
+                    s["result"] = res
+                    st.session_state["results"][cid] = res
+                    render_result_card(result_slots[cid], cid, res)
+                    render_overall_banner(banner_slot, st.session_state["results"])
+
+                verdict_txt = None
+                is_abn = None
+                if s["finalized"]:
+                    is_abn = s["result"]["is_abnormal"]
+                    verdict_txt = f"{s['result']['status']} | s={s['result']['score']}"
+                live_rgb = inspector.draw_live_frame(
+                    frame_bgr,
+                    cand,
+                    captured_count=len(s["in_zone"]),
+                    verdict_text=verdict_txt,
+                    is_abnormal=is_abn,
+                )
+            else:
+                # Đã có kết quả -> vẫn tiếp tục phát mượt phần còn lại của video
+                res = s["result"]
+                live_rgb = inspector.draw_live_frame(
+                    frame_bgr,
+                    None,
+                    captured_count=len(s["in_zone"]),
+                    verdict_text=f"{res['status']} | s={res['score']}",
+                    is_abnormal=res["is_abnormal"],
+                )
+
+            live_slots[cid].image(live_rgb, use_container_width=True)
+            live_status_slots[cid].caption(
+                f"Frame {idx + 1}/{len(frames)} • Đã bắt trong vùng chụp: **{len(s['in_zone'])}** frame"
+            )
+
+        if frame_delay > 0:
+            time.sleep(frame_delay)
 
 
 # ---------------------------------------------------------------------------
-# Giao diện Streamlit (Single-Page 2x2 Dashboard)
+# Giao diện Streamlit
 # ---------------------------------------------------------------------------
 def main() -> None:
-    st.set_page_config(page_title="Demo Kiểm Định Chai Nước 4 Góc", layout="wide")
-    st.title("Demo Kiểm Định Dị Vật Chai Nước — 4 Góc Camera")
+    st.set_page_config(page_title="Demo Kiểm Định Chai Nước — Đáy chai & Mặt nước", layout="wide")
+    st.title("Demo Kiểm Định Dị Vật Chai Nước (Băng Chuyền Video)")
+    st.caption(
+        "Video chạy liên tục qua **Vùng chụp (Sweet-Spot)** và tự động khoanh định vị dị vật ngay khi chai đi qua. "
+        "Tập trung 2 luồng **Đáy chai** & **Mặt nước** (luồng thân chai xử lý riêng)."
+    )
 
     if "results" not in st.session_state:
         st.session_state["results"] = {}
 
     models_bundle = load_models()
-    cam_mgr = get_camera_manager()
 
     with st.sidebar:
         st.header("Cấu hình")
-        st.caption(f"Thiết bị: **{models_bundle['device'].upper()}**")
+        st.caption(f"Thiết bị suy luận: **{models_bundle['device'].upper()}**")
         if models_bundle["notes"]:
             for note in models_bundle["notes"]:
                 st.caption(f"- {note}")
 
-        source_mode = st.radio(
-            "Nguồn hình ảnh",
-            ["DroidCam IP", "DroidCam USB", "Dữ liệu mẫu (Fallback)"],
+        input_source = st.radio(
+            "Nguồn video đầu vào",
+            ["Video demo trong dự án (data/demo_videos)", "Tải video từ máy (Upload)"],
         )
-        if source_mode == "DroidCam IP":
-            raw_ip = st.text_input("IP / URL DroidCam", value="192.168.15.103")
-            cam_source: Any = normalize_droidcam_url(raw_ip)
-        elif source_mode == "DroidCam USB":
-            cam_source = int(st.number_input("Camera Index", min_value=0, max_value=10, value=1, step=1))
-        else:
-            cam_source = None
 
-        if source_mode != "Dữ liệu mẫu (Fallback)":
-            c_conn1, c_conn2 = st.columns(2)
-            with c_conn1:
-                if st.button("Kết nối", type="primary", use_container_width=True):
-                    if not cam_mgr.connect(cam_source):
-                        st.error(cam_mgr.last_error)
-            with c_conn2:
-                if st.button("Ngắt kết nối", use_container_width=True):
-                    cam_mgr.disconnect()
-
-            if cam_mgr.is_connected():
-                st.success(f"Đang mở: {cam_mgr.source_label}")
-            else:
-                st.info("Chưa kết nối camera")
-
-        with st.expander("Tùy chọn nâng cao", expanded=False):
-            hybrid_mode = st.radio(
-                "Chế độ Cam 1 & 2 (Live)",
-                ["Video băng chuyền (Sweet-Spot Top-K)", "Ảnh tĩnh đơn lẻ"],
+        bottles = list_demo_bottles()
+        selected_bottle = ""
+        if input_source.startswith("Video demo") and bottles:
+            selected_bottle = st.selectbox(
+                "Chọn bộ video chai",
+                options=bottles,
+                format_func=lambda b: f"{b} (data/demo_videos/{b})",
             )
-            sweet_spot_x = st.slider("Vùng ngọt X (tỉ lệ)", 0.10, 0.90, (0.25, 0.75), 0.05)
-            sweet_spot_y = st.slider("Vùng ngọt Y (tỉ lệ)", 0.10, 0.90, (0.20, 0.80), 0.05)
+
+        with st.expander("Tham số Vùng chụp & Phát video", expanded=False):
+            sweet_spot_x = st.slider("Vùng chụp X (tỉ lệ)", 0.10, 0.90, (0.25, 0.75), 0.05)
+            sweet_spot_y = st.slider("Vùng chụp Y (tỉ lệ)", 0.10, 0.90, (0.20, 0.80), 0.05)
             top_k_bottom = st.slider("Top-K Đáy chai (Cam 1)", 1, 7, 3, 1)
             top_k_water = st.slider("Top-K Mặt nước (Cam 2)", 1, 9, 5, 1)
-            rotate_cw = st.checkbox("Xoay 90° theo chiều kim đồng hồ", value=True)
-            clip_duration = st.slider("Thời lượng quay video (giây)", 1.0, 6.0, 2.5, 0.2)
-            clip_stride = st.slider("Stride lấy mẫu frame", 1, 6, 2, 1)
+            clip_stride = st.slider("Stride lấy mẫu frame", 1, 8, 3, 1)
+            max_frames = st.slider("Số frame tối đa mỗi video", 20, 180, 90, 10)
+            max_side = st.select_slider("Độ phân giải phát (cạnh dài px)", options=[640, 800, 960, 1280], value=960)
+            frame_delay = st.slider("Độ trễ giữa các frame (giây)", 0.0, 0.10, 0.0, 0.01)
 
-        if st.button("Xóa kết quả 4 góc", use_container_width=True):
+        if st.button("Xóa kết quả hiện tại", use_container_width=True):
             st.session_state["results"] = {}
             st.rerun()
 
-    # Khu vực điều khiển chụp/quay tuần tự từng góc
-    st.subheader("1. Thu nhận & Phân tích")
-    col_ctrl, col_preview = st.columns([1.1, 1.2])
+    # Khu vực 1: Chọn Video đầu vào
+    st.subheader("1. Chọn Video Đầu Vào")
+    col_in1, col_in2 = st.columns(2)
+    selected_paths: Dict[str, Optional[Path]] = {"cam1": None, "cam2": None}
+    run_single: Optional[str] = None
 
-    with col_ctrl:
-        selected_cam = st.selectbox(
-            "Góc camera hiện tại",
-            options=list(CAMERAS.keys()),
-            format_func=lambda k: CAMERAS[k]["title"],
-        )
-        cam_cfg = CAMERAS[selected_cam]
-        st.caption(cam_cfg["subtitle"])
-
-        if source_mode == "Dữ liệu mẫu (Fallback)":
-            samples = list_samples(str(cam_cfg["sample_dir"]), cam_cfg["sample_exts"])
-            chosen_sample = st.selectbox("Chọn file mẫu trong data/", samples if samples else ["Không tìm thấy file mẫu"])
-            uploaded = st.file_uploader("Hoặc tải file từ máy (Ảnh hoặc Video 1 chai)", type=["jpg", "jpeg", "png", "mov", "mp4", "avi"])
-
-            if st.button("Chạy phân tích mẫu", type="primary", use_container_width=True):
-                if uploaded is not None:
-                    ext = Path(uploaded.name).suffix.lower()
-                else:
-                    ext = Path(chosen_sample).suffix.lower()
-                is_video_input = ext in VIDEO_EXTS
-
-                if cam_cfg["mode"] == "hybrid":
-                    yolo_m = models_bundle.get("bottom_yolo" if selected_cam == "cam1" else "water_yolo")
-                    pc_m = models_bundle.get("bottom_patchcore" if selected_cam == "cam1" else "water_patchcore")
-                    top_k_val = top_k_bottom if selected_cam == "cam1" else top_k_water
-
-                    if is_video_input:
-                        if uploaded is not None:
-                            tmp_path = ROOT / f"_tmp_demo_upload{ext}"
-                            tmp_path.write_bytes(uploaded.read())
-                            frames = load_video_frames(tmp_path, stride=clip_stride, max_frames=120)
-                        else:
-                            frames = load_video_frames(Path(chosen_sample), stride=clip_stride, max_frames=120)
-                        with st.spinner("Đang quét Sweet-Spot & chấm điểm Top-K..."):
-                            st.session_state["results"][selected_cam] = infer_sweet_spot_video_view(
-                                frames_bgr=frames,
-                                yolo_model=yolo_m,
-                                patchcore_model=pc_m,
-                                device=models_bundle["device"],
-                                view_type=cam_cfg["view_type"],
-                                sweet_spot_x=sweet_spot_x,
-                                sweet_spot_y=sweet_spot_y,
-                                top_k=top_k_val,
-                            )
-                    else:
-                        if uploaded is not None:
-                            file_bytes = np.asarray(bytearray(uploaded.read()), dtype=np.uint8)
-                            frame = cv2.imdecode(file_bytes, cv2.IMREAD_COLOR)
-                        else:
-                            frame = cv2.imread(chosen_sample)
-                        if frame is not None:
-                            st.session_state["results"][selected_cam] = infer_image_view(
-                                frame, yolo_m, pc_m, models_bundle["device"]
-                            )
-                else:
-                    if uploaded is not None:
-                        tmp_path = ROOT / f"_tmp_demo_upload{ext}"
-                        tmp_path.write_bytes(uploaded.read())
-                        frames = load_video_frames(tmp_path, stride=clip_stride, max_frames=60)
-                    else:
-                        frames = load_video_frames(Path(chosen_sample), stride=clip_stride, max_frames=60)
-                    st.session_state["results"][selected_cam] = infer_video_view(frames)
-        else:
-            use_single_image = cam_cfg["mode"] == "hybrid" and hybrid_mode == "Ảnh tĩnh đơn lẻ"
-            if use_single_image:
-                btn_label = "Chụp & Dự đoán"
-            elif cam_cfg["mode"] == "hybrid":
-                btn_label = f"Quay {clip_duration:.1f}s & Kiểm định Sweet-Spot"
-            else:
-                btn_label = f"Quay {clip_duration:.1f}s & Dự đoán"
-
-            if st.button(btn_label, type="primary", use_container_width=True):
-                if not cam_mgr.is_connected():
-                    st.error("Camera chưa kết nối. Hãy bấm 'Kết nối' ở thanh bên trái.")
-                elif use_single_image:
-                    frame = cam_mgr.get_latest_frame(cam_cfg["portrait"], rotate_cw)
-                    if frame is None:
-                        st.warning("Đang chờ khung hình từ camera, thử bấm lại sau 1 giây.")
-                    else:
-                        yolo_m = models_bundle.get("bottom_yolo" if selected_cam == "cam1" else "water_yolo")
-                        pc_m = models_bundle.get("bottom_patchcore" if selected_cam == "cam1" else "water_patchcore")
-                        st.session_state["results"][selected_cam] = infer_image_view(
-                            frame, yolo_m, pc_m, models_bundle["device"]
-                        )
-                elif cam_cfg["mode"] == "hybrid":
-                    with st.spinner(f"Đang quay {clip_duration:.1f}s chai qua băng chuyền..."):
-                        frames = cam_mgr.record_clip(clip_duration, clip_stride, cam_cfg["portrait"], rotate_cw)
-                    if not frames:
-                        st.error("Không thu được khung hình từ luồng live.")
-                    else:
-                        yolo_m = models_bundle.get("bottom_yolo" if selected_cam == "cam1" else "water_yolo")
-                        pc_m = models_bundle.get("bottom_patchcore" if selected_cam == "cam1" else "water_patchcore")
-                        top_k_val = top_k_bottom if selected_cam == "cam1" else top_k_water
-                        with st.spinner("Đang lọc Sweet-Spot & tổng hợp Top-K..."):
-                            st.session_state["results"][selected_cam] = infer_sweet_spot_video_view(
-                                frames_bgr=frames,
-                                yolo_model=yolo_m,
-                                patchcore_model=pc_m,
-                                device=models_bundle["device"],
-                                view_type=cam_cfg["view_type"],
-                                sweet_spot_x=sweet_spot_x,
-                                sweet_spot_y=sweet_spot_y,
-                                top_k=top_k_val,
-                            )
-                else:
-                    with st.spinner(f"Đang ghi {clip_duration:.1f}s từ luồng live..."):
-                        frames = cam_mgr.record_clip(clip_duration, clip_stride, cam_cfg["portrait"], rotate_cw)
-                    if not frames:
-                        st.error("Không thu được khung hình từ luồng live.")
-                    else:
-                        st.session_state["results"][selected_cam] = infer_video_view(frames)
-
-    with col_preview:
-        if source_mode == "Dữ liệu mẫu (Fallback)":
-            st.caption("Đang ở chế độ dữ liệu mẫu.")
-        elif not cam_mgr.is_connected():
-            st.caption("Bấm 'Kết nối' ở thanh bên trái để mở camera liên tục.")
-        else:
-            cam_mgr.set_preview_orientation(cam_cfg["portrait"], rotate_cw)
-            mjpeg_port = start_mjpeg_server(cam_mgr)
-            st.markdown(
-                f'<img src="http://127.0.0.1:{mjpeg_port}/stream.mjpg?cam={selected_cam}" '
-                'style="width:100%; max-height:420px; object-fit:contain; border-radius:6px; background:#111;" />',
-                unsafe_allow_html=True,
-            )
-            st.caption("Live Camera (stream liên tục)")
-
-    # Khu vực 2: Bảng tổng hợp 4 góc (2x2)
-    st.divider()
-    st.subheader("2. Kết quả 4 Góc & Phán quyết Tổng thể")
-
-    results = st.session_state["results"]
-    if len(results) > 0:
-        any_defect = any(r.get("is_abnormal") for r in results.values())
-        done_count = len(results)
-        if any_defect:
-            st.error(f"KẾT LUẬN: **DEFECTIVE (PHÁT HIỆN DỊ VẬT)** — Đã kiểm tra {done_count}/4 góc")
-        elif done_count == 4:
-            st.success("KẾT LUẬN: **PASSED (ĐẠT CHUẨN 4/4 GÓC)**")
-        else:
-            st.warning(f"Đang kiểm tra ({done_count}/4 góc đã có kết quả, chưa phát hiện lỗi).")
-
-    row1 = st.columns(2)
-    row2 = st.columns(2)
-    grid_slots = [("cam1", row1[0]), ("cam2", row1[1]), ("cam3", row2[0]), ("cam4", row2[1])]
-
-    for cam_id, slot in grid_slots:
-        with slot:
+    for cam_id, col in [("cam1", col_in1), ("cam2", col_in2)]:
+        cfg = STREAMS[cam_id]
+        with col:
             with st.container(border=True):
-                st.markdown(f"**{CAMERAS[cam_id]['title']}**")
-                res = results.get(cam_id)
-                if res is None:
-                    st.caption("Chưa có dữ liệu.")
+                st.markdown(f"**{cfg['title']}**")
+                st.caption(cfg["subtitle"])
+
+                if input_source.startswith("Video demo"):
+                    vid_list = list_videos_for_stream(selected_bottle, cam_id)
+                    if vid_list:
+                        chosen = st.selectbox(
+                            f"Chọn video {cam_id}",
+                            options=vid_list,
+                            format_func=lambda p: Path(p).name,
+                            key=f"select_{cam_id}",
+                        )
+                        selected_paths[cam_id] = Path(chosen)
+                    else:
+                        st.warning(f"Không tìm thấy video cho {cam_id}.")
                 else:
-                    badge = "**DEFECTIVE**" if res["is_abnormal"] else "**PASSED**"
-                    st.markdown(
-                        f"{badge} | Score: `{res['score']}` (ngưỡng `{res['threshold']}`) | "
-                        f"`{res['latency_ms']} ms`"
+                    uploaded = st.file_uploader(
+                        f"Tải video cho {cfg['title']}",
+                        type=[e.lstrip(".") for e in VIDEO_EXTS],
+                        key=f"upload_{cam_id}",
                     )
-                    st.caption(f"{res['engine']}" + (f" • {res['detail']}" if "detail" in res else ""))
-                    c_img1, c_img2 = st.columns(2)
-                    if res.get("vis_rgb") is not None:
-                        c_img1.image(res["vis_rgb"], caption="ROI / Sweet-Spot", use_container_width=True)
-                    if res.get("heat_rgb") is not None:
-                        c_img2.image(res["heat_rgb"], caption="Heatmap / Optical Flow", use_container_width=True)
-                    cards = res.get("selected_cards") or []
-                    if cards:
-                        with st.expander(f"Xem Top-{len(cards)} khung hình Sweet-Spot đã chọn", expanded=False):
-                            card_cols = st.columns(len(cards))
-                            for c_col, card in zip(card_cols, cards):
-                                c_col.image(
-                                    card["overlay_rgb"],
-                                    caption=f"f#{card['frame_idx']} | s={card['score']}",
-                                    use_container_width=True,
-                                )
+                    if uploaded is not None:
+                        selected_paths[cam_id] = save_uploaded_video(uploaded, cam_id)
+
+                if st.button(f"Phát & Kiểm định riêng {cam_id.upper()}", key=f"run_{cam_id}", use_container_width=True):
+                    run_single = cam_id
+
+    run_both = st.button("Phát băng chuyền & Kiểm định cả 2 luồng", type="primary", use_container_width=True)
+
+    # Khu vực 2: Luồng Phát Video Trực Tiếp Qua Vùng Chụp
+    st.divider()
+    st.subheader("2. Băng Chuyền Trực Tiếp & Vùng Chụp (Sweet-Spot)")
+    col_live1, col_live2 = st.columns(2)
+    live_slots: Dict[str, Any] = {}
+    live_status_slots: Dict[str, Any] = {}
+    for cam_id, col in [("cam1", col_live1), ("cam2", col_live2)]:
+        with col:
+            st.markdown(f"**{STREAMS[cam_id]['title']}**")
+            live_slots[cam_id] = st.empty()
+            live_status_slots[cam_id] = st.empty()
+            if not run_both and run_single != cam_id:
+                live_slots[cam_id].info("Nhấn nút phát để xem video chạy qua vùng chụp Sweet-Spot.")
+
+    # Khu vực 3: Kết quả & Heatmap Định vị Dị vật
+    st.divider()
+    st.subheader("3. Kết quả Nhận diện & Định vị Dị vật")
+    banner_slot = st.empty()
+    render_overall_banner(banner_slot, st.session_state["results"])
+
+    col_res1, col_res2 = st.columns(2)
+    result_slots = {"cam1": col_res1.empty(), "cam2": col_res2.empty()}
+    for cid in ("cam1", "cam2"):
+        render_result_card(result_slots[cid], cid, st.session_state["results"].get(cid))
+
+    # Thực thi phát & kiểm định trực tiếp nếu người dùng bấm nút
+    if run_both or run_single is not None:
+        target_cams = ["cam1", "cam2"] if run_both else [run_single]  # type: ignore[list-item]
+        stream_and_inspect(
+            cam_ids=target_cams,
+            selected_paths=selected_paths,
+            models_bundle=models_bundle,
+            live_slots=live_slots,
+            live_status_slots=live_status_slots,
+            result_slots=result_slots,
+            banner_slot=banner_slot,
+            stride=clip_stride,
+            max_frames=max_frames,
+            max_side=max_side,
+            sweet_spot_x=sweet_spot_x,
+            sweet_spot_y=sweet_spot_y,
+            top_k_bottom=top_k_bottom,
+            top_k_water=top_k_water,
+            frame_delay=frame_delay,
+        )
 
 
 if __name__ == "__main__":
