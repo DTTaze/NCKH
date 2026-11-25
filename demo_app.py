@@ -32,6 +32,11 @@ except ImportError:
     YOLO = None  # type: ignore
 
 from src.models.kinematic_detector import KinematicOpticalFlowDetector
+from src.models.sweet_spot_inspector import (
+    SweetSpotInspector,
+    extract_roi_from_frame,
+    heuristic_roi_anomaly,
+)
 
 ROOT = Path(__file__).resolve().parent
 WEIGHTS_DIR = ROOT / "weights"
@@ -48,19 +53,21 @@ DEFAULT_PATHS = {
 CAMERAS: Dict[str, Dict[str, Any]] = {
     "cam1": {
         "title": "Camera 1 — Đáy chai (Top-down)",
-        "subtitle": "Góc thẳng đứng từ trên xuống • Tỷ lệ 9:16 • Ảnh chụp",
-        "mode": "image",
+        "subtitle": "Góc thẳng đứng từ trên xuống • Băng chuyền Sweet-Spot Top-3 hoặc Ảnh chụp",
+        "mode": "hybrid",
+        "view_type": "bottom",
         "portrait": True,
         "sample_dir": ROOT / "data" / "bottle_bottom_inspection" / "dataset",
-        "sample_exts": (".jpg", ".jpeg", ".png"),
+        "sample_exts": (".jpg", ".jpeg", ".png", ".mov", ".mp4", ".avi"),
     },
     "cam2": {
         "title": "Camera 2 — Mặt nước (Angled 25°)",
-        "subtitle": "Góc nghiêng 25° vào miệng chai • Tỷ lệ 9:16 • Ảnh chụp",
-        "mode": "image",
+        "subtitle": "Góc nghiêng 25° vào miệng chai • Băng chuyền Sweet-Spot Top-5 hoặc Ảnh chụp",
+        "mode": "hybrid",
+        "view_type": "water_surface",
         "portrait": True,
         "sample_dir": ROOT / "data" / "conveyor_belt_inspection" / "angled_view",
-        "sample_exts": (".jpg", ".jpeg", ".png"),
+        "sample_exts": (".jpg", ".jpeg", ".png", ".mov", ".mp4", ".avi"),
     },
     "cam3": {
         "title": "Camera 3 — Thân chai Trái (Side-Left)",
@@ -383,7 +390,7 @@ def start_mjpeg_server(_cam_mgr: LiveCameraManager) -> int:
     return port
 
 
-def load_video_frames(video_path: Path, stride: int = 3, max_frames: int = 35) -> List[np.ndarray]:
+def load_video_frames(video_path: Path, stride: int = 3, max_frames: int = 120) -> List[np.ndarray]:
     cap = cv2.VideoCapture(str(video_path))
     if not cap.isOpened():
         return []
@@ -402,6 +409,9 @@ def load_video_frames(video_path: Path, stride: int = 3, max_frames: int = 35) -
     return frames
 
 
+VIDEO_EXTS = {".mov", ".mp4", ".avi", ".mkv"}
+
+
 @st.cache_data(show_spinner=False)
 def list_samples(sample_dir_str: str, exts: Tuple[str, ...]) -> List[str]:
     sample_dir = Path(sample_dir_str)
@@ -414,19 +424,6 @@ def list_samples(sample_dir_str: str, exts: Tuple[str, ...]) -> List[str]:
 # ---------------------------------------------------------------------------
 # Hàm Suy Luận cho từng Góc Camera
 # ---------------------------------------------------------------------------
-def _heuristic_roi_anomaly(crop_rgb: np.ndarray) -> Tuple[float, np.ndarray]:
-    """Bộ chấm điểm dự phòng trên ROI đã phân đoạn khi chưa có file checkpoint PatchCore."""
-    gray = cv2.cvtColor(crop_rgb, cv2.COLOR_RGB2GRAY)
-    blur = cv2.GaussianBlur(gray, (15, 15), 0)
-    diff = cv2.absdiff(gray, blur)
-    mask_nonzero = (gray > 10).astype(np.float32)
-    diff_masked = diff.astype(np.float32) * mask_nonzero
-    heatmap = cv2.GaussianBlur(diff_masked, (0, 0), sigmaX=4, sigmaY=4)
-    p99 = float(np.percentile(diff_masked[mask_nonzero > 0], 99.5)) if np.any(mask_nonzero > 0) else 0.0
-    score = round(min(0.99, p99 / 45.0), 3)
-    return score, heatmap
-
-
 def infer_image_view(
     frame_bgr: np.ndarray,
     yolo_model: Any,
@@ -434,58 +431,22 @@ def infer_image_view(
     device: str,
 ) -> Dict[str, Any]:
     t0 = time.perf_counter()
-    rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
-    h, w = rgb.shape[:2]
+    h, w = frame_bgr.shape[:2]
     vis = cv2.resize(frame_bgr, (640, int(640 * h / max(w, 1))))
     sx, sy = vis.shape[1] / max(w, 1), vis.shape[0] / max(h, 1)
 
-    crop_rgb = cv2.resize(rgb, (512, 512))
-    crop_mask: Optional[np.ndarray] = None
-    bbox = (0, 0, w, h)
-    seg_conf = 0.0
+    roi = extract_roi_from_frame(frame_bgr, yolo_model, device=device, conf_thresh=0.30)
+    crop_rgb = roi["crop_rgb"]
+    crop_mask = roi["crop_mask"]
+    mask_u8 = roi["mask_u8"]
+    bbox = roi["bbox"]
+    seg_conf = roi["seg_conf"]
 
-    if yolo_model is not None:
-        res = yolo_model.predict(rgb, imgsz=640, conf=0.30, device=device, verbose=False)[0]
-        if res.masks is not None and len(res.masks.data) > 0:
-            confs = res.boxes.conf.cpu().numpy()
-            best = int(np.argmax(confs))
-            seg_conf = float(confs[best])
-            mask = cv2.resize(res.masks.data[best].cpu().numpy(), (w, h), interpolation=cv2.INTER_LINEAR)
-            mask_u8 = (mask > 0.5).astype(np.uint8) * 255
-            k_morph = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))
-            mask_u8 = cv2.morphologyEx(mask_u8, cv2.MORPH_CLOSE, k_morph)
-            mask_u8 = cv2.morphologyEx(mask_u8, cv2.MORPH_OPEN, k_morph)
-            x, y, bw, bh = cv2.boundingRect(mask_u8)
-            if bw > 0 and bh > 0:
-                bbox = (x, y, x + bw, y + bh)
-                masked_rgb = cv2.bitwise_and(rgb, rgb, mask=mask_u8)
-                side = int(max(bw, bh) * 1.03)
-                cx, cy = x + bw // 2, y + bh // 2
-                x1, y1 = cx - side // 2, cy - side // 2
-                x2, y2 = x1 + side, y1 + side
-                pl, pt = max(0, -x1), max(0, -y1)
-                pr, pb = max(0, x2 - w), max(0, y2 - h)
-                if any([pl, pt, pr, pb]):
-                    masked_rgb = cv2.copyMakeBorder(masked_rgb, pt, pb, pl, pr, cv2.BORDER_CONSTANT, value=(0, 0, 0))
-                    mask_p = cv2.copyMakeBorder(mask_u8, pt, pb, pl, pr, cv2.BORDER_CONSTANT, value=0)
-                    x1 += pl; y1 += pt; x2 += pl; y2 += pt
-                else:
-                    mask_p = mask_u8
-                crop_rgb = cv2.resize(masked_rgb[y1:y2, x1:x2], (512, 512), interpolation=cv2.INTER_AREA)
-                crop_mask = cv2.resize(mask_p[y1:y2, x1:x2], (512, 512), interpolation=cv2.INTER_NEAREST)
-            # Vẽ viền mask lên ảnh hiển thị
-            contours, _ = cv2.findContours(
-                cv2.resize(mask_u8, (vis.shape[1], vis.shape[0])), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
-            )
-            cv2.drawContours(vis, contours, -1, (255, 220, 0), 2)
-        elif res.boxes is not None and len(res.boxes.xyxy) > 0:
-            box = res.boxes.xyxy[0].cpu().numpy().astype(int)
-            seg_conf = float(res.boxes.conf[0].cpu().numpy())
-            x1, y1, x2, y2 = box
-            bbox = (x1, y1, x2, y2)
-            crop = rgb[max(0, y1) : min(h, y2), max(0, x1) : min(w, x2)]
-            if crop.size > 0:
-                crop_rgb = cv2.resize(crop, (512, 512), interpolation=cv2.INTER_AREA)
+    if mask_u8 is not None:
+        contours, _ = cv2.findContours(
+            cv2.resize(mask_u8, (vis.shape[1], vis.shape[0])), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
+        )
+        cv2.drawContours(vis, contours, -1, (255, 220, 0), 2)
 
     if patchcore_model is not None:
         score, heatmap = patchcore_model.predict(crop_rgb, crop_mask=crop_mask)
@@ -493,7 +454,7 @@ def infer_image_view(
         is_abnormal = score >= threshold
         engine_label = "YOLOv8-seg + Mask-Aware PatchCore"
     else:
-        score, heatmap = _heuristic_roi_anomaly(crop_rgb)
+        score, heatmap = heuristic_roi_anomaly(crop_rgb)
         threshold = 0.55
         is_abnormal = score >= threshold
         engine_label = "YOLOv8-seg + ROI Fallback"
@@ -520,6 +481,30 @@ def infer_image_view(
         "vis_rgb": cv2.cvtColor(vis, cv2.COLOR_BGR2RGB),
         "heat_rgb": cv2.cvtColor(heat_overlay, cv2.COLOR_BGR2RGB),
     }
+
+
+def infer_sweet_spot_video_view(
+    frames_bgr: List[np.ndarray],
+    yolo_model: Any,
+    patchcore_model: Optional[PatchCoreAdapter],
+    device: str,
+    view_type: str,
+    sweet_spot_x: Tuple[float, float] = (0.25, 0.75),
+    sweet_spot_y: Tuple[float, float] = (0.20, 0.80),
+    top_k: Optional[int] = None,
+) -> Dict[str, Any]:
+    inspector = SweetSpotInspector(
+        view_type=view_type,
+        sweet_spot_x=sweet_spot_x,
+        sweet_spot_y=sweet_spot_y,
+        top_k=top_k,
+    )
+    return inspector.inspect_frames(
+        frames_bgr=frames_bgr,
+        yolo_model=yolo_model,
+        patchcore_model=patchcore_model,
+        device=device,
+    )
 
 
 def infer_video_view(frames_bgr: List[np.ndarray]) -> Dict[str, Any]:
@@ -623,9 +608,17 @@ def main() -> None:
                 st.info("Chưa kết nối camera")
 
         with st.expander("Tùy chọn nâng cao", expanded=False):
+            hybrid_mode = st.radio(
+                "Chế độ Cam 1 & 2 (Live)",
+                ["Video băng chuyền (Sweet-Spot Top-K)", "Ảnh tĩnh đơn lẻ"],
+            )
+            sweet_spot_x = st.slider("Vùng ngọt X (tỉ lệ)", 0.10, 0.90, (0.25, 0.75), 0.05)
+            sweet_spot_y = st.slider("Vùng ngọt Y (tỉ lệ)", 0.10, 0.90, (0.20, 0.80), 0.05)
+            top_k_bottom = st.slider("Top-K Đáy chai (Cam 1)", 1, 7, 3, 1)
+            top_k_water = st.slider("Top-K Mặt nước (Cam 2)", 1, 9, 5, 1)
             rotate_cw = st.checkbox("Xoay 90° theo chiều kim đồng hồ", value=True)
-            clip_duration = st.slider("Thời lượng quay Cam 3 & 4 (giây)", 1.0, 3.0, 1.8, 0.2)
-            clip_stride = st.slider("Stride lấy mẫu frame", 1, 6, 3, 1)
+            clip_duration = st.slider("Thời lượng quay video (giây)", 1.0, 6.0, 2.5, 0.2)
+            clip_stride = st.slider("Stride lấy mẫu frame", 1, 6, 2, 1)
 
         if st.button("Xóa kết quả 4 góc", use_container_width=True):
             st.session_state["results"] = {}
@@ -647,40 +640,98 @@ def main() -> None:
         if source_mode == "Dữ liệu mẫu (Fallback)":
             samples = list_samples(str(cam_cfg["sample_dir"]), cam_cfg["sample_exts"])
             chosen_sample = st.selectbox("Chọn file mẫu trong data/", samples if samples else ["Không tìm thấy file mẫu"])
-            uploaded = st.file_uploader("Hoặc tải file từ máy", type=["jpg", "jpeg", "png", "mov", "mp4"])
+            uploaded = st.file_uploader("Hoặc tải file từ máy (Ảnh hoặc Video 1 chai)", type=["jpg", "jpeg", "png", "mov", "mp4", "avi"])
 
             if st.button("Chạy phân tích mẫu", type="primary", use_container_width=True):
-                if cam_cfg["mode"] == "image":
-                    if uploaded is not None:
-                        file_bytes = np.asarray(bytearray(uploaded.read()), dtype=np.uint8)
-                        frame = cv2.imdecode(file_bytes, cv2.IMREAD_COLOR)
+                if uploaded is not None:
+                    ext = Path(uploaded.name).suffix.lower()
+                else:
+                    ext = Path(chosen_sample).suffix.lower()
+                is_video_input = ext in VIDEO_EXTS
+
+                if cam_cfg["mode"] == "hybrid":
+                    yolo_m = models_bundle.get("bottom_yolo" if selected_cam == "cam1" else "water_yolo")
+                    pc_m = models_bundle.get("bottom_patchcore" if selected_cam == "cam1" else "water_patchcore")
+                    top_k_val = top_k_bottom if selected_cam == "cam1" else top_k_water
+
+                    if is_video_input:
+                        if uploaded is not None:
+                            tmp_path = ROOT / f"_tmp_demo_upload{ext}"
+                            tmp_path.write_bytes(uploaded.read())
+                            frames = load_video_frames(tmp_path, stride=clip_stride, max_frames=120)
+                        else:
+                            frames = load_video_frames(Path(chosen_sample), stride=clip_stride, max_frames=120)
+                        with st.spinner("Đang quét Sweet-Spot & chấm điểm Top-K..."):
+                            st.session_state["results"][selected_cam] = infer_sweet_spot_video_view(
+                                frames_bgr=frames,
+                                yolo_model=yolo_m,
+                                patchcore_model=pc_m,
+                                device=models_bundle["device"],
+                                view_type=cam_cfg["view_type"],
+                                sweet_spot_x=sweet_spot_x,
+                                sweet_spot_y=sweet_spot_y,
+                                top_k=top_k_val,
+                            )
                     else:
-                        frame = cv2.imread(chosen_sample)
-                    if frame is not None:
-                        yolo_m = models_bundle.get("bottom_yolo" if selected_cam == "cam1" else "water_yolo")
-                        pc_m = models_bundle.get("bottom_patchcore" if selected_cam == "cam1" else "water_patchcore")
-                        st.session_state["results"][selected_cam] = infer_image_view(frame, yolo_m, pc_m, models_bundle["device"])
+                        if uploaded is not None:
+                            file_bytes = np.asarray(bytearray(uploaded.read()), dtype=np.uint8)
+                            frame = cv2.imdecode(file_bytes, cv2.IMREAD_COLOR)
+                        else:
+                            frame = cv2.imread(chosen_sample)
+                        if frame is not None:
+                            st.session_state["results"][selected_cam] = infer_image_view(
+                                frame, yolo_m, pc_m, models_bundle["device"]
+                            )
                 else:
                     if uploaded is not None:
-                        tmp_path = ROOT / "_tmp_demo_upload.mp4"
+                        tmp_path = ROOT / f"_tmp_demo_upload{ext}"
                         tmp_path.write_bytes(uploaded.read())
-                        frames = load_video_frames(tmp_path, stride=clip_stride)
+                        frames = load_video_frames(tmp_path, stride=clip_stride, max_frames=60)
                     else:
-                        frames = load_video_frames(Path(chosen_sample), stride=clip_stride)
+                        frames = load_video_frames(Path(chosen_sample), stride=clip_stride, max_frames=60)
                     st.session_state["results"][selected_cam] = infer_video_view(frames)
         else:
-            btn_label = "Chụp & Dự đoán" if cam_cfg["mode"] == "image" else f"Quay {clip_duration:.1f}s & Dự đoán"
+            use_single_image = cam_cfg["mode"] == "hybrid" and hybrid_mode == "Ảnh tĩnh đơn lẻ"
+            if use_single_image:
+                btn_label = "Chụp & Dự đoán"
+            elif cam_cfg["mode"] == "hybrid":
+                btn_label = f"Quay {clip_duration:.1f}s & Kiểm định Sweet-Spot"
+            else:
+                btn_label = f"Quay {clip_duration:.1f}s & Dự đoán"
+
             if st.button(btn_label, type="primary", use_container_width=True):
                 if not cam_mgr.is_connected():
                     st.error("Camera chưa kết nối. Hãy bấm 'Kết nối' ở thanh bên trái.")
-                elif cam_cfg["mode"] == "image":
+                elif use_single_image:
                     frame = cam_mgr.get_latest_frame(cam_cfg["portrait"], rotate_cw)
                     if frame is None:
                         st.warning("Đang chờ khung hình từ camera, thử bấm lại sau 1 giây.")
                     else:
                         yolo_m = models_bundle.get("bottom_yolo" if selected_cam == "cam1" else "water_yolo")
                         pc_m = models_bundle.get("bottom_patchcore" if selected_cam == "cam1" else "water_patchcore")
-                        st.session_state["results"][selected_cam] = infer_image_view(frame, yolo_m, pc_m, models_bundle["device"])
+                        st.session_state["results"][selected_cam] = infer_image_view(
+                            frame, yolo_m, pc_m, models_bundle["device"]
+                        )
+                elif cam_cfg["mode"] == "hybrid":
+                    with st.spinner(f"Đang quay {clip_duration:.1f}s chai qua băng chuyền..."):
+                        frames = cam_mgr.record_clip(clip_duration, clip_stride, cam_cfg["portrait"], rotate_cw)
+                    if not frames:
+                        st.error("Không thu được khung hình từ luồng live.")
+                    else:
+                        yolo_m = models_bundle.get("bottom_yolo" if selected_cam == "cam1" else "water_yolo")
+                        pc_m = models_bundle.get("bottom_patchcore" if selected_cam == "cam1" else "water_patchcore")
+                        top_k_val = top_k_bottom if selected_cam == "cam1" else top_k_water
+                        with st.spinner("Đang lọc Sweet-Spot & tổng hợp Top-K..."):
+                            st.session_state["results"][selected_cam] = infer_sweet_spot_video_view(
+                                frames_bgr=frames,
+                                yolo_model=yolo_m,
+                                patchcore_model=pc_m,
+                                device=models_bundle["device"],
+                                view_type=cam_cfg["view_type"],
+                                sweet_spot_x=sweet_spot_x,
+                                sweet_spot_y=sweet_spot_y,
+                                top_k=top_k_val,
+                            )
                 else:
                     with st.spinner(f"Đang ghi {clip_duration:.1f}s từ luồng live..."):
                         frames = cam_mgr.record_clip(clip_duration, clip_stride, cam_cfg["portrait"], rotate_cw)
@@ -739,9 +790,19 @@ def main() -> None:
                     st.caption(f"{res['engine']}" + (f" • {res['detail']}" if "detail" in res else ""))
                     c_img1, c_img2 = st.columns(2)
                     if res.get("vis_rgb") is not None:
-                        c_img1.image(res["vis_rgb"], caption="ROI / Bounding Box", use_container_width=True)
+                        c_img1.image(res["vis_rgb"], caption="ROI / Sweet-Spot", use_container_width=True)
                     if res.get("heat_rgb") is not None:
                         c_img2.image(res["heat_rgb"], caption="Heatmap / Optical Flow", use_container_width=True)
+                    cards = res.get("selected_cards") or []
+                    if cards:
+                        with st.expander(f"Xem Top-{len(cards)} khung hình Sweet-Spot đã chọn", expanded=False):
+                            card_cols = st.columns(len(cards))
+                            for c_col, card in zip(card_cols, cards):
+                                c_col.image(
+                                    card["overlay_rgb"],
+                                    caption=f"f#{card['frame_idx']} | s={card['score']}",
+                                    use_container_width=True,
+                                )
 
 
 if __name__ == "__main__":
