@@ -144,3 +144,23 @@ Các notebook nghiên cứu đã được cấu hình sẵn và lưu trữ trự
 1. Mở notebook trên Kaggle qua các đường link trên (hoặc tải tệp `.ipynb` trong thư mục `notebooks/` lên).
 2. Liên kết dữ liệu `dangthtai/bottle-bottom-dataset` (hoặc dataset NCKH tương đương).
 3. Bật GPU (T4 x2 hoặc P100), bật Internet ON và chọn **Run All**.
+
+---
+
+## 📊 5. Báo cáo Tổng kết & Slide Thuyết trình (NCKH 2026)
+
+### Tài liệu Báo cáo & Trình chiếu
+- **Báo cáo tổng kết 3 phân hệ:** `docs/reports/03_final/De_tai_33_Bao_cao_tong_ket_3_phan_he.pdf` (và nguồn LaTeX `.tex`)
+- **Báo cáo chuyên sâu Đáy chai & Mặt nước:** `docs/reports/03_final/subsystems/De_tai_33_Phan_he_Day_chai_Mat_nuoc.pdf`
+- **Slide thuyết trình bản mới nhất (`v3` — 27 slides):** `docs/reports/03_final/Slide_Bao_cao_NCKH_3_phan_he_v3.pptx`
+- **Tóm tắt nội dung slide:** `docs/reports/03_final/Tom_tat_slide_Bao_cao_NCKH_3_phan_he.md`
+
+### Tóm tắt Kết quả & Điểm nhấn Slide (`v3`)
+- **Phân hệ 2 — Đáy chai (Top-down 90°, 31 ảnh 4K):**
+  - `YOLOv8n-seg` cô lập đĩa đáy *petaloid* ($512 \times 512$, **Mask mAP50 = $0{,}995$**), loại bỏ hoàn toàn **quầng đỏ và lóa thành chai** (do hiệu ứng phối cảnh xuyên $16\text{ cm}$ nước đỏ và khúc xạ thành PET).
+  - `PatchCore` (`WideResNet-50-2`, `layer2+layer3`, Coreset $1\%$ = **$13{,}78\text{ MB}$**, ngưỡng $\tau = 2{,}296$): **Recall $96{,}30\%$ ($26/27$)**, **F1 $94{,}55\%$**, **AUROC $88{,}89\%$**.
+- **Phân hệ 3 — Mặt nước (Nghiêng 30°, 57 ảnh gốc 4K, Zero-Leakage):**
+  - `YOLOv8n-seg` cắt ROI ngấn nước $1080 \times 300$ (**Mask mAP50 = $0{,}9950$**, **$28{,}2\text{ ms/ảnh}$** trên Tesla T4).
+  - `PatchCore` (`WideResNet-50-2`, $9$ ảnh sạch $\rightarrow 270$ ảnh tăng cường, ngưỡng Youden $\tau = 2{,}1704$ từ Val $\rightarrow$ Test độc lập $24$ ảnh): **AUROC $98{,}39\%$**, **Recall $95{,}24\%$ ($20/21$)**, **F1 $93{,}02\%$**; bắt **$100\%$** thủy tinh, giấy vụn, băng keo, góc nghiêng.
+  - Khảo sát Coreset ($1\% - 20\%$): **Coreset $1\%$** đạt **$47{,}8\text{ FPS}$ ($20{,}9\text{ ms}$)**; **Coreset $5\%$** giữ Recall **$95{,}2\%$** ở **$28{,}4\text{ FPS}$**.
+- **Cấu trúc Slide `v3`:** Chia 4 phần rõ ràng (`01` Thân chai, `02` Đáy chai, `03` Mặt nước, `04` Tổng hợp & Kết luận) kèm slide giải mã quầng đỏ, sơ đồ quy trình huấn luyện/dự đoán cho từng phân hệ, biểu đồ trực quan và **1 slide Backup** thông số huấn luyện ở cuối bài.
