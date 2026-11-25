@@ -137,6 +137,8 @@ pip install -r requirements.txt
 Các notebook nghiên cứu đã được cấu hình sẵn và lưu trữ trực tuyến trên Kaggle:
 - 🍾 **Kiểm định Đáy Chai (YOLOv8-seg + PatchCore):** [Kaggle Notebook](https://www.kaggle.com/code/dangthtai/bottle-bottom-inspection-yolo-patchcore/notebook)
 - 🌊 **Kiểm định Mặt Nước & Ngấn Nước (YOLOv8-seg + PatchCore):** [Kaggle Notebook](https://www.kaggle.com/code/dangthtai/notebooka60a0ab9d7)
+- 📦 **Xuất Checkpoint Đáy Chai (Demo Local):** [Kaggle Output](https://www.kaggle.com/code/binguynynnhi/notebook836caab881/output?scriptVersionId=373859794) (`notebooks/kaggle_build_bottom_checkpoints.ipynb`)
+- 📦 **Xuất Checkpoint Mặt Nước (Demo Local):** [Kaggle Output](https://www.kaggle.com/code/dangthtai/kaggle-build-water-surface-checkpoints/output?scriptVersionId=373858014) (`notebooks/kaggle_build_water_surface_checkpoints.ipynb`)
 - 📖 **Chi tiết cấu hình và hướng dẫn:** Xem tại [docs/technical/kaggle_notebooks.md](file:///D:/PARA%20Method/Project/NCKH/docs/technical/kaggle_notebooks.md)
 
 1. Mở notebook trên Kaggle qua các đường link trên (hoặc tải tệp `.ipynb` trong thư mục `notebooks/` lên).

@@ -26,3 +26,16 @@ tqdm==4.70.0
 typing_extensions==4.16.0
 urllib3==2.7.0
 webencodings==0.6.1
+
+# --- Core AI, Computer Vision & Demo App ---
+torch
+torchvision
+ultralytics
+opencv-python
+numpy
+Pillow
+streamlit
+pandas
+scipy
+scikit-learn
+matplotlib
