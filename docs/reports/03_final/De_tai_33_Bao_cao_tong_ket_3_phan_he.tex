@@ -1201,6 +1201,13 @@ Tập dữ liệu phân hệ đáy chai gồm 31 ảnh tĩnh độ phân giải 
   \label{fig:bottom_samples}
 \end{figure}
 
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.78\textwidth]{images/bottom_bbox_samples.png}
+  \caption{Ví dụ ảnh dữ liệu phân hệ Đáy chai được gán nhãn đường viền đa giác (\textit{polygon segmentation}) vùng đĩa đáy (\texttt{day\_chai}) phục vụ huấn luyện mô hình \texttt{YOLOv8-seg}}
+  \label{fig:bottom_bbox_samples}
+\end{figure}
+
 \section{Tiền xử lý và xác định vùng quan tâm đáy chai}
 Do trục quang Camera 1 hướng thẳng đứng từ trên xuống qua miệng chai, ảnh tĩnh $4\text{K}$ thu được luôn chứa đồng thời viền miệng chai, cổ chai, nền băng tải và các quầng phản xạ lóa sáng ngoại biên. Để khoanh vùng đĩa đáy trước khi phát hiện bất thường, quy trình tiền xử lý và trích xuất vùng quan tâm (ROI) được thực hiện tuần tự qua năm bước (minh họa tại Hình~\ref{fig:bottom_preprocessing_flow}):
 
@@ -1605,6 +1612,13 @@ Hình~\ref{fig:water_yolo_results} minh họa diễn biến các hàm mất mát
   \end{minipage}
   \caption{Diễn biến hàm mất mát và độ chính xác phân đoạn của \texttt{YOLOv8n-seg} qua $80\text{ epochs}$ trên phân hệ Mặt nước}
   \label{fig:water_yolo_results}
+\end{figure}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.88\textwidth]{images/water_bbox_samples.png}
+  \caption{Ví dụ ảnh dữ liệu phân hệ Mặt nước được gán nhãn đường viền đa giác (\textit{polygon segmentation}) vùng ngấn nước (\texttt{mat\_nuoc}) phục vụ huấn luyện mô hình \texttt{YOLOv8n-seg}}
+  \label{fig:water_bbox_samples}
 \end{figure}
 
 \subsection{Trích xuất ROI từ mặt nạ phân đoạn}
