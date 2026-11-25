@@ -32,7 +32,7 @@
 - **Tên đề tài:** **NGHIÊN CỨU PHƯƠNG PHÁP PHÁT HIỆN SẢN PHẨM LỖI SỬ DỤNG AI**
 - **Đơn vị:** Khoa Công nghệ Thông tin 2 — Học viện Công nghệ Bưu chính Viễn thông (PTIT)
 - **Sinh viên thực hiện:** Đặng Thành Tài (Chủ trì), Hoàng Thiên Bảo, Lê Trung Kiên
-- **Giảng viên hướng dẫn:** ThS. Huỳnh Cao Nguyên
+- **Giảng viên hướng dẫn:** TS. Nguyễn Hồng Sơn
 
 ---
 
