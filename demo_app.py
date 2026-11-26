@@ -123,13 +123,27 @@ class PatchCoreAdapter:
 
 
 @st.cache_resource(show_spinner="Đang nạp mô hình...")
-def load_models() -> Dict[str, Any]:
-    device = "cuda" if (torch is not None and torch.cuda.is_available()) else "cpu"
-    loaded: Dict[str, Any] = {"device": device, "notes": []}
+def load_models(requested_device: str = "auto") -> Dict[str, Any]:
+    cuda_ok = torch is not None and torch.cuda.is_available()
+    notes: List[str] = []
+    if requested_device == "cpu":
+        device = "cpu"
+    elif requested_device == "cuda":
+        if cuda_ok:
+            device = "cuda"
+        else:
+            device = "cpu"
+            notes.append("Không phát hiện GPU CUDA khả dụng (PyTorch hiện tại là bản CPU hoặc chưa có driver CUDA) → tự động chuyển về CPU.")
+    else:
+        device = "cuda" if cuda_ok else "cpu"
+
+    gpu_name = torch.cuda.get_device_name(0) if (device == "cuda" and cuda_ok) else None
+    loaded: Dict[str, Any] = {"device": device, "gpu_name": gpu_name, "notes": notes}
 
     if YOLO is not None:
         if DEFAULT_PATHS["bottom_yolo"].exists():
             m = YOLO(str(DEFAULT_PATHS["bottom_yolo"]))
+            m.to(device)
             m.predict(np.zeros((640, 640, 3), dtype=np.uint8), imgsz=640, device=device, verbose=False)
             loaded["bottom_yolo"] = m
         else:
@@ -137,10 +151,13 @@ def load_models() -> Dict[str, Any]:
 
         if DEFAULT_PATHS["water_yolo"].exists():
             m = YOLO(str(DEFAULT_PATHS["water_yolo"]))
+            m.to(device)
             m.predict(np.zeros((640, 640, 3), dtype=np.uint8), imgsz=640, device=device, verbose=False)
             loaded["water_yolo"] = m
         elif DEFAULT_PATHS["external_yolo"].exists():
             m = YOLO(str(DEFAULT_PATHS["external_yolo"]))
+            m.to(device)
+            m.predict(np.zeros((640, 640, 3), dtype=np.uint8), imgsz=640, device=device, verbose=False)
             loaded["water_yolo"] = m
             loaded["notes"].append("Mặt nước dùng tạm weights/best.pt (chưa có water_surface_yolov8n_seg.pt)")
 
@@ -380,6 +397,7 @@ def stream_and_inspect(
 
     max_len = max(len(s["frames"]) for s in states.values())
     device = models_bundle["device"]
+    replay_buffer: Dict[str, List[bytes]] = {cid: [] for cid in states.keys()}
 
     for idx in range(max_len):
         for cid, s in states.items():
@@ -451,6 +469,14 @@ def stream_and_inspect(
                     is_abnormal=res["is_abnormal"],
                 )
 
+            ok_enc, enc_buf = cv2.imencode(
+                ".jpg",
+                cv2.cvtColor(live_rgb, cv2.COLOR_RGB2BGR),
+                [int(cv2.IMWRITE_JPEG_QUALITY), 85],
+            )
+            if ok_enc:
+                replay_buffer[cid].append(enc_buf.tobytes())
+
             live_slots[cid].image(live_rgb, use_container_width=True)
             live_status_slots[cid].caption(
                 f"Frame {idx + 1}/{len(frames)} • Đã bắt trong vùng chụp: **{len(s['in_zone'])}** frame"
@@ -458,6 +484,34 @@ def stream_and_inspect(
 
         if frame_delay > 0:
             time.sleep(frame_delay)
+
+    for cid, buf in replay_buffer.items():
+        if buf:
+            st.session_state["replay_frames"][cid] = buf
+
+    if any(replay_buffer.values()):
+        st.rerun()
+
+
+def replay_saved_videos(
+    replay_frames: Dict[str, List[bytes]],
+    live_slots: Dict[str, Any],
+    live_status_slots: Dict[str, Any],
+    replay_delay: float,
+) -> None:
+    """Phát lại video đã chạy kiểm định (không cần chạy lại suy luận AI)."""
+    active_cids = [cid for cid in ("cam1", "cam2") if replay_frames.get(cid)]
+    if not active_cids:
+        return
+    max_len = max(len(replay_frames[cid]) for cid in active_cids)
+    for idx in range(max_len):
+        for cid in active_cids:
+            buf = replay_frames[cid]
+            if idx < len(buf):
+                live_slots[cid].image(buf[idx], use_container_width=True)
+                live_status_slots[cid].caption(f"Replay Frame {idx + 1}/{len(buf)}")
+        if replay_delay > 0:
+            time.sleep(replay_delay)
 
 
 # ---------------------------------------------------------------------------
@@ -473,15 +527,28 @@ def main() -> None:
 
     if "results" not in st.session_state:
         st.session_state["results"] = {}
-
-    models_bundle = load_models()
+    if "replay_frames" not in st.session_state:
+        st.session_state["replay_frames"] = {}
 
     with st.sidebar:
         st.header("Cấu hình")
-        st.caption(f"Thiết bị suy luận: **{models_bundle['device'].upper()}**")
+        device_label = st.selectbox(
+            "Thiết bị chạy AI",
+            options=["GPU (CUDA)", "Tự động (Ưu tiên GPU)", "CPU"],
+            index=0,
+        )
+        req_device = "cuda" if device_label.startswith("GPU") else ("cpu" if device_label == "CPU" else "auto")
+
+    models_bundle = load_models(req_device)
+
+    with st.sidebar:
+        if models_bundle.get("gpu_name"):
+            st.success(f"Thiết bị suy luận: **CUDA ({models_bundle['gpu_name']})**")
+        else:
+            st.info(f"Thiết bị suy luận: **{models_bundle['device'].upper()}**")
         if models_bundle["notes"]:
             for note in models_bundle["notes"]:
-                st.caption(f"- {note}")
+                st.warning(note)
 
         input_source = st.radio(
             "Nguồn video đầu vào",
@@ -509,6 +576,7 @@ def main() -> None:
 
         if st.button("Xóa kết quả hiện tại", use_container_width=True):
             st.session_state["results"] = {}
+            st.session_state["replay_frames"] = {}
             st.rerun()
 
     # Khu vực 1: Chọn Video đầu vào
@@ -552,7 +620,18 @@ def main() -> None:
 
     # Khu vực 2: Luồng Phát Video Trực Tiếp Qua Vùng Chụp
     st.divider()
-    st.subheader("2. Băng Chuyền Trực Tiếp & Vùng Chụp (Sweet-Spot)")
+    col_h2, col_replay = st.columns([3, 1])
+    with col_h2:
+        st.subheader("2. Băng Chuyền Trực Tiếp & Vùng Chụp (Sweet-Spot)")
+    has_replay = any(st.session_state["replay_frames"].get(c) for c in ("cam1", "cam2"))
+    with col_replay:
+        replay_btn = st.button(
+            "Replay video đã chạy",
+            disabled=not has_replay,
+            use_container_width=True,
+            key="btn_replay_video",
+        )
+
     col_live1, col_live2 = st.columns(2)
     live_slots: Dict[str, Any] = {}
     live_status_slots: Dict[str, Any] = {}
@@ -561,8 +640,13 @@ def main() -> None:
             st.markdown(f"**{STREAMS[cam_id]['title']}**")
             live_slots[cam_id] = st.empty()
             live_status_slots[cam_id] = st.empty()
-            if not run_both and run_single != cam_id:
-                live_slots[cam_id].info("Nhấn nút phát để xem video chạy qua vùng chụp Sweet-Spot.")
+            if not run_both and run_single != cam_id and not replay_btn:
+                buf = st.session_state["replay_frames"].get(cam_id)
+                if buf:
+                    live_slots[cam_id].image(buf[-1], use_container_width=True)
+                    live_status_slots[cam_id].caption(f"Đã lưu {len(buf)} frame — bấm **Replay video đã chạy** để phát lại.")
+                else:
+                    live_slots[cam_id].info("Nhấn nút phát để xem video chạy qua vùng chụp Sweet-Spot.")
 
     # Khu vực 3: Kết quả & Heatmap Định vị Dị vật
     st.divider()
@@ -594,6 +678,13 @@ def main() -> None:
             top_k_bottom=top_k_bottom,
             top_k_water=top_k_water,
             frame_delay=frame_delay,
+        )
+    elif replay_btn and has_replay:
+        replay_saved_videos(
+            replay_frames=st.session_state["replay_frames"],
+            live_slots=live_slots,
+            live_status_slots=live_status_slots,
+            replay_delay=frame_delay if frame_delay > 0 else 0.03,
         )
 
 

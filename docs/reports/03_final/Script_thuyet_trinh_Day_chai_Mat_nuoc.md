@@ -32,7 +32,7 @@
 > "Trên $31$ mẫu kiểm định, mô hình đạt **Recall $96{,}30\%$** ($26/27$ dị vật), **AUROC $88{,}89\%$** và **F1 $94{,}55\%$**. Trên ảnh Heatmap, vị trí dị vật tại rãnh đáy hiện lên rất rõ. Nhóm ghi nhận **$1$ ca bỏ sót (FN)** là **mảng thủy tinh trong suốt** ít phản xạ ánh sáng, và **$2$ ca báo nhầm (FP)** do lóa sáng cục bộ tại đỉnh gân *petaloid* — hướng khắc phục trực tiếp là bổ sung **kính lọc phân cực CPL** và **đèn LED vòng khuếch tán**."
 
 ### Slide 29 (`26 / 40`) — Ma trận nhầm lẫn Đáy chai *(~10s)*
-> "Chi tiết trên ma trận nhầm lẫn: trong $27$ ảnh dị vật phát hiện đúng $26$ (`TP = 26, FN = 1`), còn trong $4$ ảnh sạch nhận đúng $2$ và báo nhầm $2$ (`TN = 2, FP = 2`, Specificity $50{,}00\%$). Vì chỉ có $4$ mẫu sạch nên mỗi $1$ mẫu đổi dự đoán làm Specificity thay đổi tới $25$ điểm $\%$, cho thấy cần bổ sung thêm mẫu sạch ở giai đoạn tiếp theo."
+> "Chi tiết trên ma trận nhầm lẫn: trong $27$ ảnh dị vật phát hiện đúng $26$ (`TP = 26, FN = 1`), còn trong $4$ ảnh sạch nhận đúng $2$ và báo nhầm $2$ (`TN = 2, FP = 2`), ưu tiên giữ độ nhạy cao để tránh bỏ sót dị vật."
 
 ---
 
@@ -63,7 +63,7 @@
 > "Trên tập Test độc lập $24$ ảnh ($3$ sạch + $21$ dị vật), phân hệ Mặt nước đạt **AUROC $98{,}39\%$**, **Recall $95{,}24\%$** ($20/21$), **F1 $93{,}02\%$** và **Precision $90{,}91\%$**. Trên bản đồ nhiệt Heatmap bên phải, các dị vật nổi tại ngấn nước được khoanh vùng chính xác."
 
 ### Slide 38 (`34 / 40`) — Kết quả theo nhóm & Giới hạn mẫu sạch *(~20s)*
-> "Phân tích chi tiết theo từng nhóm cho thấy mô hình phát hiện **chính xác $100\%$** ở $4$ nhóm: Mảnh thủy tinh ($5/5$), Giấy vụn ($4/4$), Băng keo ($4/4$) và Góc nghiêng ($4/4$). Nhóm chỉ bỏ sót **$1$ sợi chỉ siêu mảnh** dưới $0{,}2\text{ mm}$ ($3/4 = 75{,}0\%$) do tín hiệu bị làm mịn qua phép gom cụm $3\times 3$, và ghi nhận **$2$ báo nhầm (FP)** trong $3$ mẫu sạch do bọt khí vỡ gây gợn sóng mặt nước — cần mở rộng thêm mẫu sạch để đánh giá độ đặc hiệu ổn định hơn."
+> "Phân tích chi tiết theo từng nhóm cho thấy mô hình phát hiện **chính xác $100\%$** ở $4$ nhóm: Mảnh thủy tinh ($5/5$), Giấy vụn ($4/4$), Băng keo ($4/4$) và Góc nghiêng ($4/4$). Nhóm chỉ bỏ sót **$1$ sợi chỉ siêu mảnh** dưới $0{,}2\text{ mm}$ ($3/4 = 75{,}0\%$) do tín hiệu bị làm mịn qua phép gom cụm $3\times 3$, và ghi nhận **$2$ báo nhầm (FP)** trong $3$ mẫu sạch do bọt khí vỡ gây gợn sóng mặt nước."
 
 ---
 
