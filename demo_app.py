@@ -1,9 +1,9 @@
 """
 Demo Nghiệm Thu NCKH 2026: Hệ thống Kiểm định Dị vật Chai Nước (Đầu vào Video).
-Tập trung vào 2 luồng chính:
+Tích hợp 3 luồng kiểm định bổ trợ:
     1. Luồng Đáy chai (Cam 1 - Top-down): YOLOv8-seg + Sweet-Spot Top-3 + Mask-Aware PatchCore
     2. Luồng Mặt nước (Cam 2 - Angled 25°): YOLOv8-seg + Sweet-Spot Top-5 + Mask-Aware PatchCore
-(Luồng thân chai / hông chai do nhóm khác xử lý riêng.)
+    3. Luồng Thân chai (Cam 3 - Side View): ROI động 512×256 + Mask-Aware Reverse Distillation
 
 Chạy ứng dụng:
     streamlit run demo_app.py
@@ -11,6 +11,8 @@ Chạy ứng dụng:
 
 from __future__ import annotations
 
+import json
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -36,6 +38,35 @@ except ImportError:
 from src.models.sweet_spot_inspector import CandidateFrame, SweetSpotInspector
 
 ROOT = Path(__file__).resolve().parent
+FRAME_ANOMALY_DIR = ROOT / "benchmarks" / "frame_anomaly"
+
+
+def _import_frame_anomaly() -> Tuple[Any, Any, Any]:
+    """Import module từ benchmarks/frame_anomaly mà không xung đột package `src` ở root."""
+    saved = {k: v for k, v in sys.modules.items() if k == "src" or k.startswith("src.")}
+    for k in list(saved):
+        sys.modules.pop(k, None)
+    fa_str = str(FRAME_ANOMALY_DIR)
+    if fa_str not in sys.path:
+        sys.path.insert(0, fa_str)
+    try:
+        from src.models.reverse_distillation.adapter import MaskAwareReverseDistillation
+        from src.phase1.adapter import PreprocessConfig, PreprocessingPipeline
+        return MaskAwareReverseDistillation, PreprocessConfig, PreprocessingPipeline
+    finally:
+        for k in list(sys.modules):
+            if k == "src" or k.startswith("src."):
+                sys.modules.pop(k, None)
+        sys.modules.update(saved)
+
+
+try:
+    MaskAwareReverseDistillation, PreprocessConfig, PreprocessingPipeline = _import_frame_anomaly()
+except Exception:
+    MaskAwareReverseDistillation = None  # type: ignore
+    PreprocessConfig = None  # type: ignore
+    PreprocessingPipeline = None  # type: ignore
+
 WEIGHTS_DIR = ROOT / "weights"
 DEMO_VIDEOS_DIR = ROOT / "data" / "demo_videos"
 VIDEO_EXTS = (".mov", ".mp4", ".avi", ".mkv")
@@ -46,6 +77,15 @@ DEFAULT_PATHS = {
     "water_yolo": WEIGHTS_DIR / "water_surface_yolov8n_seg.pt",
     "water_patchcore": WEIGHTS_DIR / "water_surface_patchcore.pt",
     "external_yolo": ROOT / "data" / "external" / "industrial_plastic_bottle" / "benchmarks" / "weights" / "best.pt",
+    "side_rd_dir": (
+        ROOT
+        / "kien"
+        / "output"
+        / "model_benchmark"
+        / "pilot_phase2_roi14_v2"
+        / "reverse_distillation"
+        / "reverse_distillation_run_01"
+    ),
 }
 
 STREAMS: Dict[str, Dict[str, Any]] = {
@@ -66,6 +106,15 @@ STREAMS: Dict[str, Dict[str, Any]] = {
         "yolo_key": "water_yolo",
         "patchcore_key": "water_patchcore",
         "fallback_dir": ROOT / "data" / "conveyor_belt_inspection" / "angled_view",
+    },
+    "cam3": {
+        "title": "Luồng 3 — Thân chai (Side View)",
+        "subtitle": "Góc nhìn ngang • ROI động 512×256 + Mask-Aware Reverse Distillation",
+        "view_type": "side",
+        "default_top_k": 1,
+        "yolo_key": "",
+        "patchcore_key": "",
+        "fallback_dir": ROOT / "kien" / "data",
     },
 }
 
@@ -172,6 +221,20 @@ def load_models(requested_device: str = "auto") -> Dict[str, Any]:
         else:
             loaded["notes"].append("Mặt nước chưa có water_surface_patchcore.pt → dùng bộ chấm điểm ROI cục bộ")
 
+    side_dir = DEFAULT_PATHS["side_rd_dir"]
+    side_ckpt = side_dir / "checkpoint" / "reverse_distillation_weights.pt"
+    side_calib = side_dir / "calibration.json"
+    if MaskAwareReverseDistillation is not None and side_ckpt.exists() and side_calib.exists():
+        try:
+            rd_model = MaskAwareReverseDistillation(device=device)
+            rd_model.load(side_ckpt)
+            loaded["side_rd"] = rd_model
+            loaded["side_calib"] = json.loads(side_calib.read_text(encoding="utf-8"))
+        except Exception as exc:
+            loaded["notes"].append(f"Lỗi nạp Reverse Distillation thân chai: {exc}")
+    else:
+        loaded["notes"].append("Thân chai chưa có reverse_distillation_weights.pt / calibration.json")
+
     return loaded
 
 
@@ -234,6 +297,8 @@ def list_videos_for_stream(bottle_name: str, cam_id: str) -> List[str]:
     files: List[str] = []
     for d in search_dirs:
         for p in sorted(d.rglob("*")):
+            if "bottle_bbox_previews" in p.parts:
+                continue
             if p.is_file() and p.suffix.lower() in VIDEO_EXTS:
                 files.append(str(p))
     return files
@@ -322,11 +387,92 @@ def render_overall_banner(banner_slot: Any, results: Dict[str, Dict[str, Any]]) 
     any_defect = any(r.get("is_abnormal") for r in results.values())
     done_count = len(results)
     if any_defect:
-        banner_slot.error(f"KẾT LUẬN: **DEFECTIVE (PHÁT HIỆN DỊ VẬT)** — Đã kiểm tra {done_count}/2 luồng")
-    elif done_count == 2:
-        banner_slot.success("KẾT LUẬN: **PASSED (ĐẠT CHUẨN 2/2 LUỒNG)**")
+        banner_slot.error(f"KẾT LUẬN: **DEFECTIVE (PHÁT HIỆN DỊ VẬT)** — Đã kiểm tra {done_count}/3 luồng")
+    elif done_count == 3:
+        banner_slot.success("KẾT LUẬN: **PASSED (ĐẠT CHUẨN 3/3 LUỒNG)**")
     else:
-        banner_slot.warning(f"Đang kiểm tra ({done_count}/2 luồng đã có kết quả, chưa phát hiện dị vật).")
+        banner_slot.warning(f"Đang kiểm tra ({done_count}/3 luồng đã có kết quả, chưa phát hiện dị vật).")
+
+
+def _warp_points(pts_xy: np.ndarray, mat_2x3: np.ndarray) -> np.ndarray:
+    ones = np.ones((pts_xy.shape[0], 1), dtype=np.float32)
+    hom = np.hstack([pts_xy.astype(np.float32), ones])
+    return (hom @ mat_2x3.T).astype(np.int32)
+
+
+def _overlay_side_rd_frame(
+    frame_bgr: np.ndarray,
+    prep: Dict[str, Any],
+    rd_model: Any,
+    frame_thresh: float,
+) -> Tuple[np.ndarray, Optional[float], Optional[np.ndarray], Optional[np.ndarray]]:
+    """Chạy Mask-Aware Reverse Distillation trên ROI 512x256 và chiếu ngược lên video gốc."""
+    vis = frame_bgr.copy()
+    has_roi = prep.get("canonical_bottle") is not None and prep.get("liquid_valid_mask") is not None
+    if not has_roi or rd_model is None or "rotation_matrix" not in prep:
+        cv2.putText(vis, "Tracking...", (20, 42), cv2.FONT_HERSHEY_SIMPLEX, 0.85, (200, 200, 200), 2, cv2.LINE_AA)
+        return cv2.cvtColor(vis, cv2.COLOR_BGR2RGB), None, None, None
+
+    roi_bgr = prep["canonical_bottle"]
+    valid_mask = prep["liquid_valid_mask"]
+    pred = rd_model.predict(roi_bgr, valid_mask)
+    amap = pred["anomaly_map"]
+    imask = pred["inspectable_mask"]
+
+    valid_vals = amap[imask > 0]
+    score = float(np.max(valid_vals)) if valid_vals.size > 0 else 0.0
+    is_abn = score >= frame_thresh
+
+    disp_h, disp_w = vis.shape[:2]
+    roi_h, roi_w = roi_bgr.shape[:2]
+    inv_m = cv2.invertAffineTransform(prep["rotation_matrix"]).astype(np.float32)
+
+    norm_map = np.clip(amap / max(frame_thresh * 1.5, 1e-6), 0.0, 1.0)
+    heat_color = cv2.applyColorMap((norm_map * 255).astype(np.uint8), cv2.COLORMAP_JET)
+    warped_heat = cv2.warpAffine(heat_color, inv_m, (disp_w, disp_h), flags=cv2.INTER_LINEAR)
+    warped_mask = cv2.warpAffine(imask, inv_m, (disp_w, disp_h), flags=cv2.INTER_NEAREST)
+
+    mask_bool = warped_mask > 0
+    if np.any(mask_bool):
+        blended = cv2.addWeighted(vis, 0.55, warped_heat, 0.45, 0)
+        vis[mask_bool] = blended[mask_bool]
+
+    roi_corners = np.array([[0, 0], [roi_w, 0], [roi_w, roi_h], [0, roi_h]], dtype=np.float32)
+    cv2.polylines(vis, [_warp_points(roi_corners, inv_m)], isClosed=True, color=(255, 200, 0), thickness=2)
+    imask_cnts, _ = cv2.findContours(warped_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    cv2.drawContours(vis, imask_cnts, -1, (0, 230, 230), 2)
+
+    abn_bin = ((amap >= frame_thresh) & (imask > 0)).astype(np.uint8) * 255
+    warped_abn = cv2.warpAffine(abn_bin, inv_m, (disp_w, disp_h), flags=cv2.INTER_NEAREST)
+    abn_cnts, _ = cv2.findContours(warped_abn, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    for cnt in abn_cnts:
+        if cv2.contourArea(cnt) >= 16:
+            x, y, w, h = cv2.boundingRect(cnt)
+            cv2.rectangle(vis, (x, y), (x + w, y + h), (0, 0, 255), 3)
+            cv2.putText(vis, f"{score:.2f}", (x, max(20, y - 6)), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 255), 2)
+
+    # Tạo 2 ảnh ROI 512x256 để hiển thị ở card kết quả
+    roi_vis = roi_bgr.copy()
+    roi_cnts, _ = cv2.findContours(imask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    cv2.drawContours(roi_vis, roi_cnts, -1, (0, 220, 220), 1)
+
+    roi_heat = np.where((imask > 0)[..., None], cv2.addWeighted(roi_bgr, 0.52, heat_color, 0.48, 0), roi_bgr)
+    abn_roi_cnts, _ = cv2.findContours(abn_bin, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    for cnt in abn_roi_cnts:
+        if cv2.contourArea(cnt) >= 12:
+            x, y, w, h = cv2.boundingRect(cnt)
+            cv2.rectangle(roi_heat, (x, y), (x + w, y + h), (0, 0, 255), 2)
+
+    st_col = (60, 60, 255) if is_abn else (80, 230, 120)
+    st_txt = "ABNORMAL" if is_abn else "NORMAL"
+    cv2.putText(vis, f"RD: {st_txt} | s={score:.3f}", (18, 36), cv2.FONT_HERSHEY_SIMPLEX, 0.75, st_col, 2, cv2.LINE_AA)
+
+    return (
+        cv2.cvtColor(vis, cv2.COLOR_BGR2RGB),
+        score,
+        cv2.cvtColor(roi_vis, cv2.COLOR_BGR2RGB),
+        cv2.cvtColor(roi_heat, cv2.COLOR_BGR2RGB),
+    )
 
 
 def stream_and_inspect(
@@ -351,6 +497,7 @@ def stream_and_inspect(
     for cid in cam_ids:
         vp = selected_paths[cid]
         if vp is None or not vp.exists():
+            live_slots[cid].warning(f"Chưa có video đầu vào cho {cid.upper()}.")
             continue
         frames = load_video_frames(vp, stride=stride, max_frames=max_frames, max_side=max_side)
         if not frames:
@@ -372,8 +519,46 @@ def stream_and_inspect(
             continue
 
         cfg = STREAMS[cid]
+        if cfg["view_type"] == "side":
+            if PreprocessingPipeline is None or models_bundle.get("side_rd") is None:
+                res = {
+                    "status": "ERROR",
+                    "is_abnormal": False,
+                    "score": 0.0,
+                    "threshold": 0.3428,
+                    "seg_conf": 0.0,
+                    "latency_ms": 0.0,
+                    "engine": "ReverseDistillation (Thiếu weights)",
+                    "vis_rgb": None,
+                    "heat_rgb": None,
+                    "detail": "Chưa nạp được checkpoint Reverse Distillation thân chai.",
+                    "video_name": vp.name,
+                }
+                st.session_state["results"][cid] = res
+                render_result_card(result_slots[cid], cid, res)
+                continue
+            calib = models_bundle["side_calib"]
+            states[cid] = {
+                "mode": "side",
+                "video_name": vp.name,
+                "frames": frames,
+                "pipeline": PreprocessingPipeline(video_path=vp, cfg=PreprocessConfig(bottom_exclusion_ratio=0.14)),
+                "rd_model": models_bundle["side_rd"],
+                "frame_thresh": float(calib["frame_threshold"]),
+                "bottle_thresh": float(calib.get("bottle_threshold", calib["frame_threshold"])),
+                "scores": [],
+                "abn_frames": 0,
+                "best_score": -1.0,
+                "best_vis_rgb": None,
+                "best_heat_rgb": None,
+                "finalized": False,
+                "t0": time.perf_counter(),
+            }
+            continue
+
         tk = top_k_bottom if cid == "cam1" else top_k_water
         states[cid] = {
+            "mode": "sweet_spot",
             "video_name": vp.name,
             "frames": frames,
             "inspector": SweetSpotInspector(
@@ -406,6 +591,51 @@ def stream_and_inspect(
                 continue
 
             frame_bgr = frames[idx]
+            if s.get("mode") == "side":
+                prep = s["pipeline"].process(frame_bgr, frame_idx=idx, fps=30.0)
+                live_rgb, sc, roi_vis, roi_heat = _overlay_side_rd_frame(
+                    frame_bgr, prep, s["rd_model"], s["frame_thresh"]
+                )
+                if sc is not None:
+                    s["scores"].append(sc)
+                    if sc >= s["frame_thresh"]:
+                        s["abn_frames"] += 1
+                    if sc > s["best_score"]:
+                        s["best_score"] = sc
+                        s["best_vis_rgb"] = roi_vis
+                        s["best_heat_rgb"] = roi_heat
+
+                live_slots[cid].image(live_rgb, use_container_width=True)
+                live_status_slots[cid].caption(
+                    f"Frame {idx + 1}/{len(frames)} • ROI hợp lệ: **{len(s['scores'])}** • Vượt ngưỡng: **{s['abn_frames']}**"
+                )
+
+                if idx == len(frames) - 1 and not s["finalized"]:
+                    max_sc = max(s["scores"]) if s["scores"] else 0.0
+                    is_defective = max_sc >= s["bottle_thresh"]
+                    latency_ms = round((time.perf_counter() - s["t0"]) * 1000.0, 1)
+                    res = {
+                        "status": "DEFECTIVE" if is_defective else "PASSED",
+                        "is_abnormal": is_defective,
+                        "score": round(max_sc, 4),
+                        "threshold": round(s["bottle_thresh"], 4),
+                        "seg_conf": 1.0 if s["scores"] else 0.0,
+                        "latency_ms": latency_ms,
+                        "engine": f"ReverseDistillation ({len(s['scores'])}/{len(frames)} ROI)",
+                        "vis_rgb": s["best_vis_rgb"],
+                        "heat_rgb": s["best_heat_rgb"],
+                        "detail": (
+                            f"Vượt ngưỡng frame ({s['frame_thresh']:.4f}): {s['abn_frames']}/{len(s['scores'])}"
+                        ),
+                        "video_name": s["video_name"],
+                    }
+                    s["finalized"] = True
+                    s["result"] = res
+                    st.session_state["results"][cid] = res
+                    render_result_card(result_slots[cid], cid, res)
+                    render_overall_banner(banner_slot, st.session_state["results"])
+                continue
+
             inspector: SweetSpotInspector = s["inspector"]
 
             if not s["finalized"]:
@@ -518,11 +748,11 @@ def replay_saved_videos(
 # Giao diện Streamlit
 # ---------------------------------------------------------------------------
 def main() -> None:
-    st.set_page_config(page_title="Demo Kiểm Định Chai Nước — Đáy chai & Mặt nước", layout="wide")
-    st.title("Demo Kiểm Định Dị Vật Chai Nước (Băng Chuyền Video)")
+    st.set_page_config(page_title="Demo Kiểm Định Chai Nước — 3 Phân Hệ", layout="wide")
+    st.title("Demo Kiểm Định Dị Vật Chai Nước (3 Phân Hệ)")
     st.caption(
-        "Video chạy liên tục qua **Vùng chụp (Sweet-Spot)** và tự động khoanh định vị dị vật ngay khi chai đi qua. "
-        "Tập trung 2 luồng **Đáy chai** & **Mặt nước** (luồng thân chai xử lý riêng)."
+        "Luồng 1 (**Đáy chai**) & Luồng 2 (**Mặt nước**) chạy qua **Sweet-Spot + PatchCore**; "
+        "Luồng 3 (**Thân chai**) chạy **ROI động 512×256 + Mask-Aware Reverse Distillation**."
     )
 
     if "results" not in st.session_state:
@@ -581,11 +811,11 @@ def main() -> None:
 
     # Khu vực 1: Chọn Video đầu vào
     st.subheader("1. Chọn Video Đầu Vào")
-    col_in1, col_in2 = st.columns(2)
-    selected_paths: Dict[str, Optional[Path]] = {"cam1": None, "cam2": None}
+    col_in1, col_in2, col_in3 = st.columns(3)
+    selected_paths: Dict[str, Optional[Path]] = {"cam1": None, "cam2": None, "cam3": None}
     run_single: Optional[str] = None
 
-    for cam_id, col in [("cam1", col_in1), ("cam2", col_in2)]:
+    for cam_id, col in [("cam1", col_in1), ("cam2", col_in2), ("cam3", col_in3)]:
         cfg = STREAMS[cam_id]
         with col:
             with st.container(border=True):
@@ -598,7 +828,7 @@ def main() -> None:
                         chosen = st.selectbox(
                             f"Chọn video {cam_id}",
                             options=vid_list,
-                            format_func=lambda p: Path(p).name,
+                            format_func=lambda p: f"{Path(p).parent.name}/{Path(p).name}",
                             key=f"select_{cam_id}",
                         )
                         selected_paths[cam_id] = Path(chosen)
@@ -616,14 +846,14 @@ def main() -> None:
                 if st.button(f"Phát & Kiểm định riêng {cam_id.upper()}", key=f"run_{cam_id}", use_container_width=True):
                     run_single = cam_id
 
-    run_both = st.button("Phát băng chuyền & Kiểm định cả 2 luồng", type="primary", use_container_width=True)
+    run_both = st.button("Phát băng chuyền & Kiểm định cả 3 luồng", type="primary", use_container_width=True)
 
-    # Khu vực 2: Luồng Phát Video Trực Tiếp Qua Vùng Chụp
+    # Khu vực 2: Luồng Phát Video Trực Tiếp
     st.divider()
     col_h2, col_replay = st.columns([3, 1])
     with col_h2:
-        st.subheader("2. Băng Chuyền Trực Tiếp & Vùng Chụp (Sweet-Spot)")
-    has_replay = any(st.session_state["replay_frames"].get(c) for c in ("cam1", "cam2"))
+        st.subheader("2. Băng Chuyền Trực Tiếp & Vùng Chụp / ROI Động")
+    has_replay = any(st.session_state["replay_frames"].get(c) for c in ("cam1", "cam2", "cam3"))
     with col_replay:
         replay_btn = st.button(
             "Replay video đã chạy",
@@ -632,10 +862,10 @@ def main() -> None:
             key="btn_replay_video",
         )
 
-    col_live1, col_live2 = st.columns(2)
+    col_live1, col_live2, col_live3 = st.columns(3)
     live_slots: Dict[str, Any] = {}
     live_status_slots: Dict[str, Any] = {}
-    for cam_id, col in [("cam1", col_live1), ("cam2", col_live2)]:
+    for cam_id, col in [("cam1", col_live1), ("cam2", col_live2), ("cam3", col_live3)]:
         with col:
             st.markdown(f"**{STREAMS[cam_id]['title']}**")
             live_slots[cam_id] = st.empty()
@@ -646,7 +876,7 @@ def main() -> None:
                     live_slots[cam_id].image(buf[-1], use_container_width=True)
                     live_status_slots[cam_id].caption(f"Đã lưu {len(buf)} frame — bấm **Replay video đã chạy** để phát lại.")
                 else:
-                    live_slots[cam_id].info("Nhấn nút phát để xem video chạy qua vùng chụp Sweet-Spot.")
+                    live_slots[cam_id].info("Nhấn nút phát để xem video chạy kiểm định.")
 
     # Khu vực 3: Kết quả & Heatmap Định vị Dị vật
     st.divider()
@@ -654,14 +884,14 @@ def main() -> None:
     banner_slot = st.empty()
     render_overall_banner(banner_slot, st.session_state["results"])
 
-    col_res1, col_res2 = st.columns(2)
-    result_slots = {"cam1": col_res1.empty(), "cam2": col_res2.empty()}
-    for cid in ("cam1", "cam2"):
+    col_res1, col_res2, col_res3 = st.columns(3)
+    result_slots = {"cam1": col_res1.empty(), "cam2": col_res2.empty(), "cam3": col_res3.empty()}
+    for cid in ("cam1", "cam2", "cam3"):
         render_result_card(result_slots[cid], cid, st.session_state["results"].get(cid))
 
     # Thực thi phát & kiểm định trực tiếp nếu người dùng bấm nút
     if run_both or run_single is not None:
-        target_cams = ["cam1", "cam2"] if run_both else [run_single]  # type: ignore[list-item]
+        target_cams = ["cam1", "cam2", "cam3"] if run_both else [run_single]  # type: ignore[list-item]
         stream_and_inspect(
             cam_ids=target_cams,
             selected_paths=selected_paths,
