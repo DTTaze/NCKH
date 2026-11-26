@@ -32,7 +32,7 @@ DEFAULT_RUN_DIR = (
     ROOT
     / "kien"
     / "output"
-    / "model_benchmark"
+    / "water_benchmark"
     / "pilot_phase2_roi14_v2"
     / "reverse_distillation"
     / "reverse_distillation_run_01"

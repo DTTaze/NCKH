@@ -60,12 +60,14 @@ def _import_frame_anomaly() -> Tuple[Any, Any, Any]:
         sys.modules.update(saved)
 
 
+_FRAME_ANOMALY_IMPORT_ERROR: Optional[str] = None
 try:
     MaskAwareReverseDistillation, PreprocessConfig, PreprocessingPipeline = _import_frame_anomaly()
-except Exception:
+except Exception as exc:
     MaskAwareReverseDistillation = None  # type: ignore
     PreprocessConfig = None  # type: ignore
     PreprocessingPipeline = None  # type: ignore
+    _FRAME_ANOMALY_IMPORT_ERROR = f"{type(exc).__name__}: {exc}"
 
 WEIGHTS_DIR = ROOT / "weights"
 DEMO_VIDEOS_DIR = ROOT / "data" / "demo_videos"
@@ -81,7 +83,7 @@ DEFAULT_PATHS = {
         ROOT
         / "kien"
         / "output"
-        / "model_benchmark"
+        / "water_benchmark"
         / "pilot_phase2_roi14_v2"
         / "reverse_distillation"
         / "reverse_distillation_run_01"
@@ -233,7 +235,10 @@ def load_models(requested_device: str = "auto") -> Dict[str, Any]:
         except Exception as exc:
             loaded["notes"].append(f"Lỗi nạp Reverse Distillation thân chai: {exc}")
     else:
-        loaded["notes"].append("Thân chai chưa có reverse_distillation_weights.pt / calibration.json")
+        if _FRAME_ANOMALY_IMPORT_ERROR:
+            loaded["notes"].append(f"Lỗi import Reverse Distillation: {_FRAME_ANOMALY_IMPORT_ERROR}")
+        else:
+            loaded["notes"].append(f"Thân chai chưa có reverse_distillation_weights.pt / calibration.json tại {side_dir}")
 
     return loaded
 

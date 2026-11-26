@@ -2945,25 +2945,30 @@ Mục tiêu đề tài: Nghiên cứu ứng dụng thị giác máy tính và h�
 Kiến trúc quang học đa góc nhìn đồng bộ tối ưu cho bài toán kiểm tra chất lỏng trong suốt màu đỏ: Camera 1 nhìn thẳng từ miệng chai xuống đáy chai (độ cao 25 cm, zoom 1x, khẩu độ $f/2.4$, cảm biến 4K) và Camera 2 nhìn xiên qua miệng chai (cách chân máy 30 cm, cao 30 cm, góc nghiêng 30 độ, zoom 2.2x, cảm biến 4K), khắc phục hiện tượng khúc xạ và lóa sáng gân cánh hoa; kết hợp phân đoạn hình học chính xác bằng YOLOv8-seg với mạng học bất thường PatchCore (WideResNet-50-2); tối ưu hóa bộ nhớ đặc trưng bằng lấy mẫu lõi Coreset đa tỷ lệ ($1\%$, $5\%$, $10\%$, $20\%$); và quy trình đánh giá thực nghiệm kỷ luật với các ranh giới kỹ thuật minh bạch.
 
 \section{Các tài liệu, minh chứng và mã nguồn liên quan}
-Bản thảo bài báo khoa học: “Multi-View Anomaly Detection and Visual Inspection for Bottled Liquid Products using Instance Segmentation and Coreset Ngân hàng đặc trưng” (nhóm tác giả: Đặng Thành Tài, Hoàng Thiên Bảo, Lê Trung Kiên, TS. Nguyễn Hồng Sơn).
+Nhóm thực hiện không có bài báo khoa học công bố từ đề tài. Các tài liệu, minh chứng và mã nguồn thực nghiệm đi kèm bao gồm:
+\begin{itemize}
+  \item \textbf{Mã nguồn và công cụ thực nghiệm:} Hệ thống mã nguồn xử lý dữ liệu, định vị vùng quan tâm (PCA và \texttt{YOLOv8n-seg}), các mô hình phát hiện bất thường (\texttt{PaDiM}, \texttt{PatchCore}, \texttt{EfficientAD}, \texttt{Reverse Distillation}), khung đánh giá kiểm định chéo 5-Fold (\texttt{benchmarks/frame\_anomaly/}), ứng dụng minh họa trực quan (\texttt{demo\_app.py}), cùng các tệp cấu hình và trọng số mô hình (\texttt{configs/}, \texttt{weights/}).
+  \item \textbf{Dữ liệu và minh chứng thực nghiệm:} Bộ dữ liệu ảnh tĩnh và video thực nghiệm theo ba phân hệ quan sát (Thân chai, Đáy chai, Mặt nước), dữ liệu gán nhãn từng khung hình (\texttt{benchmarks/frame\_anomaly/annotations/}), cùng các bảng kết quả định lượng và hình ảnh minh họa trong báo cáo.
+  \item \textbf{Hồ sơ báo cáo đề tài:} Báo cáo tổng kết 3 phân hệ, các báo cáo phân hệ thành phần, bảng thông tin kết quả nghiên cứu (Mẫu 3.4) và bộ slide trình bày bảo vệ đề tài.
+\end{itemize}
 
 \begin{table}[h!]
   \centering
-  \small
+  \footnotesize
   \caption{Bảng thông số cấu hình phần cứng và phân loại quang học hệ thống kiểm định}
   \label{tab:hardware_specs}
-  \begin{tabular}{p{0.25\textwidth} p{0.29\textwidth} p{0.29\textwidth}}
+  \begin{tabular}{p{0.20\textwidth} p{0.24\textwidth} p{0.24\textwidth} p{0.24\textwidth}}
     \toprule
-    \textbf{Thông số kỹ thuật} & \textbf{Phân hệ Đáy chai (Camera 1)}      & \textbf{Phân hệ Mặt nước (Camera 2)}               \\
+    \textbf{Thông số kỹ thuật} & \textbf{Phân hệ Đáy chai (Camera 1)}      & \textbf{Phân hệ Mặt nước (Camera 2)}               & \textbf{Phân hệ Thân chai (Camera 3 \& 4)} \\
     \midrule
-    Vị trí gá đặt              & Đỉnh dầm ngang, cao 25 cm trên miệng      & Tay đòn nghiêng 30$^\circ$, khoảng cách 30 cm      \\
-    Trục quang                 & Hướng thẳng đứng 90$^\circ$ xuống đáy     & Hướng xiên 30$^\circ$ cắt qua mặt thoáng ngấn nước \\
-    Độ phân giải cảm biến      & 4K Ultra HD ($3840 \times 2160$)          & 4K Ultra HD ($3840 \times 2160$)                   \\
-    Khẩu độ ống kính           & $f/2.4$ (lấy nét sâu qua 16 cm dung dịch) & $f/2.8$ (lấy nét phẳng ranh giới mặt nước)         \\
-    Độ phóng đại               & Zoom quang 1x                             & Zoom quang 2.2x                                    \\
-    Mô hình AI chủ đạo         & YOLOv8-seg + PatchCore (WideResNet)       & YOLOv8n-seg + PatchCore (WideResNet)               \\
-    Tập dữ liệu kiểm định      & 31 ảnh tĩnh thực nghiệm                   & 57 ảnh gốc, 270 ảnh augment, 24 ảnh test           \\
-    Độ nhạy phát hiện          & \textbf{96,30\%} (26/27 mẫu dị vật)       & \textbf{95,24\%} (20/21 mẫu dị vật)                \\
+    Vị trí gá đặt              & Đỉnh dầm ngang, cao 25 cm trên miệng      & Tay đòn nghiêng 30$^\circ$, khoảng cách 30 cm      & Đối xứng $(-20,50,3)$ và $(20,50,3)$ cm \\
+    Trục quang                 & Hướng thẳng đứng 90$^\circ$ xuống đáy     & Hướng xiên 30$^\circ$ cắt qua mặt thoáng ngấn nước & Ngẩng $8{,}45^\circ$, lệch $\pm 21{,}80^\circ$ về tâm thân \\
+    Độ phân giải cảm biến      & 4K Ultra HD ($2160 \times 3840$)          & 4K Ultra HD ($2160 \times 3840$)                   & 4K Ultra HD ($3840 \times 2160$, 60 FPS) \\
+    Khẩu độ ống kính           & $f/2.4$ (lấy nét sâu qua 16 cm dung dịch) & $f/2.8$ (lấy nét phẳng ranh giới mặt nước)         & $f/1.6$ (cảm biến 48 MP, tiêu cự 26 mm) \\
+    Độ phóng đại               & Zoom quang 1x                             & Zoom quang 2.2x                                    & Zoom quang 1.5x (tiêu cự quy đổi 39 mm) \\
+    Mô hình AI chủ đạo         & YOLOv8-seg + PatchCore (WideResNet)       & YOLOv8n-seg + PatchCore (WideResNet)               & PCA ROI + Reverse Distillation (và PaDiM, PatchCore) \\
+    Tập dữ liệu kiểm định      & 31 ảnh tĩnh thực nghiệm                   & 57 ảnh gốc, 270 ảnh augment, 24 ảnh test           & 52 video (20 sạch, 32 dị vật; 6.934 ROI; 5-Fold) \\
+    Độ nhạy phát hiện          & \textbf{96,30\%} (26/27 mẫu dị vật)       & \textbf{95,24\%} (20/21 mẫu dị vật)                & \textbf{72,28\%} $\pm$ 4,97\% (cấp khung hình, RD) \\
     \bottomrule
   \end{tabular}
 \end{table}

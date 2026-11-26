@@ -1130,7 +1130,11 @@ Mục tiêu đề tài: Nghiên cứu ứng dụng thị giác máy tính và h�
 Kiến trúc quang học đa góc nhìn đồng bộ tối ưu cho bài toán kiểm tra chất lỏng có màu (Sting dâu): Camera 1 nhìn thẳng từ miệng chai xuống đáy chai (độ cao 25 cm, zoom 1x, khẩu độ $f/2.4$, cảm biến 4K) và Camera 2 nhìn xiên qua miệng chai (cách chân máy 30 cm, cao 30 cm, góc nghiêng 30 độ, zoom 2.2x, cảm biến 4K), khắc phục hiện tượng khúc xạ và lóa sáng gân cánh hoa; kết hợp phân đoạn hình học chính xác bằng YOLOv8-seg với mạng học bất thường PatchCore (WideResNet-50-2); tối ưu hóa bộ nhớ đặc trưng bằng lấy mẫu lõi Coreset đa tỷ lệ ($1\%$, $5\%$, $10\%$, $20\%$); và quy trình đánh giá thực nghiệm kỷ luật với các ranh giới kỹ thuật minh bạch.
 
 \section{Các tài liệu, minh chứng và mã nguồn liên quan}
-Bản thảo bài báo khoa học: “Multi-View Anomaly Detection and Visual Inspection for Bottled Liquid Products using Instance Segmentation and Coreset Memory Bank” (nhóm tác giả: Đặng Thành Tài, Hoàng Thiên Bảo, Lê Trung Kiên, TS. Nguyễn Hồng Sơn).
+Nhóm thực hiện không có bài báo khoa học công bố từ đề tài. Các tài liệu, minh chứng và mã nguồn liên quan đến phân hệ Đáy chai và Mặt nước bao gồm:
+\begin{itemize}
+  \item \textbf{Mã nguồn và sổ tay thực nghiệm:} Các sổ tay huấn luyện và đánh giá phân đoạn \texttt{YOLOv8n-seg} kết hợp \texttt{PatchCore} (\texttt{01\_water\_surface\_inspection.ipynb}, \texttt{02\_bottle\_bottom\_inspection.ipynb}), mã nguồn kiểm định (\texttt{src/}, \texttt{scripts/infer\_bottle\_bottom\_video.py}) cùng các tệp trọng số mô hình đã huấn luyện (\texttt{weights/}).
+  \item \textbf{Dữ liệu và minh chứng thực nghiệm:} Tập ảnh tĩnh và nhãn phân đoạn của phân hệ Đáy chai (31 ảnh) và phân hệ Mặt nước (57 ảnh gốc, 270 ảnh tăng cường và 24 ảnh kiểm thử độc lập), kèm bảng thông số cấu hình phần cứng tại Bảng~\ref{tab:hardware_specs}.
+\end{itemize}
 
 \begin{table}[h!]
 \centering
