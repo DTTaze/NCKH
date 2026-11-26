@@ -2945,12 +2945,7 @@ Mục tiêu đề tài: Nghiên cứu ứng dụng thị giác máy tính và h�
 Kiến trúc quang học đa góc nhìn đồng bộ tối ưu cho bài toán kiểm tra chất lỏng trong suốt màu đỏ: Camera 1 nhìn thẳng từ miệng chai xuống đáy chai (độ cao 25 cm, zoom 1x, khẩu độ $f/2.4$, cảm biến 4K) và Camera 2 nhìn xiên qua miệng chai (cách chân máy 30 cm, cao 30 cm, góc nghiêng 30 độ, zoom 2.2x, cảm biến 4K), khắc phục hiện tượng khúc xạ và lóa sáng gân cánh hoa; kết hợp phân đoạn hình học chính xác bằng YOLOv8-seg với mạng học bất thường PatchCore (WideResNet-50-2); tối ưu hóa bộ nhớ đặc trưng bằng lấy mẫu lõi Coreset đa tỷ lệ ($1\%$, $5\%$, $10\%$, $20\%$); và quy trình đánh giá thực nghiệm kỷ luật với các ranh giới kỹ thuật minh bạch.
 
 \section{Các tài liệu, minh chứng và mã nguồn liên quan}
-Nhóm thực hiện không có bài báo khoa học công bố từ đề tài. Các tài liệu, minh chứng và mã nguồn thực nghiệm đi kèm bao gồm:
-\begin{itemize}
-  \item \textbf{Mã nguồn và công cụ thực nghiệm:} Hệ thống mã nguồn xử lý dữ liệu, định vị vùng quan tâm (PCA và \texttt{YOLOv8n-seg}), các mô hình phát hiện bất thường (\texttt{PaDiM}, \texttt{PatchCore}, \texttt{EfficientAD}, \texttt{Reverse Distillation}), khung đánh giá kiểm định chéo 5-Fold (\texttt{benchmarks/frame\_anomaly/}), ứng dụng minh họa trực quan (\texttt{demo\_app.py}), cùng các tệp cấu hình và trọng số mô hình (\texttt{configs/}, \texttt{weights/}).
-  \item \textbf{Dữ liệu và minh chứng thực nghiệm:} Bộ dữ liệu ảnh tĩnh và video thực nghiệm theo ba phân hệ quan sát (Thân chai, Đáy chai, Mặt nước), dữ liệu gán nhãn từng khung hình (\texttt{benchmarks/frame\_anomaly/annotations/}), cùng các bảng kết quả định lượng và hình ảnh minh họa trong báo cáo.
-  \item \textbf{Hồ sơ báo cáo đề tài:} Báo cáo tổng kết 3 phân hệ, các báo cáo phân hệ thành phần, bảng thông tin kết quả nghiên cứu (Mẫu 3.4) và bộ slide trình bày bảo vệ đề tài.
-\end{itemize}
+Hồ sơ báo cáo đề tài bao gồm: báo cáo tổng kết 3 phân hệ, các báo cáo phân hệ thành phần, bảng thông tin kết quả nghiên cứu (Mẫu 3.4) và bộ slide trình bày bảo vệ đề tài.
 
 \begin{table}[h!]
   \centering
