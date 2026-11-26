@@ -2942,8 +2942,36 @@ Tên đề tài: NGHIÊN CỨU PHƯƠNG PHÁP PHÁT HIỆN SẢN PHẨM LỖI S�
 Mục tiêu đề tài: Nghiên cứu ứng dụng thị giác máy tính và học sâu phát hiện bất thường bán giám sát nhằm tự động phát hiện sản phẩm chai nước lỗi và dị vật ngoại lai trên dây chuyền sản xuất đồ uống.
 
 \section{Tính mới và đóng góp}
-Kiến trúc quang học đa góc nhìn đồng bộ tối ưu cho bài toán kiểm tra chất lỏng trong suốt màu đỏ: Camera 1 nhìn thẳng từ miệng chai xuống đáy chai (độ cao 25 cm, zoom 1x, khẩu độ $f/2.4$, cảm biến 4K) và Camera 2 nhìn xiên qua miệng chai (cách chân máy 30 cm, cao 30 cm, góc nghiêng 30 độ, zoom 2.2x, cảm biến 4K), khắc phục hiện tượng khúc xạ và lóa sáng gân cánh hoa; kết hợp phân đoạn hình học chính xác bằng YOLOv8-seg với mạng học bất thường PatchCore (WideResNet-50-2); tối ưu hóa bộ nhớ đặc trưng bằng lấy mẫu lõi Coreset đa tỷ lệ ($1\%$, $5\%$, $10\%$, $20\%$); và quy trình đánh giá thực nghiệm kỷ luật với các ranh giới kỹ thuật minh bạch.
 
+Tính mới của đề tài tập trung vào việc thiết kế, kết hợp và điều chỉnh các phương pháp thị giác máy tính và học sâu phát hiện bất thường phù hợp với đặc điểm quang học của sản phẩm chai chứa chất lỏng màu đỏ bán trong suốt trong điều kiện chuyển động trên băng chuyền. Các đóng góp chính của đề tài bao gồm:
+
+\begin{itemize}
+  \item \textbf{Thiết kế kiến trúc kiểm định đa góc nhìn:}
+        Đề xuất kiến trúc quan sát gồm bốn vị trí camera tương ứng với ba phân hệ kiểm định: thân chai, đáy chai và mặt nước. Camera 1 quan sát trực tiếp từ miệng chai xuống đáy chai; Camera 2 quan sát nghiêng qua miệng chai nhằm tập trung vào vùng mặt nước; Camera 3 và Camera 4 được bố trí đối xứng với góc hợp giữa hai hướng quan sát là $43{,}11^\circ$, kết hợp hệ thống chiếu sáng nền trắng nhằm tăng khả năng quan sát dị vật trong thân chai. Cách bố trí này khai thác tính bổ trợ giữa các góc nhìn, hạn chế ảnh hưởng của hiện tượng khúc xạ, phản xạ ánh sáng và che khuất do cấu trúc hình học của chai.
+
+  \item \textbf{Xây dựng quy trình theo dõi và chuẩn hóa vùng quan tâm động của thân chai:}
+        Kết hợp phương pháp phân đoạn ảnh, phân tích thành phần chính (PCA), làm mượt quỹ đạo theo thời gian và phép biến đổi Affine để xác định vị trí, góc nghiêng và chuẩn hóa vùng quan tâm của chai trong quá trình di chuyển trên băng chuyền. Vùng quan tâm được tái tạo trực tiếp từ video nguồn thông qua các thông số hình học đã lưu trữ, với kích thước chuẩn hóa $512 \times 256$ điểm ảnh, góp phần duy trì tính nhất quán của dữ liệu đầu vào và hạn chế việc lưu trữ ảnh trung gian.
+
+  \item \textbf{Xây dựng cơ chế kiểm định thích ứng với đặc điểm quang học của thân chai:}
+        Thiết kế mặt nạ kiểm định vùng chất lỏng với tỷ lệ loại trừ $4\%$ tại vùng ngấn nước, $8\%$ tại mỗi bên thành chai và $14\%$ tại vùng đáy chai. Cơ chế này giúp hạn chế ảnh hưởng của các vùng thường xuyên xuất hiện nhiễu quang học, đồng thời tích hợp thông tin mặt nạ vào quá trình trích xuất đặc trưng và phát hiện bất thường của các mô hình học sâu. Những vùng bị loại trừ tại thân chai được bổ trợ về phạm vi quan sát bởi phân hệ đáy chai và mặt nước.
+
+  \item \textbf{Ứng dụng học bất thường một lớp trong phát hiện dị vật:}
+        Khai thác đặc trưng của các mẫu chai sạch để xây dựng mô hình nhận diện trạng thái bình thường, từ đó phát hiện các dấu hiệu bất thường mà không yêu cầu tập huấn luyện phải bao quát đầy đủ mọi loại dị vật có thể xuất hiện. Đối với phân hệ thân chai, triển khai và đối sánh bốn mô hình PaDiM, PatchCore, EfficientAD và Reverse Distillation với ba phương pháp thị giác máy tính cổ điển trên cùng điều kiện thực nghiệm.
+
+  \item \textbf{Kết hợp phân đoạn ảnh và phát hiện bất thường tại vùng đáy chai và mặt nước:}
+        Xây dựng quy trình kết hợp mô hình phân đoạn YOLOv8n-seg với mô hình phát hiện bất thường PatchCore nhằm xác định chính xác vùng quan sát cần kiểm định, hạn chế ảnh hưởng của các khu vực không liên quan và tập trung phân tích những đặc trưng bất thường tại từng vùng chất lỏng.
+
+  \item \textbf{Khảo sát sự đánh đổi giữa hiệu quả phát hiện và chi phí tính toán:}
+        Thực hiện khảo sát các tỷ lệ lấy mẫu lõi Coreset, trong đó phân hệ mặt nước được đánh giá tại bốn tỷ lệ $1\%$, $5\%$, $10\%$ và $20\%$, đồng thời đối sánh hai mạng trích xuất đặc trưng ResNet-50 và WideResNet-50-2. Kết quả thực nghiệm cung cấp cơ sở lựa chọn cấu hình phù hợp dựa trên sự cân bằng giữa độ nhạy phát hiện dị vật, dung lượng bộ nhớ đặc trưng, độ trễ suy luận và tốc độ xử lý.
+
+  \item \textbf{Xây dựng bộ dữ liệu và quy trình đánh giá thực nghiệm có khả năng tái lập:}
+        Tự xây dựng, tổ chức và chuẩn hóa bộ dữ liệu thực nghiệm cho ba phân hệ với nhiều nhóm dị vật có đặc điểm vật liệu, kích thước, hình dạng và độ trong suốt khác nhau. Áp dụng kiểm định chéo 5 phần theo nhóm video đối với phân hệ thân chai, phân tách dữ liệu huấn luyện, hiệu chỉnh ngưỡng và kiểm thử nhằm hạn chế rò rỉ dữ liệu. Sử dụng mã băm SHA-256 để hỗ trợ kiểm tra tính nhất quán của dữ liệu và cấu hình thực nghiệm, đồng thời phân tích kết quả thông qua các chỉ số định lượng, ma trận nhầm lẫn và bản đồ nhiệt bất thường.
+
+  \item \textbf{Đề xuất phương án kết hợp kết quả kiểm định ở cấp độ sản phẩm:}
+        Đề xuất cơ chế tổng hợp kết quả phát hiện từ nhiều khung hình của phân hệ thân chai và kết hợp quyết định giữa ba phân hệ, làm cơ sở phát triển hệ thống kiểm định ngoại quan thống nhất trên dây chuyền sản xuất đồ uống trong tương lai.
+\end{itemize}
+
+Các đóng góp của đề tài không tập trung vào việc xây dựng một kiến trúc mạng học sâu hoàn toàn mới, mà hướng đến việc thiết kế hệ thống quan sát, điều chỉnh phương pháp xử lý dữ liệu, tích hợp các mô hình phát hiện bất thường và xây dựng quy trình đánh giá phù hợp với bài toán kiểm định dị vật trong chất lỏng đóng chai. Kết quả thực nghiệm bước đầu cung cấp cơ sở khoa học và kỹ thuật cho việc tiếp tục phát triển hệ thống kiểm định tự động trong điều kiện sản xuất thực tế.
 \section{Các tài liệu, minh chứng và mã nguồn liên quan}
 Hồ sơ báo cáo đề tài bao gồm: báo cáo tổng kết 3 phân hệ, các báo cáo phân hệ thành phần, bảng thông tin kết quả nghiên cứu (Mẫu 3.4) và bộ slide trình bày bảo vệ đề tài.
 
@@ -2954,16 +2982,16 @@ Hồ sơ báo cáo đề tài bao gồm: báo cáo tổng kết 3 phân hệ, c�
   \label{tab:hardware_specs}
   \begin{tabular}{p{0.20\textwidth} p{0.24\textwidth} p{0.24\textwidth} p{0.24\textwidth}}
     \toprule
-    \textbf{Thông số kỹ thuật} & \textbf{Phân hệ Đáy chai (Camera 1)}      & \textbf{Phân hệ Mặt nước (Camera 2)}               & \textbf{Phân hệ Thân chai (Camera 3 \& 4)} \\
+    \textbf{Thông số kỹ thuật} & \textbf{Phân hệ Đáy chai (Camera 1)}      & \textbf{Phân hệ Mặt nước (Camera 2)}               & \textbf{Phân hệ Thân chai (Camera 3 \& 4)}                 \\
     \midrule
-    Vị trí gá đặt              & Đỉnh dầm ngang, cao 25 cm trên miệng      & Tay đòn nghiêng 30$^\circ$, khoảng cách 30 cm      & Đối xứng $(-20,50,3)$ và $(20,50,3)$ cm \\
+    Vị trí gá đặt              & Đỉnh dầm ngang, cao 25 cm trên miệng      & Tay đòn nghiêng 30$^\circ$, khoảng cách 30 cm      & Đối xứng $(-20,50,3)$ và $(20,50,3)$ cm                    \\
     Trục quang                 & Hướng thẳng đứng 90$^\circ$ xuống đáy     & Hướng xiên 30$^\circ$ cắt qua mặt thoáng ngấn nước & Ngẩng $8{,}45^\circ$, lệch $\pm 21{,}80^\circ$ về tâm thân \\
-    Độ phân giải cảm biến      & 4K Ultra HD ($2160 \times 3840$)          & 4K Ultra HD ($2160 \times 3840$)                   & 4K Ultra HD ($3840 \times 2160$, 60 FPS) \\
-    Khẩu độ ống kính           & $f/2.4$ (lấy nét sâu qua 16 cm dung dịch) & $f/2.8$ (lấy nét phẳng ranh giới mặt nước)         & $f/1.6$ (cảm biến 48 MP, tiêu cự 26 mm) \\
-    Độ phóng đại               & Zoom quang 1x                             & Zoom quang 2.2x                                    & Zoom quang 1.5x (tiêu cự quy đổi 39 mm) \\
-    Mô hình AI chủ đạo         & YOLOv8-seg + PatchCore (WideResNet)       & YOLOv8n-seg + PatchCore (WideResNet)               & PCA ROI + Reverse Distillation (và PaDiM, PatchCore) \\
-    Tập dữ liệu kiểm định      & 31 ảnh tĩnh thực nghiệm                   & 57 ảnh gốc, 270 ảnh augment, 24 ảnh test           & 52 video (20 sạch, 32 dị vật; 6.934 ROI; 5-Fold) \\
-    Độ nhạy phát hiện          & \textbf{96,30\%} (26/27 mẫu dị vật)       & \textbf{95,24\%} (20/21 mẫu dị vật)                & \textbf{72,28\%} $\pm$ 4,97\% (cấp khung hình, RD) \\
+    Độ phân giải cảm biến      & 4K Ultra HD ($2160 \times 3840$)          & 4K Ultra HD ($2160 \times 3840$)                   & 4K Ultra HD ($3840 \times 2160$, 60 FPS)                   \\
+    Khẩu độ ống kính           & $f/2.4$ (lấy nét sâu qua 16 cm dung dịch) & $f/2.8$ (lấy nét phẳng ranh giới mặt nước)         & $f/1.6$ (cảm biến 48 MP, tiêu cự 26 mm)                    \\
+    Độ phóng đại               & Zoom quang 1x                             & Zoom quang 2.2x                                    & Zoom quang 1.5x (tiêu cự quy đổi 39 mm)                    \\
+    Mô hình AI chủ đạo         & YOLOv8-seg + PatchCore (WideResNet)       & YOLOv8n-seg + PatchCore (WideResNet)               & PCA ROI + Reverse Distillation (và PaDiM, PatchCore)       \\
+    Tập dữ liệu kiểm định      & 31 ảnh tĩnh thực nghiệm                   & 57 ảnh gốc, 270 ảnh augment, 24 ảnh test           & 52 video (20 sạch, 32 dị vật; 6.934 ROI; 5-Fold)           \\
+    Độ nhạy phát hiện          & \textbf{96,30\%} (26/27 mẫu dị vật)       & \textbf{95,24\%} (20/21 mẫu dị vật)                & \textbf{72,28\%} $\pm$ 4,97\% (cấp khung hình, RD)         \\
     \bottomrule
   \end{tabular}
 \end{table}
