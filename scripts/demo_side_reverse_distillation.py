@@ -226,10 +226,12 @@ def run_demo(
     elapsed = time.perf_counter() - t0
 
     max_score = max(scores) if scores else 0.0
-    video_defective = (max_score >= bottle_thresh) or (abnormal_count >= 3)
+    # Kết luận cấp video theo đúng bottle_threshold (max aggregation) trong calibration.json
+    video_defective = max_score >= bottle_thresh
+    abn_ratio = (abnormal_count / inspectable_count * 100.0) if inspectable_count else 0.0
     print(f"[4/4] Hoàn tất trong {elapsed:.2f}s!")
     print(f"  - Tổng frame đọc: {frame_idx} | Frame đạt chuẩn ROI: {inspectable_count}")
-    print(f"  - Frame vượt ngưỡng ({frame_thresh:.4f}): {abnormal_count}/{inspectable_count}")
+    print(f"  - Frame vượt ngưỡng ({frame_thresh:.4f}): {abnormal_count}/{inspectable_count} ({abn_ratio:.1f}%)")
     print(f"  - Max score video: {max_score:.4f} (bottle_thresh = {bottle_thresh:.4f})")
     print(f"  - KẾT LUẬN VIDEO: {'DEFECTIVE (CÓ DỊ VẬT)' if video_defective else 'PASSED (ĐẠT CHUẨN)'}")
     print(f"  - Video output: {output_path}")
