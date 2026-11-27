@@ -40,10 +40,13 @@ NCKH/
 │   └── archive_heic/            # Lưu trữ bảo tồn ảnh gốc HEIC từ iPhone (117 MB)
 │
 ├── docs/                        # Tài liệu học thuật đề tài
+│   ├── guides/                  # Hướng dẫn chạy demo & sử dụng hệ thống
+│   │   ├── demo_app.md          # Hướng dẫn chạy Streamlit Demo (demo_app.py)
+│   │   └── demo_side_reverse_distillation.md # Hướng dẫn demo luồng thân chai (RD)
 │   ├── reports/                 # Báo cáo học thuật đề tài 33
 │   │   ├── 01_proposal/         # Đề cương NCKH (De_cuong_NCKH_De_tai_33.docx)
 │   │   ├── 02_progress/         # Báo cáo & slide tiến độ (Bao_cao_tien_do_De_tai_33.*)
-│   │   └── 03_final/            # Báo cáo tổng kết & bảng kết quả (Bao_cao_tong_ket_De_tai_33.*)
+│   │   └── 03_final/            # Báo cáo tổng kết, slides/, drafts/, backup/, images/
 │   ├── technical/               # Đặc tả kỹ thuật & kế hoạch thực hiện
 │   ├── reference/               # Báo cáo tham khảo đề tài 40 (Bao_cao_tong_ket_De_tai_40_Tham_khao.*)
 │   └── guidelines/              # Biểu mẫu & quy định (Ke_hoach_Hoi_thao_NCKH_Sinh_vien_2026.xlsx,...)
@@ -52,6 +55,9 @@ NCKH/
 │   ├── 01_water_surface_inspection.ipynb # Kiểm định mặt nước & ngấn nước (YOLOv8-seg + PatchCore)
 │   ├── 02_bottle_bottom_inspection.ipynb # Kiểm định đáy chai (YOLOv8-seg + PatchCore)
 │   ├── 03_bottle_motion_tracking.ipynb   # Bám vết thân chai bằng sai phân chuyển động & trừ nền
+│   ├── kaggle/                  # Notebooks xuất checkpoint trên Kaggle
+│   │   ├── build_bottom_checkpoints.ipynb
+│   │   └── build_water_surface_checkpoints.ipynb
 │   └── experiments/             # Notebooks thử nghiệm rút gọn & tiện ích dữ liệu
 │
 ├── benchmarks/                  # Module chuyên sâu Frame-level Anomaly Detection Benchmark
@@ -65,6 +71,8 @@ NCKH/
 │       └── README.md            # Hướng dẫn chi tiết benchmark
 │
 ├── scripts/                     # Scripts thực thi dòng lệnh độc lập
+│   ├── demo_side_reverse_distillation.py
+│   ├── export_patchcore_weights.py
 │   └── infer_bottle_bottom_video.py
 │
 ├── src/                         # Gói mã nguồn Python chuẩn hóa (Package)
@@ -74,6 +82,7 @@ NCKH/
 │   └── utils/                   # Metrics, Visualizer, Logger
 │
 ├── tests/                       # Unit tests kiểm thử hệ thống
+├── demo_app.py                  # Ứng dụng Streamlit Demo nghiệm thu 3 luồng
 ├── .gitignore                   # Loại trừ file rác, dataset nặng và model weights
 ├── requirements.txt             # Danh sách thư viện phụ thuộc (UTF-8)
 └── README.md                    # Tài liệu hướng dẫn nghiên cứu
@@ -137,8 +146,9 @@ pip install -r requirements.txt
 Các notebook nghiên cứu đã được cấu hình sẵn và lưu trữ trực tuyến trên Kaggle:
 - 🍾 **Kiểm định Đáy Chai (YOLOv8-seg + PatchCore):** [Kaggle Notebook](https://www.kaggle.com/code/dangthtai/bottle-bottom-inspection-yolo-patchcore/notebook)
 - 🌊 **Kiểm định Mặt Nước & Ngấn Nước (YOLOv8-seg + PatchCore):** [Kaggle Notebook](https://www.kaggle.com/code/dangthtai/notebooka60a0ab9d7)
-- 📦 **Xuất Checkpoint Đáy Chai (Demo Local):** [Kaggle Output](https://www.kaggle.com/code/binguynynnhi/notebook836caab881/output?scriptVersionId=373859794) (`notebooks/kaggle_build_bottom_checkpoints.ipynb`)
-- 📦 **Xuất Checkpoint Mặt Nước (Demo Local):** [Kaggle Output](https://www.kaggle.com/code/dangthtai/kaggle-build-water-surface-checkpoints/output?scriptVersionId=373858014) (`notebooks/kaggle_build_water_surface_checkpoints.ipynb`)
+- 📦 **Xuất Checkpoint Đáy Chai (Demo Local):** [Kaggle Output](https://www.kaggle.com/code/binguynynnhi/notebook836caab881/output?scriptVersionId=373859794) (`notebooks/kaggle/build_bottom_checkpoints.ipynb`)
+- 📦 **Xuất Checkpoint Mặt Nước (Demo Local):** [Kaggle Output](https://www.kaggle.com/code/dangthtai/kaggle-build-water-surface-checkpoints/output?scriptVersionId=373858014) (`notebooks/kaggle/build_water_surface_checkpoints.ipynb`)
+- 🖥️ **Chạy Demo Trực Quan (Streamlit):** Xem hướng dẫn tại [`docs/guides/demo_app.md`](docs/guides/demo_app.md) và [`docs/guides/demo_side_reverse_distillation.md`](docs/guides/demo_side_reverse_distillation.md)
 - 📖 **Chi tiết cấu hình và hướng dẫn:** Xem tại [docs/technical/kaggle_notebooks.md](file:///D:/PARA%20Method/Project/NCKH/docs/technical/kaggle_notebooks.md)
 
 1. Mở notebook trên Kaggle qua các đường link trên (hoặc tải tệp `.ipynb` trong thư mục `notebooks/` lên).
@@ -152,8 +162,8 @@ Các notebook nghiên cứu đã được cấu hình sẵn và lưu trữ trự
 ### Tài liệu Báo cáo & Trình chiếu
 - **Báo cáo tổng kết 3 phân hệ:** `docs/reports/03_final/De_tai_33_Bao_cao_tong_ket_3_phan_he.pdf` (và nguồn LaTeX `.tex`)
 - **Báo cáo chuyên sâu Đáy chai & Mặt nước:** `docs/reports/03_final/subsystems/De_tai_33_Phan_he_Day_chai_Mat_nuoc.pdf`
-- **Slide thuyết trình bản mới nhất (`v3` — 27 slides):** `docs/reports/03_final/Slide_Bao_cao_NCKH_3_phan_he_v3.pptx`
-- **Tóm tắt nội dung slide:** `docs/reports/03_final/Tom_tat_slide_Bao_cao_NCKH_3_phan_he.md`
+- **Slide thuyết trình bản mới nhất (`v4`):** `docs/reports/03_final/slides/Bao_cao_NCKH_v4.pptx` (các bản cũ lưu tại `docs/reports/03_final/backup/`)
+- **Tóm tắt nội dung slide:** `docs/reports/03_final/slides/Tom_tat_slide_Bao_cao_NCKH_3_phan_he.md`
 
 ### Tóm tắt Kết quả & Điểm nhấn Slide (`v3`)
 - **Phân hệ 2 — Đáy chai (Top-down 90°, 31 ảnh 4K):**

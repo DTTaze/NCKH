@@ -1,6 +1,6 @@
 # Hướng Dẫn Chạy Demo Kiểm Định Chai Nước (Đầu Vào Video)
 
-Tài liệu này hướng dẫn cách cài đặt, chuẩn bị dữ liệu và chạy ứng dụng Streamlit demo tại [`demo_app.py`](demo_app.py) cho **2 luồng kiểm định chính**:
+Tài liệu này hướng dẫn cách cài đặt, chuẩn bị dữ liệu và chạy ứng dụng Streamlit demo tại [`demo_app.py`](../../demo_app.py) cho **2 luồng kiểm định chính**:
 1. **Luồng 1 — Đáy chai (`cam1`, Top-down):** `YOLOv8-seg` + `Sweet-Spot Virtual Trigger` + `Top-3 Mask-Aware PatchCore`
 2. **Luồng 2 — Mặt nước (`cam2`, Angled 25°):** `YOLOv8-seg` + `Sweet-Spot Virtual Trigger` + `Top-5 Mask-Aware PatchCore`
 

@@ -13,7 +13,7 @@ from torchvision import models, transforms as T
 from ultralytics import YOLO
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_VIDEO = ROOT / "dataset" / "Đáy" / "IMG_1392.MOV"
 
 

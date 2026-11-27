@@ -1,6 +1,6 @@
 # Hướng dẫn chạy Demo Luồng Quay Ngang Thân Chai (Reverse Distillation)
 
-Script [demo_side_reverse_distillation.py](file:///d:/Documents/Documents/ABKTTeam/NCKH/NCKH/scripts/demo_side_reverse_distillation.py) chạy độc lập luồng kiểm định thân chai quay ngang bằng mô hình **Mask-Aware Reverse Distillation** (không cần mở `demo_app.py`), tự động cắt/căn chỉnh ROI `512 × 256`, phát hiện dị vật và chiếu ngược kết quả lên video gốc.
+Script [`scripts/demo_side_reverse_distillation.py`](../../scripts/demo_side_reverse_distillation.py) chạy độc lập luồng kiểm định thân chai quay ngang bằng mô hình **Mask-Aware Reverse Distillation** (không cần mở `demo_app.py`), tự động cắt/căn chỉnh ROI `512 × 256`, phát hiện dị vật và chiếu ngược kết quả lên video gốc.
 
 ---
 
