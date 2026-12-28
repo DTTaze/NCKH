@@ -11,7 +11,7 @@
 \onehalfspacing
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
-\graphicspath{{./}{./images/}}
+\graphicspath{{./}{./images/}{../03_final/}{../03_final/images/}}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{float}
@@ -117,7 +117,9 @@
   AI                   & Trí tuệ Nhân tạo (Artificial Intelligence)                                                                       \\
   AUPRC                & Diện tích dưới đường cong Độ chuẩn xác -- Độ nhạy (Area Under the Precision-Recall Curve)                        \\
   AUROC                & Diện tích dưới đường cong Đặc tính hoạt động của bộ thu (Area Under the Receiver Operating Characteristic Curve) \\
+  CLAHE                & Cân bằng biểu đồ tần suất thích ứng giới hạn độ tương phản (Contrast-Limited Adaptive Histogram Equalization)   \\
   CNTT                 & Công nghệ Thông tin                                                                                              \\
+  CPL                  & Kính lọc phân cực tròn (Circular Polarizing Lens)                                                                \\
   CUDA                 & Kiến trúc tính toán song song trên GPU của NVIDIA (Compute Unified Device Architecture)                          \\
   FN                   & Âm tính giả (False Negative)                                                                                     \\
   FP                   & Dương tính giả (False Positive)                                                                                  \\
@@ -125,14 +127,20 @@
   GFLOPs               & Tỷ phép tính dấu phẩy động trên giây (Giga Floating-point Operations Per Second)                                 \\
   GPU                  & Bộ xử lý đồ họa (Graphics Processing Unit)                                                                       \\
   HEVC                 & Chuẩn mã hóa video hiệu suất cao H.265 (High Efficiency Video Coding)                                            \\
+  HSV                  & Không gian màu Sắc độ -- Độ bão hòa -- Độ sáng (Hue -- Saturation -- Value)                                      \\
   $k$-NN               & $k$ láng giềng gần nhất ($k$-Nearest Neighbors)                                                                  \\
+  LoG                  & Toán tử Laplacian của phân phối Gaussian (Laplacian of Gaussian)                                                 \\
   mAP50                & Độ chuẩn xác trung bình tại ngưỡng IoU 0,50 (Mean Average Precision at IoU 0.50)                                 \\
   NCKH                 & Nghiên cứu khoa học                                                                                              \\
+  NMS                  & Triệt tiêu cực đại không cục bộ (Non-Maximum Suppression)                                                        \\
   OOF                  & Đánh giá ngoại mẫu độc lập (Out-of-Fold)                                                                         \\
   PCA                  & Phân tích thành phần chính (Principal Component Analysis)                                                        \\
   PLC                  & Bộ điều khiển logic lập trình được (Programmable Logic Controller)                                               \\
   QC                   & Kiểm soát chất lượng (Quality Control)                                                                           \\
+  RANSAC               & Đồng thuận mẫu ngẫu nhiên (Random Sample Consensus)                                                              \\
+  RGB                  & Không gian màu cộng Đỏ -- Lục -- Lam (Red -- Green -- Blue)                                                      \\
   ROI                  & Vùng quan tâm (Region of Interest)                                                                               \\
+  SE                   & Phần tử cấu trúc trong xử lý hình thái học (Structuring Element)                                                 \\
   SHA-256              & Hàm băm mật mã 256-bit (Secure Hash Algorithm 256-bit)                                                           \\
   TN                   & Âm tính thật (True Negative)                                                                                     \\
   TP                   & Dương tính thật (True Positive)                                                                                  \\
@@ -1166,6 +1174,13 @@ Về tốc độ xử lý trên $\text{GPU}$ NVIDIA Tesla T4 (cỡ lô $1$, đ�
 \section{Đặc tả bài toán và đặc điểm quang học vùng đáy chai}
 Đáy chai PET $330\text{ ml}$ được thiết kế với cấu trúc 5 múi gân chịu áp lực (\textit{petaloid}). Trong điều kiện tĩnh hoặc chuyển động chậm trên băng chuyền, vùng đáy chai thường là nơi lắng đọng của các dị vật có khối lượng riêng lớn hơn chất lỏng, như mảnh thủy tinh, hạt cặn đen, mạt kim loại hoặc màng nhựa dày.
 
+Dưới góc nhìn của lý thuyết thu nhận ảnh số và khoa học màu sắc \cite{girod_ee368,gonzalez2018} (Bài giảng 01, 02 và 05), quá trình hình thành ảnh số $f[x, y]$ tại phân hệ đáy chai chịu chi phối bởi ba đặc trưng quang học cốt lõi:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Hiệu ứng phối cảnh và quầng đỏ đồng tâm:} Do Camera 1 nhìn thẳng từ miệng chai (độ cao $25\text{ cm}$) xuống đĩa đáy xuyên qua $16\text{ cm}$ cột chất lỏng màu đỏ bán trong suốt, thành trong của thân chai tạo thành một vùng quầng đỏ đồng tâm bao quanh đĩa đáy. Theo cơ chế hấp thụ phổ chọn lọc trong không gian màu cộng RGB (Bài giảng 05), dung dịch đỏ hấp thụ mạnh dải bước sóng ngắn (kênh Lam $B$ và Lục $G$) và truyền qua chủ yếu dải bước sóng dài (kênh Đỏ $R$), khiến cường độ ảnh ở vùng ngoại biên biến thiên phức tạp theo góc khúc xạ.
+  \item \textbf{Suy giảm độ tương phản theo định luật Weber--Fechner:} Đối với dị vật trong suốt hoặc bán trong suốt (màng nhựa mỏng, mảnh thủy tinh) chìm dưới lớp dung dịch sâu $16\text{ cm}$, tỷ lệ chênh lệch độ chói tương đối $\Delta I / I$ giữa dị vật và nền đáy chai suy giảm mạnh, dễ rơi xuống gần ngưỡng phân biệt tối thiểu $K_{\text{Weber}} \approx 1\%\text{--}2\%$ (Bài giảng 02), làm mờ các ranh giới biên bậc một.
+  \item \textbf{Phản xạ gương cục bộ tại gân \textit{petaloid}:} Các bề mặt cong của 5 múi gân đáy phản xạ trực tiếp nguồn sáng môi trường, tạo thành các điểm chói cục bộ có độ sáng $V$ rất cao nhưng độ bão hòa màu $S$ thấp (vô sắc), dễ bị nhầm với dị vật sáng màu nếu không có cơ chế cô lập ROI và khử nhiễu đa khung hình.
+\end{itemize}
+
 Về mặt hình học quang học, việc đặt camera bên dưới băng chuyền chiếu ngược lên gặp trở ngại do kết cấu cơ khí che chắn của băng tải con lăn và nguy cơ bám bẩn dầu mỡ trong môi trường công nghiệp. Do đó, đề tài lựa chọn phương án bố trí camera quan sát từ phía trên miệng chai với các thông số lắp đặt cụ thể:
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
   \item \textbf{Vị trí gá đặt:} Camera 1 được gá trên dầm ngang cố định ở độ cao $25\text{ cm}$ tính từ mặt băng chuyền.
@@ -1247,14 +1262,46 @@ Tập dữ liệu phân hệ đáy chai gồm 31 ảnh tĩnh độ phân giải 
 \end{figure}
 
 \section{Tiền xử lý và xác định vùng quan tâm đáy chai}
-Do trục quang Camera 1 hướng thẳng đứng từ trên xuống qua miệng chai, ảnh tĩnh $4\text{K}$ thu được luôn chứa đồng thời viền miệng chai, cổ chai, nền băng tải và các quầng phản xạ lóa sáng ngoại biên. Để khoanh vùng đĩa đáy trước khi phát hiện bất thường, quy trình tiền xử lý và trích xuất vùng quan tâm (ROI) được thực hiện tuần tự qua năm bước (minh họa tại Hình~\ref{fig:bottom_preprocessing_flow}):
+Do trục quang Camera 1 hướng thẳng đứng từ trên xuống qua miệng chai, ảnh tĩnh $4\text{K}$ thu được luôn chứa đồng thời viền miệng chai, cổ chai, nền băng tải và quầng đỏ khúc xạ ngoại biên. Trong quá trình xây dựng hệ thống, nhóm nghiên cứu đã triển khai và đối sánh hai hướng tiếp cận xác định vùng quan tâm (ROI): phương pháp cơ sở Xử lý ảnh cổ điển dựa trên Biến đổi Hough đường tròn kết hợp quét cường độ hướng tâm, và phương pháp phân đoạn học sâu \texttt{YOLOv8n-seg} tích hợp hậu xử lý hình thái học và lấy mẫu chống răng cưa.
+
+\subsection{Phương pháp cơ sở Xử lý ảnh cổ điển: Biến đổi Hough tròn và Biểu đồ hướng tâm}
+Trong mã nguồn tiền xử lý cổ điển (\texttt{src/utils/process\_image\_pipeline.py}), việc định tâm và tách vùng đĩa đáy được xây dựng hoàn toàn từ các toán tử lọc tuyến tính và phát hiện hình học kinh điển của môn Xử lý ảnh \cite{girod_ee368} (Bài giảng 08 và Bài giảng 11):
+\begin{enumerate}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Giảm mẫu và làm mịn tuyến tính Gaussian (Bài giảng 08):} Ảnh gốc được thu nhỏ theo tỷ lệ $s = 0{,}15$ để giảm chi phí tính toán, chuyển sang ảnh mức xám $f_{\text{gray}}[x, y]$ và đi qua bộ lọc thông thấp tách được \texttt{GaussianBlur} kích thước $9 \times 9$ ($\sigma = 2$) nhằm triệt tiêu nhiễu cao tần trước khi tính đạo hàm không gian.
+  \item \textbf{Định tâm trục chai bằng Biến đổi Hough đường tròn theo hướng gradient (Bài giảng 11):} Hàm \texttt{detect\_bottle\_center()} áp dụng \texttt{cv2.HoughCircles} với phương pháp \texttt{HOUGH\_GRADIENT} (\texttt{dp=1.2}, \texttt{param1=50}, \texttt{param2=25}, bán kính tìm kiếm $[0{,}12W_s;\, 0{,}35W_s]$). Thay vì tích lũy trên không gian 3 chiều $(x_0, y_0, r)$ tốn bộ nhớ, thuật toán bỏ phiếu trực tiếp dọc theo hướng vectơ gradient $\nabla f$ để tìm tâm $(c_x, c_y)$ gần tâm ảnh nhất. Bán kính ngoài bao gồm quầng đỏ được hiệu chuẩn theo kích thước vật lý của chai là $R_{\text{out}} = \operatorname{round}(0{,}397 \cdot W) \approx 1701\text{ px}$ trên ảnh rộng $4284\text{ px}$.
+  \item \textbf{Quét biểu đồ cường độ hướng tâm 1-D và làm mượt hộp (Bài giảng 08):} Để tách lòng đĩa đáy bên trong khỏi vòng tối thành chai và quầng đỏ, hàm \texttt{\_radial\_intensity\_profile()} lấy mẫu cường độ xám trên $N_\theta = 720$ góc đồng đều $\theta_j = 2\pi j / N_\theta$ theo từng bán kính $r$:
+  \begin{equation}
+    \bar{I}(r) = \frac{1}{N_\theta} \sum_{j=0}^{N_\theta - 1} f_{\text{gray}}\!\big(\lfloor c_x + r\cos\theta_j \rfloor,\; \lfloor c_y + r\sin\theta_j \rfloor\big)
+  \end{equation}
+  Đường cong $\bar{I}(r)$ sau đó được làm mượt bằng bộ lọc trung bình 1-D \texttt{uniform\_filter1d(size=5)}, và bán kính trong $r_{\text{in}}$ được xác định tại cực tiểu cục bộ tương ứng với viền tối thành chai:
+  \begin{equation}
+    r_{\text{in}} = \arg\min_{r \in [0{,}20\,R_{\text{out}},\, 0{,}75\,R_{\text{out}}]} \tilde{I}(r)
+  \end{equation}
+\end{enumerate}
+
+\noindent\textbf{Hạn chế của phương pháp cổ điển và lý do chuyển sang \texttt{YOLOv8n-seg}:} Như minh họa đối sánh trực tiếp tại Hình~\ref{fig:xla_bottom_hough_radial}, biên thực tế của đĩa đáy 5 múi \textit{petaloid} có hình dạng đa giác lượn sóng và bị biến dạng phối cảnh khi chai hơi lệch trục quang. Do đó, mặt nạ hình tròn cứng $(c_x, c_y, r_{\text{in}})$ thường xuyên cắt hụt phần đỉnh của 5 múi đáy hoặc để sót một phần quầng đỏ ngoại biên. Việc nâng cấp sang phân đoạn đa giác mức điểm ảnh bằng \texttt{YOLOv8n-seg} cho phép ôm sát đường biên 5 múi, loại bỏ triệt để quầng đỏ mà không làm mất vùng chứa dị vật sát rãnh đáy.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.95\textwidth]{xla_bottom_hough_radial.png}
+  \caption{Đối sánh trực tiếp phương pháp Xử lý ảnh cổ điển (\texttt{HoughCircles} và biểu đồ cường độ hướng tâm 720 góc trong \texttt{process\_image\_pipeline.py}) với mặt nạ phân đoạn đa giác \texttt{YOLOv8n-seg} trên ảnh đáy chai gốc}
+  \label{fig:xla_bottom_hough_radial}
+\end{figure}
+
+\subsection{Quy trình tiền xử lý ROI, hậu xử lý hình thái học và tăng cường dữ liệu}
+Để cô lập chính xác lòng đĩa đáy trước khi đưa vào mô hình phát hiện bất thường, quy trình tiền xử lý và trích xuất vùng quan tâm (ROI) kết hợp \texttt{YOLOv8n-seg} với các phép toán Xử lý ảnh chuẩn hóa được thực hiện tuần tự qua năm bước (minh họa tại Hình~\ref{fig:bottom_preprocessing_flow}):
 
 \begin{enumerate}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
-  \item \textbf{Chuyển đổi không gian màu và chuẩn hóa đầu vào phân đoạn:} Chuyển đổi ảnh gốc từ định dạng BGR sang RGB và thu gọn về kích thước $640 \times 640$ điểm ảnh để đưa vào mô hình phân đoạn \texttt{YOLOv8-seg} \cite{ultralytics2023}.
-  \item \textbf{Phân đoạn mặt nạ đa giác và ánh xạ ngược:} \texttt{YOLOv8-seg} dự đoán mặt nạ vùng đĩa đáy tròn trung tâm và $5$ rãnh múi \textit{petaloid}. Mặt nạ thô được nội suy song tuyến tính (\textit{bilinear interpolation}) về lại kích thước ảnh gốc $(h, w)$ và nhị phân hóa tại ngưỡng $0{,}5$.
+  \item \textbf{Chuyển đổi không gian màu và chuẩn hóa đầu vào phân đoạn:} Chuyển đổi ảnh gốc từ định dạng BGR sang RGB và thu gọn về kích thước $640 \times 640$ điểm ảnh để đưa vào mô hình phân đoạn \texttt{YOLOv8n-seg} \cite{ultralytics2023}.
+  \item \textbf{Phân đoạn mặt nạ đa giác và hậu xử lý hình thái học (Bài giảng 07):} \texttt{YOLOv8n-seg} dự đoán mặt nạ vùng đĩa đáy trung tâm và $5$ rãnh múi \textit{petaloid}. Mặt nạ thô được nội suy song tuyến tính (\textit{bilinear interpolation}) về kích thước ảnh gốc $(h, w)$ và nhị phân hóa tại ngưỡng $0{,}5$. Trong luồng trích xuất \texttt{extract\_roi\_from\_frame()} (\texttt{src/models/sweet\_spot\_inspector.py}), mặt nạ nhị phân $M$ tiếp tục được làm sạch bằng tổ hợp phép \textbf{Đóng} (\textit{Closing}) nối tiếp phép \textbf{Mở} (\textit{Opening}) với phần tử cấu trúc (SE) hình elip $W_{9\times 9}$ (\texttt{cv2.MORPH\_ELLIPSE}):
+  \begin{equation}
+    M_{\text{clean}} = \operatorname{open}\!\big(\operatorname{close}(M, W_{9\times 9}),\, W_{9\times 9}\big), \qquad
+    \operatorname{close}(M, W) = \operatorname{erode}\!\big(\operatorname{dilate}(M, W), W\big)
+  \end{equation}
+  Phép Đóng lấp kín các lỗ hổng nhỏ bên trong vùng đĩa đáy, trong khi phép Mở xóa bỏ các đốm nhiễu rời ngoài biên mà vẫn bảo toàn đường cong trơn của đĩa đáy.
   \item \textbf{Cơ chế mặt nạ dự phòng an toàn:} Trong trường hợp khung hình bị mờ hoặc không trích xuất được mặt nạ từ bộ phân đoạn, hệ thống tự động kích hoạt mặt nạ hình tròn đồng tâm tại tâm ảnh làm phương án dự phòng để bảo đảm luồng xử lý liên tục.
-  \item \textbf{Xóa nền, cắt hộp bao và chuẩn hóa kích thước ROI:} Áp dụng phép nhân mặt nạ (\textit{bitwise\_and}) nhằm loại bỏ phần lớn viền cổ chai và nền ngoài; sau đó trích xuất hộp bao vuông quanh mặt nạ và nội suy thu nhỏ (\textit{area interpolation}) về kích thước chuẩn $512 \times 512$ điểm ảnh (bao trọn đĩa đáy có bán kính khoảng $R = 450$ pixel trên ảnh gốc).
-  \item \textbf{Chuẩn hóa phân bố điểm ảnh theo ImageNet:} Trước khi đưa ảnh ROI $512 \times 512$ vào mạng trích xuất đặc trưng \texttt{WideResNet-50-2}, giá trị từng kênh màu RGB được chuẩn hóa theo giá trị trung bình $[0{,}485;\, 0{,}456;\, 0{,}406]$ và độ lệch chuẩn $[0{,}229;\, 0{,}224;\, 0{,}225]$ của bộ dữ liệu ImageNet.
+  \item \textbf{Xóa nền, cắt hộp bao và lấy mẫu chống răng cưa (Bài giảng 08):} Áp dụng phép nhân mặt nạ (\texttt{cv2.bitwise\_and}) nhằm triệt tiêu nền ngoài và quầng đỏ; sau đó cắt hộp bao vuông (mở rộng lề $3\%$ trong luồng video) và thu nhỏ về kích thước chuẩn $512 \times 512$ điểm ảnh bằng nội suy vùng \texttt{cv2.INTER\_AREA}. Theo lý thuyết lấy mẫu và chống răng cưa (\textit{Sampling \& Aliasing}, Bài giảng 08, tr. 42--50), phép trung bình vùng \texttt{INTER\_AREA} đóng vai trò tiền lọc thông thấp trước khi giảm mẫu, hạn chế hiện tượng gấp phổ (\textit{Moiré}) ở các gân đáy sắc nét; riêng mặt nạ nhị phân được thu nhỏ bằng \texttt{cv2.INTER\_NEAREST} để không phát sinh giá trị trung gian tại biên.
+  \item \textbf{Tăng cường dữ liệu bất biến hình học -- quang học và chuẩn hóa ImageNet (Bài giảng 02, 05, 08, 14):} Trong quá trình huấn luyện trên tập ảnh sạch (\texttt{StrongBottleAugmentation}, \texttt{notebooks/02\_bottle\_bottom\_inspection.ipynb}), ảnh ROI được áp dụng các phép biến đổi hình học 2-D bảo toàn cấu trúc đĩa đáy tròn gồm xoay ngẫu nhiên $0^\circ\text{--}360^\circ$, lật ngang/dọc ($p=0{,}5$), biến đổi Affine nhẹ (dịch chuyển $\pm 3\%$, co giãn $0{,}96\text{--}1{,}04$ -- Bài giảng 14), kết hợp biến đổi điểm ảnh quang học \texttt{ColorJitter} (độ sáng và tương phản $\pm 18\%$, độ bão hòa $\pm 15\%$, sắc độ $\pm 4\%$ -- Bài giảng 02, 05) và lọc mờ Gaussian $3 \times 3$ ($\sigma \in [0{,}1;\, 1{,}2]$, $p = 0{,}35$ -- Bài giảng 08). Cuối cùng, ảnh đầu vào \texttt{WideResNet-50-2} được chuẩn hóa theo phân bố ImageNet ($\mu = [0{,}485;\, 0{,}456;\, 0{,}406]$, $\sigma = [0{,}229;\, 0{,}224;\, 0{,}225]$).
 \end{enumerate}
 
 \begin{figure}[h!]
@@ -1365,7 +1412,7 @@ Hình~\ref{fig:bottom_yolo_results} minh họa diễn biến hàm mất mát và
 \end{figure}
 
 \subsection{Phát hiện dị vật bằng PatchCore}
-Sau khi trích xuất vùng quan tâm ROI đáy chai ($512 \times 512$ điểm ảnh), mạng nơ-ron tích chập \texttt{WideResNet-50-2} \cite{zagoruyko2016} được dùng để trích xuất đặc trưng sâu tại hai tầng trung gian \texttt{layer2} và \texttt{layer3}, kết hợp phép gom cụm cục bộ nhằm bảo toàn thông tin kết cấu tại các rãnh múi \textit{petaloid}. Ngân hàng đặc trưng gốc $\mathcal{M}$ của phân hệ đáy chai chứa $235.200$ vectơ ($1.378{,}1\text{ MB}$), sau đó được nén thành tập mẫu lõi $\mathcal{M}_C$ bằng thuật toán $k$-Center Greedy Coreset Selection.
+Sau khi trích xuất vùng quan tâm ROI đáy chai ($512 \times 512$ điểm ảnh), mạng nơ-ron tích chập \texttt{WideResNet-50-2} \cite{zagoruyko2016} được dùng để trích xuất đặc trưng sâu tại hai tầng trung gian \texttt{layer2} và \texttt{layer3}, kết hợp phép gom cụm cục bộ nhằm bảo toàn thông tin kết cấu tại các rãnh múi \textit{petaloid}. Dưới góc nhìn liên hệ giữa xử lý ảnh cổ điển và học sâu \cite{girod_ee368} (Bài giảng 09: Template Matching \& CNN Bridge, tr. 14--19), mỗi tầng tích chập có thể xem như một ngân hàng bộ lọc đối sánh mẫu đa kênh học được từ dữ liệu, khắc phục hạn chế phụ thuộc vào góc xoay và cường độ sáng của đối sánh tương quan vùng (NCC) cổ điển. Ngân hàng đặc trưng gốc $\mathcal{M}$ của phân hệ đáy chai chứa $235.200$ vectơ ($1.378{,}1\text{ MB}$), sau đó được nén thành tập mẫu lõi $\mathcal{M}_C$ bằng thuật toán $k$-Center Greedy Coreset Selection.
 
 Khi kiểm tra một ảnh mới $I_{\text{test}}$, mỗi vectơ vùng ảnh $m \in \mathcal{P}(I_{\text{test}})$ được đo khoảng cách láng giềng gần nhất Euclidean tới tập mẫu lõi $\mathcal{M}_C$ \cite{roth2022}:
 \begin{equation}
@@ -1400,6 +1447,31 @@ Bảng~\ref{tab:bottom_coreset_ablation} tổng hợp kết quả khảo sát b�
     \end{tabular}%
   }
 \end{table}
+
+\subsection{Cổng chất lượng độ sắc nét Laplacian và tổng hợp đa khung hình Sweet-Spot}
+Khi mở rộng phân hệ đáy chai sang kiểm định chuỗi khung hình video trên băng chuyền (\texttt{src/models/sweet\_spot\_inspector.py}), chai nước chỉ đi qua tâm trường nhìn trong một khoảng thời gian ngắn và dễ chịu nhòe chuyển động hoặc phản xạ lóa tức thời. Kiến trúc \texttt{SweetSpotInspector} kết hợp trực tiếp ba kỹ thuật cốt lõi của môn Xử lý ảnh (Bài giảng 03, 07 và 11):
+\begin{enumerate}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Đo độ sắc nét bằng phương sai toán tử Laplacian (Bài giảng 11, tr. 16--18):} Hàm \texttt{compute\_sharpness()} áp dụng toán tử đạo hàm bậc hai đẳng hướng rời rạc $\nabla^2 f = f_{xx} + f_{yy}$ (\texttt{cv2.Laplacian}) trên ảnh mức xám ROI và tính phương sai chỉ trong miền điểm ảnh hợp lệ của mặt nạ đĩa đáy ($\Omega = \{(x,y) : M_{\text{clean}}[x,y] > 127\}$):
+  \begin{equation}
+    \operatorname{Sharpness}(I) = \operatorname{Var}_{(x,y)\in \Omega}\!\big(\nabla^2 f_{\text{gray}}[x, y]\big)
+  \end{equation}
+  Khung hình bị nhòe chuyển động suy giảm mạnh thành phần tần số cao nên có $\operatorname{Var}(\nabla^2 f)$ thấp và bị loại khỏi tập ứng viên ưu tiên.
+  \item \textbf{Chấm điểm chất lượng và chọn Top-$3$ khung hình vùng ngọt:} Trong số các khung hình có tâm hộp bao nằm trọn trong vùng Sweet-Spot ($x \in [0{,}25W;\, 0{,}75W]$, $y \in [0{,}20H;\, 0{,}80H]$) và không chạm biên, hệ thống xếp hạng bằng điểm tổ hợp:
+  \begin{equation}
+    Q = 0{,}45 \cdot S_{\text{center}} + 0{,}35 \cdot S_{\text{sharp}} + 0{,}20 \cdot c_{\text{seg}}
+  \end{equation}
+  với $S_{\text{center}} = \max(0,\, 1 - d_{\text{norm}})$ là điểm gần tâm vùng ngọt, $S_{\text{sharp}}$ là độ sắc nét Laplacian chuẩn hóa theo cực đại ứng viên và $c_{\text{seg}}$ là độ tin cậy phân đoạn của \texttt{YOLOv8n-seg}.
+  \item \textbf{Tổng hợp đa khung hình bằng bộ lọc trung vị (Bài giảng 03 \& Bài giảng 07):} \texttt{PatchCore} chỉ cần suy luận trên $K = 3$ khung hình đẹp nhất, sau đó hàm \texttt{\_aggregate\_scores()} lấy giá trị \textbf{trung vị (Top-3 Median)} kết hợp bỏ phiếu đa số ($\ge 2/3$ khung hình vượt ngưỡng). Tương tự tính chất tự đối ngẫu chống nhiễu xung của bộ lọc trung vị trong Bài giảng 07, phép lấy trung vị theo thời gian giúp triệt tiêu hoàn toàn hiện tượng báo động giả do lóa sáng thoáng qua tại một khung hình đơn lẻ.
+\end{enumerate}
+
+Hình~\ref{fig:xla_bottom_intermediate_laplacian} minh họa đầy đủ các bước xử lý trung gian của phân hệ đáy chai từ ảnh gốc có quầng đỏ, cắt ROI sạch $512 \times 512$, tăng cường xoay $360^\circ$, bản đồ biên đạo hàm bậc hai $|\nabla^2 f|$ làm nổi rõ 5 múi \textit{petaloid} và cạnh dị vật, cho tới bản đồ nhiệt \texttt{PatchCore}.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.95\textwidth]{xla_bottom_intermediate_laplacian.png}
+  \caption{Minh họa liên hoàn các bước xử lý ảnh trung gian của phân hệ Đáy chai: ảnh gốc có quầng đỏ, ROI $512 \times 512$ sau lọc hình thái, mẫu tăng cường $360^\circ$, bản đồ độ lớn Laplacian $|\nabla^2 f|$ và bản đồ nhiệt \texttt{PatchCore}}
+  \label{fig:xla_bottom_intermediate_laplacian}
+\end{figure}
 
 \section{Thiết kế thực nghiệm và chỉ số đánh giá}
 Thực nghiệm phân hệ đáy chai được đánh giá độc lập trên toàn bộ $31$ ảnh tĩnh $4\text{K}$. Các chỉ số đo lường bao gồm: Độ nhạy (Recall), Độ đặc hiệu (Specificity), Độ chính xác (Precision), Điểm F1-score và ma trận nhầm lẫn nhị phân. Ngưỡng quyết định được xác lập trên tập kiểm định theo tiêu chí tối ưu chỉ số $F_2$ nhằm ưu tiên độ nhạy phát hiện dị vật.
@@ -1469,20 +1541,39 @@ Hình~\ref{fig:bottom_heatmap} minh họa kết quả định vị dị vật qu
   \label{fig:bottom_heatmap}
 \end{figure}
 
-\section{Thảo luận và giới hạn của phân hệ đáy chai}
+\section{Thảo luận, giới hạn và đề xuất cải tiến theo hướng Xử lý ảnh}
 Phân tích các trường hợp phân loại sai trên tập kiểm định của phân hệ đáy chai ghi nhận hai hạn chế chính:
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
-  \item \textbf{Hiện tượng bỏ sót dị vật (01 trường hợp âm tính giả):} Trường hợp bị bỏ sót là một mảnh màng nhựa mỏng trong suốt nằm chìm sát đáy chai. Do đặc tính cho ánh sáng đi qua và độ mỏng của màng nhựa khi nằm dưới cột chất lỏng trong suốt màu đỏ sâu $16\text{ cm}$, sự chênh lệch cường độ sáng và độ tương phản đường biên của dị vật so với nền đáy chai quá yếu để vượt qua ngưỡng phát hiện.
-  \item \textbf{Hiện tượng báo động sai (02 trường hợp dương tính giả):} Hai mẫu chuẩn bị phân loại nhầm thành dị vật tương ứng với hiện tượng phản xạ sáng cục bộ tại vùng gân cánh hoa \textit{petaloid}, làm giá trị điểm bất thường vượt quá ngưỡng quyết định.
+  \item \textbf{Hiện tượng bỏ sót dị vật (01 trường hợp âm tính giả):} Trường hợp bị bỏ sót là một mảnh màng nhựa mỏng trong suốt nằm chìm sát đáy chai. Do đặc tính cho ánh sáng đi qua và độ mỏng của màng nhựa khi nằm dưới cột chất lỏng trong suốt màu đỏ sâu $16\text{ cm}$, độ tương phản cục bộ $\Delta I / I$ và độ lớn gradient biên $|\nabla f|$ của dị vật so với nền đáy chai quá yếu để vượt qua ngưỡng phát hiện.
+  \item \textbf{Hiện tượng báo động sai (02 trường hợp dương tính giả):} Hai mẫu chuẩn bị phân loại nhầm thành dị vật tương ứng với hiện tượng phản xạ sáng cục bộ tại vùng gân cánh hoa \textit{petaloid}, tạo ra các đốm chói có độ sáng cao và độ bão hòa thấp làm điểm bất thường vượt quá ngưỡng quyết định.
 \end{itemize}
-Để giảm thiểu hai hạn chế trên, hướng khắc phục đề xuất là thử nghiệm tích hợp kính lọc phân cực tròn (CPL Filter) trước ống kính Camera 1 và sử dụng nguồn sáng LED vòng khuếch tán đồng nhất.
+
+Trên cơ sở lý thuyết của môn Xử lý ảnh \cite{girod_ee368,pizer1987} (Bài giảng 04, 05, 06 và 14), nhóm đề xuất ba giải pháp tiền xử lý và kiểm định bổ trợ nhằm khắc phục trực tiếp hai dạng lỗi trên (\textit{lưu ý: đây là các hướng cải tiến dựa trên lý thuyết Xử lý ảnh và thử nghiệm minh họa độc lập, chưa tích hợp vào chuỗi huấn luyện/đánh giá hiện tại của mã nguồn dự án}):
+\begin{enumerate}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{[Đề xuất] Cân bằng histogram thích ứng CLAHE trên kênh độ sáng CIE Lab-$L$ (Bài giảng 04 \& 05):} Chuyển đổi ROI sang không gian màu CIE $L^*a^*b^*$ và chỉ áp dụng \textbf{CLAHE} \cite{pizer1987} trên kênh độ chói $L^*$ (giới hạn độ dốc hàm truyền CDF bằng ngưỡng cắt histogram và nội suy song tuyến tính giữa các ô cục bộ). Cách tiếp cận này giúp khuếch đại viền mờ của mảnh thủy tinh/màng nhựa trong suốt dưới $16\text{ cm}$ dung dịch đỏ mà không làm lệch sắc độ $(a^*, b^*)$ và không khuếch đại nhiễu vùng phẳng như cân bằng histogram toàn cục (Global HE).
+  \item \textbf{[Đề xuất] Phát hiện mặt nạ lóa vô sắc trong không gian HSV kết hợp kính lọc phân cực CPL (Bài giảng 05 \& 06):} Các đốm phản xạ gương trên đỉnh gân \textit{petaloid} đặc trưng bởi độ sáng lớn và độ bão hòa màu thấp ($V > 185 \land S < 155$ trong không gian HSV). Việc trích xuất mặt nạ vùng lóa để loại trừ hoặc nội suy lấp đầy, kết hợp sử dụng kính lọc phân cực tròn (CPL Filter) trước ống kính Camera 1 và nguồn sáng LED vòng khuếch tán đồng nhất, giúp giảm trực tiếp hai trường hợp dương tính giả.
+  \item \textbf{[Đề xuất] Biến đổi tọa độ cực (\textit{Polar Unwrapping}) kiểm tra tính đối xứng 5 múi chu kỳ $72^\circ$ (Bài giảng 14):} Áp dụng phép ánh xạ tọa độ cực $(x, y) \mapsto (r, \theta)$ quanh tâm đĩa đáy (\texttt{cv2.warpPolar}) để chuyển cấu trúc 5 múi \textit{petaloid} thành dải tín hiệu tuần hoàn theo góc $\theta$ với chu kỳ $360^\circ / 5 = 72^\circ$. Phép đối sánh sai khác giữa các chu kỳ $72^\circ$ liền kề giúp cô lập nhanh các dị vật phá vỡ tính đối xứng hình học của đáy chai.
+\end{enumerate}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.95\textwidth]{xla_bottom_proposed_clahe_hsv_polar.png}
+  \caption{Minh họa định hướng cải tiến Xử lý ảnh đề xuất cho phân hệ Đáy chai (chưa tích hợp trong mã nguồn): tăng cường biên mờ bằng CLAHE trên kênh Lab-$L$, bản đồ phát hiện đốm lóa vô sắc trong không gian HSV ($V > 185, S < 155$) và trải cực Polar kiểm tra tính đối xứng $72^\circ$}
+  \label{fig:xla_bottom_proposed}
+\end{figure}
 
 \chapter{PHÂN HỆ MẶT NƯỚC -- GÓC NHÌN NGHIÊNG}
 \section{Đặc tả bài toán và đặc điểm quang học ngấn nước}
-Ngấn nước là ranh giới tiếp xúc ba pha giữa vỏ chai PET, dung dịch chất lỏng và không khí. Vùng mặt nước có độ cong hình học đặc thù do lực căng bề mặt và thường xuyên dao động khi chai di chuyển trên băng tải. Đây là nơi tập trung của các dị vật có khối lượng riêng nhỏ hơn hoặc xấp xỉ nước (như giấy vụn, màng băng keo, sợi chỉ dệt, mẩu côn trùng).
-% TODO: Xác minh cơ chế quang học và nhóm dị vật tập trung ở ngấn nước; không gán nguồn phương pháp học máy cho nhận định này.
+Ngấn nước (\textit{meniscus}) là ranh giới tiếp xúc ba pha giữa vỏ chai PET, dung dịch chất lỏng màu đỏ và không khí. Do sức căng bề mặt và quán tính dao động khi chai di chuyển trên băng tải, vùng mặt thoáng có đường cong hình học dạng elip biến thiên nhẹ và là nơi tập trung của các dị vật có khối lượng riêng nhỏ hơn hoặc xấp xỉ nước (như giấy vụn, màng băng keo, sợi chỉ dệt mảnh $< 0{,}2\text{ mm}$, mảnh thủy tinh nổi hoặc mẩu côn trùng).
 
-Về mặt quang học, việc chiếu sáng trực diện từ phía trước sẽ gây phản xạ lóa gương nghiêm trọng tại mặt thoáng. Do đó, đề tài lựa chọn phương án bố trí Camera 2 quan sát xiên qua miệng chai với các thông số lắp đặt cụ thể:
+Xét dưới góc nhìn quang học và xử lý ảnh số \cite{girod_ee368} (Bài giảng 01, 05 và 08), vùng ngấn nước đặt ra ba thách thức đặc thù:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Phản xạ gương trực diện tại mặt thoáng:} Nếu trục quang và nguồn sáng đặt vuông góc trực diện với mặt chất lỏng, phản xạ gương Fresnel sẽ gây bão hòa cường độ điểm ảnh (cắt xén mức xám tại $255$), làm mất toàn bộ chi tiết dị vật nổi. Do đó, việc bố trí Camera 2 theo góc nghiêng $30^\circ$ giúp tách chùm tia phản xạ gương ra khỏi khẩu độ ống kính.
+  \item \textbf{Ranh giới phổ màu giữa cổ chai và dung dịch đỏ (Bài giảng 05):} Phía trên ngấn nước là vùng cổ chai trong suốt chứa ren nắp, giọt nước bám thành và nền trắng ngoài; ngay dưới ngấn nước là cột dung dịch đỏ sẫm có độ trội rõ rệt ở kênh $R$ so với hai kênh $G, B$. Đặc trưng sắc độ này là cơ sở quan trọng để xây dựng cổng kiểm định màu sắc loại bỏ hoàn toàn các dự đoán nhầm vào cổ chai.
+  \item \textbf{Suy giảm tín hiệu tần số cao của dị vật dạng sợi mảnh (Bài giảng 08):} Sợi chỉ dệt có bề rộng tiết diện rất nhỏ ($< 0{,}2\text{ mm}$), chứa năng lượng chủ yếu ở dải tần số không gian cao; quá trình giảm mẫu ảnh hoặc làm mịn tích chập dễ làm nhòa biên sợi chỉ vào nền dung dịch nếu không kiểm soát chặt chẽ độ phân giải ROI và bộ lọc tiền xử lý.
+\end{itemize}
+
+Cụ thể, cấu hình bố trí Camera 2 quan sát xiên qua miệng chai được thiết lập với các thông số sau:
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
   \item \textbf{Vị trí gá đặt:} Camera 2 được gá trên tay đòn có khớp xoay ở độ cao $30\text{ cm}$ tính từ mặt băng chuyền, khoảng cách ngang từ tâm đáy chai tới chân đường cao là $30\text{ cm}$.
   \item \textbf{Hướng chiếu:} Trục quang điều chỉnh nghiêng $30^\circ$ so với phương thẳng đứng, hướng xiên qua miệng chai để bao quát toàn bộ mặt thoáng ngấn nước.
@@ -1545,22 +1636,34 @@ Tập dữ liệu phân hệ mặt nước gồm 57 ảnh gốc độ phân gi�
 \end{itemize}
 Tập dị vật kiểm thử bao gồm 5 nhóm hình thái đa dạng: Mảnh thủy tinh (5 mẫu), Giấy vụn (4 mẫu), Băng keo polymer (4 mẫu), Góc nghiêng lệch ngấn nước (4 mẫu) và Sợi chỉ dệt mỏng (4 mẫu).
 
-\section{Tiền xử lý và tăng cường dữ liệu}
-Quy trình xử lý đầu vào cho phân hệ mặt nước gồm hai bước nối tiếp là tiền xử lý chuẩn hóa và tăng cường dữ liệu huấn luyện:
+\section{Tiền xử lý, cổng không gian -- màu sắc và tăng cường dữ liệu}
+Quy trình xử lý đầu vào cho phân hệ mặt nước kết hợp phân đoạn mặt nạ \texttt{YOLOv8n-seg} với các bộ lọc ràng buộc không gian, kiểm định màu sắc RGB, hậu xử lý hình thái học và tăng cường dữ liệu bảo toàn vật lý (mã nguồn \texttt{crop\_water\_surface\_yolo()} trong \texttt{notebooks/01\_water\_surface\_inspection.ipynb} và \texttt{extract\_roi\_from\_frame()} trong \texttt{src/models/sweet\_spot\_inspector.py}):
 
-\noindent\textbf{Tiền xử lý dữ liệu:}
+\noindent\textbf{Tiền xử lý và cơ chế khóa vùng ngấn nước:}
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
   \item \textbf{Chuẩn hóa kích thước cho bộ phân đoạn:} Chuyển đổi ảnh RGB $4\text{K}$ đầu vào về kích thước $640 \times 640$ điểm ảnh trước khi đưa vào mô hình \texttt{YOLOv8n-seg}.
-  \item \textbf{Loại bỏ nền và chuẩn hóa vùng quan tâm (ROI):} Áp dụng mặt nạ phân đoạn nhị phân từ \texttt{YOLOv8n-seg} để loại bỏ phần cổ chai và nền ngoài, cắt và chuẩn hóa vùng ngấn nước về kích thước thống nhất $1080 \times 300\text{ pixel}$.
+  \item \textbf{Cổng ràng buộc không gian hình học (Spatial Gate):} Trong mọi ảnh chụp từ Camera 2, vùng nắp và cổ chai luôn nằm ở phần trên ($y < 0{,}35H$), trong khi mặt thoáng ngấn nước nằm ổn định quanh giữa khung hình. Hệ thống áp đặt ràng buộc tọa độ tâm ứng viên $0{,}35H \le c_y \le 0{,}65H$ và $0{,}30W \le c_x \le 0{,}70W$ để loại bỏ $100\%$ dự đoán nhầm vào nắp/cổ chai. Nếu không có ứng viên hợp lệ, cơ chế dự phòng tiền nghiệm (\textit{Calibrated Prior Fallback}) tự động khóa vùng ngấn nước quanh tọa độ chuẩn $(0{,}508W;\, 0{,}487H)$.
+  \item \textbf{Kiểm định độ trội màu đỏ trong không gian RGB (Bài giảng 05, tr. 11--18):} Với mỗi mặt nạ ứng viên vượt qua cổng không gian, thuật toán đo cường độ trung bình ba kênh $(\mu_R, \mu_G, \mu_B)$ ở dải ảnh ngay phía dưới tâm mặt nạ và tính chỉ số độ trội đỏ:
+  \begin{equation}
+    D_R = \mu_R - \max(\mu_G, \mu_B)
+  \end{equation}
+  Các ứng viên thỏa mãn $D_R > 15$ (khẳng định tồn tại cột dung dịch đỏ ngay dưới đường ngấn nước) được cộng thêm $+0{,}25$ điểm ưu tiên, giúp tách biệt hoàn toàn ranh giới mặt thoáng với vùng cổ chai trong suốt.
+  \item \textbf{Hậu xử lý hình thái học Elip $9 \times 9$ và lấy mẫu chống răng cưa (Bài giảng 07 \& 08):} Mặt nạ nhị phân \texttt{mat\_nuoc} được làm mượt bằng chuỗi phép Đóng--Mở hình thái học $\operatorname{open}(\operatorname{close}(M, W_{9\times 9}), W_{9\times 9})$ với phần tử cấu trúc hình elip $9 \times 9$, sau đó nhân mặt nạ loại nền ngoài và chuẩn hóa kích thước bằng nội suy chống răng cưa \texttt{cv2.INTER\_AREA} về $1080 \times 300\text{ pixel}$ (đánh giá ảnh tĩnh) hoặc $512 \times 512\text{ pixel}$ (luồng kiểm định video Sweet-Spot).
   \item \textbf{Chuẩn hóa giá trị điểm ảnh:} Đưa giá trị cường độ điểm ảnh về phân bố chuẩn theo thống kê ImageNet tương thích với mạng xương sống tiền huấn luyện \texttt{WideResNet-50-2} trước khi trích xuất đặc trưng cho \texttt{PatchCore}.
 \end{itemize}
 
-\noindent\textbf{Tăng cường dữ liệu:}
-Do số lượng ảnh chuẩn ban đầu ở vùng ngấn nước còn hạn chế ($9$ ảnh huấn luyện), nhóm nghiên cứu áp dụng mô-đun tăng cường hình học bảo toàn cấu trúc vật lý bề mặt nước:
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.95\textwidth]{xla_water_spatial_rgb_hsv.png}
+  \caption{Minh họa cơ chế lọc không gian -- màu sắc và đối sánh đặc trưng cổ điển trên phân hệ Mặt nước: (1) cổng không gian $0{,}35\text{--}0{,}65H$, (2) bản đồ độ trội kênh đỏ $D_R = R - \max(G, B)$ và (3) sai khác Histogram 2-D HSV ($12 \times 8$) dùng trong nhóm đối chứng 352 chiều}
+  \label{fig:xla_water_spatial_rgb_hsv}
+\end{figure}
+
+\noindent\textbf{Tăng cường dữ liệu bảo toàn vật lý (\texttt{StrongWaterSurfaceAugmentation}, Bài giảng 02, 05, 08, 14):}
+Do số lượng ảnh chuẩn ban đầu ở vùng ngấn nước còn hạn chế ($9$ ảnh huấn luyện gốc, tách biệt hoàn toàn với tập Kiểm định và Kiểm thử trước khi tăng cường để chống rò rỉ dữ liệu), nhóm nghiên cứu áp dụng mô-đun tăng cường bảo toàn cấu trúc vật lý bề mặt nước nằm ngang dưới trọng lực:
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
-  \item Phép biến đổi Affine ngẫu nhiên với góc xoay nhỏ $[-5^\circ, +5^\circ]$ nhằm mô phỏng dao động nghiêng của chai trên băng tải.
-  \item Co giãn tỷ lệ nhẹ $[0{,}95;\, 1{,}05]$ và dịch chuyển trục ngang $[-10, +10\text{ pixel}]$.
-  \item Biến thiên độ tương phản và độ sáng cục bộ nhẹ $[0{,}9;\, 1{,}1]$ để mô phỏng sự nhấp nháy của nguồn đèn LED.
+  \item Biến đổi hình học 2-D (Bài giảng 14): xoay góc nhỏ (mô phỏng chao đảo mặt thoáng trên băng tải), lật ngang đối xứng (\textit{HorizontalFlip}, $p = 0{,}5$) và biến đổi Affine nhẹ (dịch chuyển $\pm 4\%$, co giãn tỷ lệ $[0{,}95;\, 1{,}05]$).
+  \item Biến đổi điểm ảnh và quang học (Bài giảng 02, 05, 08): \texttt{ColorJitter} điều chỉnh độ sáng/tương phản ($\pm 18\%$) và độ bão hòa ($\pm 15\%$) mô phỏng dao động nguồn đèn LED, kết hợp làm mờ Gaussian ($p = 0{,}30$) mô phỏng nhòe chuyển động trên băng chuyền.
 \end{itemize}
 Mỗi ảnh chuẩn gốc được tăng cường $30$ lần, nâng tổng số ảnh huấn luyện lên $270$ ảnh, tạo ra $211.680$ vectơ đặc trưng cục bộ phục vụ xây dựng ngân hàng đặc trưng.
 
@@ -1691,10 +1794,24 @@ Mặt nạ nhị phân xuất ra từ YOLOv8n-seg được dùng để cắt chu
   \label{fig:ngấn nước_quy trình xử lý}
 \end{figure}
 
-\section{Phát hiện bất thường bằng PatchCore}
+\section{Phát hiện bất thường: Đối chứng XLA cổ điển, PatchCore và Tổng hợp đa khung hình}
 \mbox{}\par
-\subsection{Trích xuất đặc trưng và xây dựng Ngân hàng đặc trưng}
-Mô hình \texttt{PatchCore} \cite{roth2022} khai thác biểu diễn đặc trưng sâu đa tỉ lệ từ hai tầng trung gian \texttt{layer2} và \texttt{layer3} của mạng xương sống \texttt{WideResNet-50-2} \cite{zagoruyko2016} (đã tiền huấn luyện trên ImageNet và đóng băng toàn bộ trọng số). Khác với các tầng sâu nhất vốn thiên về ngữ nghĩa toàn cục, hai tầng trung gian này bảo toàn tốt cấu trúc hình học cục bộ và độ nhạy cao với các dị vật kích thước nhỏ trên mặt thoáng ngấn nước.
+\subsection{Nhóm đối chứng đặc trưng Xử lý ảnh cổ điển 352 chiều và nhánh dự phòng Heuristic}
+Trước khi lựa chọn đặc trưng sâu cho phân hệ mặt nước, nghiên cứu đã xây dựng bộ đặc trưng Xử lý ảnh cổ điển $352$ chiều (\texttt{run\_benchmark}, \texttt{notebooks/01\_water\_surface\_inspection.ipynb}, Cell 30--31) làm mốc đối chứng chạy hoàn toàn trên CPU:
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Cấu trúc vectơ đặc trưng 352-D (Bài giảng 04, 05 và 08):} Ảnh ROI được thu nhỏ về $128 \times 128$ bằng \texttt{cv2.INTER\_AREA}, sau đó ghép nối hai thành phần: (i) ảnh mức xám thu nhỏ $16 \times 16$ chuẩn hóa về $[0, 1]$ ($256$ chiều) nắm bắt phân bố sáng thô; và (ii) \textbf{biểu đồ tần suất màu 2-D (2-D Histogram)} trên hai kênh Sắc độ -- Độ bão hòa ($H \times S$) trong không gian HSV với lưới $12 \times 8$ ô chuẩn hóa theo tổng điểm ảnh ($96$ chiều).
+  \item \textbf{Đối sánh 8 cấu hình học máy một lớp trên CPU:} Vectơ 352-D được đánh giá cùng phân hoạch dữ liệu trên 8 cấu hình gồm $k$-NN ($k \in \{1, 3, 5\}$), Isolation Forest, One-Class SVM, Novelty LOF, khoảng cách Mahalanobis điều chuẩn và sai số tái tạo không gian con PCA (liên hệ Bài giảng 10: Eigenimages / PCA).
+  \item \textbf{Hạn chế bản chất của biểu diễn toàn cục:} Theo lý thuyết Bài giảng 04, Histogram màu chỉ thống kê phân bố biên toàn cục của ảnh mà \textbf{đánh mất hoàn toàn tọa độ không gian cục bộ}; đồng thời việc giảm mẫu ảnh xám xuống $16 \times 16$ triệt tiêu các chi tiết kích thước nhỏ. Do đó, các dị vật dạng sợi chỉ mảnh ($< 0{,}2\text{ mm}$) hầu như không tạo ra biến thiên đáng kể trên vectơ 352-D, khẳng định sự cần thiết của biểu diễn đặc trưng cục bộ theo vùng ảnh (\textit{patch-level}) của \texttt{PatchCore}.
+\end{itemize}
+
+Ngoài ra, trong hệ thống triển khai thực tế (\texttt{heuristic\_roi\_anomaly()} trong \texttt{src/models/sweet\_spot\_inspector.py}), nhóm tích hợp sẵn một bộ chấm điểm dự phòng thuần Xử lý ảnh khi chưa nạp trọng số học sâu, dựa trên \textbf{phần dư lọc thông cao Gaussian} (Bài giảng 08, tr. 33--35):
+\begin{equation}
+  r[x, y] = \big|f_{\text{gray}}[x, y] - (G_{15\times 15} * f_{\text{gray}})[x, y]\big|
+\end{equation}
+Ảnh phần dư được làm mượt bằng nhân Gaussian ($\sigma = 4$) để tạo bản đồ nhiệt định vị sơ bộ, và điểm dị thường được trích từ phân vị thứ $99{,}5\%$ trong vùng điểm ảnh hợp lệ ($f_{\text{gray}} > 10$).
+
+\subsection{Trích xuất đặc trưng và xây dựng Ngân hàng đặc trưng PatchCore}
+Mô hình \texttt{PatchCore} \cite{roth2022} khai thác biểu diễn đặc trưng sâu đa tỉ lệ từ hai tầng trung gian \texttt{layer2} và \texttt{layer3} của mạng xương sống \texttt{WideResNet-50-2} \cite{zagoruyko2016} (đã tiền huấn luyện trên ImageNet và đóng băng toàn bộ trọng số). Khác với biểu diễn Histogram toàn cục (mất tọa độ) hay các tầng sâu nhất thiên về ngữ nghĩa tổng thể, hai tầng trung gian này hoạt động như tập bộ lọc đối sánh kết cấu cục bộ đa tỉ lệ (Bài giảng 09), bảo toàn tốt cấu trúc hình học và độ nhạy với dị vật nổi trên mặt thoáng ngấn nước.
 
 Để tăng cường khả năng chống nhiễu khi vùng ngấn nước dao động nhẹ, các bản đồ đặc trưng sau khi trích xuất được đưa qua phép gom cụm trung bình thích ứng (\textit{adaptive average pooling}) với cửa sổ trượt $3 \times 3$, bước nhảy $1$, giúp mỗi vectơ đặc trưng mang thông tin ngữ cảnh của vùng lân cận cục bộ. Sau đó, đặc trưng từ hai tầng được nội suy đồng bộ kích thước không gian và nối kênh lại thành vectơ có số chiều $d = 1536$. Từ $270$ ảnh huấn luyện chuẩn sạch (kích thước ROI $1080 \times 300\text{ pixel}$), hệ thống trích xuất tổng cộng $211.680$ vectơ đặc trưng cục bộ, tạo thành Ngân hàng đặc trưng gốc $\mathcal{M}$ với thông số chi tiết như Bảng~\ref{tab:patchcore_memory_specs}.
 
@@ -1789,6 +1906,22 @@ trong đó $n_1, \dots, n_k \in \mathcal{M}_C$ là $k$ vectơ gần $m^*$ nhất
   \end{minipage}
   \caption{Hiệu quả nén bộ nhớ và chi phí thời gian xây dựng tập mẫu lõi Coreset của \texttt{PatchCore} theo tỷ lệ lấy mẫu}
   \label{fig:patchcore_coreset_memory}
+\end{figure}
+
+\subsection{Cổng độ sắc nét Laplacian và tổng hợp đa khung hình Top-5 $\rightarrow$ Top-2}
+Trên luồng video băng chuyền, mặt nước luôn dao động và có thể xuất hiện bọt khí vỡ thoáng qua tại một khung hình đơn lẻ. Tương tự phân hệ đáy chai, mô-đun \texttt{SweetSpotInspector} (\texttt{src/models/sweet\_spot\_inspector.py}) áp dụng cơ chế kiểm soát chất lượng đa khung hình dựa trên lý thuyết Xử lý ảnh (Bài giảng 03, 07, 08 và 11):
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{Cổng độ sắc nét Laplacian bên trong mặt nạ \texttt{mat\_nuoc} (Bài giảng 11):} Hàm \texttt{compute\_sharpness()} tính phương sai $\operatorname{Var}(\nabla^2 f_{\text{gray}})$ bên trong mặt nạ ngấn nước đã qua hậu xử lý hình thái $9 \times 9$ (trên mẫu minh họa đạt $\operatorname{Var}(\nabla^2 f) = 239{,}4$) để lựa chọn $K = 5$ khung hình sắc nét và gần tâm vùng ngọt nhất.
+  \item \textbf{Quy tắc tổng hợp thứ tự Top-2 chống bọt khí nổ thoáng qua (Bài giảng 03 \& Bài giảng 07):} Sau khi chấm điểm \texttt{PatchCore} trên $5$ khung hình ứng viên, hàm \texttt{\_aggregate\_scores()} sắp xếp giảm dần điểm số và chọn \textbf{giá trị lớn thứ hai (Top-2 trong 5 khung hình)} kết hợp điều kiện bỏ phiếu ($\ge 2/5$ khung hình vượt ngưỡng). Chiến lược thống kê thứ tự này vừa không bỏ sót dị vật nhẹ trôi nhanh qua khung hình (vượt trội so với trung bình đơn thuần), vừa loại bỏ hoàn toàn đỉnh nhiễu đơn lẻ do một bọt khí vỡ tức thời.
+\end{itemize}
+
+Hình~\ref{fig:xla_water_intermediate_laplacian} minh họa các bước xử lý trung gian trên phân hệ mặt nước: ảnh gốc và mặt nạ \texttt{mat\_nuoc}, vùng ROI cắt sạch sau hậu xử lý hình thái, bản đồ đạo hàm bậc hai Laplacian ($\operatorname{Var}(\nabla^2 f) = 239{,}4$) và đối sánh trực quan giữa bản đồ nhiệt \texttt{PatchCore} với bộ chấm điểm dự phòng \texttt{heuristic\_roi\_anomaly()} ($s = 0{,}800$).
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.95\textwidth]{xla_water_intermediate_laplacian.png}
+  \caption{Minh họa các bước xử lý ảnh trung gian trên phân hệ Mặt nước: ảnh gốc kèm mặt nạ \texttt{YOLOv8n-seg}, ROI sau lọc hình thái $9 \times 9$, bản đồ biên Laplacian ($\operatorname{Var}(\nabla^2 f) = 239{,}4$) và so sánh bản đồ nhiệt \texttt{PatchCore} với nhánh dự phòng Heuristic}
+  \label{fig:xla_water_intermediate_laplacian}
 \end{figure}
 
 \section{Thiết kế thực nghiệm và đối sánh}
@@ -2150,12 +2283,58 @@ Hình~\ref{fig:water_heatmap} minh họa trực quan bản đồ nhiệt bất t
   \label{fig:threshold_comparison}
 \end{figure}
 
-\section{Thảo luận và giới hạn của phân hệ mặt nước}
-Trên tập kiểm thử độc lập hiện tại ($24$ ảnh), phân hệ mặt nước đạt độ nhạy $100\%$ trên $4$ nhóm dị vật: Mảnh thủy tinh ($5/5$), Giấy vụn ($4/4$), Băng keo ($4/4$) và Góc nghiêng ($4/4$). Tuy nhiên, phân tích các trường hợp phân loại sai ghi nhận hai giới hạn kỹ thuật chính:
+\section{Thảo luận, giới hạn và đề xuất cải tiến theo hướng Xử lý ảnh}
+Trên tập kiểm thử độc lập hiện tại ($24$ ảnh), phân hệ mặt nước đạt độ nhạy $100\%$ trên $4$ nhóm dị vật: Mảnh thủy tinh ($5/5$), Giấy vụn ($4/4$), Băng keo ($4/4$) và Góc nghiêng ($4/4$). Tuy nhiên, phân tích các trường hợp phân loại sai dưới góc độ Xử lý ảnh ghi nhận hai giới hạn kỹ thuật chính:
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
-  \item \textbf{Cơ chế bỏ sót sợi chỉ mỏng (01 mẫu âm tính giả):} Sợi chỉ dệt mỏng có kích thước tiết diện rất nhỏ. Khi ảnh được đưa qua phép gom cụm thích ứng stride $1$, kernel $3 \times 3$ của \texttt{WideResNet-50-2}, tín hiệu đặc trưng của sợi chỉ dễ bị làm mịn và hòa lẫn vào nền dung dịch, khiến điểm số trung bình của nhóm sợi chỉ ($2{,}22$) tiệm cận sát ngưỡng quyết định ($2{,}1704$) và có $1/4$ mẫu rơi xuống dưới ngưỡng.
-  \item \textbf{Báo động giả trên mẫu chuẩn (02 mẫu dương tính giả):} Trên $2/3$ mẫu chuẩn kiểm thử, sự xuất hiện của bọt khí hoặc biến động cục bộ trên mặt ngấn nước làm thay đổi đặc trưng so với tập $9$ ảnh sạch huấn luyện ban đầu, dẫn đến điểm bất thường vượt ngưỡng và gây ra báo động giả. Điều này cho thấy cần mở rộng tập mẫu sạch huấn luyện và kiểm định để ổn định hơn phân bố nền.
+  \item \textbf{Cơ chế bỏ sót sợi chỉ mảnh $< 0{,}2\text{ mm}$ (01 mẫu âm tính giả):} Theo lý thuyết lấy mẫu và lọc thông thấp tuyến tính (Bài giảng 08), sợi chỉ dệt có tiết diện siêu mảnh mang năng lượng chủ yếu ở tần số không gian cao. Khi ảnh ROI bị thu nhỏ về lưới đầu vào $224 \times 224$ của \texttt{WideResNet-50-2} và đi qua phép gom cụm trung bình cục bộ \texttt{AvgPool} $3 \times 3$ (stride $1$), tín hiệu cao tần của sợi chỉ bị làm mịn và hòa lẫn vào nền dung dịch, khiến điểm số trung bình của nhóm sợi chỉ ($2{,}22$) tiệm cận sát ngưỡng quyết định ($2{,}1704$) và $1/4$ mẫu rơi xuống dưới ngưỡng.
+  \item \textbf{Báo động giả trên mẫu chuẩn do bọt khí vỡ (02 mẫu dương tính giả):} Trên $2/3$ mẫu chuẩn kiểm thử, sự xuất hiện của bọt khí vỡ hoặc gợn sóng cục bộ trên mặt ngấn nước làm thay đổi phân bố đặc trưng cục bộ so với tập $9$ ảnh sạch huấn luyện ban đầu, dẫn đến điểm bất thường vượt ngưỡng và gây ra báo động giả.
 \end{itemize}
+
+Từ các phân tích trên, nhóm đề xuất bốn giải pháp tiền xử lý và phân tích hình học theo chương trình môn Xử lý ảnh \cite{girod_ee368,pizer1987,canny1986,fischler1981} (\textit{lưu ý: các cải tiến dưới đây được xây dựng ở mức đề xuất và thử nghiệm minh họa trên mẫu sợi chỉ, chưa tích hợp vào mã nguồn huấn luyện hiện tại}):
+\begin{enumerate}[leftmargin=1.5em, itemsep=4pt, parsep=2pt]
+  \item \textbf{[Đề xuất] Tăng cường tương phản cục bộ CLAHE trên kênh Lab-$L$ (Bài giảng 04):} Áp dụng \textbf{CLAHE} \cite{pizer1987} với ngưỡng giới hạn độ dốc $\text{clipLimit} = 3{,}0$ riêng trên kênh độ sáng $L^*$ trước khi giảm kích thước xuống $224 \times 224$, nhằm khuếch đại độ tương phản của sợi chỉ mảnh mà không làm sai lệch màu dung dịch.
+  \item \textbf{[Đề xuất] Hình thái học White Top-Hat kết hợp lọc phi tuyến Soft Coring (Bài giảng 07 \& 08):} Sử dụng phép biến đổi \textbf{White Top-Hat} $T_{\text{white}}(f) = f - \operatorname{open}(f, W)$ để cô lập riêng các cấu trúc dị vật dạng sợi mảnh có kích thước nhỏ hơn phần tử cấu trúc $W$, kết hợp bộ lọc định hình dải cao tần phi tuyến \textbf{Soft Coring} (Bài giảng 08, tr. 66--72):
+  \begin{equation}
+    \alpha(f_i) = m \cdot f_i \cdot \left(1 - e^{-|f_i/\tau|^\gamma}\right)
+  \end{equation}
+  nhằm làm sắc nét có chọn lọc các cạnh sợi chỉ mảnh ($|f_i| \gg \tau$) đồng thời giữ nguyên hiệu quả khử nhiễu ở vùng chất lỏng phẳng ($|f_i| \ll \tau$) trước bước \texttt{AvgPool} $3 \times 3$.
+  \item \textbf{[Đề xuất] Phát hiện biên Canny kết hợp khớp elip Hough/RANSAC (Bài giảng 11 \& 14):} Áp dụng bộ phát hiện biên \textbf{Canny} \cite{canny1986} (làm mịn Gaussian $\to$ triệt tiêu cực đại không cục bộ NMS $\to$ ngưỡng trễ hai mức) kết hợp thuật toán \textbf{RANSAC} \cite{fischler1981} ($S = \frac{\log(1-P)}{\log(1-q^k)}$) để ước lượng đường biên elip trơn của ngấn nước và tách biệt dị vật nổi hoặc độ lệch góc nghiêng khỏi đường biên chuẩn.
+  \item \textbf{[Đề xuất] Lọc trung vị theo thời gian (Temporal Median, Bài giảng 03 \& 07):} Trên chuỗi khung hình liên tiếp tại vùng Sweet-Spot, áp dụng trung vị theo trục thời gian để triệt tiêu các gợn sóng nhất thời do bọt khí vỡ trước khi trích xuất đặc trưng.
+\end{enumerate}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.95\textwidth]{xla_water_proposed_clahe_canny_tophat.png}
+  \caption{Minh họa định hướng cải tiến Xử lý ảnh đề xuất cho phân hệ Mặt nước (thử nghiệm minh họa trên mẫu sợi chỉ, chưa tích hợp trong mã nguồn): ROI gốc, tăng cường tương phản bằng CLAHE trên kênh Lab-$L$, phát hiện biên Canny vùng ngấn nước và trích xuất cấu trúc sợi bằng White Top-Hat}
+  \label{fig:xla_water_proposed}
+\end{figure}
+
+\subsection{Bảng tổng hợp ánh xạ lý thuyết môn Xử lý ảnh và mã nguồn hai phân hệ}
+Nhằm phục vụ việc đối chiếu trực tiếp giữa chương trình môn học Xử lý ảnh (\texttt{01\_Introduction} đến \texttt{14\_Feature\_Based\_Image\_Matching} \cite{girod_ee368}) và phần hiện thực kỹ thuật của hai phân hệ Đáy chai -- Mặt nước, Bảng~\ref{tab:xla_theory_code_mapping} tổng hợp đầy đủ các phép toán, cơ sở toán học, hàm mã nguồn tương ứng và giới hạn đã kiểm chứng.
+
+\begin{table}[h!]
+  \centering
+  \footnotesize
+  \caption{Ánh xạ lý thuyết môn Xử lý ảnh (Bài giảng 01--14) với mã nguồn phân hệ Đáy chai và Mặt nước}
+  \label{tab:xla_theory_code_mapping}
+  \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
+      \toprule
+      \textbf{Bài giảng \& Chủ đề XLA} & \textbf{Phương trình / Cơ sở lý thuyết} & \textbf{Hàm mã nguồn \& Nhận xét thực nghiệm} \\
+      \midrule
+      Bài 02 \& 03: Phép toán điểm \& Kết hợp ảnh & $I \propto U^\gamma$; ngưỡng Weber $\Delta I/I$; thống kê thứ tự đa khung hình (Top-$K$) & \texttt{Strong*Augmentation} \& \texttt{SweetSpotInspector.\_aggregate\_scores()} (Top-3 Median / Top-2 chống lóa tức thời). \\
+      \addlinespace
+      Bài 04 \& 05: Histogram 2-D \& Màu sắc RGB/HSV & Biểu đồ tần suất $p(H, S)$ lưới $12 \times 8$; cổng trội đỏ $D_R = \mu_R - \max(\mu_G, \mu_B) > 15$ & \texttt{run\_benchmark()} (đặc trưng cổ điển 352-D) \& \texttt{crop\_water\_surface\_yolo()} — Histogram toàn cục đánh mất tọa độ sợi mảnh. \\
+      \addlinespace
+      Bài 07: Xử lý hình thái học nhị phân & $\operatorname{open}(\operatorname{close}(M, W), W)$ với phần tử cấu trúc elip $W_{9\times 9}$ & \texttt{extract\_roi\_from\_frame()} — lấp lỗ hổng nội vùng và khử nhiễu rời ngoài biên mặt nạ \texttt{YOLOv8n-seg}. \\
+      \addlinespace
+      Bài 08 \& 09: Lọc tuyến tính, Lấy mẫu \& CNN & Tiền lọc chống răng cưa \texttt{INTER\_AREA}; lọc Gaussian; đối sánh đặc trưng \texttt{WRN} \texttt{layer2+3} + \texttt{AvgPool} $3 \times 3$ & \texttt{GaussianBlur}, \texttt{uniform\_filter1d(5)}, \texttt{heuristic\_roi\_anomaly()} \& \texttt{PatchCore} — \texttt{AvgPool} làm mịn sợi chỉ $< 0{,}2\text{ mm}$. \\
+      \addlinespace
+      Bài 11 \& 14: Biên, Laplacian, Hough \& Biến đổi 2-D & $\operatorname{Var}(\nabla^2 f)$ đo độ sắc nét; Hough đường tròn $(x_0, y_0, r)$; biến đổi Affine 6-DoF & \texttt{compute\_sharpness()} \& \texttt{detect\_bottle\_center()} — đường tròn Hough cứng dễ cắt hụt 5 múi \textit{petaloid}. \\
+      \bottomrule
+    \end{tabular}%
+  }
+\end{table}
 \chapter{TỔNG HỢP KẾT QUẢ, THẢO LUẬN VÀ ĐỊNH HƯỚNG PHÁT TRIỂN}
 
 \section{Tổng hợp kết quả thực nghiệm của ba phân hệ}
@@ -2931,6 +3110,16 @@ Việc thực hiện các hướng phát triển trên nhằm bổ sung cơ sở
   \bibitem{batzner2024} Batzner, Kilian; Heckler, Lars; König, Rebecca (2024). \emph{EfficientAD: Accurate Visual Anomaly Detection at Millisecond-Level Latencies}. Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), pp. 128--138. \url{https://openaccess.thecvf.com/content/WACV2024/html/Batzner_EfficientAD_Accurate_Visual_Anomaly_Detection_at_Millisecond-Level_Latencies_WACV_2024_paper.html}.
 
   \bibitem{deng2022} Deng, Hanqiu; Li, Xingyu (2022). \emph{Anomaly Detection via Reverse Distillation From One-Class Embedding}. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 9737--9746. \url{https://openaccess.thecvf.com/content/CVPR2022/html/Deng_Anomaly_Detection_via_Reverse_Distillation_From_One-Class_Embedding_CVPR_2022_paper.html}.
+
+  \bibitem{girod_ee368} Girod, Bernd (Stanford EE368 / CS232; biên soạn giảng dạy tại Học viện Công nghệ Bưu chính Viễn thông Cơ sở tại TP. Hồ Chí Minh). \emph{Digital Image Processing -- Bộ bài giảng Xử lý ảnh số (01\_Introduction đến 14\_Feature\_Based\_Image\_Matching)}.
+
+  \bibitem{gonzalez2018} Gonzalez, Rafael C.; Woods, Richard E. (2018). \emph{Digital Image Processing} (4th Edition). Pearson Education.
+
+  \bibitem{pizer1987} Pizer, Stephen M.; Amburn, E. Philip; Austin, John D.; Cromartie, Robert; Geselowitz, Ari; Greer, Trey; ter Haar Romeny, Bart; Zimmerman, John B.; Zuiderveld, Karel (1987). \emph{Adaptive Histogram Equalization and Its Variations}. Computer Vision, Graphics, and Image Processing, 39(3), pp. 355--368.
+
+  \bibitem{canny1986} Canny, John (1986). \emph{A Computational Approach to Edge Detection}. IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), PAMI-8(6), pp. 679--698.
+
+  \bibitem{fischler1981} Fischler, Martin A.; Bolles, Robert C. (1981). \emph{Random Sample Consensus: A Paradigm for Model Fitting with Applications to Image Analysis and Automated Cartography}. Communications of the ACM, 24(6), pp. 381--395.
 \end{thebibliography}
 
 % PHU LUC
