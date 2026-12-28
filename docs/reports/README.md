@@ -13,3 +13,4 @@ Lưu trữ toàn bộ hồ sơ báo cáo, mã nguồn LaTeX, bản trình chiế
   - [`images/`](03_final/images/) — Hình ảnh minh họa kết quả, heatmap, mô phỏng và [`images/hinh_anh_luong_quay_ngang/`](03_final/images/hinh_anh_luong_quay_ngang/README.md).
   - [`drafts/`](03_final/drafts/) — Các bản nháp và ghi chú quá trình viết báo cáo.
   - [`backup/`](03_final/backup/) — Lưu trữ các phiên bản báo cáo và slide cũ (`v1`–`v3`).
+- [`04_xu_ly_anh/`](04_xu_ly_anh/) — Slide thuyết trình (`Bao_cao_Cuoi_ky_Xu_ly_anh.pptx`) và bản sao tài liệu báo cáo dành riêng cho môn Xử lý ảnh.
