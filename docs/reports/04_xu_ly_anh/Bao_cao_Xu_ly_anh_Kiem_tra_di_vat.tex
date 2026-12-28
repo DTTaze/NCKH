@@ -46,8 +46,8 @@
 \begin{titlepage}
   \begin{tikzpicture}[remember picture,overlay]
     \draw[line width=1.2pt]
-      ($(current page.north west)+(2.5cm,-1.8cm)$)
-      rectangle ($(current page.south east)+(-1.8cm,1.8cm)$);
+    ($(current page.north west)+(2.5cm,-1.8cm)$)
+    rectangle ($(current page.south east)+(-1.8cm,1.8cm)$);
   \end{tikzpicture}
   \centering
   {\bfseries HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG\par}
@@ -65,10 +65,10 @@
     \textbf{Giảng viên bộ môn:} Huỳnh Trung Trụ\\[12pt]
     \textbf{Sinh viên thực hiện:}\\[6pt]
     \begin{tabular}{@{}lll@{}}
-      \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Lớp}\\
-      Đặng Thành Tài & N23DCCN120 & E23CQCN01-N\\
-      Hoàng Thiên Bảo & N23DCCN073 & E23CQCN01-N\\
-      Lê Trung Kiên & N23DCAT037 & E23CQCN01-N
+      \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Lớp} \\
+      Đặng Thành Tài     & N23DCCN120    & E23CQCN01-N  \\
+      Hoàng Thiên Bảo    & N23DCCN073    & E23CQCN01-N  \\
+      Lê Trung Kiên      & N23DCAT037    & E23CQCN01-N
     \end{tabular}
   \end{minipage}
   \vfill
@@ -384,20 +384,20 @@ nghĩa là trong phương án kết hợp được đề xuất, chỉ cần m�
 Hình~\ref{fig:course_pipeline} biểu diễn quy trình chung của bài toán xử lý ảnh. Các khối biểu diễn phép xử lý; nội dung bên dưới là dạng đầu ra cần quan sát ở mỗi bước. Hình này là sơ đồ phương pháp, không phải ảnh thực nghiệm.
 
 \begin{figure}[H]
-\centering
-\begin{tikzpicture}[
-node distance=4mm, box/.style={draw,rounded corners,minimum height=11mm,text width=6.0cm,align=center,font=\small},
-arr/.style={-{Latex[length=2.5mm]},thick}]
-\node[box,fill=blue!8] (a) {\textbf{Thu nhận}\\Ảnh RGB / chuỗi khung hình 4K};
-\node[box,fill=orange!12,below=of a] (b) {\textbf{Tiền xử lý và phân đoạn}\\Mặt nạ, đường biên hoặc tư thế chai};
-\node[box,fill=orange!12,below=of b] (c) {\textbf{Chuẩn hóa và cắt ROI}\\Thân $512\times256$; đáy $512\times512$; mặt $1080\times300$};
-\node[box,fill=teal!12,below=of c] (d) {\textbf{Trích xuất đặc trưng}\\Đặc trưng điểm ảnh hoặc vectơ vùng cục bộ};
-\node[box,fill=teal!12,below=of d] (e) {\textbf{Tính dị thường}\\Bản đồ điểm bất thường và điểm cấp ảnh};
-\node[box,fill=green!12,below=of e] (f) {\textbf{So sánh ngưỡng}\\Nhãn dự đoán và phân tích TP, FP, FN, TN};
-\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f}{\draw[arr] (\x)--(\y);}
-\end{tikzpicture}
-\caption{Quy trình xử lý ảnh từ thu nhận đến quyết định phát hiện dị vật}
-\label{fig:course_pipeline}
+  \centering
+  \begin{tikzpicture}[
+      node distance=4mm, box/.style={draw,rounded corners,minimum height=11mm,text width=6.0cm,align=center,font=\small},
+      arr/.style={-{Latex[length=2.5mm]},thick}]
+    \node[box,fill=blue!8] (a) {\textbf{Thu nhận}\\Ảnh RGB / chuỗi khung hình 4K};
+    \node[box,fill=orange!12,below=of a] (b) {\textbf{Tiền xử lý và phân đoạn}\\Mặt nạ, đường biên hoặc tư thế chai};
+    \node[box,fill=orange!12,below=of b] (c) {\textbf{Chuẩn hóa và cắt ROI}\\Thân $512\times256$; đáy $512\times512$; mặt $1080\times300$};
+    \node[box,fill=teal!12,below=of c] (d) {\textbf{Trích xuất đặc trưng}\\Đặc trưng điểm ảnh hoặc vectơ vùng cục bộ};
+    \node[box,fill=teal!12,below=of d] (e) {\textbf{Tính dị thường}\\Bản đồ điểm bất thường và điểm cấp ảnh};
+    \node[box,fill=green!12,below=of e] (f) {\textbf{So sánh ngưỡng}\\Nhãn dự đoán và phân tích TP, FP, FN, TN};
+    \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f}{\draw[arr] (\x)--(\y);}
+  \end{tikzpicture}
+  \caption{Quy trình xử lý ảnh từ thu nhận đến quyết định phát hiện dị vật}
+  \label{fig:course_pipeline}
 \end{figure}
 
 Kích thước ROI và phương pháp xác định mặt nạ được lựa chọn riêng theo góc nhìn. Các phép biến đổi và kết quả trung gian được trình bày trong Chương 3--5; không dùng một chỉ số chung để đánh giá đồng thời chất lượng phân đoạn và phát hiện bất thường.
@@ -951,43 +951,43 @@ Trên khung hình thân chai chuẩn hóa $512 \times 256$, hệ thống xác đ
 Hình~\ref{fig:side_roi_clean_example} cho phép đối chiếu vùng ảnh gốc, vùng đã căn chỉnh và mặt nạ kiểm định. PCA và biến đổi Affine giúp đưa các khung hình có tư thế khác nhau về cùng hệ quy chiếu. Mặt nạ giữ phần cột chất lỏng phù hợp để giảm ảnh hưởng từ gân đáy và thành chai. Đây là bước xử lý hình học, chưa phải kết quả phát hiện dị vật. Báo cáo chưa có chỉ số IoU độc lập cho mặt nạ thân chai; chất lượng đầu ra được thể hiện qua hình minh họa, quy tắc kiểm soát hình học và kết quả phát hiện ở các phần sau.
 
 \begin{figure}[H]
-\centering
-\begin{tikzpicture}[scale=0.85,font=\small,>=Latex]
-\begin{scope}[shift={(0,0)}]
-\fill[gray!12] (-1.3,-2) rectangle (1.3,2);
-\begin{scope}[rotate=13]
-\fill[red!22] (-.65,-1.5) rectangle (.65,.9);
-\draw[thick,rounded corners=3pt] (-.65,-1.5) rectangle (.65,1.35);
-\draw[thick] (-.34,1.35)--(-.34,1.65)--(.34,1.65)--(.34,1.35);
-\fill[black] (.2,-.35) circle (.055);
-\end{scope}
-\node[align=center] at (0,-2.45) {Khung hình\\gốc};
-\end{scope}
-\begin{scope}[shift={(3.5,0)}]
-\fill[black!85] (-1.3,-2) rectangle (1.3,2);
-\begin{scope}[rotate=13]
-\fill[white] (-.65,-1.5) rectangle (.65,1.35);
-\fill[white] (-.34,1.35) rectangle (.34,1.65);
-\draw[blue!65,thick,->] (0,-1.65)--(0,1.85);
-\end{scope}
-\node[align=center] at (0,-2.45) {Mặt nạ chai\\và trục PCA};
-\end{scope}
-\begin{scope}[shift={(7,0)}]
-\fill[red!22] (-.9,-1.8) rectangle (.9,1.8);
-\draw[thick] (-.9,-1.8) rectangle (.9,1.8);
-\fill[black] (.28,-.4) circle (.06);
-\node[align=center] at (0,-2.45) {Căn chỉnh\\$512\times256$};
-\end{scope}
-\begin{scope}[shift={(10.5,0)}]
-\fill[black!85] (-.9,-1.8) rectangle (.9,1.8);
-\fill[red!22] (-.756,-1.296) rectangle (.756,1.656);
-\fill[black] (.28,-.4) circle (.06);
-\node[align=center] at (0,-2.45) {ROI hợp lệ\\có mặt nạ};
-\end{scope}
-\foreach \x in {1.45,4.95,8.15}{\draw[->,thick] (\x,0)--++(0.65,0);}
-\end{tikzpicture}
-\caption{Sơ đồ minh họa nguyên lý căn chỉnh hình học và cô lập vùng chất lỏng; hình vẽ không phải dữ liệu thực nghiệm}
-\label{fig:course_side_stages}
+  \centering
+  \begin{tikzpicture}[scale=0.85,font=\small,>=Latex]
+    \begin{scope}[shift={(0,0)}]
+      \fill[gray!12] (-1.3,-2) rectangle (1.3,2);
+      \begin{scope}[rotate=13]
+        \fill[red!22] (-.65,-1.5) rectangle (.65,.9);
+        \draw[thick,rounded corners=3pt] (-.65,-1.5) rectangle (.65,1.35);
+        \draw[thick] (-.34,1.35)--(-.34,1.65)--(.34,1.65)--(.34,1.35);
+        \fill[black] (.2,-.35) circle (.055);
+      \end{scope}
+      \node[align=center] at (0,-2.45) {Khung hình\\gốc};
+    \end{scope}
+    \begin{scope}[shift={(3.5,0)}]
+      \fill[black!85] (-1.3,-2) rectangle (1.3,2);
+      \begin{scope}[rotate=13]
+        \fill[white] (-.65,-1.5) rectangle (.65,1.35);
+        \fill[white] (-.34,1.35) rectangle (.34,1.65);
+        \draw[blue!65,thick,->] (0,-1.65)--(0,1.85);
+      \end{scope}
+      \node[align=center] at (0,-2.45) {Mặt nạ chai\\và trục PCA};
+    \end{scope}
+    \begin{scope}[shift={(7,0)}]
+      \fill[red!22] (-.9,-1.8) rectangle (.9,1.8);
+      \draw[thick] (-.9,-1.8) rectangle (.9,1.8);
+      \fill[black] (.28,-.4) circle (.06);
+      \node[align=center] at (0,-2.45) {Căn chỉnh\\$512\times256$};
+    \end{scope}
+    \begin{scope}[shift={(10.5,0)}]
+      \fill[black!85] (-.9,-1.8) rectangle (.9,1.8);
+      \fill[red!22] (-.756,-1.296) rectangle (.756,1.656);
+      \fill[black] (.28,-.4) circle (.06);
+      \node[align=center] at (0,-2.45) {ROI hợp lệ\\có mặt nạ};
+    \end{scope}
+    \foreach \x in {1.45,4.95,8.15}{\draw[->,thick] (\x,0)--++(0.65,0);}
+  \end{tikzpicture}
+  \caption{Sơ đồ minh họa nguyên lý căn chỉnh hình học và cô lập vùng chất lỏng; hình vẽ không phải dữ liệu thực nghiệm}
+  \label{fig:course_side_stages}
 \end{figure}
 
 \section{Các phương pháp phát hiện bất thường thân chai}
@@ -1326,7 +1326,7 @@ Do trục quang Camera 1 hướng thẳng đứng từ trên xuống qua miệng
 \subsection{Biểu diễn ảnh màu, độ tương phản và lấy mẫu không gian}
 Ảnh đầu vào được biểu diễn bởi tensor $I\in\{0,\ldots,255\}^{H\times W\times3}$ nếu dùng định dạng ảnh 8 bit mỗi kênh. Khi đọc ảnh với OpenCV theo thứ tự BGR, phép chuyển BGR sang RGB chỉ hoán đổi vị trí các kênh:
 \begin{equation}
- I_{RGB}(x,y)=(I_{BGR}(x,y,2),I_{BGR}(x,y,1),I_{BGR}(x,y,0)).
+  I_{RGB}(x,y)=(I_{BGR}(x,y,2),I_{BGR}(x,y,1),I_{BGR}(x,y,0)).
 \end{equation}
 Phép này không làm thay đổi vị trí điểm ảnh và không phải phép tăng độ tương phản. Việc thống nhất thứ tự kênh là cần thiết trước khi chuẩn hóa theo thống kê của mạng trích xuất đặc trưng.
 
@@ -1334,8 +1334,8 @@ Có thể khảo sát khả năng quan sát vật thể nhỏ qua chênh lệch 
 
 Việc thu nhỏ ảnh để phân đoạn là một phép lấy mẫu lại. Nếu $W,H$ là chiều rộng và chiều cao ảnh gốc và dùng phép co giãn trực tiếp về lưới $W_s\times H_s=640\times640$, tỷ lệ trục là
 \begin{equation}
- s_x=\frac{W_s}{W},\qquad s_y=\frac{H_s}{H},\qquad
- (x_s,y_s)\simeq(s_xx,s_yy).
+  s_x=\frac{W_s}{W},\qquad s_y=\frac{H_s}{H},\qquad
+  (x_s,y_s)\simeq(s_xx,s_yy).
 \end{equation}
 Trong trường hợp thư viện giữ tỷ lệ và đệm viền (letterbox), dùng một tỷ lệ $s=\min(W_s/W,H_s/H)$ và cộng độ lệch đệm $(p_x,p_y)$; khi chiếu mặt nạ về ảnh gốc phải trừ độ lệch đó trước khi chia tỷ lệ. Báo cáo không ghi nhận chính xác chế độ đệm của mã nguồn, nên đây là hai cách biểu diễn phép ánh xạ, không phải hai cấu hình đã được thử nghiệm.
 
@@ -1344,51 +1344,51 @@ Vùng đáy trên ảnh gốc có bán kính xấp xỉ $450$ pixel theo mô t�
 \subsection{Nội suy mặt nạ và phép cắt nền}
 Đầu ra mặt nạ của bộ phân đoạn thường nằm trên lưới nhỏ hơn ảnh gốc. Với một điểm cần lấy mẫu nằm giữa bốn điểm lân cận $q_{00},q_{10},q_{01},q_{11}$ của bản đồ mặt nạ mềm, nội suy song tuyến tính được viết dưới dạng
 \begin{equation}
- \begin{split}
- \widetilde q(u,v)={}&(1-a)(1-b)q_{00}+a(1-b)q_{10}\\
- &+(1-a)bq_{01}+abq_{11},
- \end{split}
+  \begin{split}
+    \widetilde q(u,v)={} & (1-a)(1-b)q_{00}+a(1-b)q_{10} \\
+                         & +(1-a)bq_{01}+abq_{11},
+  \end{split}
 \end{equation}
 trong đó $a,b\in[0,1]$ là khoảng cách tương đối theo hai trục. Sau khi đưa bản đồ về lưới ảnh gốc, nhị phân hóa tại ngưỡng $0{,}5$ theo cấu hình báo cáo:
 \begin{equation}
- M(x,y)=\begin{cases}1,&\widetilde q(x,y)\geq0{,}5,\\0,&\text{ngược lại.}\end{cases}
+  M(x,y)=\begin{cases}1,&\widetilde q(x,y)\geq0{,}5,\\0,&\text{ngược lại.}\end{cases}
 \end{equation}
 Hình~\ref{fig:bottom_bilinear_example} minh họa cách nội suy phần biên trước phép nhị phân hóa.
 
 \begin{figure}[H]
-\centering
-\begin{tikzpicture}[font=\small,>=Latex]
-\draw[gray!65,thick] (0,0) rectangle (3,2.5);
-\foreach \x/\y/\v in {0/2.5/{0,2},3/2.5/{0,8},0/0/{0,4},3/0/{0,8}} {
- \fill[blue!70] (\x,\y) circle(2pt);
- \node[fill=white,inner sep=2pt] at (\x,\y+0.3) {$\v$};
-}
-\draw[gray,dashed] (0,1.25)--(3,1.25);
-\draw[gray,dashed] (1.5,0)--(1.5,2.5);
-\fill[orange!85!black] (1.5,1.25) circle(3pt);
-\node[fill=white,below] at (1.5,1.18) {$\widetilde q=0{,}55$};
-\node[align=center] at (1.5,-.7) {Bốn giá trị lân cận\\$a=b=0{,}5$};
-\draw[->,thick] (3.6,1.25)--(5.1,1.25);
-\node[above] at (4.35,1.25) {Ngưỡng $0{,}5$};
-\fill[white] (5.5,.5) rectangle (7,2);
-\draw[thick] (5.5,.5) rectangle (7,2);
-\node at (6.25,1.25) {\Large 1};
-\node[align=center] at (6.25,-.7) {Điểm thuộc ROI};
-\end{tikzpicture}
-\caption{Ví dụ số minh họa nội suy song tuyến tính và nhị phân hóa mặt nạ; các giá trị được chọn để giải thích phép toán, không lấy từ ảnh thực nghiệm}
-\label{fig:bottom_bilinear_example}
+  \centering
+  \begin{tikzpicture}[font=\small,>=Latex]
+    \draw[gray!65,thick] (0,0) rectangle (3,2.5);
+    \foreach \x/\y/\v in {0/2.5/{0,2},3/2.5/{0,8},0/0/{0,4},3/0/{0,8}} {
+        \fill[blue!70] (\x,\y) circle(2pt);
+        \node[fill=white,inner sep=2pt] at (\x,\y+0.3) {$\v$};
+      }
+    \draw[gray,dashed] (0,1.25)--(3,1.25);
+    \draw[gray,dashed] (1.5,0)--(1.5,2.5);
+    \fill[orange!85!black] (1.5,1.25) circle(3pt);
+    \node[fill=white,below] at (1.5,1.18) {$\widetilde q=0{,}55$};
+    \node[align=center] at (1.5,-.7) {Bốn giá trị lân cận\\$a=b=0{,}5$};
+    \draw[->,thick] (3.6,1.25)--(5.1,1.25);
+    \node[above] at (4.35,1.25) {Ngưỡng $0{,}5$};
+    \fill[white] (5.5,.5) rectangle (7,2);
+    \draw[thick] (5.5,.5) rectangle (7,2);
+    \node at (6.25,1.25) {\Large 1};
+    \node[align=center] at (6.25,-.7) {Điểm thuộc ROI};
+  \end{tikzpicture}
+  \caption{Ví dụ số minh họa nội suy song tuyến tính và nhị phân hóa mặt nạ; các giá trị được chọn để giải thích phép toán, không lấy từ ảnh thực nghiệm}
+  \label{fig:bottom_bilinear_example}
 \end{figure}
 
 Đối với thu nhỏ ảnh ROI, nội suy theo diện tích (\texttt{INTER\_AREA}) xấp xỉ trung bình có trọng số diện tích bao phủ của các pixel gốc; phương pháp này hạn chế hiện tượng răng cưa khi giảm kích thước, nhưng cũng có thể làm giảm độ tương phản của dị vật rất mảnh \cite{opencv_geometry}. Khác với mặt nạ mềm, ảnh RGB được giữ giá trị liên tục sau lấy mẫu lại.
 
 Sau khi nhận được mặt nạ $M$, hộp bao được xác định từ miền $\Omega=\{(x,y):M(x,y)=1\}$:
 \begin{equation}
- x_{\min}=\min_{\Omega}x,\quad x_{\max}=\max_{\Omega}x,\quad
- y_{\min}=\min_{\Omega}y,\quad y_{\max}=\max_{\Omega}y.
+  x_{\min}=\min_{\Omega}x,\quad x_{\max}=\max_{\Omega}x,\quad
+  y_{\min}=\min_{\Omega}y,\quad y_{\max}=\max_{\Omega}y.
 \end{equation}
 Ảnh đã tách nền là $I_M(x,y,c)=I_{RGB}(x,y,c)M(x,y)$. Phép \texttt{bitwise\_and} với mặt nạ 8 bit $255M$ có cùng tác dụng giữ lại điểm ảnh thuộc miền hợp lệ đối với ảnh 8 bit. Sau khi cắt hộp bao vuông và lấy mẫu lại, tensor đầu vào được chuẩn hóa theo từng kênh:
 \begin{equation}
- Z(x,y,c)=\frac{I_{ROI}(x,y,c)/255-\mu_c}{\sigma_c}.
+  Z(x,y,c)=\frac{I_{ROI}(x,y,c)/255-\mu_c}{\sigma_c}.
 \end{equation}
 Các hệ số $\mu_c,\sigma_c$ đã nêu trong quy trình là của ImageNet. Đây là phép biến đổi affine trên cường độ, không bảo đảm histogram của ảnh trở thành phân phối chuẩn.
 
@@ -1481,30 +1481,30 @@ Trong phân hệ đáy chai, YOLOv8n-seg đóng vai trò bộ phân đoạn vùn
 
 Gọi $P_1,\ldots,P_K$ là các bản đồ nguyên mẫu được tạo bởi nhánh phân đoạn và $\alpha_i$ là hệ số tương ứng của vùng đáy được dự đoán. Logit mặt nạ của đối tượng có thể biểu diễn bằng
 \begin{equation}
- L(x,y)=\sum_{i=1}^K\alpha_iP_i(x,y),\qquad Q(x,y)=\frac{1}{1+\exp[-L(x,y)]}.
+  L(x,y)=\sum_{i=1}^K\alpha_iP_i(x,y),\qquad Q(x,y)=\frac{1}{1+\exp[-L(x,y)]}.
 \end{equation}
 Sau khi ánh xạ sang lưới tọa độ thích hợp, giới hạn trong hộp dự đoán và áp dụng ngưỡng, $Q$ tạo mặt nạ nhị phân mô tả vùng đĩa đáy. Thứ tự cụ thể các bước cắt và nội suy phụ thuộc hàm giải mã mặt nạ của phiên bản thư viện; công thức trên mô tả nguyên lý chung. Hộp bao chỉ cho biết vùng chữ nhật chứa đối tượng, trong khi mặt nạ đa giác cho phép loại bỏ từng pixel nền bên ngoài đường cong đáy.
 
 \begin{figure}[H]
-\centering
-\resizebox{.96\textwidth}{!}{%
-\begin{tikzpicture}[font=\small,>=Latex,
- b/.style={draw,rounded corners,align=center,text width=2.65cm,minimum height=1.2cm}]
-\node[b,fill=blue!10] (i) at (0,0) {Ảnh RGB\\$640\times640$};
-\node[b,fill=blue!10] (f) at (3.45,0) {Đặc trưng\\đa độ phân giải};
-\node[b,fill=orange!15] (a) at (7.2,1.35) {Hộp giới hạn\\và hệ số $\alpha_i$};
-\node[b,fill=orange!15] (p) at (7.2,-1.35) {Các nguyên mẫu\\$P_1,\ldots,P_K$};
-\node[b,fill=teal!15,text width=3cm] (q) at (11.2,0) {Tổ hợp $\sum_i\alpha_iP_i$\\Sigmoid và ngưỡng};
-\node[b,fill=green!15,text width=3cm] (m) at (11.2,-2.1) {Mặt nạ nhị phân\\trên lưới ROI};
-\draw[->,thick] (i)--(f);
-\draw[->,thick] (f.east)--++(.3,0)|-(a.west);
-\draw[->,thick] (f.east)--++(.3,0)|-(p.west);
-\draw[->,thick] (a.east)--++(.35,0)|-(q.west);
-\draw[->,thick] (p.east)--++(.35,0)|-(q.west);
-\draw[->,thick] (q)--(m);
-\end{tikzpicture}}
-\caption{Sơ đồ nguyên lý tổ hợp mặt nạ của YOLOv8n-seg; không biểu diễn kích thước tensor nội bộ đã đo}
-\label{fig:bottom_yolo_mask_mechanism}
+  \centering
+  \resizebox{.96\textwidth}{!}{%
+    \begin{tikzpicture}[font=\small,>=Latex,
+        b/.style={draw,rounded corners,align=center,text width=2.65cm,minimum height=1.2cm}]
+      \node[b,fill=blue!10] (i) at (0,0) {Ảnh RGB\\$640\times640$};
+      \node[b,fill=blue!10] (f) at (3.45,0) {Đặc trưng\\đa độ phân giải};
+      \node[b,fill=orange!15] (a) at (7.2,1.35) {Hộp giới hạn\\và hệ số $\alpha_i$};
+      \node[b,fill=orange!15] (p) at (7.2,-1.35) {Các nguyên mẫu\\$P_1,\ldots,P_K$};
+      \node[b,fill=teal!15,text width=3cm] (q) at (11.2,0) {Tổ hợp $\sum_i\alpha_iP_i$\\Sigmoid và ngưỡng};
+      \node[b,fill=green!15,text width=3cm] (m) at (11.2,-2.1) {Mặt nạ nhị phân\\trên lưới ROI};
+      \draw[->,thick] (i)--(f);
+      \draw[->,thick] (f.east)--++(.3,0)|-(a.west);
+      \draw[->,thick] (f.east)--++(.3,0)|-(p.west);
+      \draw[->,thick] (a.east)--++(.35,0)|-(q.west);
+      \draw[->,thick] (p.east)--++(.35,0)|-(q.west);
+      \draw[->,thick] (q)--(m);
+    \end{tikzpicture}}
+  \caption{Sơ đồ nguyên lý tổ hợp mặt nạ của YOLOv8n-seg; không biểu diễn kích thước tensor nội bộ đã đo}
+  \label{fig:bottom_yolo_mask_mechanism}
 \end{figure}
 
 Các mặt nạ đa giác do nhóm gán nhãn ở Hình~\ref{fig:bottom_bbox_samples} cung cấp vị trí vùng cần giữ lại cho quá trình huấn luyện. Thành phần mất mát phân đoạn phản ánh sự sai khác giữa mặt nạ dự đoán và nhãn vùng; mất mát hộp giới hạn liên quan tới định vị hình học. Do đó, giảm loss của hộp không đồng nghĩa mọi chi tiết biên đều được phân đoạn chính xác. Mask mAP50--95 là thước đo bổ sung quan trọng khi đường biên cong và các rãnh ở đáy có hình dạng phức tạp.
@@ -1529,55 +1529,55 @@ Sau khi trích xuất vùng quan tâm ROI đáy chai ($512 \times 512$ điểm �
 \subsubsection{Chuyển từ ma trận ảnh sang bản đồ đặc trưng cục bộ}
 Tầng tích chập thực hiện phép tổng có trọng số trên vùng lân cận của ảnh hoặc bản đồ đặc trưng. Với tensor đầu vào $X$ và bộ lọc $K$, một thành phần đầu ra trước hàm kích hoạt có dạng
 \begin{equation}
- F_o(i,j)=b_o+\sum_c\sum_{u,v}K_{o,c}(u,v)X_c(i+u,j+v).
+  F_o(i,j)=b_o+\sum_c\sum_{u,v}K_{o,c}(u,v)X_c(i+u,j+v).
 \end{equation}
 Chỉ số $o$ chỉ kênh đầu ra. Các lớp học được bộ lọc nhạy với biên, kết cấu và cấu trúc không gian khác nhau. WideResNet sử dụng kết nối tắt của mạng residual, cho phép kết hợp đặc trưng biến đổi với tín hiệu đầu vào (dạng khái quát $Y=X+\mathcal F(X)$ khi kích thước tương thích) \cite{he2016,zagoruyko2016}. Hai tầng trung gian trong PatchCore được chọn để giữ thông tin cục bộ hơn so với chỉ dùng vectơ phân loại toàn ảnh.
 
 Gọi $F_2\in\mathbb R^{h_2\times w_2\times c_2}$ và $F_3\in\mathbb R^{h_3\times w_3\times c_3}$ là hai bản đồ đặc trưng của cùng một ROI. Sau khi tổng hợp lân cận và đưa hai bản đồ về cùng lưới bằng phép lấy mẫu lại $U$, biểu diễn tổng quát của vùng ảnh ở vị trí $(i,j)$ là
 \begin{equation}
- z_{ij}=\operatorname{concat}\left(A(F_2)_{ij},\,U(A(F_3))_{ij}\right).
+  z_{ij}=\operatorname{concat}\left(A(F_2)_{ij},\,U(A(F_3))_{ij}\right).
 \end{equation}
 Ở đây $A$ biểu diễn phép tổng hợp đặc trưng cục bộ. Hình~\ref{fig:bottom_feature_fusion} làm rõ cách một vùng của ảnh được mô tả bởi nhiều mức đặc trưng. Kích thước các lưới trung gian và thao tác đổi kích thước tensor cụ thể cần đối chiếu với code; không suy ra chúng chỉ từ kích thước ROI.
 
 \begin{figure}[H]
-\centering
-\begin{tikzpicture}[font=\small,>=Latex]
-\begin{scope}
-\fill[red!20] (0,0) rectangle (2.3,2.3);
-\draw[thick] (0,0) rectangle (2.3,2.3);
-\draw[red!55!black] (1.15,1.15) circle(.85);
-\fill[black] (1.4,1.45) circle(.07);
-\draw[orange!80!black,thick] (1.15,1.15) rectangle (1.75,1.75);
-\node at (1.15,-.35) {ROI màu};
-\end{scope}
-\begin{scope}[shift={(3.25,1.45)}]
-\fill[blue!8] (0,0) rectangle (2,2);
-\fill[orange!45] (1,1) rectangle (1.5,1.5);
-\draw[step=.5,gray] (0,0) grid (2,2);
-\node at (1,2.26) {layer2};
-\end{scope}
-\begin{scope}[shift={(3.25,-1.15)}]
-\fill[blue!8] (0,0) rectangle (2,2);
-\fill[orange!45] (1,1) rectangle (2,2);
-\draw[step=1,gray] (0,0) grid (2,2);
-\node at (1,-.27) {layer3};
-\end{scope}
-\begin{scope}[shift={(6.6,.1)}]
-\fill[blue!8] (0,0) rectangle (2,2);
-\fill[orange!45] (1,1) rectangle (1.5,1.5);
-\draw[step=.5,gray] (0,0) grid (2,2);
-\node[align=center] at (1,-.5) {Lưới chung\\nối kênh};
-\end{scope}
-\draw[->,thick] (2.3,1.2)--(3.25,2.2);
-\draw[->,thick] (2.3,1.2)--(3.25,-.15);
-\draw[->,thick] (5.25,2.3)--(6.6,1.6);
-\draw[->,thick] (5.25,-.1)--(6.6,.6);
-\draw[->,thick] (8.15,1.35)--(9.1,1.35);
-\foreach \i in {0,...,5} {\filldraw[fill=teal!25,draw=teal!70!black] (9.15,.05+.3*\i) rectangle (9.65,.35+.3*\i);}
-\node[align=center] at (9.4,-.5) {Vectơ\\$z_{ij}$};
-\end{tikzpicture}
-\caption{Minh họa hợp nhất đặc trưng không gian ở hai mức của PatchCore. Lưới giản lược nhằm giải thích nguyên lý, không phải tensor xuất từ mô hình}
-\label{fig:bottom_feature_fusion}
+  \centering
+  \begin{tikzpicture}[font=\small,>=Latex]
+    \begin{scope}
+      \fill[red!20] (0,0) rectangle (2.3,2.3);
+      \draw[thick] (0,0) rectangle (2.3,2.3);
+      \draw[red!55!black] (1.15,1.15) circle(.85);
+      \fill[black] (1.4,1.45) circle(.07);
+      \draw[orange!80!black,thick] (1.15,1.15) rectangle (1.75,1.75);
+      \node at (1.15,-.35) {ROI màu};
+    \end{scope}
+    \begin{scope}[shift={(3.25,1.45)}]
+      \fill[blue!8] (0,0) rectangle (2,2);
+      \fill[orange!45] (1,1) rectangle (1.5,1.5);
+      \draw[step=.5,gray] (0,0) grid (2,2);
+      \node at (1,2.26) {layer2};
+    \end{scope}
+    \begin{scope}[shift={(3.25,-1.15)}]
+      \fill[blue!8] (0,0) rectangle (2,2);
+      \fill[orange!45] (1,1) rectangle (2,2);
+      \draw[step=1,gray] (0,0) grid (2,2);
+      \node at (1,-.27) {layer3};
+    \end{scope}
+    \begin{scope}[shift={(6.6,.1)}]
+      \fill[blue!8] (0,0) rectangle (2,2);
+      \fill[orange!45] (1,1) rectangle (1.5,1.5);
+      \draw[step=.5,gray] (0,0) grid (2,2);
+      \node[align=center] at (1,-.5) {Lưới chung\\nối kênh};
+    \end{scope}
+    \draw[->,thick] (2.3,1.2)--(3.25,2.2);
+    \draw[->,thick] (2.3,1.2)--(3.25,-.15);
+    \draw[->,thick] (5.25,2.3)--(6.6,1.6);
+    \draw[->,thick] (5.25,-.1)--(6.6,.6);
+    \draw[->,thick] (8.15,1.35)--(9.1,1.35);
+    \foreach \i in {0,...,5} {\filldraw[fill=teal!25,draw=teal!70!black] (9.15,.05+.3*\i) rectangle (9.65,.35+.3*\i);}
+    \node[align=center] at (9.4,-.5) {Vectơ\\$z_{ij}$};
+  \end{tikzpicture}
+  \caption{Minh họa hợp nhất đặc trưng không gian ở hai mức của PatchCore. Lưới giản lược nhằm giải thích nguyên lý, không phải tensor xuất từ mô hình}
+  \label{fig:bottom_feature_fusion}
 \end{figure}
 
 \subsubsection{Khoảng cách đặc trưng và điểm bất thường}
@@ -1692,51 +1692,51 @@ Bản đồ nhiệt ở Hình~\ref{fig:bottom_heatmap} minh họa các vùng có
 \subsection{Tái lập bản đồ nhiệt và diễn giải đầu ra ở mức vùng ảnh}
 Khoảng cách được tính tại từng vị trí đặc trưng tạo thành ma trận điểm thô $D\in\mathbb R^{h_f\times w_f}$, với
 \begin{equation}
- D(i,j)=\min_{n\in\mathcal M_C}\|z_{ij}-n\|_2.
+  D(i,j)=\min_{n\in\mathcal M_C}\|z_{ij}-n\|_2.
 \end{equation}
 Vì lưới đặc trưng thường nhỏ hơn lưới ROI, bản đồ dị thường có thể được nội suy về kích thước $512\times512$. Để dễ quan sát có thể ánh xạ điểm về thang màu bằng chuẩn hóa tuyến tính $H=(D-D_{\min})/(D_{\max}-D_{\min}+\varepsilon)$ và sử dụng ảnh phủ
 \begin{equation}
- V=(1-\lambda)I_{ROI}+\lambda C(H),\qquad 0\leq\lambda\leq1,
+  V=(1-\lambda)I_{ROI}+\lambda C(H),\qquad 0\leq\lambda\leq1,
 \end{equation}
 trong đó $C$ là bảng màu. Đây là mô tả nguyên lý hiển thị; báo cáo chưa cung cấp tham số bảng màu, hệ số phủ hoặc bộ lọc của code nên không gán giá trị cụ thể cho thực nghiệm.
 
 \begin{figure}[H]
-\centering
-\begin{tikzpicture}[font=\small,>=Latex,scale=.85]
-\foreach \x/\y/\v in {0/2/1,1/2/1,2/2/2,0/1/1,1/1/8,2/1/3,0/0/1,1/0/2,2/0/1}{
- \pgfmathtruncatemacro{\pct}{\v*10}
- \fill[red!\pct!blue!20] (\x,\y) rectangle ++(1,1);
- \draw[gray] (\x,\y) rectangle ++(1,1);
- \node[fill=white,inner sep=1pt] at (\x+.5,\y+.5) {\v};
-}
-\node[align=center] at (1.5,-.5) {Ma trận điểm thô\\(minh họa)};
-\draw[->,thick] (3.2,1.5)--(4.3,1.5);
-\node[above,font=\scriptsize] at (3.75,1.55) {Nội suy};
-\fill[blue!22] (4.5,0) rectangle (7.5,3);
-\shade[inner color=red!80,outer color=blue!22] (6,1.5) circle(1.38);
-\draw[thick] (4.5,0) rectangle (7.5,3);
-\node[align=center] at (6,-.5) {Bản đồ nhiệt};
-\draw[->,thick] (7.7,1.5)--(8.8,1.5);
-\node[above,font=\scriptsize] at (8.25,1.55) {Phủ ảnh};
-\fill[red!15] (9,0) rectangle (12,3);
-\draw[red!65!black] (10.5,1.5) circle(1.13);
-\foreach \a in {18,90,162,234,306}{\draw[red!40!black] (10.5,1.5)++(\a:.45)--++(\a:.66);}
-\shade[inner color=red!85,outer color=red!15] (10.5,1.5) circle(.64);
-\fill[black] (10.5,1.5) circle(.055);
-\draw[thick] (9,0) rectangle (12,3);
-\node[align=center] at (10.5,-.5) {Đối chiếu vị trí\\trên ROI};
-\end{tikzpicture}
-\caption{Ví dụ minh họa từ lưới điểm đến bản đồ nhiệt và ảnh phủ. Các giá trị số và vùng màu là giả lập để giải thích, không phải kết quả mô hình trên ảnh thật}
-\label{fig:bottom_heatmap_principle}
+  \centering
+  \begin{tikzpicture}[font=\small,>=Latex,scale=.85]
+    \foreach \x/\y/\v in {0/2/1,1/2/1,2/2/2,0/1/1,1/1/8,2/1/3,0/0/1,1/0/2,2/0/1}{
+        \pgfmathtruncatemacro{\pct}{\v*10}
+        \fill[red!\pct!blue!20] (\x,\y) rectangle ++(1,1);
+        \draw[gray] (\x,\y) rectangle ++(1,1);
+        \node[fill=white,inner sep=1pt] at (\x+.5,\y+.5) {\v};
+      }
+    \node[align=center] at (1.5,-.5) {Ma trận điểm thô\\(minh họa)};
+    \draw[->,thick] (3.2,1.5)--(4.3,1.5);
+    \node[above,font=\scriptsize] at (3.75,1.55) {Nội suy};
+    \fill[blue!22] (4.5,0) rectangle (7.5,3);
+    \shade[inner color=red!80,outer color=blue!22] (6,1.5) circle(1.38);
+    \draw[thick] (4.5,0) rectangle (7.5,3);
+    \node[align=center] at (6,-.5) {Bản đồ nhiệt};
+    \draw[->,thick] (7.7,1.5)--(8.8,1.5);
+    \node[above,font=\scriptsize] at (8.25,1.55) {Phủ ảnh};
+    \fill[red!15] (9,0) rectangle (12,3);
+    \draw[red!65!black] (10.5,1.5) circle(1.13);
+    \foreach \a in {18,90,162,234,306}{\draw[red!40!black] (10.5,1.5)++(\a:.45)--++(\a:.66);}
+    \shade[inner color=red!85,outer color=red!15] (10.5,1.5) circle(.64);
+    \fill[black] (10.5,1.5) circle(.055);
+    \draw[thick] (9,0) rectangle (12,3);
+    \node[align=center] at (10.5,-.5) {Đối chiếu vị trí\\trên ROI};
+  \end{tikzpicture}
+  \caption{Ví dụ minh họa từ lưới điểm đến bản đồ nhiệt và ảnh phủ. Các giá trị số và vùng màu là giả lập để giải thích, không phải kết quả mô hình trên ảnh thật}
+  \label{fig:bottom_heatmap_principle}
 \end{figure}
 
 Cần phân biệt ngưỡng $\tau$ áp dụng cho điểm cấp ảnh với ngưỡng phân đoạn dị vật mức pixel. Giá trị màu đỏ trên bản đồ đã chuẩn hóa phục vụ trực quan hóa, không phải xác suất dị vật và không mặc nhiên chứng minh pixel đó vượt ngưỡng cấp ảnh. Hình~\ref{fig:bottom_heatmap} cho thấy đầu ra định vị bằng trực quan; do chưa có kết quả IoU hoặc pixel-AUROC của chính dị vật, không gọi đây là đánh giá định lượng phân đoạn dị vật.
 
 Đối chiếu ma trận nhầm lẫn có $TP=26$, $FN=1$, $FP=2$, $TN=2$, ta tính được
 \begin{equation}
- \mathrm{Recall}=\frac{26}{27}=96{,}30\%,\quad
- \mathrm{Precision}=\frac{26}{28}=92{,}86\%,\quad
- \mathrm{Specificity}=\frac{2}{4}=50\%.
+  \mathrm{Recall}=\frac{26}{27}=96{,}30\%,\quad
+  \mathrm{Precision}=\frac{26}{28}=92{,}86\%,\quad
+  \mathrm{Specificity}=\frac{2}{4}=50\%.
 \end{equation}
 Các kết quả này phản ánh đồng thời việc giữ tín hiệu dị vật trong ROI và khả năng phân biệt kết cấu bất thường. Một trường hợp bỏ sót có thể do tín hiệu nhỏ hoặc tương phản kém từ bước thu nhận, hoặc suy giảm tại bước biểu diễn đặc trưng; không thể chỉ quy lỗi cho một công đoạn nếu chưa có phép đối chứng riêng.
 
@@ -1849,37 +1849,37 @@ Vùng mặt nước có dạng dải ngang, khác với cấu trúc gần tròn 
 
 Một phép affine trong mặt phẳng kết hợp xoay góc $\theta$, co giãn đều hệ số $s$ và tịnh tiến $(t_x,t_y)$ được viết trên tọa độ thuần nhất:
 \begin{equation}
- \begin{bmatrix}x'\\y'\\1\end{bmatrix}=
- \begin{bmatrix}
- s\cos\theta&-s\sin\theta&t_x\\
- s\sin\theta&s\cos\theta&t_y\\
- 0&0&1
- \end{bmatrix}
- \begin{bmatrix}x\\y\\1\end{bmatrix}.
+  \begin{bmatrix}x'\\y'\\1\end{bmatrix}=
+  \begin{bmatrix}
+    s\cos\theta & -s\sin\theta & t_x \\
+    s\sin\theta & s\cos\theta  & t_y \\
+    0           & 0            & 1
+  \end{bmatrix}
+  \begin{bmatrix}x\\y\\1\end{bmatrix}.
 \end{equation}
 Nếu xoay quanh tâm ROI $(c_x,c_y)$, trừ tâm trước phép xoay và cộng lại sau phép biến đổi. Khi tạo ảnh sau biến đổi, ánh xạ ngược từ lưới đích về ảnh nguồn rồi nội suy giúp tính giá trị tại các tọa độ không nguyên \cite{opencv_geometry}. Biến đổi được dùng trên ảnh sạch để tạo biến thiên hình học phù hợp với hiện tượng nghiêng hoặc dịch chuyển nhẹ trong thu nhận. Các khoảng góc, co giãn và tịnh tiến thực tế đã nêu ở trên.
 
 \begin{figure}[H]
-\centering
-\resizebox{.96\textwidth}{!}{
-\begin{tikzpicture}[font=\small,>=Latex]
-\foreach \shift/\ang/\sx/\tx/\lab in {0/0/1/0/Ảnh ban đầu,4.7/5/1/0/Xoay nhẹ,9.4/-3/1.05/.1/Co giãn và dịch}{
- \begin{scope}[shift={(\shift,0)}]
- \fill[gray!10] (-2,-1.1) rectangle (2,1.1);
- \draw[gray!75] (-2,-1.1) rectangle (2,1.1);
- \begin{scope}[shift={(0,\tx)},rotate=\ang,scale=\sx]
- \fill[red!20] (-1.8,-.5) rectangle (1.8,.5);
- \draw[red!70!black,thick] (-1.8,.08)--(1.8,.08);
- \draw[gray!75] (-1.8,-.5) rectangle (1.8,.5);
- \end{scope}
- \draw[gray!65,dashed] (-1.95,0)--(1.95,0);
- \node[align=center] at (0,-1.55) {\lab};
- \end{scope}}
-\draw[->,thick] (2.1,0)--(2.6,0);
-\draw[->,thick] (6.8,0)--(7.3,0);
-\end{tikzpicture}}
-\caption{Minh họa các biến đổi hình học nhỏ trên vùng ngấn nước sạch; sơ đồ nguyên lý, không phải ảnh tăng cường thực nghiệm}
-\label{fig:water_affine_example}
+  \centering
+  \resizebox{.96\textwidth}{!}{
+    \begin{tikzpicture}[font=\small,>=Latex]
+      \foreach \shift/\ang/\sx/\tx/\lab in {0/0/1/0/Ảnh ban đầu,4.7/5/1/0/Xoay nhẹ,9.4/-3/1.05/.1/Co giãn và dịch}{
+          \begin{scope}[shift={(\shift,0)}]
+            \fill[gray!10] (-2,-1.1) rectangle (2,1.1);
+            \draw[gray!75] (-2,-1.1) rectangle (2,1.1);
+            \begin{scope}[shift={(0,\tx)},rotate=\ang,scale=\sx]
+              \fill[red!20] (-1.8,-.5) rectangle (1.8,.5);
+              \draw[red!70!black,thick] (-1.8,.08)--(1.8,.08);
+              \draw[gray!75] (-1.8,-.5) rectangle (1.8,.5);
+            \end{scope}
+            \draw[gray!65,dashed] (-1.95,0)--(1.95,0);
+            \node[align=center] at (0,-1.55) {\lab};
+          \end{scope}}
+      \draw[->,thick] (2.1,0)--(2.6,0);
+      \draw[->,thick] (6.8,0)--(7.3,0);
+    \end{tikzpicture}}
+  \caption{Minh họa các biến đổi hình học nhỏ trên vùng ngấn nước sạch; sơ đồ nguyên lý, không phải ảnh tăng cường thực nghiệm}
+  \label{fig:water_affine_example}
 \end{figure}
 
 Nếu cần tăng cường cho bộ phân đoạn với nhãn đa giác, các đỉnh nhãn phải chịu cùng phép affine như ảnh để đảm bảo ảnh và nhãn không lệch nhau. Đối với ảnh sạch xây dựng ngân hàng PatchCore, mục tiêu là tăng độ bao phủ của biến thiên bình thường; không biến đổi ảnh kiểm thử hoặc coi ảnh biến đổi là các lần thu nhận độc lập. Báo cáo chỉ xác nhận tổng số ảnh sau tăng cường theo cấu hình đã ghi, không suy ra thêm tập ảnh mới.
@@ -1887,7 +1887,7 @@ Nếu cần tăng cường cho bộ phân đoạn với nhãn đa giác, các đ
 \subsection{Biến đổi cường độ và bảo toàn đặc trưng dị vật}
 Khác với affine tọa độ, biến đổi độ sáng và tương phản tác động lên giá trị điểm ảnh. Dạng tổng quát thường dùng là
 \begin{equation}
- J'(x,y,c)=\operatorname{clip}_{[0,255]}\left(\alpha J(x,y,c)+\beta\right),
+  J'(x,y,c)=\operatorname{clip}_{[0,255]}\left(\alpha J(x,y,c)+\beta\right),
 \end{equation}
 với $\alpha$ điều chỉnh tương phản và $\beta$ điều chỉnh độ sáng. Đây là cách mô tả nguyên lý, không khẳng định thư viện đã dùng đúng tham số $\beta$ nào; báo cáo gốc ghi khoảng biến thiên $[0{,}9;1{,}1]$. Hệ số thay đổi có biên độ nhỏ giúp mô phỏng dao động sáng mà hạn chế tạo ra vùng ảnh bão hòa không có trong điều kiện thu nhận.
 
@@ -2066,34 +2066,34 @@ Mô hình \texttt{PatchCore} \cite{roth2022} khai thác biểu diễn đặc tr�
 \subsubsection{Gom đặc trưng lân cận và ảnh hưởng tới vật thể mảnh}
 Khâu trích xuất đặc trưng tuân theo nguyên lý PatchCore đã phân tích ở phân hệ đáy: mỗi vị trí trên lưới đặc trưng mô tả một vùng của ảnh, có thông tin từ các tầng trung gian của mạng. Với vùng ngấn nước dễ dao động, tổng hợp lân cận giúp vectơ không phụ thuộc quá nhiều vào một điểm duy nhất. Một phép trung bình cục bộ trên một kênh đặc trưng với cửa sổ $3\times3$ có dạng
 \begin{equation}
- A(F_c)(i,j)=\frac{1}{9}\sum_{u=-1}^{1}\sum_{v=-1}^{1}F_c(i+u,j+v).
+  A(F_c)(i,j)=\frac{1}{9}\sum_{u=-1}^{1}\sum_{v=-1}^{1}F_c(i+u,j+v).
 \end{equation}
 Công thức minh họa tác dụng làm trơn của cửa sổ trung bình, không phải khẳng định cấu trúc gọi hàm pooling cụ thể tại mọi tầng của code.
 
 \begin{figure}[H]
-\centering
-\begin{tikzpicture}[font=\small,>=Latex]
-\foreach \x in {0,1,2}{\foreach \y in {0,1,2}{
- \ifnum\x=1 \ifnum\y=1
- \fill[orange!55] (\x,\y) rectangle ++(1,1);
- \node at (\x+.5,\y+.5) {9};
- \else
- \fill[gray!10] (\x,\y) rectangle ++(1,1);
- \node at (\x+.5,\y+.5) {0};
- \fi\else
- \fill[gray!10] (\x,\y) rectangle ++(1,1);
- \node at (\x+.5,\y+.5) {0};
- \fi}}
-\draw[step=1,gray!80] (0,0) grid (3,3);
-\node[align=center] at (1.5,-.8) {Một đáp ứng mạnh\\trong lân cận};
-\draw[->,thick] (3.3,1.5)--(5.15,1.5);
-\node[above,align=center] at (4.25,1.6) {Gom trung bình\\$3\times3$};
-\filldraw[fill=orange!15,draw=gray] (5.4,1) rectangle (6.4,2);
-\node at (5.9,1.5) {1};
-\node[align=center] at (5.9,-.8) {Đáp ứng sau gom};
-\end{tikzpicture}
-\caption{Ví dụ số giả lập về sự suy giảm của đáp ứng cục bộ khi lấy trung bình lân cận. Không phải giá trị lấy từ tensor thực nghiệm}
-\label{fig:water_pooling_example}
+  \centering
+  \begin{tikzpicture}[font=\small,>=Latex]
+    \foreach \x in {0,1,2}{\foreach \y in {0,1,2}{
+            \ifnum\x=1 \ifnum\y=1
+                \fill[orange!55] (\x,\y) rectangle ++(1,1);
+                \node at (\x+.5,\y+.5) {9};
+              \else
+                \fill[gray!10] (\x,\y) rectangle ++(1,1);
+                \node at (\x+.5,\y+.5) {0};
+              \fi\else
+              \fill[gray!10] (\x,\y) rectangle ++(1,1);
+              \node at (\x+.5,\y+.5) {0};
+            \fi}}
+    \draw[step=1,gray!80] (0,0) grid (3,3);
+    \node[align=center] at (1.5,-.8) {Một đáp ứng mạnh\\trong lân cận};
+    \draw[->,thick] (3.3,1.5)--(5.15,1.5);
+    \node[above,align=center] at (4.25,1.6) {Gom trung bình\\$3\times3$};
+    \filldraw[fill=orange!15,draw=gray] (5.4,1) rectangle (6.4,2);
+    \node at (5.9,1.5) {1};
+    \node[align=center] at (5.9,-.8) {Đáp ứng sau gom};
+  \end{tikzpicture}
+  \caption{Ví dụ số giả lập về sự suy giảm của đáp ứng cục bộ khi lấy trung bình lân cận. Không phải giá trị lấy từ tensor thực nghiệm}
+  \label{fig:water_pooling_example}
 \end{figure}
 
 Trong ví dụ Hình~\ref{fig:water_pooling_example}, chỉ một ô có đáp ứng $9$ nên giá trị trung bình là $9/9=1$. Nếu tín hiệu nhỏ chỉ chiếm một phần cửa sổ, hiệu ứng tổng hợp có thể làm giảm đáp ứng cực trị. Ngược lại, đặc trưng nền ổn định hơn do giảm dao động cục bộ. Đây là sự đánh đổi giữa giảm nhiễu và bảo toàn tín hiệu mảnh, giúp giải thích về mặt nguyên lý tại sao sợi chỉ là trường hợp khó; không phải bằng chứng rằng pooling là nguyên nhân duy nhất của trường hợp bỏ sót.
@@ -2180,29 +2180,29 @@ trong đó $n_1, \dots, n_k \in \mathcal{M}_C$ là $k$ vectơ gần $m^*$ nhất
 Hình~\ref{fig:water_coreset_principle} minh họa trực quan mục tiêu của Coreset trên mặt phẳng hai chiều. Trong triển khai thật, việc chọn đại diện diễn ra trong không gian đặc trưng (hoặc không gian chiếu giảm chiều), không phải chọn vài pixel có màu sáng/tối hay vài ảnh dị vật. Điểm càng xa các đại diện hiện có càng được ưu tiên bổ sung, giúp giữ các nhóm kết cấu mặt nước bình thường khác nhau.
 
 \begin{figure}[H]
-\centering
-\begin{tikzpicture}[font=\small,>=Latex]
-\draw[->] (0,0)--(9,0) node[right] {$z_1$};
-\draw[->] (0,0)--(0,4) node[above] {$z_2$};
-\foreach \x/\y in {1/0.9,1.3/1.1,1.6/.8,1.7/1.5,2/1.1,2.1/1.6,4.1/2.9,4.5/3.1,4.6/2.6,4.9/3.2,5.2/2.8,5.4/3.4,6.6/1.0,7/1.4,7.2/.9,7.6/1.2,7.8/.8}{
- \fill[blue!45] (\x,\y) circle(2.5pt);}
-\foreach \x/\y in {1.6/.8,4.9/3.2,7.2/.9}{
- \draw[orange!80!black,very thick] (\x,\y) circle(.14);
- \fill[orange!80!black] (\x,\y) circle(2.1pt);}
-\draw[gray!70,dashed] (1.6,.8) ellipse(1 and .85);
-\draw[gray!70,dashed] (4.9,3.2) ellipse(1 and .65);
-\draw[gray!70,dashed] (7.2,.9) ellipse(1 and .65);
-\node[above,align=center] at (6.7,3.3) {Vectơ kiểm tra};
-\fill[red!80!black] (6.7,2.9) circle(3pt);
-\draw[->,thick,red!75!black] (6.7,2.9)--(4.9,3.2);
-\node[above,font=\footnotesize] at (5.85,3.15) {$d$};
-\fill[blue!45] (.45,-.6) circle(2.5pt);
-\node[right] at (.55,-.6) {Vectơ sạch};
-\fill[orange!80!black] (3.65,-.6) circle(2.5pt);
-\node[right] at (3.75,-.6) {Đại diện Coreset};
-\end{tikzpicture}
-\caption{Minh họa khái niệm duy trì độ bao phủ bằng Coreset và tìm láng giềng; các điểm phân bố được vẽ minh họa, không phải phép chiếu dữ liệu thực}
-\label{fig:water_coreset_principle}
+  \centering
+  \begin{tikzpicture}[font=\small,>=Latex]
+    \draw[->] (0,0)--(9,0) node[right] {$z_1$};
+    \draw[->] (0,0)--(0,4) node[above] {$z_2$};
+    \foreach \x/\y in {1/0.9,1.3/1.1,1.6/.8,1.7/1.5,2/1.1,2.1/1.6,4.1/2.9,4.5/3.1,4.6/2.6,4.9/3.2,5.2/2.8,5.4/3.4,6.6/1.0,7/1.4,7.2/.9,7.6/1.2,7.8/.8}{
+        \fill[blue!45] (\x,\y) circle(2.5pt);}
+    \foreach \x/\y in {1.6/.8,4.9/3.2,7.2/.9}{
+        \draw[orange!80!black,very thick] (\x,\y) circle(.14);
+        \fill[orange!80!black] (\x,\y) circle(2.1pt);}
+    \draw[gray!70,dashed] (1.6,.8) ellipse(1 and .85);
+    \draw[gray!70,dashed] (4.9,3.2) ellipse(1 and .65);
+    \draw[gray!70,dashed] (7.2,.9) ellipse(1 and .65);
+    \node[above,align=center] at (6.7,3.3) {Vectơ kiểm tra};
+    \fill[red!80!black] (6.7,2.9) circle(3pt);
+    \draw[->,thick,red!75!black] (6.7,2.9)--(4.9,3.2);
+    \node[above,font=\footnotesize] at (5.85,3.15) {$d$};
+    \fill[blue!45] (.45,-.6) circle(2.5pt);
+    \node[right] at (.55,-.6) {Vectơ sạch};
+    \fill[orange!80!black] (3.65,-.6) circle(2.5pt);
+    \node[right] at (3.75,-.6) {Đại diện Coreset};
+  \end{tikzpicture}
+  \caption{Minh họa khái niệm duy trì độ bao phủ bằng Coreset và tìm láng giềng; các điểm phân bố được vẽ minh họa, không phải phép chiếu dữ liệu thực}
+  \label{fig:water_coreset_principle}
 \end{figure}
 
 Tỷ lệ giữ lại $10\%$ của ngân hàng mặt nước tương ứng $21.168$ vectơ, giảm dung lượng và số so sánh khoảng cách so với dùng toàn bộ ngân hàng. Việc tăng từ $10\%$ lên $20\%$ trong kết quả ghi nhận làm tăng độ trễ từ $55{,}0$ lên $81{,}3$ ms, trong khi AUROC thay đổi từ $98{,}2\%$ lên $98{,}4\%$ tại bảng khảo sát Coreset. Sự khác biệt $0{,}2$ điểm phần trăm là kết quả quan sát trên tập đánh giá, không phải mức cải thiện được bảo đảm. Vì vậy nên cân nhắc cả khả năng duy trì đặc trưng bình thường lẫn độ trễ xử lý ảnh.
@@ -2375,64 +2375,64 @@ Nghiên cứu triệt tiêu tỷ lệ Coreset và so sánh mạng xương sống
   \caption{Kết quả nghiên cứu triệt tiêu tỷ lệ giữ lại mẫu lõi Coreset trên phân hệ mặt nước}
   \label{tab:coreset_ablation}
   \resizebox{\textwidth}{!}{%
-\begin{tabular}{p{0.14\textwidth} p{0.18\textwidth} p{0.14\textwidth} p{0.14\textwidth} p{0.16\textwidth} p{0.14\textwidth}}
-    \toprule
-    \textbf{Tỷ lệ Coreset} & \textbf{Số vector lõi} & \textbf{AUROC} & \textbf{Độ nhạy} & \textbf{Độ trễ GPU} & \textbf{FPS} \\
-    \midrule
-    1\%                    & 2.116                  & 96,8\%         & 90,5\%           & 20,9 ms             & 47,8         \\
-    5\%                    & 10.584                 & 97,6\%         & 95,2\%           & 35,2 ms             & 28,4         \\
-    10\%                   & 21.168                 & 98,2\%         & 95,2\%           & 55,0 ms             & 18,2         \\
-    20\%                   & 42.336                 & 98,4\%         & 95,2\%           & 81,3 ms             & 12,3         \\
-    \bottomrule
-  \end{tabular}}
+    \begin{tabular}{p{0.14\textwidth} p{0.18\textwidth} p{0.14\textwidth} p{0.14\textwidth} p{0.16\textwidth} p{0.14\textwidth}}
+      \toprule
+      \textbf{Tỷ lệ Coreset} & \textbf{Số vector lõi} & \textbf{AUROC} & \textbf{Độ nhạy} & \textbf{Độ trễ GPU} & \textbf{FPS} \\
+      \midrule
+      1\%                    & 2.116                  & 96,8\%         & 90,5\%           & 20,9 ms             & 47,8         \\
+      5\%                    & 10.584                 & 97,6\%         & 95,2\%           & 35,2 ms             & 28,4         \\
+      10\%                   & 21.168                 & 98,2\%         & 95,2\%           & 55,0 ms             & 18,2         \\
+      20\%                   & 42.336                 & 98,4\%         & 95,2\%           & 81,3 ms             & 12,3         \\
+      \bottomrule
+    \end{tabular}}
 \end{table}
 
 \begin{figure}[h!]
   \centering
   \resizebox{\textwidth}{!}{%
-\begin{tikzpicture}
-    \pgfplotsset{set layers}
-    \begin{axis}[
-        width=0.88\textwidth,
-        height=6.0cm,
-        scale only axis,
-        xmin=0, xmax=22,
-        ymin=95.0, ymax=100.0,
-        xlabel={Tỷ lệ trích mẫu nén mẫu lõi Coreset (\%)},
-        ylabel={AUROC (\%)},
-        ymajorgrids=true,
-        grid style=dashed,
-        legend style={at={(0.48,0.22)}, anchor=south, font=\footnotesize}
-      ]
-      \addplot[color=blue, mark=square*, thick] coordinates {
-          (1, 96.8)
-          (5, 97.6)
-          (10, 98.2)
-          (20, 98.4)
-        };
-      \addlegendentry{AUROC (\%)}
-    \end{axis}
+    \begin{tikzpicture}
+      \pgfplotsset{set layers}
+      \begin{axis}[
+          width=0.88\textwidth,
+          height=6.0cm,
+          scale only axis,
+          xmin=0, xmax=22,
+          ymin=95.0, ymax=100.0,
+          xlabel={Tỷ lệ trích mẫu nén mẫu lõi Coreset (\%)},
+          ylabel={AUROC (\%)},
+          ymajorgrids=true,
+          grid style=dashed,
+          legend style={at={(0.48,0.22)}, anchor=south, font=\footnotesize}
+        ]
+        \addplot[color=blue, mark=square*, thick] coordinates {
+            (1, 96.8)
+            (5, 97.6)
+            (10, 98.2)
+            (20, 98.4)
+          };
+        \addlegendentry{AUROC (\%)}
+      \end{axis}
 
-    \begin{axis}[
-        width=0.88\textwidth,
-        height=6.0cm,
-        scale only axis,
-        xmin=0, xmax=22,
-        ymin=0, ymax=60,
-        axis y line*=right,
-        axis x line=none,
-        ylabel={Tốc độ suy luận (FPS)},
-        ylabel style={rotate=-90}
-      ]
-      \addplot[color=red, mark=triangle*, dashed, thick] coordinates {
-          (1, 47.8)
-          (5, 28.4)
-          (10, 18.2)
-          (20, 12.3)
-        };
-      \addlegendentry{FPS (Tesla T4)}
-    \end{axis}
-  \end{tikzpicture}}
+      \begin{axis}[
+          width=0.88\textwidth,
+          height=6.0cm,
+          scale only axis,
+          xmin=0, xmax=22,
+          ymin=0, ymax=60,
+          axis y line*=right,
+          axis x line=none,
+          ylabel={Tốc độ suy luận (FPS)},
+          ylabel style={rotate=-90}
+        ]
+        \addplot[color=red, mark=triangle*, dashed, thick] coordinates {
+            (1, 47.8)
+            (5, 28.4)
+            (10, 18.2)
+            (20, 12.3)
+          };
+        \addlegendentry{FPS (Tesla T4)}
+      \end{axis}
+    \end{tikzpicture}}
   \caption{Bài toán đánh đổi giữa hiệu năng phát hiện (AUROC) và thông lượng suy luận (FPS) theo tỷ lệ giữ lại mẫu lõi Coreset trên GPU NVIDIA Tesla T4}
   \label{fig:coreset_tradeoff}
 \end{figure}
@@ -2443,14 +2443,14 @@ Nghiên cứu triệt tiêu tỷ lệ Coreset và so sánh mạng xương sống
   \caption{Đối sánh thực nghiệm giữa Mạng xương sống ResNet-50 và WideResNet-50-2 qua 5 seeds}
   \label{tab:mạng xương sống_comparison}
   \resizebox{\textwidth}{!}{%
-\begin{tabular}{p{0.24\textwidth} p{0.18\textwidth} p{0.18\textwidth} p{0.16\textwidth} p{0.16\textwidth}}
-    \toprule
-    \textbf{Kiến trúc Mạng xương sống} & \textbf{AUROC}              & \textbf{F1-score}           & \textbf{Độ trễ} & \textbf{Tham số} \\
-    \midrule
-    ResNet-50                          & 96,4\% $\pm$ 0,5\%          & 90,8\% $\pm$ 0,8\%          & 38,4 ms         & 25,6M            \\
-    WideResNet-50-2                    & \textbf{98,2\% $\pm$ 0,3\%} & \textbf{93,0\% $\pm$ 0,4\%} & 55,0 ms         & 68,9M            \\
-    \bottomrule
-  \end{tabular}}
+    \begin{tabular}{p{0.24\textwidth} p{0.18\textwidth} p{0.18\textwidth} p{0.16\textwidth} p{0.16\textwidth}}
+      \toprule
+      \textbf{Kiến trúc Mạng xương sống} & \textbf{AUROC}              & \textbf{F1-score}           & \textbf{Độ trễ} & \textbf{Tham số} \\
+      \midrule
+      ResNet-50                          & 96,4\% $\pm$ 0,5\%          & 90,8\% $\pm$ 0,8\%          & 38,4 ms         & 25,6M            \\
+      WideResNet-50-2                    & \textbf{98,2\% $\pm$ 0,3\%} & \textbf{93,0\% $\pm$ 0,4\%} & 55,0 ms         & 68,9M            \\
+      \bottomrule
+    \end{tabular}}
 \end{table}
 
 \subsection{Phân tích theo nhóm dị vật và bản đồ nhiệt}
@@ -2522,21 +2522,21 @@ Hình~\ref{fig:water_heatmap} minh họa các vùng có điểm bất thường 
   \caption{Khảo sát thực nghiệm 9 phương pháp lựa chọn ngưỡng quyết định $\tau$}
   \label{tab:threshold_comparison}
   \resizebox{\textwidth}{!}{%
-\begin{tabular}{p{0.24\textwidth} p{0.14\textwidth} p{0.14\textwidth} p{0.14\textwidth} p{0.14\textwidth} p{0.12\textwidth}}
-    \toprule
-    \textbf{Phương pháp}    & \textbf{Ngưỡng $\tau$} & \textbf{F1-score} & \textbf{F2-score} & \textbf{Độ nhạy} & \textbf{Đặc hiệu} \\
-    \midrule
-    max\_f1                 & 2,1704                 & 93,0\%            & 94,3\%            & 95,2\%           & 33,3\%            \\
-    max\_f2                 & 2,1704                 & 93,0\%            & 94,3\%            & 95,2\%           & 33,3\%            \\
-    youden                  & 2,1704                 & 93,0\%            & 94,3\%            & 95,2\%           & 33,3\%            \\
-    min\_cost               & 2,1704                 & 93,0\%            & 94,3\%            & 95,2\%           & 33,3\%            \\
-    normal\_p95             & 2,1704                 & 93,0\%            & 94,3\%            & 95,2\%           & 33,3\%            \\
-    normal\_p99             & 2,2150                 & 90,9\%            & 93,5\%            & 95,2\%           & 33,3\%            \\
-    roc\_closest\_zero\_one & 2,1704                 & 93,0\%            & 94,3\%            & 95,2\%           & 33,3\%            \\
-    pr\_breakeven           & 2,2540                 & 90,9\%            & 90,7\%            & 90,5\%           & 66,7\%            \\
-    target\_recall\_95      & 2,1704                 & 93,0\%            & 94,3\%            & 95,2\%           & 33,3\%            \\
-    \bottomrule
-  \end{tabular}}
+    \begin{tabular}{p{0.24\textwidth} p{0.14\textwidth} p{0.14\textwidth} p{0.14\textwidth} p{0.14\textwidth} p{0.12\textwidth}}
+      \toprule
+      \textbf{Phương pháp}    & \textbf{Ngưỡng $\tau$} & \textbf{F1-score} & \textbf{F2-score} & \textbf{Độ nhạy} & \textbf{Đặc hiệu} \\
+      \midrule
+      max\_f1                 & 2,1704                 & 93,0\%            & 94,3\%            & 95,2\%           & 33,3\%            \\
+      max\_f2                 & 2,1704                 & 93,0\%            & 94,3\%            & 95,2\%           & 33,3\%            \\
+      youden                  & 2,1704                 & 93,0\%            & 94,3\%            & 95,2\%           & 33,3\%            \\
+      min\_cost               & 2,1704                 & 93,0\%            & 94,3\%            & 95,2\%           & 33,3\%            \\
+      normal\_p95             & 2,1704                 & 93,0\%            & 94,3\%            & 95,2\%           & 33,3\%            \\
+      normal\_p99             & 2,2150                 & 90,9\%            & 93,5\%            & 95,2\%           & 33,3\%            \\
+      roc\_closest\_zero\_one & 2,1704                 & 93,0\%            & 94,3\%            & 95,2\%           & 33,3\%            \\
+      pr\_breakeven           & 2,2540                 & 90,9\%            & 90,7\%            & 90,5\%           & 66,7\%            \\
+      target\_recall\_95      & 2,1704                 & 93,0\%            & 94,3\%            & 95,2\%           & 33,3\%            \\
+      \bottomrule
+    \end{tabular}}
 \end{table}
 
 \begin{figure}[h!]
@@ -2577,29 +2577,29 @@ Hình~\ref{fig:water_heatmap} minh họa các vùng có điểm bất thường 
 Dựa trên Bảng~\ref{tab:subset_performance}, hiệu số giữa điểm trung bình và ngưỡng $2{,}1704$ của mảnh thủy tinh là $3{,}65-2{,}1704=1{,}4796$, trong khi của sợi chỉ chỉ là $2{,}22-2{,}1704=0{,}0496$. Đây là chênh lệch từ các giá trị trung bình đã báo cáo (được làm tròn), không thể thay thế phân bố điểm của từng ảnh. Một số sợi chỉ vẫn có điểm trên ngưỡng, trong khi một mẫu dưới ngưỡng. Hiện tượng này phù hợp với khó khăn khi biểu diễn vật thể mảnh có tương phản yếu; sự thay đổi do nội suy, tính tích chập và gom lân cận đều có thể ảnh hưởng đến đáp ứng.
 
 \begin{table}[H]
-\centering\small
-\caption{Khoảng cách đến ngưỡng của các điểm trung bình đã báo cáo ở phân hệ mặt nước}
-\label{tab:water_score_margin}
-\begin{tabular}{@{}lrrl@{}}
-\toprule
-\textbf{Nhóm} & \textbf{Điểm trung bình} & \textbf{Điểm trừ ngưỡng} & \textbf{Diễn giải trung bình}\\
-\midrule
-Mảnh thủy tinh & $3{,}65$ & $+1{,}4796$ & Trên ngưỡng\\
-Giấy vụn & $3{,}28$ & $+1{,}1096$ & Trên ngưỡng\\
-Băng keo & $3{,}12$ & $+0{,}9496$ & Trên ngưỡng\\
-Góc nghiêng & $2{,}85$ & $+0{,}6796$ & Trên ngưỡng\\
-Sợi chỉ mảnh & $2{,}22$ & $+0{,}0496$ & Gần ngưỡng\\
-Mẫu sạch & $1{,}94$ & $-0{,}2304$ & Dưới ngưỡng\\
-\bottomrule
-\end{tabular}\par\smallskip
-\footnotesize Giá trị chênh lệch được tính từ điểm trung bình đã làm tròn, không phải phép đo mới hay số chữ số chính xác bổ sung.
+  \centering\small
+  \caption{Khoảng cách đến ngưỡng của các điểm trung bình đã báo cáo ở phân hệ mặt nước}
+  \label{tab:water_score_margin}
+  \begin{tabular}{@{}lrrl@{}}
+    \toprule
+    \textbf{Nhóm}  & \textbf{Điểm trung bình} & \textbf{Điểm trừ ngưỡng} & \textbf{Diễn giải trung bình} \\
+    \midrule
+    Mảnh thủy tinh & $3{,}65$                 & $+1{,}4796$              & Trên ngưỡng                   \\
+    Giấy vụn       & $3{,}28$                 & $+1{,}1096$              & Trên ngưỡng                   \\
+    Băng keo       & $3{,}12$                 & $+0{,}9496$              & Trên ngưỡng                   \\
+    Góc nghiêng    & $2{,}85$                 & $+0{,}6796$              & Trên ngưỡng                   \\
+    Sợi chỉ mảnh   & $2{,}22$                 & $+0{,}0496$              & Gần ngưỡng                    \\
+    Mẫu sạch       & $1{,}94$                 & $-0{,}2304$              & Dưới ngưỡng                   \\
+    \bottomrule
+  \end{tabular}\par\smallskip
+  \footnotesize Giá trị chênh lệch được tính từ điểm trung bình đã làm tròn, không phải phép đo mới hay số chữ số chính xác bổ sung.
 \end{table}
 
 Đối chiếu với ma trận nhầm lẫn, $TP=20$, $FN=1$, $FP=2$, $TN=1$ cho kết quả
 \begin{equation}
- \mathrm{Recall}=\frac{20}{21}=95{,}24\%,\quad
- \mathrm{Precision}=\frac{20}{22}=90{,}91\%,\quad
- \mathrm{Specificity}=\frac{1}{3}=33{,}33\%.
+  \mathrm{Recall}=\frac{20}{21}=95{,}24\%,\quad
+  \mathrm{Precision}=\frac{20}{22}=90{,}91\%,\quad
+  \mathrm{Specificity}=\frac{1}{3}=33{,}33\%.
 \end{equation}
 Chỉ số F1 tính trực tiếp là $2TP/(2TP+FP+FN)=40/43=93{,}02\%$. Chênh lệch giữa AUROC cao với độ đặc hiệu thấp tại ngưỡng đã chọn nhấn mạnh rằng phân bố điểm và quy tắc cắt là hai khía cạnh khác nhau của thuật toán. Không thể suy ra chất lượng kiểm định tổng thể chỉ từ một chỉ số. Dù điểm trung bình mẫu sạch dưới ngưỡng, hai trong ba mẫu bị cảnh báo nhầm; không dùng điểm trung bình nhóm để quyết định nhãn cho từng ảnh.
 
@@ -2861,25 +2861,25 @@ Kết quả thực nghiệm ghi nhận khả năng phát hiện dị vật tại
 
 \paragraph{Đối chiếu kết quả tại các công đoạn xử lý ảnh.}
 \begin{table}[H]
-\centering
-\small
-\caption{Đầu ra và bằng chứng đánh giá theo công đoạn của ba phân hệ}
-\label{tab:course_stage_summary}
-\begin{tabular}{@{}p{.19\textwidth}p{.24\textwidth}p{.24\textwidth}p{.24\textwidth}@{}}
-\toprule
-\textbf{Công đoạn} & \textbf{Thân chai} & \textbf{Đáy chai} & \textbf{Mặt nước}\\
-\midrule
-Cô lập vùng ảnh & HSV, PCA, Affine; mặt nạ loại biên $4/8/14\%$ & YOLOv8n-seg; Mask mAP50 $0{,}995$; mAP50--95 $0{,}796$ & YOLOv8n-seg; Mask mAP50 $0{,}995$; mAP50--95 $0{,}724$ (kiểm định)\\
-\addlinespace
-Chuẩn hóa ROI & $512\times256$ & $512\times512$ & $1080\times300$\\
-\addlinespace
-Biểu diễn / điểm ảnh & Ba phương pháp cổ điển và bốn mô hình sâu; Bảng~\ref{tab:side_fold1} & PatchCore; $235.200$ vectơ gốc & PatchCore; $211.680$ vectơ gốc\\
-\addlinespace
-Kết quả phát hiện & 5-Fold ở cấp khung hình; RD có Balanced Accuracy $82{,}29\%$ & Recall $96{,}30\%$; F1 $94{,}55\%$ & Recall $95{,}24\%$; F1 $93{,}02\%$\\
-\addlinespace
-Đầu ra không gian & ROI, mặt nạ và heatmap; Hình~\ref{fig:side_4cat_a} & ROI, heatmap và ảnh phủ; Hình~\ref{fig:bottom_heatmap} & ROI, heatmap và ảnh phủ; Hình~\ref{fig:water_heatmap}\\
-\bottomrule
-\end{tabular}
+  \centering
+  \small
+  \caption{Đầu ra và bằng chứng đánh giá theo công đoạn của ba phân hệ}
+  \label{tab:course_stage_summary}
+  \begin{tabular}{@{}p{.19\textwidth}p{.24\textwidth}p{.24\textwidth}p{.24\textwidth}@{}}
+    \toprule
+    \textbf{Công đoạn}   & \textbf{Thân chai}                                                   & \textbf{Đáy chai}                                      & \textbf{Mặt nước}                                                  \\
+    \midrule
+    Cô lập vùng ảnh      & HSV, PCA, Affine; mặt nạ loại biên $4/8/14\%$                        & YOLOv8n-seg; Mask mAP50 $0{,}995$; mAP50--95 $0{,}796$ & YOLOv8n-seg; Mask mAP50 $0{,}995$; mAP50--95 $0{,}724$ (kiểm định) \\
+    \addlinespace
+    Chuẩn hóa ROI        & $512\times256$                                                       & $512\times512$                                         & $1080\times300$                                                    \\
+    \addlinespace
+    Biểu diễn / điểm ảnh & Ba phương pháp cổ điển và bốn mô hình sâu; Bảng~\ref{tab:side_fold1} & PatchCore; $235.200$ vectơ gốc                         & PatchCore; $211.680$ vectơ gốc                                     \\
+    \addlinespace
+    Kết quả phát hiện    & 5-Fold ở cấp khung hình; RD có Balanced Accuracy $82{,}29\%$         & Recall $96{,}30\%$; F1 $94{,}55\%$                     & Recall $95{,}24\%$; F1 $93{,}02\%$                                 \\
+    \addlinespace
+    Đầu ra không gian    & ROI, mặt nạ và heatmap; Hình~\ref{fig:side_4cat_a}                   & ROI, heatmap và ảnh phủ; Hình~\ref{fig:bottom_heatmap} & ROI, heatmap và ảnh phủ; Hình~\ref{fig:water_heatmap}              \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 Bảng~\ref{tab:course_stage_summary} tổng hợp các đầu ra của từng khâu thay vì chỉ xét mô hình cuối. Kết quả phát hiện không phải là phép đo riêng hiệu quả của từng thao tác tiền xử lý; báo cáo không suy diễn mức cải thiện của riêng một phép biến đổi nếu chưa có thí nghiệm đối chứng.
 
